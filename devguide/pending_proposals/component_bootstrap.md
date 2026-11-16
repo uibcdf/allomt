@@ -14,6 +14,9 @@ supersedes: []
 
 # AlloMT component foundation
 
+**Local hold, 2026-11-15:** paused at the researcher's request; see
+[CHECKPOINT.md](../CHECKPOINT.md). No remote issue update is claimed by this handoff.
+
 ## What
 
 Prepare AlloMT as a primary, active, incubating scientific Python component

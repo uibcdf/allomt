@@ -2,6 +2,11 @@
 
 Open proposals following [`reporting_protocol.md`](../reporting_protocol.md).
 
+**Local hold, 2026-11-15:** project work and GitHub synchronization are paused.
+The indexed statuses preserve the last recorded issue lifecycle; they do not
+claim current remote activity. Read [CHECKPOINT.md](../CHECKPOINT.md) before
+resuming. No new issue was created for this local handoff.
+
 <!-- generated: devguide_index -->
 
 ### Active (2)

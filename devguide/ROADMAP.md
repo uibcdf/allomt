@@ -1,5 +1,10 @@
 # Initial roadmap
 
+**Execution hold, 2026-11-15:** the researcher paused project work during GitHub
+account suspension. The stages below retain their scientific/planning meaning;
+they are not running or automatically scheduled. See [CHECKPOINT.md](CHECKPOINT.md)
+for the current hold and restart conditions.
+
 These are planning notes. The current phase is researcher-needs elicitation;
 objectives remain deliberately broad and open-ended, while software architecture
 and delivery priorities are being negotiated. N01–N13 and P01–P10 are accepted

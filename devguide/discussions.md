@@ -1,5 +1,11 @@
 # AlloMT Discussions and scientific resource catalog
 
+**Access hold, 2026-11-15:** project work and GitHub interaction are paused at
+the researcher's request. The remote observations below predate this hold.
+Use [the local index](discussions/catalog.json) and research documents for the
+offline handoff; they are not a full archive of conversation bodies. Read
+[CHECKPOINT.md](CHECKPOINT.md) before resuming curation or UI receiving.
+
 **Live entry point:** [catalog and resource index](https://github.com/uibcdf/allomt/discussions/5).
 **Setup/receiving owner:** [AlloMT #4](https://github.com/uibcdf/allomt/issues/4).
 **Accountability:** AlloMT maintainers, currently Diego Prada Gracia, until
@@ -127,5 +133,7 @@ Announcements/Ideas formats in the UI, confirm General/Ideas forms render, and
 adapt descriptions if useful. Reason: these settings are not exposed by the
 available API/editor. Interim route: live General/Ideas threads and the fields
 above. Remove the pending state once actual UI evidence is recorded there;
-source delivery/API category names alone do not clear it. Catalog curation
-is already available.
+source delivery/API category names alone do not clear it. After access is restored
+and resumption is confirmed, curation can continue while UI receiving remains
+pending. The local hold does not clear that pending evidence or authorize
+automatic retries when the original review date is reached.

@@ -1,5 +1,10 @@
 # AlloMT developer guide
 
+**Start here: [local pause and restart checkpoint](CHECKPOINT.md).** Diego paused
+the project on 2026-11-15 while GitHub access is suspended. The checkpoint records
+the scientific agreement, source/evidence identities, outstanding work and
+restart procedure. This preparation is offline and intentionally unpublished.
+
 The current phase is **researcher-needs elicitation**, with several discussion
 rounds expected. The maintained design documents distinguish what the researcher
 wants, assistant interpretations, proposals, confirmed agreements and open questions.
@@ -7,6 +12,7 @@ Repository code, documentation and issue records use English.
 
 | Document | Purpose |
 | --- | --- |
+| [Restart checkpoint](CHECKPOINT.md) | Active pause, local-only delivery, last known evidence, issue handoff and recovery sequence. |
 | [Scientific objectives](OBJECTIVES.md) | Current R03 agreement: broad accepted scope, multiple approaches and continued exploration. |
 | [Researcher needs](RESEARCHER_NEEDS.md) | Faithful inventory N01–N13; ordering does not imply priority. |
 | [Component responsibilities](COMPONENT_RESPONSIBILITIES.md) | Delegated operations and AlloMT science; TopoMT, BindingMT, ElastNetMT and LandscapeMT coordination. |

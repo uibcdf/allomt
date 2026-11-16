@@ -192,6 +192,23 @@ benchmarks and delivery order remain open. I01–I06 do not become accepted soft
 architecture through goal acceptance; I07's comparison objective is accepted
 through P07, while its implementation remains to negotiate.
 
+## Administrative pause and local handoff — 2026-11-15
+
+Diego reports a suspended GitHub account and requests a project pause until
+recovery. He asks for a complete local developer-guide checkpoint for a future
+restart and explicitly forbids attempting to upload it to origin.
+
+[CHECKPOINT.md](CHECKPOINT.md) records the local source baseline, accepted
+scientific direction, pending issues, evidence limits and restart sequence.
+Contributor/navigation guidance makes the hold visible before ordinary
+publication or synchronization instructions. No remote access, issue update or
+hosted check is attempted for this checkpoint. Existing issue lifecycle metadata
+and historical evidence are retained with their original meaning.
+
+This is an administrative handoff, not a new scientific design round. R03's
+accepted objectives and responsibilities remain unchanged. Further needs
+exploration and implementation wait for the researcher's resumption instruction.
+
 ## Continuing the discussion
 
 For each later round, record its date, the researcher's new or corrected

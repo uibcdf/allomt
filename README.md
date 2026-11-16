@@ -3,6 +3,11 @@
 **Allostery MultiToolkit** — prediction and characterization of allosteric
 mechanisms, being developed as a MolSysSuite scientific component within MolI.
 
+**Work paused, 2026-11-15:** GitHub access is suspended at the researcher's request.
+Start a future session with the [local restart checkpoint](devguide/CHECKPOINT.md).
+Checkpoint changes remain local; origin/GitHub interaction waits for recovery
+and the researcher's confirmation to resume.
+
 The current source provides the repository foundation and an importable Python
 package. A future first scientific increment is tracked in
 [AlloMT #2](https://github.com/uibcdf/allomt/issues/2); no scientific workflow is

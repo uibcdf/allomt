@@ -14,6 +14,9 @@ supersedes: []
 
 # Discussions scientific resource catalog
 
+**Local hold, 2026-11-15:** paused at the researcher's request; see
+[CHECKPOINT.md](../CHECKPOINT.md). No remote issue update is claimed by this handoff.
+
 ## What
 
 Begin a maintained storage/curation mechanism for tools, methods, functions,
@@ -63,7 +66,10 @@ formats and General/Ideas form rendering in GitHub's UI; consider description
 adaptation there. The available API/editor cannot provide this evidence.
 Interim communication uses the live General/Ideas threads and documented fields.
 Remove the pending state when UI observations are recorded in the owning issue.
-The catalog remains available for curation while this receiving evidence is pending.
+The catalog was published before the pause. Curation and UI verification now
+wait for restored access and confirmed resumption; use the local routing index
+and research documents during checkpoint preparation. The original review date
+does not authorize an access probe or silently extend the receiving decision.
 
 ## What was refuted
 

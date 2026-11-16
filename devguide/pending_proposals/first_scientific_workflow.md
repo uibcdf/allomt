@@ -14,6 +14,9 @@ supersedes: []
 
 # First scientific workflow
 
+**Local hold, 2026-11-15:** paused at the researcher's request; see
+[CHECKPOINT.md](../CHECKPOINT.md). No remote issue update is claimed by this handoff.
+
 The broader researcher-needs and design discussion is maintained under
 uibcdf/allomt#3 in [the need inventory](../RESEARCHER_NEEDS.md) and
 [discussion history](../DESIGN_DISCUSSION.md). This issue selects a later first

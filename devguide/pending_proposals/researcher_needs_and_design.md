@@ -14,6 +14,9 @@ supersedes: []
 
 # Researcher needs and iterative design
 
+**Local hold, 2026-11-15:** paused at the researcher's request; see
+[CHECKPOINT.md](../CHECKPOINT.md). No remote issue update is claimed by this handoff.
+
 ## What
 
 Maintain the scientific/product needs and the evolving AlloMT design throughout

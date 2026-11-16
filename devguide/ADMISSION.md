@@ -1,5 +1,10 @@
 # Admission and bootstrap status
 
+**Local hold, 2026-11-15:** further receiving and remote verification are paused
+at the researcher's request. Identities below retain their last observed scope;
+none was refreshed against GitHub during checkpoint preparation. See
+[the restart checkpoint](CHECKPOINT.md).
+
 AlloMT is registered as a primary, active, incubating scientific Python component.
 Central admission and eight guide-consumer relationships were published in
 [`adaef199b74c6da72ca43c21401c245990c70727`](https://github.com/uibcdf/molsyssuite/commit/adaef199b74c6da72ca43c21401c245990c70727)

@@ -17,6 +17,18 @@ reporting protocol. Keep repository-specific instructions below.
 
 ## Local ownership and publication
 
+### Active pause: local checkpoint only
+
+Diego paused the project on 2026-11-15 because the GitHub account is suspended.
+Read `devguide/CHECKPOINT.md` before resuming. Prepare and retain the checkpoint
+locally, then stop project work. During this hold, do not contact `origin` or
+GitHub through Git, CLI, API/connectors, browser, CI, issues or Discussions; do
+not probe access, fetch, pull, push, synchronize guides or retry publication.
+Keep the existing remote configuration. Local checkpoint commits are authorized
+and remain unpublished. The earlier direct-push authorization does not lift this
+hold. Resume remote work only when Diego confirms recovery and resumption; a
+deadline, cached tracking ref or successful local check is not that confirmation.
+
 AlloMT is registered as an incubating component; central admission is tracked in
 `uibcdf/molsyssuite#202`, with local receiving in `uibcdf/allomt#1`.
 Keep current admission identities and missing gates in `devguide/ADMISSION.md`.

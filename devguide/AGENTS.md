@@ -1,5 +1,11 @@
 # allomt developer-guide instructions
 
+Start with `CHECKPOINT.md`: the project is paused at Diego's request, with
+GitHub/origin access suspended. Keep this checkpoint and its local verification
+offline; remote issue/catalog synchronization and new project work wait for
+the documented recovery/resumption condition. The existing report metadata
+retains the last recorded issue state, not a claim of current remote activity.
+
 Read `../AGENTS.md` for repository-wide rules and `reporting_protocol.md` for
 the local issue and report lifecycle. Active issue-backed analyses live in
 `pending_bugs/` and `pending_proposals/`; `archive/` preserves resolved and
