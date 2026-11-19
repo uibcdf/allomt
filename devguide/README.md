@@ -1,5 +1,8 @@
 # AlloMT developer guide
 
+[Issue tracking](ISSUE_TRACKING.md) records the internal tracker,
+GitHub issue mappings and recovery status.
+
 The current phase is **researcher-needs elicitation**, with several discussion
 rounds expected. The maintained design documents distinguish what the researcher
 wants, assistant interpretations, proposals, confirmed agreements and open questions.
