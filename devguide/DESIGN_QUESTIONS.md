@@ -1,6 +1,6 @@
 # Open design questions
 
-**Status:** updated after R03. P01–P10 and broad objective exploration are
+**Status:** updated through R05. P01–P10 and broad objective exploration are
 accepted; their implementation details remain open. Q12 records that resolution
 and the remaining coordination questions. Q01–Q10 originate in R01; Q11/Q12
 were added in R02.
@@ -155,6 +155,15 @@ When implementation is commissioned, which bounded case should become an increme
 under [AlloMT #2](https://github.com/uibcdf/allomt/issues/2), with its own success
 criteria? That later delivery choice does not select the whole product's scope.
 Need ordering and catalog order do not imply delivery priorities.
+
+R04 starts with a tool-to-need crosswalk and a proposed 1TCD comparison. Which
+outputs would support each intended use, and which need could become the first
+bounded implementation after observing the pilot? The
+[1TCD study plan](research/1tcd_study_plan.md) defines candidate comparisons
+across methods and their data requirements.
+
+R05 pauses the follow-up to the pilot until ElastNetMT delivers the requested
+operations and reports their availability. [1TCD restart steps](research/1tcd_study_plan.md#resuming-the-study)
 
 ## Q11 — Evidence, uncertainty and native-method evaluation
 

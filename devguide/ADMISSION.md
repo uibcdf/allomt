@@ -29,9 +29,8 @@ exit 2: 'uibcdf/allomt' must be registered in suite.toml first
 
 That original attempt did **not pass**. Template files were rendered as a
 pre-admission source candidate; this preparation did not insert a member or
-invent an admission SHA. A later genuine central admission now exists. No
-successful post-admission generation is claimed without a new executed result.
-The original Git history and owner-authored scope documents are retained.
+invent an admission SHA. The successful post-admission generation is recorded
+below. The original Git history and owner-authored scope documents are retained.
 
 ## Local adaptations
 
@@ -51,7 +50,7 @@ The original Git history and owner-authored scope documents are retained.
   genuine original central admission is retained above; ordinary source CI
   remains distinct from actual member-policy execution.
 
-## Current guide and policy observations in R03
+## Guide and policy observations at R03
 
 The concurrent AlloMT commit
 [`0d3698b`](https://github.com/uibcdf/allomt/commit/0d3698b559d8c15b0d3a79abd99e7b5eba01e84e)
@@ -61,10 +60,9 @@ not a claim that this later guide still has the original blob identity.
 
 The central registry observed at
 [`8f76336`](https://github.com/uibcdf/molsyssuite/commit/8f76336c25f2974ae632fd486b65c9ddd10fd4bd)
-names `policy-v1.6.0` as current. AlloMT's manual caller still references
-`policy-v1.5.12`; source compatibility is not current adoption. Latest-policy
-receiving is outstanding in AlloMT #1 and the central rollout #201. This design
-and Discussions increment does not claim that missing policy enforcement passed.
+named `policy-v1.6.0` as current. At that round AlloMT's manual caller referenced
+`policy-v1.5.12`. AlloMT #1 and the central rollout #201 tracked the receiving
+work that followed.
 
 ## Official post-admission receiving — 2026-11-16
 

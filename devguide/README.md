@@ -3,10 +3,23 @@
 [Issue tracking](ISSUE_TRACKING.md) records the internal tracker,
 GitHub issue mappings and recovery status.
 
-The current phase is **researcher-needs elicitation**, with several discussion
-rounds expected. The maintained design documents distinguish what the researcher
-wants, assistant interpretations, proposals, confirmed agreements and open questions.
-Repository code, documentation and issue records use English.
+## Development checkpoint
+
+AlloMT development and the 1TCD study are **paused** pending delivery of the
+requested elastic-network operations and ElastNetMT's response.
+[ElastNetMT #10](https://git.uibcdf.org/MolI/elastnetmt/issues/10)
+
+To resume, read the pause decision, the study's restart steps and the pilot
+evidence. The first scientific workflow remains blocked on the provider delivery.
+[R05 decision](DESIGN_DISCUSSION.md#r05--elastnetmt-handoff-and-allomt-pause-2026-11-24) ·
+[1TCD restart steps](research/1tcd_study_plan.md#resuming-the-study) ·
+[Pilot observations](pending_proposals/first_scientific_workflow.md#pilot-observations-2026-11-23)
+
+## Design records
+
+The design documents record researcher needs, interpretations, proposals,
+confirmed agreements and open questions. Repository code, documentation and
+issue records use English.
 
 | Document | Purpose |
 | --- | --- |
@@ -18,25 +31,26 @@ Repository code, documentation and issue records use English.
 | [Coverage audit](DESIGN_AUDIT.md) | Traceability of all thirteen needs, R02 corrections and the R03 second revision. |
 | [Accepted extensions](PROPOSED_EXTENSIONS.md) | P01–P10, accepted in R03; historical filename retained, provider work allocated. |
 | [Methods and tools](METHODS_AND_TOOLS.md) | Established approaches and fourteen source-level tool/license profiles. |
+| [1TCD allostery study plan](research/1tcd_study_plan.md) | Reference system, study fronts, comparison criteria and proposed sequence. |
 | [Research landscape](RESEARCH_LANDSCAPE.md) | Recent developments through 2026-11-15 and their potential implications. |
 | [Research references](RESEARCH_REFERENCES.md) | Primary sources, publication types and the immutable tool snapshot. |
 | [Architecture notes](ARCHITECTURE.md) | Provisional implications and possible workflows, awaiting negotiation. |
 | [Scientific scope](SCIENTIFIC_SCOPE.md) | Current product vision, inherited obligations and implementation boundary. |
 | [Ecosystem map](ECOSYSTEM.md) | Component responsibilities and integration ownership. |
-| [Roadmap notes](ROADMAP.md) | Current phase and conditional later work; no agreed feature-delivery order. |
+| [Roadmap notes](ROADMAP.md) | Current pause, component foundation and conditional later work. |
 | [Discussions upkeep](discussions.md) | Live scientific resource/function catalog, intake forms, triage and evidence/decision routing. |
 | [Catalog routing index](discussions/catalog.json) | Thin machine-readable pointers to authoritative resource conversations. |
 
 Start with accepted objectives, needs, responsibilities and the discussion history.
 Use the methods/research and live catalog to continue broad exploration.
-Update the relevant documents together as
-the design evolves under [AlloMT #3](https://github.com/uibcdf/allomt/issues/3).
+Update the relevant documents together as the design evolves.
+[AlloMT #3](https://git.uibcdf.org/MolI/allomt/issues/3)
 
-The repository foundation is tracked in
-[AlloMT #1](https://github.com/uibcdf/allomt/issues/1), with central admission published under
-[MolSysSuite #202](https://github.com/uibcdf/molsyssuite/issues/202). The first scientific
-increment remains a later open implementation decision under
-[AlloMT #2](https://github.com/uibcdf/allomt/issues/2); it does not bound objectives.
+AlloMT #1 tracks the repository foundation and MolSysSuite #202 records central
+admission. AlloMT #2 tracks the selection of the first scientific increment.
+[AlloMT #1](https://git.uibcdf.org/MolI/allomt/issues/1) ·
+[MolSysSuite #202](https://github.com/uibcdf/molsyssuite/issues/202) ·
+[AlloMT #2](https://git.uibcdf.org/MolI/allomt/issues/2)
 
 The source candidate contains contributor instructions, the
 [reporting protocol](reporting_protocol.md), [pending bugs](pending_bugs/README.md),

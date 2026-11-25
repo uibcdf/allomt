@@ -1,7 +1,7 @@
 # Design discussion history
 
-**Current phase:** researcher-needs elicitation.
-**Owning issue:** [AlloMT #3](https://github.com/uibcdf/allomt/issues/3).
+**Current status:** AlloMT development and the 1TCD study are paused.
+**Owning issue:** [AlloMT #3](https://git.uibcdf.org/MolI/allomt/issues/3).
 
 This is a living record of the negotiation. The current needs are maintained in
 [RESEARCHER_NEEDS.md](RESEARCHER_NEEDS.md), open questions in
@@ -191,6 +191,37 @@ The software architecture, module layout, API, concrete backends, scientific
 benchmarks and delivery order remain open. I01–I06 do not become accepted software
 architecture through goal acceptance; I07's comparison objective is accepted
 through P07, while its implementation remains to negotiate.
+
+## R04 — Tool catalogue and exploratory comparison, 2026-11-23
+
+Diego proposed mapping available tools to the negotiated needs, using observed
+results to decide implementation order. He suggested PDB 1TCD, evaluated as a
+dimer or monomer, as an initial system for comparing the tools and checking
+which scientific questions their results can answer.
+
+The [first-increment record](pending_proposals/first_scientific_workflow.md#1tcd-tool-pilot)
+holds the pilot crosswalk and observations. The pilot uses biological assembly
+A+B and the extracted chains as sensitivity controls. The candidate tools,
+comparison criteria and implementation priorities remain under discussion.
+
+Diego asked to document the full 1TCD study before extending work with elastic
+networks. The [study plan](research/1tcd_study_plan.md) records the scientific
+questions, inputs and comparisons for structural, mechanical, computational
+and experimental approaches. It carries forward the pilot observations and
+proposes a sequence based on the evidence available for each approach.
+
+## R05 — ElastNetMT handoff and AlloMT pause, 2026-11-24
+
+Diego confirmed that ElastNetMT owns development and delivery of the reusable
+elastic-network methods reviewed for the pilot. The provider request is filed
+from TopoMT, which supplies pocket memberships and descriptors for mechanical
+analysis. AlloMT will use the resulting measurements to investigate allosteric
+mechanisms. [ElastNetMT #10](https://git.uibcdf.org/MolI/elastnetmt/issues/10)
+
+**G08.** AlloMT development and the 1TCD allostery study are paused until
+ElastNetMT delivers the requested operations through its public interfaces and
+reports their availability on the issue. The request includes a worked assembly
+comparison to support resuming the [1TCD study](research/1tcd_study_plan.md).
 
 ## Continuing the discussion
 

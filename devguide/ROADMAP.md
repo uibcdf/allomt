@@ -1,19 +1,23 @@
 # Initial roadmap
 
-These are planning notes. The current phase is researcher-needs elicitation;
-objectives remain deliberately broad and open-ended, while software architecture
-and delivery priorities are being negotiated. N01–N13 and P01–P10 are accepted
-scientific scope, not a closed feature list. Need ordering is not a delivery
-order, and no scientific-method timeline has been agreed.
+AlloMT development and the 1TCD study are paused pending delivery of the
+requested elastic-network operations and ElastNetMT's response.
+[ElastNetMT #10](https://git.uibcdf.org/MolI/elastnetmt/issues/10) ·
+[1TCD restart steps](research/1tcd_study_plan.md#resuming-the-study)
+
+N01–N13 and P01–P10 describe the agreed scientific scope, which remains open to
+further objectives. Architecture and delivery priorities await future discussion.
 
 ## W0: component foundation
 
 Owner: [AlloMT #1](https://github.com/uibcdf/allomt/issues/1).
 Central admission: [MolSysSuite #202](https://github.com/uibcdf/molsyssuite/issues/202).
 The initial PR #203 was withdrawn when Diego selected an issue-first contribution
-route in other UIBCDF repositories. Central admission was subsequently published
-in `adaef199b74c6da72ca43c21401c245990c70727`; local official generation and
-current-policy receiving remain outstanding. See [status](ADMISSION.md).
+route in other UIBCDF repositories. Central admission was published in
+`adaef199b74c6da72ca43c21401c245990c70727`. The official post-admission generator
+ran successfully and the generated `policy-v1.6.0` caller was integrated. The
+admission record tracks the remaining qualification and receiving work.
+[Admission status](ADMISSION.md)
 
 Establish the official Python scaffold, MIT license, local contributor routes,
 issue-backed report queues and archive, canonical guide relationships and

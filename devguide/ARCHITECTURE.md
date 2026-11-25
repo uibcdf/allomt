@@ -1,8 +1,8 @@
 # Architecture discussion notes
 
-**Status:** provisional interpretations for negotiation, not an agreed software
-architecture. **Current phase:** researcher-needs elicitation under
-[AlloMT #3](https://github.com/uibcdf/allomt/issues/3).
+These provisional interpretations support future design discussions. See the
+[R05 pause decision](DESIGN_DISCUSSION.md#r05--elastnetmt-handoff-and-allomt-pause-2026-11-24)
+for the current development status. [AlloMT #3](https://git.uibcdf.org/MolI/allomt/issues/3)
 
 Read [the researcher's needs](RESEARCHER_NEEDS.md),
 [accepted objectives](OBJECTIVES.md) and [the discussion record](DESIGN_DISCUSSION.md)
