@@ -99,6 +99,7 @@ further inputs are needed for the negotiated objectives.
    and retain the model settings and missing positions. Raw responses require
    compatible force and spring conventions. Standardized pocket scores and ranks
    describe their declared comparison sets. Use 1TCD as one verification case.
+   [Paired normalized PRS implementation](pending_proposals/first_scientific_workflow.md#comparing-allosteric-response-across-receptor-states) ·
    [1TCD reference protocol](research/1tcd_study_plan.md)
 
 Use GNM for a low-cost scalar comparison and ANM when the question needs

@@ -9,11 +9,16 @@ The current deliverable is reusable tooling for allostery studies in
 pharmacophore-guided molecular design. AlloMT #2 defines the first increment
 around site assessment, a declared functional region and a mapped handoff to
 PharmacophoreMT. `assess_sites` produces mapped mechanical evidence.
+`compare_site_states` compares normalized site-to-functional-region PRS for
+matched receptors using ElastNetMT numerical results.
 `capture_site_features` and `generate_site_pharmacophores` preserve that site
 through feature capture and bounded hypothesis enumeration. `evaluate_site_poses`
 links the ligand pose evaluation to the same site and records the hypothesis
-coverage. 1TCD supplies reference inputs and provider results for verification.
+coverage. PharmacophoreMT owns pharmacophore modeling and screening, and
+BindingMT owns binding modeling and affinity. 1TCD supplies reference inputs
+and provider results for verification.
 [R07 direction](DESIGN_DISCUSSION.md#r07--tools-for-pharmacophore-guided-allosteric-design-2026-11-29) ·
+[R08 ownership](DESIGN_DISCUSSION.md#r08--allosteric-comparisons-and-provider-ownership-2026-11-30) ·
 [First development increment](pending_proposals/first_scientific_workflow.md) ·
 [1TCD reference protocol](research/1tcd_study_plan.md)
 

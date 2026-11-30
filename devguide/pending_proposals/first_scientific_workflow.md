@@ -64,16 +64,16 @@ declared intervention and endpoint. [Component responsibilities](../COMPONENT_RE
    inventory and projection or bounded generation tools. Retain atom identities
    from the receptor through the emitted hypotheses. Use a selected provider
    profile with declared geometry choices and preparation requirements.
-3. Connect the hypotheses to ligand alignment and screening. Compare potential
-   molecules for the desired target state and relevant competitor states. Keep
-   the pharmacophore match, predicted binding and functional modulation as
-   independently interpretable observations. Coordinate binding evaluation with
-   BindingMT and general state/ensemble operations with LandscapeMT. Where a
-   suitable bound ligand exists, use PharmacophoreMT's experimental complex or
-   reference-ligand route as an additional design input.
-
-The placed-pose part of step 3 is available through `evaluate_site_poses`.
-[Placed-pose evaluation](#evaluating-placed-candidate-poses)
+3. Retain the result when a provider evaluates an externally prepared pose
+   against the allosteric site hypothesis. PharmacophoreMT owns alignment and
+   screening against pharmacophore hypotheses. BindingMT owns docking and
+   binding evaluation. A measured or predicted functional effect has its own
+   endpoint and evidence. [Placed-pose evaluation](#evaluating-placed-candidate-poses)
+4. Compare modeled responses to perturbing the same site in two prepared
+   receptor states. Preserve the correspondence of the site and functional
+   region. Use the paired result as mechanical evidence for the allosteric
+   design question. Coordinate general state or ensemble preparation with
+   LandscapeMT. [Paired response](#comparing-allosteric-response-across-receptor-states)
 
 Use the [scientific scope](../SCIENTIFIC_SCOPE.md) and provider contracts for
 units, selections, provenance, uncertainty and unsupported outcomes. Issue #2
@@ -232,6 +232,48 @@ AlloMT checks the hypothesis and pose identities at the composition boundary.
 The fit value measures pharmacophore geometry in the declared frame. Binding
 and modulation use evidence for those endpoints.
 
+## Comparing allosteric response across receptor states
+
+Use `compare_site_states` when asking whether perturbing the same site in two
+receptor states changes the modeled response at a declared functional region.
+Supply live or reopened ElastNetMT PRS results. Specify the site and region
+using original atom indices on the reference receptor and supply their explicit
+atom correspondence to the member receptor. The map must cover both selections
+and all reference PRS sources and receivers. Extra map entries are optional.
+
+```python
+from elastnetmt import summarize_prs_robustness
+
+from allomt import compare_site_states
+
+comparison = compare_site_states(
+    reference_prs,
+    member_prs,
+    reference_receptor=reference_context,
+    member_receptor=member_context,
+    site_id="candidate pocket",
+    site_atoms=reference_site_atoms,
+    functional_atoms=reference_functional_atoms,
+    atom_map=reference_to_member_atoms,
+    summarize=summarize_prs_robustness,
+)
+```
+
+The two inputs must be self-normalized and use the same recorded model type,
+cutoff, spring convention and boundary convention, with an equal number of
+retained positive modes. Both complete PRS axes must agree under the atom map.
+The mapped site sources and functional receivers must also agree after projection
+and each contain at least one atom. Incompatible inputs raise an exception.
+
+For each matched functional receiver, `normalized_prs_change` is the mean
+member-minus-reference difference over matched finite off-diagonal site-source
+pairs. It is dimensionless and uses the ElastNetMT paired calculation. A
+positive value means a greater relative mechanical response in the member.
+`None` means no finite paired observation. Both site assessments retain the
+original selections, projection coverage and model settings. This comparison
+supports mechanical hypotheses about state-dependent response. Binding affinity
+and the direction of functional modulation require evidence for those endpoints.
+
 ## Provider boundary checks
 
 The [executable handoff example](../../examples/site_to_pharmacophore.py) uses
@@ -260,6 +302,14 @@ For a selected mapped pocket and two receivers per case, the control verified
 source membership, original selection, off-diagonal raw means and provider DCI
 in the full, relaxed, isolated and cross-chain analyses.
 [Saved 1TCD reference](../research/1tcd_study_plan.md#evidence-received)
+
+The paired comparison replayed 36 full-versus-relaxed and full-versus-isolated
+cases from that handoff with ElastNetMT `36aa41f` and MolSysMT `cf88578e1`.
+It checked the mapped pocket source membership, the original selections and
+two control receivers per comparison. All 72 receiver changes agreed with
+independent means of the matched finite off-diagonal differences. The unit
+tests also exercise reordered atoms, undefined changes and incompatible inputs.
+[Paired comparison tests](../../tests/test_site_comparison.py)
 
 Run `python examples/site_to_pharmacophore.py` with the provider source revisions
 and dependencies identified above available in a development environment. The
@@ -362,6 +412,8 @@ This comparison supplies a reference assessment for the relevant tools.
   undefined response and missing chemical preparation. Exercise an independently
   usable saved-result route where the provider archives contain the required
   correspondence and method evidence.
+- Compare normalized response across two prepared states with an explicit atom
+  map, matched model settings and visible projection coverage.
 
 Repository receiving remains uibcdf/allomt#1. The
 [admission record](../ADMISSION.md) tracks the completed central admission and

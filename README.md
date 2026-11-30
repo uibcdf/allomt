@@ -11,12 +11,15 @@ mechanisms, being developed as a MolSysSuite scientific component within MolI.
 Use `allomt.assess_sites` to evaluate mapped mechanical responses at a functional
 region for one or more candidate sites. The result retains the original receptor
 selection for pharmacophore modeling. It consumes live or reopened ElastNetMT
-responses on a prepared receptor. Use `capture_site_features` and
+responses on a prepared receptor. Use `allomt.compare_site_states` to measure
+how the response to perturbing the same site changes at matched functional
+receivers in two receptor states. Use `capture_site_features` and
 `generate_site_pharmacophores` to carry the selected site into a bounded
 PharmacophoreMT enumeration. `evaluate_site_poses` checks prepared ligand poses
 against those hypotheses in the receptor's declared coordinate frame.
 [AlloMT #2](https://git.uibcdf.org/MolI/allomt/issues/2) ·
 [Usage and validation](devguide/pending_proposals/first_scientific_workflow.md#using-the-site-assessment) ·
+[Receptor-state comparison](devguide/pending_proposals/first_scientific_workflow.md#comparing-allosteric-response-across-receptor-states) ·
 [Pharmacophore handoff](devguide/pending_proposals/first_scientific_workflow.md#generating-pharmacophores-from-an-assessed-site) ·
 [Pose evaluation](devguide/pending_proposals/first_scientific_workflow.md#evaluating-placed-candidate-poses) ·
 [Provider example](examples/site_to_pharmacophore.py)

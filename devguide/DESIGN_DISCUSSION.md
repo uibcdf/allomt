@@ -259,6 +259,19 @@ verify maps and caller-visible outcomes. The initial provider probe checked
 mechanical evidence on a saved 1TCD case and feature generation on a prepared
 analytic control. [Provider boundary checks](pending_proposals/first_scientific_workflow.md#provider-boundary-checks)
 
+## R08 — Allosteric comparisons and provider ownership, 2026-11-30
+
+Diego reaffirmed that AlloMT develops tools for allostery and that BindingMT
+and PharmacophoreMT retain their respective scientific operations. This
+confirms the existing [allocation](COMPONENT_RESPONSIBILITIES.md) for binding,
+pharmacophore modeling and screening. AlloMT supplies the allosteric question
+and interprets evidence from the providers.
+
+The implementation increment compares responses to perturbing a matched site
+in two receptor states. It uses the same functional region to test whether the
+modeled response changes across those states.
+[State comparison contract](pending_proposals/first_scientific_workflow.md#comparing-allosteric-response-across-receptor-states)
+
 ## Continuing the discussion
 
 For each later round, record its date, the researcher's new or corrected

@@ -14,6 +14,7 @@ from .site_assessment import (
     SiteScore,
     assess_sites,
 )
+from .site_comparison import ReceiverChange, SiteStateComparison, compare_site_states
 from .site_pharmacophores import (
     SiteFeatureInventory,
     SitePharmacophores,
@@ -24,6 +25,7 @@ from .site_pharmacophores import (
 __all__ = [
     "CandidatePose",
     "PoseEvaluation",
+    "ReceiverChange",
     "ReceiverResponse",
     "ReceptorContext",
     "SiteAssessment",
@@ -32,8 +34,10 @@ __all__ = [
     "SitePoseEvaluations",
     "SiteResponse",
     "SiteScore",
+    "SiteStateComparison",
     "assess_sites",
     "capture_site_features",
+    "compare_site_states",
     "evaluate_site_poses",
     "generate_site_pharmacophores",
 ]
