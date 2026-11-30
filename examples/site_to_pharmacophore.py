@@ -1,5 +1,7 @@
 """Verify a mapped mechanical-response and receptor-feature handoff."""
 
+from functools import partial
+
 import elastnetmt as enm
 import molsysmt as msm
 import numpy as np
@@ -7,7 +9,12 @@ from pharmacophoremt import pyunitwizard as puw
 from pharmacophoremt.modeler import from_receptor_features, get_features
 from pharmacophoremt.screening import PoseEvaluator
 
-from allomt import ReceptorContext, assess_sites
+from allomt import (
+    ReceptorContext,
+    assess_sites,
+    capture_site_features,
+    generate_site_pharmacophores,
+)
 
 
 def main():
@@ -51,32 +58,42 @@ def main():
     assert tuple(row.atom_index for row in site.receivers) == tuple(receiver_atoms)
     assert np.isfinite([row.dci for row in site.receivers]).all()
 
-    inventory = get_features(
+    capture = capture_site_features(
         system,
-        selection=list(site.site_atoms),
-        structure_index=assessment.receptor.structure_index,
-        chemical_state=assessment.receptor.chemical_state,
-        features=["aromatic ring"],
+        assessment,
+        site_id=site.site_id,
+        source_id=receptor.source_id,
+        capture=get_features,
+        families=["aromatic ring"],
     )
+    inventory = capture.inventory
     assert len(inventory["features"]) == 1
     assert set(inventory["features"][0]["atom_indices"]) == set(site_atoms)
-    generation = from_receptor_features(
-        inventory,
+    generate = partial(
+        from_receptor_features,
         receptor_profile="donor_aromatic_faces",
         donor_distances=["2.8 angstrom"],
         aromatic_distances=["3.5 angstrom"],
         radius="1 angstrom",
-        max_hypotheses=2,
     )
-    assert len(generation["models"]) == 2
-    assert generation["complete"]
+    first = generate_site_pharmacophores(
+        capture, generate=partial(generate, max_hypotheses=1)
+    )
+    assert len(first.models) == 1
+    assert not first.complete
+    generation = generate_site_pharmacophores(
+        capture, generate=partial(generate, max_hypotheses=2)
+    )
+    assert generation.features.site == site
+    assert len(generation.models) == 2
+    assert generation.complete
     translated = msm.structure.translate(
         system,
         translation=puw.quantity([[[0.0, 0.0, 0.35]]], "nm"),
         in_place=False,
     )
     translated_statuses = []
-    for query in generation["models"]:
+    for query in generation.models:
         assert query.n_interaction_sites == 1
         assert set(query.interaction_sites[0].metadata["atom_indices"]) == set(
             site_atoms

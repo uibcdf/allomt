@@ -47,7 +47,7 @@ comparing design sites and examining a single site of prior interest.
 | Prepared receptor | Identify the molecular source, assembly, frame and chemical state. Record atom and residue correspondence when selections are projected to a model or transferred across preparations. |
 | Site and functional reference | Preserve the original site identifier and receptor atom selection, the functional region of interest and the actual ENM source and receiver atoms. Retain the receptor context needed for chemical features, including whole contributing groups where appropriate. |
 | Mechanical evidence | Use public ElastNetMT PRS to retain the direction of the query from site sources to functional receivers. A first profile can include DCI relative to a declared baseline source population. Record method, settings, normalized quantity, contributing pairs and unsupported values. Preserve the origin and meaning of any supplied ESSA, APOP or geometry evidence. |
-| Pharmacophore handoff | Supply the prepared source and mapped receptor selection to `pharmacophoremt.modeler.get_features` or `capture_features`, with the same frame and chemical state. Use returned features and their source atom identities when building a complementary query. |
+| Pharmacophore handoff | `capture_site_features` sends the prepared source and mapped receptor selection to `pharmacophoremt.modeler.get_features`, with the same frame and chemical state. `generate_site_pharmacophores` validates the feature-to-atom correspondence in the emitted complementary hypotheses. |
 
 Report overlaps with the functional region, unmapped groups, undefined
 mechanical responses and missing chemical preparation as observable outcomes.
@@ -96,7 +96,6 @@ original node/group correspondence. The caller establishes source provenance.
 
 ```python
 import molsysmt as msm
-from pharmacophoremt.modeler import get_features
 
 from allomt import ReceptorContext, assess_sites
 
@@ -112,13 +111,6 @@ assessment = assess_sites(
     receptor=receptor,
     sites={label: pocket.atom_indices for label, pocket in topography.items()},
     functional_atoms=functional_atoms,
-)
-site = assessment.sites[0]
-inventory = get_features(
-    system,
-    selection=list(site.site_atoms),
-    structure_index=receptor.structure_index,
-    chemical_state=receptor.chemical_state,
 )
 ```
 
@@ -147,22 +139,78 @@ execution. The implementation preserves provider attribution, cutoff units
 and dimensionless score definitions, with validation of correspondence across
 inputs at the point of interpretation.
 
+## Generating pharmacophores from an assessed site
+
+Use the same prepared `system` that supplied the assessment's atom indices.
+Pass its exact source identity and the site identifier. Feature capture
+preserves every selected site atom, including atoms outside the ENM. AlloMT
+checks that the provider inventory covers the same atom set, frame and chemical
+state. Source identity and preparation provenance are caller declarations.
+
+```python
+from functools import partial
+
+from pharmacophoremt.modeler import from_receptor_features, get_features
+
+from allomt import capture_site_features, generate_site_pharmacophores
+
+features = capture_site_features(
+    system,
+    assessment,
+    site_id=assessment.sites[0].site_id,
+    source_id=prepared_source_id,
+    capture=get_features,
+    families=["hb donor", "aromatic ring"],
+)
+result = generate_site_pharmacophores(
+    features,
+    generate=partial(
+        from_receptor_features,
+        receptor_profile="donor_aromatic_faces",
+        donor_distances=["2.8 angstrom"],
+        aromatic_distances=["3.5 angstrom"],
+        radius="1 angstrom",
+        max_hypotheses=8,
+    ),
+)
+```
+
+Reuse `features` with other provider settings when comparing alternatives.
+`result.models` contains native PharmacophoreMT hypotheses and `result.report`
+contains the selection, geometry choices and enumeration evidence reported by
+the provider. `result.complete` describes enumeration under the selected
+profile. A finite budget can produce a partial set. An inventory with no
+supported features retains the provider's empty outcome. For every generated
+interaction, AlloMT checks the receptor frame, chemical state and atom mapping.
+Positive interactions also retain their exact source feature identity. Preserve
+the returned site and its assessment when comparing candidate molecule poses.
+
+The caller supplies the provider callables and sets the unit-bearing parameters.
+Provider diagnostics, quantity handling, feature detection and hypothesis
+enumeration run in PharmacophoreMT. The AlloMT boundary validates correspondence
+across the returned native objects. Chemical-preparation errors propagate from
+the provider. Use the source development environment described below to replay
+the example.
+
 ## Provider boundary checks
 
 The [executable handoff example](../../examples/site_to_pharmacophore.py) uses
 public APIs in the source development environment. It builds an elastic model
 of a prepared eight-atom chemical control, assesses DCI through AlloMT in the
-declared receiver order and passes the original aromatic atom selection to
-PharmacophoreMT. The run retained six site atoms, two receivers and one receptor
-feature with two complementary hypotheses. Both emitted models kept the receptor
-atom indices in their feature metadata. `PoseEvaluator` matched a translated
-control pose to one hypothesis. The unshifted control pose missed both.
+declared receiver order and passes the original aromatic atom selection through
+`capture_site_features` to PharmacophoreMT. It reuses the inventory with budgets
+of one and two. The first run returned one hypothesis with incomplete enumeration.
+The second returned both complementary hypotheses, retaining the receptor atom
+indices. `PoseEvaluator` matched a translated control pose to one hypothesis.
+The unshifted control pose missed both. This handoff was replayed against
+MolSysMT source `a6600f4`, ElastNetMT `36aa41f` and PharmacophoreMT `e2f683c`.
 [PharmacophoreMT receptor modeling guide](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/1b4f9c4863da24522bc11408e686fbdd4283c825/docs/content/cookbook/structure_based_modeler.md)
 
 The saved 1TCD handoff also exercised 13 mapped pocket source atoms on chain A
 and two declared receiver controls on chain B. On that raw PDB, a feature
 request that included hydrophobicity returned MolSysMT's incomplete-connectivity
-error. Use a chemically prepared source for the pharmacophore handoff. When
+error. The executable `capture_site_features` path propagated the same diagnostic
+on replay. Use a chemically prepared source for the pharmacophore handoff. When
 preparation changes the atom order or adds atoms, preserve the correspondence
 from the mechanical and pocket selections to the prepared receiver context.
 The implemented assessment was also checked on all 72 saved PRS archives.
@@ -171,10 +219,9 @@ source membership, original selection, off-diagonal raw means and provider DCI
 in the full, relaxed, isolated and cross-chain analyses.
 [Saved 1TCD reference](../research/1tcd_study_plan.md#evidence-received)
 
-The local checks loaded source at MolSysMT `303ab1f`, ElastNetMT `36aa41f` and
-PharmacophoreMT `1b4f9c4`. Run `python examples/site_to_pharmacophore.py` with
-those providers and their dependencies available in a development environment.
-The example qualifies the exercised calls on these source inputs.
+Run `python examples/site_to_pharmacophore.py` with the provider source revisions
+and dependencies identified above available in a development environment. The
+example qualifies the exercised calls on these source inputs.
 
 ## 1TCD tool pilot
 
