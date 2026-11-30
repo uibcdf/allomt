@@ -1,6 +1,6 @@
 # Design discussion history
 
-**Current status:** AlloMT development and the 1TCD study are paused.
+**Current status:** 1TCD study planning has resumed following the ElastNetMT handoff.
 **Owning issue:** [AlloMT #3](https://git.uibcdf.org/MolI/allomt/issues/3).
 
 This is a living record of the negotiation. The current needs are maintained in
@@ -222,6 +222,26 @@ mechanisms. [ElastNetMT #10](https://git.uibcdf.org/MolI/elastnetmt/issues/10)
 ElastNetMT delivers the requested operations through its public interfaces and
 reports their availability on the issue. The request includes a worked assembly
 comparison to support resuming the [1TCD study](research/1tcd_study_plan.md).
+
+## R06 — Provider delivery and 1TCD restart plan, 2026-11-29
+
+Diego reopened the discussion and requested a review of the provider handoff
+and a plan for continuing the study. ElastNetMT reported public source
+operations and a reproducible 1TCD example on the same dimer pocket set.
+The handoff commit is in ElastNetMT `main`. The receiving review reopened
+the saved responses and scoring archives with the public readers.
+[Provider response](https://git.uibcdf.org/MolI/elastnetmt/issues/10#issuecomment-12519) ·
+[Receiving evidence](research/1tcd_study_plan.md#evidence-received)
+
+**G09.** 1TCD study planning resumes after the provider delivery. The first
+workflow record is active for design under AlloMT #2.
+[First workflow record](pending_proposals/first_scientific_workflow.md)
+
+The proposed next comparison uses 1TCD as the apo input and the experimentally
+located BTS site in 1SUX as the independent localization reference. Compare the
+native detector ranking and the elastic scores on the same pockets, then assess
+mechanical responses at mapped catalytic regions. Choose the first implementation
+contract after evaluating these results. [Restart plan](research/1tcd_study_plan.md#resuming-the-study)
 
 ## Continuing the discussion
 

@@ -1,6 +1,6 @@
 # Open design questions
 
-**Status:** updated through R05. P01–P10 and broad objective exploration are
+**Status:** updated through R06. P01–P10 and broad objective exploration are
 accepted; their implementation details remain open. Q12 records that resolution
 and the remaining coordination questions. Q01–Q10 originate in R01; Q11/Q12
 were added in R02.
@@ -162,8 +162,9 @@ bounded implementation after observing the pilot? The
 [1TCD study plan](research/1tcd_study_plan.md) defines candidate comparisons
 across methods and their data requirements.
 
-R05 pauses the follow-up to the pilot until ElastNetMT delivers the requested
-operations and reports their availability. [1TCD restart steps](research/1tcd_study_plan.md#resuming-the-study)
+R06 resumes study planning after the provider handoff. The first comparison
+will inform whether site prioritization or mechanical characterization of a
+defined region is a better first workflow. [Proposed 1TCD comparison](research/1tcd_study_plan.md#resuming-the-study)
 
 ## Q11 — Evidence, uncertainty and native-method evaluation
 

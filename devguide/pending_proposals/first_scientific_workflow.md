@@ -1,14 +1,14 @@
 ---
 summary: Select the first bounded allostery workflow and specify its scientific contract.
 issue: uibcdf/allomt#2
-status: blocked
+status: active
 opened: 2026-11-15
 closed:
 verification: inspected
 area: [scientific-design]
 guard:
 normative:
-blocked_by: [MolI/elastnetmt#10]
+blocked_by: []
 supersedes: []
 ---
 
@@ -23,11 +23,15 @@ approaches. Selecting this increment is not a prerequisite for exploring goals
 or other applications. See [accepted objectives](../OBJECTIVES.md) and
 [component responsibilities](../COMPONENT_RESPONSIBILITIES.md).
 
-## Provider dependency
+## Provider handoff and first-workflow planning
 
-AlloMT development and the follow-up to the 1TCD pilot are paused until
-ElastNetMT delivers the requested public elastic-network operations and responds
-to TopoMT's request. [ElastNetMT #10](https://git.uibcdf.org/MolI/elastnetmt/issues/10)
+ElastNetMT reported its source handoff on 2026-11-29. The source and saved-result
+review support resuming the 1TCD study design. AlloMT #2 is active for selecting
+the first workflow. The proposed case study evaluates pocket rankings against
+a mapped 1SUX reference and assesses the mechanical response at catalytic
+regions. Its results will inform the first implementation contract.
+[Provider response](https://git.uibcdf.org/MolI/elastnetmt/issues/10#issuecomment-12519) ·
+[1TCD restart plan](../research/1tcd_study_plan.md#resuming-the-study)
 
 ## What
 
@@ -73,8 +77,8 @@ review pointers. It records the role and run status of each candidate for 1TCD.
 | ElastNetMT GNM and ANM | N04, P08. Baseline fluctuations and normal modes from a structure. | Executed for A+B, A and B. |
 | ProDy PRS | N02, N04, P03. Mechanical response between nodes and effectiveness/sensitivity profiles. | Executed for A+B, A and B. Generic ENM work is coordinated with ElastNetMT. [PRS manual](https://www.bahargroup.org/prody/manual/reference/dynamics/perturb.html) |
 | ProDy ESSA | N01, N04, P08. Residue ranking from shifts of low-frequency modes after model perturbations. | Executed for A+B, A and B. [ESSA tutorial](https://bahargroup.org/prody/tutorials/essa_tutorial/intro.html) |
-| TopoMT fpocket4 | N01, P01. Candidate pocket geometry from a supplied structure. | Executed the native implementation for A+B, A and B. The original executable route requires `fpocket`. |
-| APOP | N01, N04. Pocket ranking by changes in mode frequencies and pocket hydrophobicity. | Reviewed in source. Delivery of the pocket perturbation and scoring operations through ElastNetMT is pending. [Method paper](https://academic.oup.com/bioinformatics/article/39/5/btad275/7146498) · [ElastNetMT #10](https://git.uibcdf.org/MolI/elastnetmt/issues/10) |
+| TopoMT fpocket4 | N01, P01. Candidate pocket geometry from a supplied structure. | The pilot detected pockets independently on A+B, A and B with the native implementation. The restart comparison projects one dimer set to the chain controls. |
+| APOP | N01, N04. Pocket ranking by changes in mode frequencies and pocket hydrophobicity. | Reviewed in upstream source during the pilot. ElastNetMT delivered APOP-style scoring of fixed pockets in R06. [Method paper](https://academic.oup.com/bioinformatics/article/39/5/btad275/7146498) · [Provider response](https://git.uibcdf.org/MolI/elastnetmt/issues/10#issuecomment-12519) |
 | PASSer | N01, N06. ML ranking of candidate pockets. | Candidate for the next pocket comparison. Record the exact model and returned chain/pocket identities, and check for training overlap before evaluating accuracy. [Official service](https://passer.smu.edu/) |
 | Ohm and AlloSigMA 2 | N02, N04, P03. Communication hypotheses or model-derived energetic responses from structure. | Candidate routes for distinct scientific endpoints. Verify assembly preservation and execution/access terms. [Ohm](https://www.nature.com/articles/s41467-020-17618-2), [AlloSigMA 2](https://doi.org/10.1093/nar/gkaa338) |
 | AlloViz and CARDS | N05, P08. Interaction networks or statistical coupling from a sampled trajectory. | Needs matched topology and trajectories. AlloViz is a GPL-3.0 reference. [AlloViz](https://pmc.ncbi.nlm.nih.gov/articles/PMC11087696/), [CARDS](https://pmc.ncbi.nlm.nih.gov/articles/PMC5934993/) |

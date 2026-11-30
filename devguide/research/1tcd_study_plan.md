@@ -13,23 +13,97 @@ of a first bounded scientific implementation.
 
 ## Study status
 
-The study is paused as of 2026-11-24. It will resume when ElastNetMT delivers
-the requested public elastic-network operations and reports the handoff. The
-provider request includes a worked example with TopoMT pockets and the 1TCD
-dimer and isolated-chain controls.
-[ElastNetMT #10](https://git.uibcdf.org/MolI/elastnetmt/issues/10)
+Study planning resumed on 2026-11-29 after the ElastNetMT handoff. The source
+candidate `1416d4e` is included in the verified ElastNetMT `main` at `36aa41f`.
+Use the handoff commit for a like-for-like replay. The `0.2.0` development tag
+predates the handoff. The provider issue remains open.
+[Handoff in ElastNetMT #10](https://git.uibcdf.org/MolI/elastnetmt/issues/10#issuecomment-12519) ·
+[Provider API and validation record](https://git.uibcdf.org/MolI/elastnetmt/src/commit/1416d4e2be3f66666b3a66066eafeace170dfc5d/devguide/modernization_plan.md#provider-handoff-for-topomt-and-allomt)
+
+### Evidence received
+
+The provider example detects 23 TopoMT `fpocket4` pockets once on the 1TCD
+biological dimer. It projects their memberships to A and B and keeps their
+original dimer hydrophobicity. It reports GNM ESSA and APOP-style scores,
+within-chain PRS in the full, relaxed and isolated contexts, and cross-chain
+PRS in the full dimer. ESSA scans the union of mapped pocket groups.
+
+| Context | ESSA groups scanned | APOP pockets scored | Pockets without mapped nodes |
+| --- | ---: | ---: | ---: |
+| A+B | 209 | 23 | 0 |
+| A | 107 | 14 | 9 |
+| B | 102 | 14 | 9 |
+
+The receiving review matched the saved `report.json` SHA-256
+`0dd69a027d59a6f2260ccdb95babad2858785a0071714d985789288e33220b35` and used
+the public readers to reopen 72 PRS and six score archives. The checks confirmed
+the declared source and receiver mappings, pocket coverage, ESSA means and
+APOP score composition from the saved arrays. This was a readback of the
+provider's source run. Its runtime metadata reports ElastNetMT `0.1.0` and a
+TopoMT revision marked `.dirty`. Capture clean source commits, runtime versions
+and the native binary identity separately during replay.
+[Executable example](https://git.uibcdf.org/MolI/elastnetmt/src/commit/1416d4e2be3f66666b3a66066eafeace170dfc5d/examples/subsystem_prs_1tcd.py)
+
+The source handoff also exposes ESSA2, force response, mode comparison, generalized
+ANM and mapped conformer sampling. The first comparison uses the fixed-pocket
+scoring and response APIs. Later geometry studies can use the sampling APIs.
+[Provider API index](https://git.uibcdf.org/MolI/elastnetmt/src/commit/1416d4e2be3f66666b3a66066eafeace170dfc5d/devguide/modernization_plan.md#provider-handoff-for-topomt-and-allomt)
 
 ### Resuming the study
 
-1. After ElastNetMT confirms delivery on the issue, verify the supported
-   operations using its 1TCD example. Use a fixed TopoMT pocket set and compare
-   the biological dimer A+B with the extracted chains A and B. Record the
-   delivered interfaces and compare like-for-like outputs with the exploratory
-   baseline. [Pilot inputs and observations](../pending_proposals/first_scientific_workflow.md#pilot-observations-2026-11-23)
-2. Map the literature-supported reference region to the dimer and set the
-   recovery and ranking criteria before inspecting predictions. Continue the
-   study and use the evidence to discuss the first bounded implementation.
-   [Comparison criteria](#comparison-criteria) · [AlloMT #2](https://git.uibcdf.org/MolI/allomt/issues/2)
+The proposed first question is whether elastic-network scores improve the
+prioritization of a crystallographically located interface pocket on apo 1TCD,
+and which mechanical responses a perturbation of that pocket produces near
+the catalytic regions.
+
+1. **Map the structural and functional references.** Use the 1SUX ligand
+   BTS as a proposed primary localization reference. Define its contact groups
+   by a heavy-atom distance of at most 4 Å in biological assembly 1. Map them to
+   chain and residue identities in 1TCD by sequence and structural correspondence,
+   and record unmapped groups and any symmetry-equivalent mappings. Fix the
+   comparison and the catalytic receiver groups for both chains before ranking.
+   Preserve bt10 as a separate published, docking-based localization hypothesis.
+   [1SUX](https://www.rcsb.org/structure/1SUX) ·
+   [Compound 8 study](https://pubmed.ncbi.nlm.nih.gov/15321726/) ·
+   [bt10 study](https://pubmed.ncbi.nlm.nih.gov/26190635/)
+2. **Replay the provider baseline with pinned inputs.** Start with the documented
+   `python -m examples.subsystem_prs_1tcd OUTPUT_DIRECTORY --cutoffs 12 --mode-counts 5`.
+   This bounds the ANM response run. Pocket scoring uses 8 Å GNM, with the
+   provider's ESSA aggregation and APOP's five reference and nine candidate
+   modes. Explicitly use `pbc=False` for the biological assembly. Verify the
+   497 Cα identities, the input hash, the fixed TopoMT memberships, the mapped
+   chain coverage and the result archives. The provider audit found crystal-box
+   contacts in the exploratory setup. Any numerical comparison with that pilot
+   needs matched boundary conditions, node sets, cutoffs and mode windows.
+   [Provider boundary audit](https://git.uibcdf.org/MolI/elastnetmt/src/commit/1416d4e2be3f66666b3a66066eafeace170dfc5d/devguide/modernization_plan.md#scientific-baseline) ·
+   [Exploratory settings](../pending_proposals/first_scientific_workflow.md#pilot-observations-2026-11-23)
+3. **Compare rankings for the same dimer pockets.** Retain the native fpocket
+   `score` as the detector baseline during replay, alongside the memberships
+   and hydrophobicity. Compare it with ESSA pocket means and APOP mechanical,
+   hydrophobic and combined scores. Select the pocket or ties
+   with the largest positive mapped Jaccard overlap with the reference before
+   using their ranks. Report overlaps, reference coverage, ranks and top-three
+   recovery. Record a reference without an overlapping pocket as a coverage
+   miss. Chain projections retain missing memberships explicitly. Their z
+   scores and ranks use different cohorts, so compare raw shifts and mapped
+   coverage when assessing the effect of isolating a chain.
+4. **Characterize mechanical response.** Use `perturbation_response` and
+   `compare_subsystem_response` with declared pocket sources and catalytic
+   receivers. Compare within each chain in the full, relaxed and isolated
+   contexts, and A-to-B and B-to-A in the full dimer. Include comparison pockets
+   with similar size and distance to the receivers. Report raw and normalized
+   responses, and check stability over the provider's cutoff and mode grid
+   before making a robustness claim. When using DFI or DCI, record the source
+   population. DCI's functional selection is on the source axis.
+5. **Decide the first AlloMT workflow from the evidence.** Produce a reproducible
+   case study with the reference mapping, per-pocket results, mechanical response
+   summaries, settings and provenance. If the elastic scores add useful ranking
+   information in this case, use that result to specify a pocket-prioritization
+   contract. If the strongest result is a reproducible response profile, propose
+   characterization of a supplied pocket or region as the first workflow.
+   Interpret the reported inhibition with the ligand, assay and association
+   evidence. Claims about ranking accuracy beyond 1TCD require independent cases.
+   [AlloMT #2](https://git.uibcdf.org/MolI/allomt/issues/2)
 
 ## Reference system and evidence
 
@@ -44,15 +118,19 @@ dimer and isolated-chain controls.
   coordinates. A measured monomer condition or a relaxed monomer model would
   provide a separate comparison. Keep measured structures and modeled complexes
   identifiable in the input inventory.
-- Use the published study of the interface inhibitor bt10 to define a
-  retrospective region once the residue correspondence is established. The study
-  used docked starting poses for its ligand-bound simulations. If the pose is
-  the basis for localization, use it to assess recovery of a published hypothesis.
-  An experimentally localized site can support independent validation.
-  A separate study reports inhibition and an altered interface structure for a
-  different intervention. Preserve each study's molecular state, intervention,
-  assay conditions, endpoints and evidence. [Kurkcuoglu et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC4576151/),
-  [Olivares-Illana et al.](https://doi.org/10.1371/journal.pntd.0000001).
+- Use the crystallographic BTS site in 1SUX to anchor the proposed interface-site
+  comparison. 1TCD and 1SUX link to UniProt P52270 and have different deposited
+  sequence lengths, so transfer contacts with an explicit correspondence. The
+  experiment locates the binding site. The accompanying inhibition data include
+  evidence of altered association, which is a competing explanation for the
+  functional effect. Use bt10's docked starting poses to evaluate a separate
+  hypothesis. [1TCD](https://www.rcsb.org/structure/1TCD) ·
+  [1SUX](https://www.rcsb.org/structure/1SUX) ·
+  [Compound 8 study](https://pubmed.ncbi.nlm.nih.gov/15321726/) ·
+  [bt10 study](https://pubmed.ncbi.nlm.nih.gov/26190635/)
+- Preserve each study's molecular state, intervention, assay conditions and
+  endpoint. A separate study reports inhibition and an altered interface
+  structure for a different intervention. [Olivares-Illana et al.](https://doi.org/10.1371/journal.pntd.0000001)
 - The exploratory pilot already produced GNM and ANM results, PRS matrices,
   ESSA residue scores and TopoMT pocket counts for A+B, A and B. Use the recorded
   versions and settings when comparing with those observations. The B-factor
@@ -83,7 +161,7 @@ select candidate routes for each question.
 | --- | --- | --- |
 | Published structures, ligands and assays (N03, P07) | What is known about where reported ligands act and how TcTIM responds? | Use the PDB, primary studies and candidate sources such as ASD through Sabueso where supported. Record the construct, assembly, intervention, site, conditions, endpoint and evidence for each claim. Maintain a mapped reference for the active regions and any supported distal sites. |
 | Pocket geometry and cryptic sites (N01, P01) | Which pockets or tunnels exist in A+B, depend on the interface, or appear in other conformations? | Use TopoMT on the prepared structure and on comparable conformations when available. Map pocket membership to chain and residue IDs and describe geometry and state dependence. Record which pocket definitions are shared across comparisons. |
-| Elastic-network models (N01, N02, N04, P08) | Which perturbations affect motion or response within a chain or across the interface? | Use GNM and ANM as fluctuation and mode baselines. Study PRS response profiles and ESSA residue rankings on matched selections. APOP is a candidate for ranking pockets by their effect on modes and their local hydrophobicity. Compare dimer and isolated-chain sensitivity. Coordinate reusable numerics with ElastNetMT. |
+| Elastic-network models (N01, N02, N04, P08) | Which perturbations affect motion or response within a chain or across the interface? | Use ElastNetMT for GNM/ANM baselines, PRS, ESSA and APOP-style scores on mapped selections. Compare rankings on fixed TopoMT pockets and use the full, relaxed and isolated contexts to study assembly sensitivity. |
 | Contact and interaction networks (N02, N08) | What routes might connect the interface or another candidate region to each catalytic site? | Compare structure-based hypotheses from tools such as Ohm with alternatives from different graph definitions. Retain source, destination, residue or atom resolution, edge definitions and sensitivity to assembly. Report path hypotheses and robustness across definitions or states. [Ohm](https://www.nature.com/articles/s41467-020-17618-2). |
 | Machine learning for site prediction (N01, N06, P07) | Does a learned pocket ranker recover a mapped reference region, and how does its ranking compare with geometry and elastic scores? | Use a candidate such as PASSer. Record the model, submitted and analyzed chains, generated pockets, output score meaning and known training-set overlap. The web form requests a chain, so establish the actual treatment of the partner subunit before comparing its output with A+B. [PASSer](https://passer.smu.edu/). |
 | Sequence evolution (N02, N13) | Do residues in candidate regions show evolutionary relationships with catalytic or interfacial regions? | Build a suitable homolog alignment and map positions to 1TCD. Explore conservation and methods such as statistical coupling analysis. Check phylogenetic redundancy and conservation baselines. Report family-level hypotheses with alignment coverage and mapping uncertainty. [Protein sectors](https://pmc.ncbi.nlm.nih.gov/articles/PMC3210731/). |
@@ -150,11 +228,11 @@ select candidate routes for each question.
    controls and candidate ligand-bound or alternative structures. Establish which
    sites, assay effects, conditions and trajectories can be traced to primary
    sources and reused. Set the first comparison criteria with those inputs.
-2. **Compare approaches that use the available structure.** Use existing
-   elastic and geometric pilot results as starting measurements. Compare
-   geometry, elastic ranks, contact-based hypotheses and a learned site ranking
-   as their input contracts allow. Sequence analysis can proceed when an
-   adequate homolog alignment is available.
+2. **Compare approaches that use the available structure.** Start with the
+   fixed-pocket elastic and detector comparison described above. Compare
+   contact-based hypotheses and a learned site ranking as their input contracts
+   allow. Sequence analysis can proceed when an adequate homolog alignment is
+   available.
 3. **Select data-supported mechanism comparisons.** Use comparable structural
    states or trajectories to test structural and dynamic hypotheses. Pursue
    quantitative population, kinetic, thermodynamic, assembly and mutational

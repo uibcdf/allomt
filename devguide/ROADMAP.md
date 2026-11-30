@@ -1,9 +1,10 @@
 # Initial roadmap
 
-AlloMT development and the 1TCD study are paused pending delivery of the
-requested elastic-network operations and ElastNetMT's response.
-[ElastNetMT #10](https://git.uibcdf.org/MolI/elastnetmt/issues/10) ·
-[1TCD restart steps](research/1tcd_study_plan.md#resuming-the-study)
+1TCD study planning has resumed with the public source operations and example
+delivered by ElastNetMT. The proposed next step is a fixed-pocket comparison
+against the mapped 1SUX interface site to inform the first scientific contract.
+[ElastNetMT handoff](https://git.uibcdf.org/MolI/elastnetmt/issues/10#issuecomment-12519) ·
+[1TCD restart plan](research/1tcd_study_plan.md#resuming-the-study)
 
 N01–N13 and P01–P10 describe the agreed scientific scope, which remains open to
 further objectives. Architecture and delivery priorities await future discussion.
@@ -54,7 +55,7 @@ with source/version, ownership, rights and evidence-aware resource threads.
 
 ### Later first scientific contract
 
-Owner: [AlloMT #2](https://github.com/uibcdf/allomt/issues/2).
+Owner: [AlloMT #2](https://git.uibcdf.org/MolI/allomt/issues/2).
 
 Select one concrete allostery question, a representative input, an appropriate
 method and the smallest useful output. Specify interpretation, assumptions,

@@ -1,7 +1,7 @@
 # Architecture discussion notes
 
 These provisional interpretations support future design discussions. See the
-[R05 pause decision](DESIGN_DISCUSSION.md#r05--elastnetmt-handoff-and-allomt-pause-2026-11-24)
+[R06 restart decision](DESIGN_DISCUSSION.md#r06--provider-delivery-and-1tcd-restart-plan-2026-11-29)
 for the current development status. [AlloMT #3](https://git.uibcdf.org/MolI/allomt/issues/3)
 
 Read [the researcher's needs](RESEARCHER_NEEDS.md),

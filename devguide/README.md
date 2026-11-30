@@ -5,15 +5,13 @@ GitHub issue mappings and recovery status.
 
 ## Development checkpoint
 
-AlloMT development and the 1TCD study are **paused** pending delivery of the
-requested elastic-network operations and ElastNetMT's response.
-[ElastNetMT #10](https://git.uibcdf.org/MolI/elastnetmt/issues/10)
-
-To resume, read the pause decision, the study's restart steps and the pilot
-evidence. The first scientific workflow remains blocked on the provider delivery.
-[R05 decision](DESIGN_DISCUSSION.md#r05--elastnetmt-handoff-and-allomt-pause-2026-11-24) ·
-[1TCD restart steps](research/1tcd_study_plan.md#resuming-the-study) ·
-[Pilot observations](pending_proposals/first_scientific_workflow.md#pilot-observations-2026-11-23)
+1TCD study planning has resumed after the ElastNetMT handoff. The proposed
+first comparison evaluates elastic scores on fixed TopoMT pockets using the
+crystallographic 1SUX site mapped to apo 1TCD. The first scientific workflow is
+active for design under AlloMT #2.
+[R06 decision](DESIGN_DISCUSSION.md#r06--provider-delivery-and-1tcd-restart-plan-2026-11-29) ·
+[1TCD restart plan](research/1tcd_study_plan.md#resuming-the-study) ·
+[ElastNetMT handoff](https://git.uibcdf.org/MolI/elastnetmt/issues/10#issuecomment-12519)
 
 ## Design records
 
@@ -37,7 +35,7 @@ issue records use English.
 | [Architecture notes](ARCHITECTURE.md) | Provisional implications and possible workflows, awaiting negotiation. |
 | [Scientific scope](SCIENTIFIC_SCOPE.md) | Current product vision, inherited obligations and implementation boundary. |
 | [Ecosystem map](ECOSYSTEM.md) | Component responsibilities and integration ownership. |
-| [Roadmap notes](ROADMAP.md) | Current pause, component foundation and conditional later work. |
+| [Roadmap notes](ROADMAP.md) | Current 1TCD study planning, component foundation and conditional later work. |
 | [Discussions upkeep](discussions.md) | Live scientific resource/function catalog, intake forms, triage and evidence/decision routing. |
 | [Catalog routing index](discussions/catalog.json) | Thin machine-readable pointers to authoritative resource conversations. |
 
