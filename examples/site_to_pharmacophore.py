@@ -10,9 +10,11 @@ from pharmacophoremt.modeler import from_receptor_features, get_features
 from pharmacophoremt.screening import PoseEvaluator
 
 from allomt import (
+    CandidatePose,
     ReceptorContext,
     assess_sites,
     capture_site_features,
+    evaluate_site_poses,
     generate_site_pharmacophores,
 )
 
@@ -92,16 +94,37 @@ def main():
         translation=puw.quantity([[[0.0, 0.0, 0.35]]], "nm"),
         in_place=False,
     )
-    translated_statuses = []
     for query in generation.models:
         assert query.n_interaction_sites == 1
         assert set(query.interaction_sites[0].metadata["atom_indices"]) == set(
             site_atoms
         )
-        evaluator = PoseEvaluator(query)
-        assert evaluator.evaluate(system)["status"] == "not_matched"
-        translated_statuses.append(evaluator.evaluate(translated)["status"])
-    assert sorted(translated_statuses) == ["matched", "not_matched"]
+    poses = [
+        CandidatePose("control ligand", "unshifted", system),
+        CandidatePose("control ligand", "translated", translated),
+    ]
+    options = dict(
+        receptor_source_id=receptor.source_id,
+        receptor_structure_index=receptor.structure_index,
+        evaluator=PoseEvaluator,
+    )
+    partial_evaluation = evaluate_site_poses(first, poses, **options)
+    assert len(partial_evaluation.evaluations) == 2
+    assert not partial_evaluation.pharmacophores.complete
+    evaluation = evaluate_site_poses(generation, poses, **options)
+    assert len(evaluation.evaluations) == 4
+    matches = [
+        row for row in evaluation.evaluations if row.result["status"] == "matched"
+    ]
+    (match,) = matches
+    assert match.pose_id == "translated"
+    assert not match.result["missing_essential_sites"]
+    (assignment,) = match.result["assignments"]
+    assert set(assignment["atom_indices"]) == set(site_atoms)
+    interaction = generation.models[match.hypothesis_index].interaction_sites[
+        assignment["site_index"]
+    ]
+    assert set(interaction.metadata["atom_indices"]) == set(site_atoms)
 
     print(
         "Verified the mapped site handoff, two complementary hypotheses and pose matching."

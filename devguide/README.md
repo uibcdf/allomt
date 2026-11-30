@@ -10,8 +10,9 @@ pharmacophore-guided molecular design. AlloMT #2 defines the first increment
 around site assessment, a declared functional region and a mapped handoff to
 PharmacophoreMT. `assess_sites` produces mapped mechanical evidence.
 `capture_site_features` and `generate_site_pharmacophores` preserve that site
-through feature capture and bounded hypothesis enumeration. 1TCD supplies
-reference inputs and provider results for verification.
+through feature capture and bounded hypothesis enumeration. `evaluate_site_poses`
+links the ligand pose evaluation to the same site and records the hypothesis
+coverage. 1TCD supplies reference inputs and provider results for verification.
 [R07 direction](DESIGN_DISCUSSION.md#r07--tools-for-pharmacophore-guided-allosteric-design-2026-11-29) ·
 [First development increment](pending_proposals/first_scientific_workflow.md) ·
 [1TCD reference protocol](research/1tcd_study_plan.md)

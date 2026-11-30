@@ -72,6 +72,9 @@ declared intervention and endpoint. [Component responsibilities](../COMPONENT_RE
    suitable bound ligand exists, use PharmacophoreMT's experimental complex or
    reference-ligand route as an additional design input.
 
+The placed-pose part of step 3 is available through `evaluate_site_poses`.
+[Placed-pose evaluation](#evaluating-placed-candidate-poses)
+
 Use the [scientific scope](../SCIENTIFIC_SCOPE.md) and provider contracts for
 units, selections, provenance, uncertainty and unsupported outcomes. Issue #2
 tracks the first increment. Later feature generation, conformation selectivity
@@ -192,6 +195,43 @@ across the returned native objects. Chemical-preparation errors propagate from
 the provider. Use the source development environment described below to replay
 the example.
 
+## Evaluating placed candidate poses
+
+Supply a finite collection of prepared `CandidatePose` inputs in the original
+receptor coordinates. The explicit receptor source and frame must agree with
+the assessment. Each ligand has its own selection, frame and chemical state.
+The caller establishes the coordinate correspondence before evaluation.
+
+```python
+from pharmacophoremt.screening import PoseEvaluator
+
+from allomt import CandidatePose, evaluate_site_poses
+
+evaluation = evaluate_site_poses(
+    result,
+    [CandidatePose("candidate A", "pose 0", prepared_ligand)],
+    receptor_source_id=prepared_source_id,
+    receptor_structure_index=assessment.receptor.structure_index,
+    evaluator=PoseEvaluator,
+)
+```
+
+Each `PoseEvaluation` keeps the candidate ID, pose ID and hypothesis ID and
+index. Its native `result` contains `status`, `fit_value`, ligand atom
+assignments with unit-bearing distances, missing essential sites and any
+excluded volume clashes. For an assignment, use the row's hypothesis index
+and the assignment's site index to read the original receptor atoms from
+the model's interaction metadata. The enclosing result retains the site and
+mechanical assessment along with the complete provider report. Read
+`evaluation.pharmacophores.complete` and the enumeration report to determine
+hypothesis coverage. Empty hypothesis sets yield no evaluated pairs.
+
+The caller supplies a `PoseEvaluator` factory, optionally configured with
+explicit tolerances. Provider calculation errors propagate as exceptions.
+AlloMT checks the hypothesis and pose identities at the composition boundary.
+The fit value measures pharmacophore geometry in the declared frame. Binding
+and modulation use evidence for those endpoints.
+
 ## Provider boundary checks
 
 The [executable handoff example](../../examples/site_to_pharmacophore.py) uses
@@ -201,9 +241,11 @@ declared receiver order and passes the original aromatic atom selection through
 `capture_site_features` to PharmacophoreMT. It reuses the inventory with budgets
 of one and two. The first run returned one hypothesis with incomplete enumeration.
 The second returned both complementary hypotheses, retaining the receptor atom
-indices. `PoseEvaluator` matched a translated control pose to one hypothesis.
-The unshifted control pose missed both. This handoff was replayed against
-MolSysMT source `a6600f4`, ElastNetMT `36aa41f` and PharmacophoreMT `e2f683c`.
+indices. AlloMT evaluated two control poses against the returned hypotheses and
+retained incomplete coverage for the one-hypothesis batch. With both hypotheses,
+one of the four pairs matched. Its assignment retained the mapped ligand and
+receptor atom identities. The placed-pose workflow was replayed against MolSysMT
+source `cf88578`, ElastNetMT `36aa41f` and PharmacophoreMT `c36c350`.
 [PharmacophoreMT receptor modeling guide](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/1b4f9c4863da24522bc11408e686fbdd4283c825/docs/content/cookbook/structure_based_modeler.md)
 
 The saved 1TCD handoff also exercised 13 mapped pocket source atoms on chain A
