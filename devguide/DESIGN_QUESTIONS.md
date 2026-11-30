@@ -81,6 +81,8 @@ expensive analyses be evaluated? No numerical method is selected by this questio
 
 Would PRS/ESSA-like baselines be informative on the selected cases, and how should
 their outputs be compared with site ML and more expensive physical analyses?
+The [proposed use of the ElastNetMT handoff](METHODS_AND_TOOLS.md#proposed-use-of-the-elastnetmt-handoff)
+maps delivered operations and additional evidence to each need and extension.
 
 ## Q06 — Simulation experiments and their analysis
 

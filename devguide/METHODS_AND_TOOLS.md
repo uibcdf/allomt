@@ -1,10 +1,11 @@
 # Methods and tools for discussion
 
-**Reviewed:** 2026-11-15; ownership revised in R03.
+**Original survey:** 2026-11-15; ownership revised in R03.
 **Status:** method families accepted for exploration; specific integrations unselected.
 Primary references are in [the bibliography](RESEARCH_REFERENCES.md); immutable
 license observations are in [the tool snapshot](research/tool_inventory_2026_11_15.json).
-No tool/model was installed, executed, benchmarked or qualified for AlloMT here.
+The original survey was source-level. The executed handoff checks are recorded
+with the [1TCD reference protocol](research/1tcd_study_plan.md#evidence-received).
 
 Here, ligandability concerns a site's suitability for ligand engagement;
 functional coupling and pharmacological effect require additional definitions.
@@ -55,6 +56,66 @@ A library can cross several rows: ownership is assigned to the operation, not
 the whole package. Generic state-transition paths and atom/residue communication
 hypotheses also retain distinct meanings. LandscapeMT is newly introduced;
 planned capabilities are not evidence of a public API or working route.
+
+## Proposed use of the ElastNetMT handoff
+
+The delivered GNM, ANM, PRS, DFI/DCI, ESSA/ESSA2 and APOP-style tools cover
+several reusable mechanical questions. The handoff also supplies matched mode
+comparisons, subsystem relaxation and geometric conformer sampling. The map
+below proposes how AlloMT can use these public source operations and what
+further inputs are needed for the negotiated objectives.
+[ElastNetMT handoff](https://git.uibcdf.org/MolI/elastnetmt/issues/10#issuecomment-12519) ·
+[Researcher needs](RESEARCHER_NEEDS.md) · [Accepted extensions](PROPOSED_EXTENSIONS.md)
+
+| Need or extension | Use of the delivered models | Further evidence or operation |
+| --- | --- | --- |
+| N04, P07. Fast screening and validation | Score fixed candidates with ESSA or APOP-style perturbation and compare targeted PRS. Use the fast model as a benchmark with explicit coverage, accuracy and cost. | Use independent site labels, controls and matched inputs. Check robustness to the cutoff, positive-mode window and assembly. |
+| N01, P01. Candidate sites and cryptic pockets | Compare perturbations of supplied pockets at a declared functional region. Inspect pocket opening across mapped structures and ENM deformations. | TopoMT detects the pockets and records geometry. A signed functional prediction needs a specific intervention, a functional observable and supporting data or a validated model. |
+| N02, N08, P08. Mechanisms, orthosteric response and dynamic effects | Locate responsive receivers, compare fluctuations around a state and test whether calculated directions agree with a mapped structural change. | Contact or interaction networks can propose alternative residue paths. Atom-level, causal and functional claims need evidence at the corresponding resolution. |
+| N03. Reported ligands | Mechanically characterize the reported sites after mapping them to a structure. | Sabueso or primary sources provide the ligand identity, site, tested context and evidence. |
+| N05, P06. Simulation and experiment design | Use mode directions and sensitive regions to propose perturbations, observables and comparison controls. | Analyze actual trajectories for time-dependent and information-theoretic questions. Combine observations and uncertainty when deciding which experiment is informative. |
+| N06, N07. ML and native methods | Use ENM outputs as descriptors and as a reference for cost and predictive performance. | Use independent functional labels and held-out cases for evaluation. Develop new allostery-specific methods against qualified baselines and apply the agreed reuse and licensing criteria. |
+| N09, N10, N11, P05. Molecular design, selectivity and composition | Compare site-to-functional-region responses across receptor states, homologs or pairs of sites. Preserve the prepared receptor selection when handing a site to PharmacophoreMT. | Use chemical features and models for simultaneous binding, binding selectivity and developability. Preserve the declared state and functional objective across providers. |
+| N12, P09. Assembly and additional interventions | Compare within- and across-subunit response in the full assembly and within the relaxed or isolated subsystem. Use declared mechanical perturbations to examine alternative sites or interfaces. | Interpret association with binding, oligomerization or state evidence. Use a prepared chemical or bound state and the appropriate provider for peptide, adduct and other intervention-specific effects. |
+| N13, P04. Mutation, epistasis and rescue | Screen sensitivity to packing perturbations and compare mapped reference and variant models. | Mutation-specific effect and rescue require prepared variants or calibrated perturbations, plus functional, folding and stability controls. Quantitative epistasis uses a defined comparison of combinations and single variants. |
+| P02, P03. Functional profiles and quantitative coupling | Use mechanical response to form hypotheses about the probe, region and states to compare. | Build the functional profile from ligand- and condition-specific measurements or qualified models. Use binding comparisons for coupling free energies and suitable time-resolved data for rates. |
+| P10. Generative studies | Use mapped ENM conformers to generate geometric candidates and explore accessible pockets. | Evaluate realistic conformations, populations and designed molecules with the corresponding structural, landscape, binding and functional evidence. |
+
+### Proposed AlloMT operations
+
+1. Accept a prepared molecular state, a candidate site and a functional region.
+   Preserve the original atom and residue identities across both selections.
+   Use `perturbation_response` for mapped source-to-receiver responses and DCI
+   when the source baseline is declared. The DCI source axis defines the
+   comparison population. A pocket-restricted scan and an all-node scan can
+   therefore support different comparisons. [First result contract](pending_proposals/first_scientific_workflow.md#first-result-contract)
+2. Support candidate discovery using TopoMT pockets. On a common pocket set,
+   retain the pocket score, ESSA mode shifts, ESSA2 fluctuation changes,
+   APOP-style terms and functional-region response with their definitions and
+   coverage. Use the same mapped receptor atoms for the pharmacophore handoff
+   where chemical preparation permits.
+3. Offer paired comparisons across states, variants and assemblies. Match
+   source and receiver identities, align structures for directional comparisons,
+   and retain the model settings and missing positions. Raw responses require
+   compatible force and spring conventions. Standardized pocket scores and ranks
+   describe their declared comparison sets. Use 1TCD as one verification case.
+   [1TCD reference protocol](research/1tcd_study_plan.md)
+
+Use GNM for a low-cost scalar comparison and ANM when the question needs
+directional displacements. Changes in fluctuations or mode spectra can be
+investigated around a similar mean structure. Hypotheses about dynamic allostery
+can also be tested with matched experimental or trajectory evidence.
+[Dynamically driven protein allostery](https://pmc.ncbi.nlm.nih.gov/articles/PMC2757644/)
+
+The proposed first increment can consume the delivered models. For further
+objectives, add methods according to the observable. Use contact or interaction
+graphs for candidate communication paths, molecular dynamics and information
+theory for sampled dynamics, and binding and landscape operations for free
+energies, populations and kinetics. Functional and occupancy models use
+appropriate intervention and assay data. AlloMT develops the allosteric
+comparisons and interpretation. Any further reusable elastic model belongs in
+ElastNetMT when a concrete scientific question identifies a missing capability.
+[Coordination map](COMPONENT_RESPONSIBILITIES.md) · [CARDS](https://pubmed.ncbi.nlm.nih.gov/28282132/)
 
 ## Tool/license screening
 
