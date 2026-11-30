@@ -1,11 +1,11 @@
 # 1TCD allostery study plan
 
-The study uses triosephosphate isomerase from *Trypanosoma cruzi* (TcTIM) to
-compare what different approaches can tell us about allosteric sites,
-communication between regions, and effects on enzyme function. Diego requested
-this plan before extending the elastic-network work. The existing exploratory
-runs supply baselines for the comparison. The results will inform the selection
-of a first bounded scientific implementation.
+This protocol uses triosephosphate isomerase from *Trypanosoma cruzi* (TcTIM)
+as a reference system. Use its inputs and the saved provider results to
+validate reusable AlloMT tools for candidate sites, communication between
+regions and functional interpretation. R07 defines the current development
+priority for pharmacophore-guided design in the first workflow record.
+[First development increment](../pending_proposals/first_scientific_workflow.md) ·
 [Design issue](https://git.uibcdf.org/MolI/allomt/issues/3),
 [First implementation issue](https://git.uibcdf.org/MolI/allomt/issues/2),
 [R04 design discussion](../DESIGN_DISCUSSION.md#r04--tool-catalogue-and-exploratory-comparison-2026-11-23),
@@ -13,8 +13,9 @@ of a first bounded scientific implementation.
 
 ## Study status
 
-Study planning resumed on 2026-11-29 after the ElastNetMT handoff. The source
-candidate `1416d4e` is included in the verified ElastNetMT `main` at `36aa41f`.
+The reference protocol was reviewed on 2026-11-29 after the ElastNetMT handoff.
+The source candidate `1416d4e` is included in the verified ElastNetMT `main`
+at `36aa41f`.
 Use the handoff commit for a like-for-like replay. The `0.2.0` development tag
 predates the handoff. The provider issue remains open.
 [Handoff in ElastNetMT #10](https://git.uibcdf.org/MolI/elastnetmt/issues/10#issuecomment-12519) ·
@@ -50,6 +51,10 @@ scoring and response APIs. Later geometry studies can use the sampling APIs.
 [Provider API index](https://git.uibcdf.org/MolI/elastnetmt/src/commit/1416d4e2be3f66666b3a66066eafeace170dfc5d/devguide/modernization_plan.md#provider-handoff-for-topomt-and-allomt)
 
 ### Resuming the study
+
+These comparisons are available as reference exercises when validating the
+relevant tools. The current implementation sequence is maintained in AlloMT #2.
+[Development sequence](../pending_proposals/first_scientific_workflow.md#how)
 
 The proposed first question is whether elastic-network scores improve the
 prioritization of a crystallographically located interface pocket on apo 1TCD,
@@ -238,10 +243,10 @@ select candidate routes for each question.
    quantitative population, kinetic, thermodynamic, assembly and mutational
    analyses where their required data and controls are available. For gaps,
    identify which input or observation would make the next analysis informative.
-4. **Choose a bounded implementation from the evidence.** For each studied
+4. **Record validation evidence for the exercised tools.** For each studied
    question, record the useful output, reliability, validated input scope,
-   dependencies and cost. Use these results to compare candidate deliverables
-   under #2 with testable success criteria. Evaluate generalization on additional
-   cases with independent evidence before making performance claims beyond 1TCD.
+   dependencies and cost. Relate these observations to the tool's contract.
+   Evaluate generalization on additional cases with independent evidence before
+   making performance claims beyond 1TCD.
    [First scientific workflow](../pending_proposals/first_scientific_workflow.md),
    [Open design questions](../DESIGN_QUESTIONS.md).

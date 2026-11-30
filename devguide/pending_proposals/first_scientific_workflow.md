@@ -1,5 +1,5 @@
 ---
-summary: Select the first bounded allostery workflow and specify its scientific contract.
+summary: Define reusable allosteric site assessment for pharmacophore-guided design.
 issue: uibcdf/allomt#2
 status: active
 opened: 2026-11-15
@@ -14,43 +14,100 @@ supersedes: []
 
 # First scientific workflow
 
-The broader researcher-needs and design discussion is maintained under
-uibcdf/allomt#3 in [the need inventory](../RESEARCHER_NEEDS.md) and
-[discussion history](../DESIGN_DISCUSSION.md). This issue selects a later first
-bounded increment; it does not define or limit the complete product scope.
-R03 explicitly keeps objective exploration broad and open to multiple conceptual
-approaches. Selecting this increment is not a prerequisite for exploring goals
-or other applications. See [accepted objectives](../OBJECTIVES.md) and
-[component responsibilities](../COMPONENT_RESPONSIBILITIES.md).
+AlloMT #2 tracks the first reusable tools for investigating candidate allosteric
+sites during molecular design. R07 places the tool contract and provider
+handoffs first. The 1TCD material supplies reference cases for development and
+validation. AlloMT's broader objectives and the design discussion remain under
+AlloMT #3. [AlloMT #2](https://git.uibcdf.org/MolI/allomt/issues/2) ·
+[R07 direction](../DESIGN_DISCUSSION.md#r07--tools-for-pharmacophore-guided-allosteric-design-2026-11-29) ·
+[Accepted objectives](../OBJECTIVES.md)
 
 ## Provider handoff and first-workflow planning
 
-ElastNetMT reported its source handoff on 2026-11-29. The source and saved-result
-review support resuming the 1TCD study design. AlloMT #2 is active for selecting
-the first workflow. The proposed case study evaluates pocket rankings against
-a mapped 1SUX reference and assesses the mechanical response at catalytic
-regions. Its results will inform the first implementation contract.
+ElastNetMT reported its source handoff on 2026-11-29. That handoff provides
+mapped PRS, DFI/DCI, ESSA and APOP-style outputs for fixed TopoMT pockets. The
+1TCD archives can test whether the consumer preserves source and receiver
+identities and handles coverage across chains. The 1SUX example provides an
+optional structural reference for later site-recovery checks.
 [Provider response](https://git.uibcdf.org/MolI/elastnetmt/issues/10#issuecomment-12519) ·
-[1TCD restart plan](../research/1tcd_study_plan.md#resuming-the-study)
+[1TCD reference protocol](../research/1tcd_study_plan.md)
 
 ## What
 
-Select one concrete biological question, representative input, method and useful
-output before implementing AlloMT's first scientific operation. No numerical
-method or broad result framework has been selected.
+The proposed first operation assesses the modeled response at a caller-defined
+functional region to perturbation of a candidate site in a receptor state. It also
+provides the mapped site needed for pharmacophore modeling. The caller may use a
+known site, a manual selection or pockets obtained from TopoMT. This supports
+comparing design sites and examining a single site of prior interest.
+
+### First result contract
+
+| Input or result | Required meaning |
+| --- | --- |
+| Prepared receptor | Identify the molecular source, assembly, frame and chemical state. Record atom and residue correspondence when selections are projected to a model or transferred across preparations. |
+| Site and functional reference | Preserve the original site identifier and receptor atom selection, the functional region of interest and the actual ENM source and receiver atoms. Retain the receptor context needed for chemical features, including whole contributing groups where appropriate. |
+| Mechanical evidence | Use public ElastNetMT PRS to retain the direction of the query from site sources to functional receivers. A first profile can include DCI relative to a declared baseline source population. Record method, settings, normalized quantity, contributing pairs and unsupported values. Preserve the origin and meaning of any supplied ESSA, APOP or geometry evidence. |
+| Pharmacophore handoff | Supply the prepared source and mapped receptor selection to `pharmacophoremt.modeler.get_features` or `capture_features`, with the same frame and chemical state. Use returned features and their source atom identities when building a complementary query. |
+
+Report overlaps with the functional region, unmapped groups, undefined
+mechanical responses and missing chemical preparation as observable outcomes.
+Keep donor/acceptor recognition and direction hypotheses with their provider
+provenance. Functional activation, inhibition and potency require evidence for a
+declared intervention and endpoint. [Component responsibilities](../COMPONENT_RESPONSIBILITIES.md)
 
 ## How
 
-Use [the scope](../SCIENTIFIC_SCOPE.md) to define applicable molecular identities,
-selections and correspondence, states/frames, quantities, parameters, provenance,
-uncertainty, negative/unsupported outcomes and interpretation limits. Inspect
-existing provider APIs and place missing capabilities with their actual owners.
+1. Implement the mapped site-to-functional-region assessment and retain the
+   original receptor selection. Verify source and receiver direction, assembly,
+   off-diagonal response, overlap and unsupported input on small controls.
+2. Connect the selected site to PharmacophoreMT using its public prepared-receptor
+   inventory and projection or bounded generation tools. Retain atom identities
+   from the receptor through the emitted hypotheses. Use a selected provider
+   profile with declared geometry choices and preparation requirements.
+3. Connect the hypotheses to ligand alignment and screening. Compare potential
+   molecules for the desired target state and relevant competitor states. Keep
+   the pharmacophore match, predicted binding and functional modulation as
+   independently interpretable observations. Coordinate binding evaluation with
+   BindingMT and general state/ensemble operations with LandscapeMT. Where a
+   suitable bound ligand exists, use PharmacophoreMT's experimental complex or
+   reference-ligand route as an additional design input.
+
+Use the [scientific scope](../SCIENTIFIC_SCOPE.md) and provider contracts for
+units, selections, provenance, uncertainty and unsupported outcomes. Issue #2
+tracks the first increment. Later feature generation, conformation selectivity
+and multivalent designs can be developed under their own concrete contracts.
 
 ## Why
 
-The prediction/characterization goal needs a method-specific, reproducible
-scientific contract. A contact, score, correlation or elastic mode must retain
-its actual meaning; source execution alone cannot establish a mechanism.
+Candidate designs need a region with a traceable mechanical relationship to
+the functional question and a chemical hypothesis suitable for testing molecules.
+The tool should expose why a site is carried forward, how the prepared atoms
+map to the hypothesis and what evidence remains to test for each molecule.
+
+## Provider boundary checks
+
+The [executable handoff example](../../examples/site_to_pharmacophore.py) uses
+public APIs in the source development environment. It builds an elastic model
+of a prepared eight-atom chemical control, reads the DCI values in the declared
+receiver order and passes the original aromatic atom selection to
+PharmacophoreMT. The run retained six site atoms, two receivers and one receptor
+feature with two complementary hypotheses. Both emitted models kept the receptor
+atom indices in their feature metadata. `PoseEvaluator` matched a translated
+control pose to one hypothesis. The unshifted control pose missed both.
+[PharmacophoreMT receptor modeling guide](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/1b4f9c4863da24522bc11408e686fbdd4283c825/docs/content/cookbook/structure_based_modeler.md)
+
+The saved 1TCD handoff also exercised 13 mapped pocket source atoms on chain A
+and two declared receiver controls on chain B. On that raw PDB, a feature
+request that included hydrophobicity returned MolSysMT's incomplete-connectivity
+error. Use a chemically prepared source for the pharmacophore handoff. When
+preparation changes the atom order or adds atoms, preserve the correspondence
+from the mechanical and pocket selections to the prepared receiver context.
+[Saved 1TCD reference](../research/1tcd_study_plan.md#evidence-received)
+
+The local checks loaded source at MolSysMT `303ab1f`, ElastNetMT `36aa41f` and
+PharmacophoreMT `1b4f9c4`. Run `python examples/site_to_pharmacophore.py` with
+those providers and their dependencies available in a development environment.
+The example qualifies the exercised calls on these source inputs.
 
 ## 1TCD tool pilot
 
@@ -136,15 +193,19 @@ then evaluate recovery and rank against a geometric baseline using the same
 residue identities. Compare pocket rankings on a common pocket set when the
 tools allow it and record end-to-end differences where they generate their own
 pockets. Preserve implementation, version, evidence and resource cost per route.
-Use these results to discuss a first deliverable and its validation under #2.
+This comparison supplies a reference assessment for the relevant tools.
 
 ## Acceptance
 
-- A first workflow, input and method are explicitly selected and documented.
-- A minimal public operation and result contract fit that workflow.
-- Provider reuse and any linked provider issues are concrete.
-- A reproducible example and meaningful numerical/scientific checks include a
-  negative or unsupported case and state their evidential limits.
+- Accept a declared functional region and candidate site for a prepared receptor
+  in one molecular frame, with provider inputs and settings documented.
+- Expose a minimal reusable operation with mapped site and receiver identities,
+  a mechanical response and its provenance, and a receptor selection usable by
+  a pharmacophore feature operation.
+- Verify source and receiver direction, repeated residue IDs across chains,
+  undefined response and missing chemical preparation. Exercise an independently
+  usable saved-result route where the provider archives contain the required
+  correspondence and method evidence.
 
 Repository receiving remains uibcdf/allomt#1. The
 [admission record](../ADMISSION.md) tracks the completed central admission and

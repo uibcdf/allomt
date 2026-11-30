@@ -1,10 +1,10 @@
 # Initial roadmap
 
-1TCD study planning has resumed with the public source operations and example
-delivered by ElastNetMT. The proposed next step is a fixed-pocket comparison
-against the mapped 1SUX interface site to inform the first scientific contract.
-[ElastNetMT handoff](https://git.uibcdf.org/MolI/elastnetmt/issues/10#issuecomment-12519) ·
-[1TCD restart plan](research/1tcd_study_plan.md#resuming-the-study)
+Start with reusable site evaluation for pharmacophore-guided allosteric
+design. Use the ElastNetMT handoff and small prepared controls to exercise
+the first molecular correspondence and interpretation contracts.
+[First development increment](pending_proposals/first_scientific_workflow.md) ·
+[1TCD reference protocol](research/1tcd_study_plan.md)
 
 N01–N13 and P01–P10 describe the agreed scientific scope, which remains open to
 further objectives. Architecture and delivery priorities await future discussion.
@@ -53,26 +53,21 @@ The [Discussions resource catalog](discussions.md), owned by
 [AlloMT #4](https://github.com/uibcdf/allomt/issues/4), supports this exploration
 with source/version, ownership, rights and evidence-aware resource threads.
 
-### Later first scientific contract
+## W2: tools for pharmacophore-guided allosteric design
 
-Owner: [AlloMT #2](https://git.uibcdf.org/MolI/allomt/issues/2).
+Assess candidate site-to-functional-region response on a declared receptor
+context. Preserve the prepared receptor selection for PharmacophoreMT and
+verify the public provider calls, saved evidence and invalid or unsupported
+inputs. Keep backend acquisition, attribution and installed receiving scoped
+to the actual operation. Use verification cases with documented identities
+and compare their results against the operation's contract.
+[AlloMT #2](https://git.uibcdf.org/MolI/allomt/issues/2) ·
+[First result contract](pending_proposals/first_scientific_workflow.md#first-result-contract)
 
-Select one concrete allostery question, a representative input, an appropriate
-method and the smallest useful output. Specify interpretation, assumptions,
-uncertainty, provenance, units and correspondence through the actual workflow.
-Inspect reusable provider APIs and link missing capabilities to their owners.
-No first method, public API, source-module layout or generalized plugin/result
-architecture is selected yet. This later implementation choice does not gate
-further objective exploration or define the complete scientific scope.
-
-## W2: first reproducible scientific increment
-
-When a concrete increment is commissioned and its contract selected, implement
-its reusable operation, example and meaningful numerical/scientific checks.
-Keep dependency acquisition, optional
-execution, saved-result reading and attribution scoped to the implemented use.
-Record installed-provider and scientific evidence separately from source tests.
-Create an owning implementation issue when the accepted method is concrete.
+Build on the mapped site to support complementary pharmacophore hypotheses,
+candidate molecule evaluation, and selectivity across relevant receptor states.
+Use PharmacophoreMT and BindingMT for their modeling and screening operations.
+AlloMT owns the criteria and evidence for allosteric action.
 
 ## Later integration and delivery
 

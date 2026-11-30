@@ -1,6 +1,6 @@
 # Design discussion history
 
-**Current status:** 1TCD study planning has resumed following the ElastNetMT handoff.
+**Current status:** defining reusable tools for pharmacophore-guided allosteric design.
 **Owning issue:** [AlloMT #3](https://git.uibcdf.org/MolI/allomt/issues/3).
 
 This is a living record of the negotiation. The current needs are maintained in
@@ -242,6 +242,22 @@ located BTS site in 1SUX as the independent localization reference. Compare the
 native detector ranking and the elastic scores on the same pockets, then assess
 mechanical responses at mapped catalytic regions. Choose the first implementation
 contract after evaluating these results. [Restart plan](research/1tcd_study_plan.md#resuming-the-study)
+
+## R07 — Tools for pharmacophore-guided allosteric design, 2026-11-29
+
+Diego clarified that the current work is to equip AlloMT with tools for
+allostery studies in the design of molecules with pharmacophoric potential.
+**G10.** The development deliverable is reusable software. 1TCD supplies a
+reference system for examples and validation. This changes the priority set in
+R06, which proposed beginning with a target-specific ranking and response study.
+[First development increment](pending_proposals/first_scientific_workflow.md)
+
+The proposed first tool traces a candidate site's mechanical relationship to a
+caller-specified functional region and retains its prepared receptor selection
+for pharmacophore construction. Tests use positive and unsupported inputs to
+verify maps and caller-visible outcomes. The initial provider probe checked
+mechanical evidence on a saved 1TCD case and feature generation on a prepared
+analytic control. [Provider boundary checks](pending_proposals/first_scientific_workflow.md#provider-boundary-checks)
 
 ## Continuing the discussion
 

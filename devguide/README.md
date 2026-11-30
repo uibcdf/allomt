@@ -5,13 +5,13 @@ GitHub issue mappings and recovery status.
 
 ## Development checkpoint
 
-1TCD study planning has resumed after the ElastNetMT handoff. The proposed
-first comparison evaluates elastic scores on fixed TopoMT pockets using the
-crystallographic 1SUX site mapped to apo 1TCD. The first scientific workflow is
-active for design under AlloMT #2.
-[R06 decision](DESIGN_DISCUSSION.md#r06--provider-delivery-and-1tcd-restart-plan-2026-11-29) ·
-[1TCD restart plan](research/1tcd_study_plan.md#resuming-the-study) ·
-[ElastNetMT handoff](https://git.uibcdf.org/MolI/elastnetmt/issues/10#issuecomment-12519)
+The current deliverable is reusable tooling for allostery studies in
+pharmacophore-guided molecular design. AlloMT #2 defines the first increment
+around site assessment, a declared functional region and a mapped handoff to
+PharmacophoreMT. 1TCD supplies reference inputs and provider results for
+verification. [R07 direction](DESIGN_DISCUSSION.md#r07--tools-for-pharmacophore-guided-allosteric-design-2026-11-29) ·
+[First development increment](pending_proposals/first_scientific_workflow.md) ·
+[1TCD reference protocol](research/1tcd_study_plan.md)
 
 ## Design records
 
@@ -29,13 +29,13 @@ issue records use English.
 | [Coverage audit](DESIGN_AUDIT.md) | Traceability of all thirteen needs, R02 corrections and the R03 second revision. |
 | [Accepted extensions](PROPOSED_EXTENSIONS.md) | P01–P10, accepted in R03; historical filename retained, provider work allocated. |
 | [Methods and tools](METHODS_AND_TOOLS.md) | Established approaches and fourteen source-level tool/license profiles. |
-| [1TCD allostery study plan](research/1tcd_study_plan.md) | Reference system, study fronts, comparison criteria and proposed sequence. |
+| [1TCD allostery study plan](research/1tcd_study_plan.md) | Reference system, comparison criteria and validation opportunities. |
 | [Research landscape](RESEARCH_LANDSCAPE.md) | Recent developments through 2026-11-15 and their potential implications. |
 | [Research references](RESEARCH_REFERENCES.md) | Primary sources, publication types and the immutable tool snapshot. |
 | [Architecture notes](ARCHITECTURE.md) | Provisional implications and possible workflows, awaiting negotiation. |
 | [Scientific scope](SCIENTIFIC_SCOPE.md) | Current product vision, inherited obligations and implementation boundary. |
 | [Ecosystem map](ECOSYSTEM.md) | Component responsibilities and integration ownership. |
-| [Roadmap notes](ROADMAP.md) | Current 1TCD study planning, component foundation and conditional later work. |
+| [Roadmap notes](ROADMAP.md) | Tool-development priorities, component foundation and later integration. |
 | [Discussions upkeep](discussions.md) | Live scientific resource/function catalog, intake forms, triage and evidence/decision routing. |
 | [Catalog routing index](discussions/catalog.json) | Thin machine-readable pointers to authoritative resource conversations. |
 

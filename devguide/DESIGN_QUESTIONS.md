@@ -1,6 +1,6 @@
 # Open design questions
 
-**Status:** updated through R06. P01–P10 and broad objective exploration are
+**Status:** updated through R07. P01–P10 and broad objective exploration are
 accepted; their implementation details remain open. Q12 records that resolution
 and the remaining coordination questions. Q01–Q10 originate in R01; Q11/Q12
 were added in R02.
@@ -129,6 +129,11 @@ How should joint engagement, linker entropy/cooperativity, off-target selectivit
 and modality-specific developability be balanced? Which of those quantities
 can actually be evaluated by the available providers (P03, P05, P09, P10)?
 
+R07 prioritizes the transfer of a mapped, prepared receptor site to
+PharmacophoreMT. Which functional-region response and chemical-state evidence
+should accompany a candidate site or molecule in the first design tool?
+[First result contract](pending_proposals/first_scientific_workflow.md#first-result-contract)
+
 ## Q09 — Assembly modulation and mutation design
 
 Related needs: N08, N12, N13.
@@ -162,9 +167,9 @@ bounded implementation after observing the pilot? The
 [1TCD study plan](research/1tcd_study_plan.md) defines candidate comparisons
 across methods and their data requirements.
 
-R06 resumes study planning after the provider handoff. The first comparison
-will inform whether site prioritization or mechanical characterization of a
-defined region is a better first workflow. [Proposed 1TCD comparison](research/1tcd_study_plan.md#resuming-the-study)
+R06 recorded the provider handoff and a 1TCD comparison protocol. R07 uses
+this material to validate reusable tools for site assessment and pharmacophore
+handoff. [First development increment](pending_proposals/first_scientific_workflow.md)
 
 ## Q11 — Evidence, uncertainty and native-method evaluation
 

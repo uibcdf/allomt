@@ -8,13 +8,14 @@
 **Allostery MultiToolkit** — prediction and characterization of allosteric
 mechanisms, being developed as a MolSysSuite scientific component within MolI.
 
-The current source provides the repository foundation and an importable Python
-package. A future first scientific increment is tracked in
-[AlloMT #2](https://github.com/uibcdf/allomt/issues/2); no scientific workflow is
-implemented yet.
+The current source provides an importable Python package and an executable
+provider example. The first development increment targets reusable site
+assessment for pharmacophore-guided allosteric design.
+[AlloMT #2](https://git.uibcdf.org/MolI/allomt/issues/2) ·
+[Provider example](examples/site_to_pharmacophore.py)
 
-We are currently eliciting researcher needs over several design-discussion
-rounds. [The developer guide](devguide/README.md) maintains the thirteen stated
+The design discussion spans several rounds. [The developer guide](devguide/README.md)
+maintains the thirteen stated
 needs, accepted objectives, component responsibilities, discussion history, open
 questions and provisional architecture under
 [AlloMT #3](https://github.com/uibcdf/allomt/issues/3). Objective exploration stays
