@@ -8,8 +8,9 @@ GitHub issue mappings and recovery status.
 The current deliverable is reusable tooling for allostery studies in
 pharmacophore-guided molecular design. AlloMT #2 defines the first increment
 around site assessment, a declared functional region and a mapped handoff to
-PharmacophoreMT. 1TCD supplies reference inputs and provider results for
-verification. [R07 direction](DESIGN_DISCUSSION.md#r07--tools-for-pharmacophore-guided-allosteric-design-2026-11-29) ·
+PharmacophoreMT. The `assess_sites` operation and its executable example
+exercise that contract. 1TCD supplies reference inputs and provider results
+for verification. [R07 direction](DESIGN_DISCUSSION.md#r07--tools-for-pharmacophore-guided-allosteric-design-2026-11-29) ·
 [First development increment](pending_proposals/first_scientific_workflow.md) ·
 [1TCD reference protocol](research/1tcd_study_plan.md)
 

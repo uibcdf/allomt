@@ -34,7 +34,7 @@ optional structural reference for later site-recovery checks.
 
 ## What
 
-The proposed first operation assesses the modeled response at a caller-defined
+The first operation assesses the modeled response at a caller-defined
 functional region to perturbation of a candidate site in a receptor state. It also
 provides the mapped site needed for pharmacophore modeling. The caller may use a
 known site, a manual selection or pockets obtained from TopoMT. This supports
@@ -84,12 +84,75 @@ the functional question and a chemical hypothesis suitable for testing molecules
 The tool should expose why a site is carried forward, how the prepared atoms
 map to the hypothesis and what evidence remains to test for each molecule.
 
+## Using the site assessment
+
+Supply one prepared `system`, its original atom-to-group map, candidate atom
+indices from that same system and the functional atom selection. Obtain
+`response` through the ElastNetMT model's `perturbation_response` operation or
+reopen a saved result with `PerturbationResponse.load`. `source_id` identifies
+the exact preparation, for example by artifact hash. Use the same atom order and
+frame for the supplied result and molecular input. AlloMT checks the frame and
+original node/group correspondence. The caller establishes source provenance.
+
+```python
+import molsysmt as msm
+from pharmacophoremt.modeler import get_features
+
+from allomt import ReceptorContext, assess_sites
+
+receptor = ReceptorContext(
+    source_id=prepared_source_id,
+    assembly=assembly_label,
+    atom_groups=tuple(msm.get(system, element="atom", group_index=True)),
+    structure_index=frame_index,
+    chemical_state="reference",
+)
+assessment = assess_sites(
+    response,
+    receptor=receptor,
+    sites={label: pocket.atom_indices for label, pocket in topography.items()},
+    functional_atoms=functional_atoms,
+)
+site = assessment.sites[0]
+inventory = get_features(
+    system,
+    selection=list(site.site_atoms),
+    structure_index=receptor.structure_index,
+    chemical_state=receptor.chemical_state,
+)
+```
+
+A known site can be passed directly by its original receptor atom indices.
+Existing modeled atoms retain their identities. Other atoms project to the
+available model atoms of their molecule-wide group. This preserves residues
+with repeated author labels on different chains. The profile retains the
+input selections, projected atoms, missing mappings and overlaps. Raw and
+normalized PRS means omit same-atom pairs. Each mean records its contributing
+pair count. Undefined values appear as `None`.
+
+To request DCI, pass `dci_baseline_sources` with the original atom indices of
+the intended source population. Its membership must agree with the supplied
+response. ElastNetMT calculates the dimensionless DCI ratio using its RMS
+definition, including the diagonal. Preserve the same mapped source population
+when comparing DCI across contexts. For paired PRS changes, use ElastNetMT's
+`summarize_prs_robustness` on the matched responses and report each assessment's
+coverage. Comparable raw changes require matching force and spring conventions.
+Optional `SiteScore` records carry named geometry or spectral scores, units and
+provenance on the same site IDs. Preserve the comparison cohort in the
+provenance for standardized scores.
+
+The AlloMT API consumes already available Python result objects and native
+indices. The surrounding application controls provider acquisition and
+execution. The implementation preserves provider attribution, cutoff units
+and dimensionless score definitions, with validation of correspondence across
+inputs at the point of interpretation.
+
 ## Provider boundary checks
 
 The [executable handoff example](../../examples/site_to_pharmacophore.py) uses
 public APIs in the source development environment. It builds an elastic model
-of a prepared eight-atom chemical control, reads the DCI values in the declared
-receiver order and passes the original aromatic atom selection to
+of a prepared eight-atom chemical control, assesses DCI through AlloMT in the
+declared receiver order and passes the original aromatic atom selection to
 PharmacophoreMT. The run retained six site atoms, two receivers and one receptor
 feature with two complementary hypotheses. Both emitted models kept the receptor
 atom indices in their feature metadata. `PoseEvaluator` matched a translated
@@ -102,6 +165,10 @@ request that included hydrophobicity returned MolSysMT's incomplete-connectivity
 error. Use a chemically prepared source for the pharmacophore handoff. When
 preparation changes the atom order or adds atoms, preserve the correspondence
 from the mechanical and pocket selections to the prepared receiver context.
+The implemented assessment was also checked on all 72 saved PRS archives.
+For a selected mapped pocket and two receivers per case, the control verified
+source membership, original selection, off-diagonal raw means and provider DCI
+in the full, relaxed, isolated and cross-chain analyses.
 [Saved 1TCD reference](../research/1tcd_study_plan.md#evidence-received)
 
 The local checks loaded source at MolSysMT `303ab1f`, ElastNetMT `36aa41f` and

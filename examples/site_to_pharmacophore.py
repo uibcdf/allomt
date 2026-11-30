@@ -7,6 +7,8 @@ from pharmacophoremt import pyunitwizard as puw
 from pharmacophoremt.modeler import from_receptor_features, get_features
 from pharmacophoremt.screening import PoseEvaluator
 
+from allomt import ReceptorContext, assess_sites
+
 
 def main():
     """Exercise the public provider calls on a prepared eight-atom control."""
@@ -32,10 +34,30 @@ def main():
     response = model.perturbation_response(receivers=receiver_atoms)
     assert response.source_atoms.tolist() == list(range(8))
     assert response.receiver_atoms.tolist() == receiver_atoms
-    coupling = response.dci(functional_atoms=site_atoms)
-    assert np.isfinite(coupling).all()
+    receptor = ReceptorContext(
+        "prepared ethylbenzene control",
+        "single molecule",
+        tuple(msm.get(system, element="atom", group_index=True)),
+    )
+    assessment = assess_sites(
+        response,
+        receptor=receptor,
+        sites={"aromatic site": site_atoms},
+        functional_atoms=receiver_atoms,
+        dci_baseline_sources=response.source_atoms,
+    )
+    (site,) = assessment.sites
+    assert site.source_atoms == tuple(site_atoms)
+    assert tuple(row.atom_index for row in site.receivers) == tuple(receiver_atoms)
+    assert np.isfinite([row.dci for row in site.receivers]).all()
 
-    inventory = get_features(system, selection=site_atoms, features=["aromatic ring"])
+    inventory = get_features(
+        system,
+        selection=list(site.site_atoms),
+        structure_index=assessment.receptor.structure_index,
+        chemical_state=assessment.receptor.chemical_state,
+        features=["aromatic ring"],
+    )
     assert len(inventory["features"]) == 1
     assert set(inventory["features"][0]["atom_indices"]) == set(site_atoms)
     generation = from_receptor_features(

@@ -99,7 +99,7 @@ preprints and source/model documentation, with a review cutoff of 2026-11-15.
 
 Repository/source receiving remains under
 [AlloMT #1](https://github.com/uibcdf/allomt/issues/1).
-No scientific predictor, communication-path algorithm, ML model, MD execution
-route or molecular-design operation is implemented by this documentation.
-Scientific dependencies, result contracts and operations will follow the
-negotiated scientific increments.
+The first public operation assesses modeled site-to-functional-region response
+and preserves the receptor selection for downstream pharmacophore modeling.
+It retains the input evidence and its mechanical interpretation.
+[First increment](pending_proposals/first_scientific_workflow.md#using-the-site-assessment)
