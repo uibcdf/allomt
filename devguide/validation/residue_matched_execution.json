@@ -1,0 +1,232 @@
+{
+  "panels": {
+    "design": {
+      "case_results": [
+        {
+          "candidate_status_counts": {
+            "overlaps_functional_region": 3,
+            "ranked": 20
+          },
+          "case": "tctim",
+          "ranks": {
+            "control_contrast": 16,
+            "distal_functional_prs": 1,
+            "functional_prs": 3,
+            "geometry": 5,
+            "matched_pocket_contrast": 1,
+            "residue_matched_contrast": 7
+          },
+          "reference_matches": [
+            {
+              "minimum_excess_prs": 0.021470123650249168,
+              "modeled_sources": 8,
+              "site": "POC-5",
+              "smallest_control_set": 114
+            }
+          ]
+        },
+        {
+          "candidate_status_counts": {
+            "overlaps_functional_region": 6,
+            "ranked": 29
+          },
+          "case": "gck",
+          "ranks": {
+            "control_contrast": 33,
+            "distal_functional_prs": 5,
+            "functional_prs": 7,
+            "geometry": 15,
+            "matched_pocket_contrast": 1,
+            "residue_matched_contrast": 2
+          },
+          "reference_matches": [
+            {
+              "minimum_excess_prs": 0.8221631577515461,
+              "modeled_sources": 7,
+              "site": "POC-15",
+              "smallest_control_set": 83
+            }
+          ]
+        },
+        {
+          "candidate_status_counts": {
+            "overlaps_functional_region": 2,
+            "ranked": 17
+          },
+          "case": "ptp1b",
+          "ranks": {
+            "control_contrast": 7,
+            "distal_functional_prs": 9,
+            "functional_prs": 11,
+            "geometry": 10,
+            "matched_pocket_contrast": 8,
+            "residue_matched_contrast": 10
+          },
+          "reference_matches": [
+            {
+              "minimum_excess_prs": -0.03387412765612577,
+              "modeled_sources": 8,
+              "site": "POC-10",
+              "smallest_control_set": 99
+            },
+            {
+              "minimum_excess_prs": -0.0845185432770338,
+              "modeled_sources": 8,
+              "site": "POC-19",
+              "smallest_control_set": 105
+            }
+          ]
+        }
+      ],
+      "manifest_sha256": "2a8f87e0c452b36d04b29302c172d9bad6de34101a198b2ca02b6cfcb4faab32",
+      "prior_report_sha256_after_removing_new_fields": "e64e41e806acb14060cf4cf28ad655790d2a1660e4c0bf3c2b82c9cd444d63c4",
+      "report_sha256": "2a98313d51e1b7b61239e376a77bf4c2aac4aea3f05edb62a27a8f0ecd6e8bb4",
+      "residue_matched_summary": {
+        "available_ranks": 3,
+        "cases_by_outcome": {
+          "failed": [],
+          "not_detected": [],
+          "rank_miss": [
+            "tctim",
+            "ptp1b"
+          ],
+          "recovered": [
+            "gck"
+          ],
+          "reference_unresolved": [],
+          "unranked": []
+        },
+        "method": "residue_matched_contrast",
+        "recovered": 1,
+        "recovery_among_ranked": 0.3333333333333333,
+        "recovery_fraction": 0.3333333333333333,
+        "resolved_references": 3
+      },
+      "runtime_reported_versions": {
+        "elastnetmt": "0.1.0",
+        "molsysmt": "0+unknown",
+        "networkx": "3.7",
+        "python": "3.14.10",
+        "pyunitwizard": "0.29.5+5.g4b68ca4",
+        "topomt": "1.0.0+70.g303bd33.dirty"
+      }
+    },
+    "previously_held_out": {
+      "case_results": [
+        {
+          "candidate_status_counts": {
+            "overlaps_functional_region": 2,
+            "ranked": 21
+          },
+          "case": "casp7",
+          "ranks": {
+            "control_contrast": 14,
+            "distal_functional_prs": 3,
+            "functional_prs": 3,
+            "geometry": 19,
+            "matched_pocket_contrast": null,
+            "residue_matched_contrast": 3
+          },
+          "reference_matches": [
+            {
+              "minimum_excess_prs": 0.4439235404730117,
+              "modeled_sources": 37,
+              "site": "POC-19",
+              "smallest_control_set": 20
+            }
+          ]
+        },
+        {
+          "candidate_status_counts": {
+            "overlaps_functional_region": 10,
+            "ranked": 46
+          },
+          "case": "pdk2",
+          "ranks": {
+            "control_contrast": 13,
+            "distal_functional_prs": 41,
+            "functional_prs": 51,
+            "geometry": 1,
+            "matched_pocket_contrast": null,
+            "residue_matched_contrast": 41
+          },
+          "reference_matches": [
+            {
+              "minimum_excess_prs": -0.21681306043545798,
+              "modeled_sources": 21,
+              "site": "POC-1",
+              "smallest_control_set": 166
+            },
+            {
+              "minimum_excess_prs": -0.21681306043543694,
+              "modeled_sources": 21,
+              "site": "POC-2",
+              "smallest_control_set": 166
+            }
+          ]
+        },
+        {
+          "candidate_status_counts": {
+            "overlaps_functional_region": 2,
+            "ranked": 32
+          },
+          "case": "shp2",
+          "ranks": {
+            "control_contrast": 11,
+            "distal_functional_prs": 24,
+            "functional_prs": 26,
+            "geometry": 18,
+            "matched_pocket_contrast": null,
+            "residue_matched_contrast": 27
+          },
+          "reference_matches": [
+            {
+              "minimum_excess_prs": -0.04392390095715895,
+              "modeled_sources": 27,
+              "site": "POC-18",
+              "smallest_control_set": 59
+            }
+          ]
+        }
+      ],
+      "manifest_sha256": "be9063eaf5b0cb058e6c61ec6a00865a7729a3b377f21b3cdc5a992f76c641fa",
+      "prior_report_sha256_after_removing_new_fields": "427f1ea87a836d2f86f604596a113b75f5a1a5380a0901f4a4e5758868d12143",
+      "report_sha256": "137f5134062dfa4318c7778d150b8efa32e52205a352d1b15d82d749eb00ed32",
+      "residue_matched_summary": {
+        "available_ranks": 3,
+        "cases_by_outcome": {
+          "failed": [],
+          "not_detected": [],
+          "rank_miss": [
+            "pdk2",
+            "shp2"
+          ],
+          "recovered": [
+            "casp7"
+          ],
+          "reference_unresolved": [],
+          "unranked": []
+        },
+        "method": "residue_matched_contrast",
+        "recovered": 1,
+        "recovery_among_ranked": 0.3333333333333333,
+        "recovery_fraction": 0.3333333333333333,
+        "resolved_references": 3
+      },
+      "runtime_reported_versions": {
+        "elastnetmt": "0.1.0",
+        "molsysmt": "0+unknown",
+        "networkx": "3.7",
+        "python": "3.14.10",
+        "pyunitwizard": "0.29.5+5.g4b68ca4",
+        "topomt": "1.0.0+70.g303bd33.dirty"
+      }
+    }
+  },
+  "protocol_sha256": "0a3b83ded4082034f456a68927e7466cf09bdea59fb3d84c76287340c3b87bb0",
+  "provider_environment_receipt": "design_panel_execution.json",
+  "reruns_reproduced_scores_and_control_sets": true,
+  "role": "diagnostic_replay",
+  "schema": 1,
+  "tests_passed": 64
+}

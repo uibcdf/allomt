@@ -18,6 +18,10 @@ structural recovery against independently mapped reference sites.
 selections and compares their response against pocket controls of similar
 modeled size and distance. [Matched-control workflow](devguide/pending_proposals/first_scientific_workflow.md#matched-pocket-controls-and-distal-selection)
 
+`allomt.prioritize_residue_matched_sites` compares each candidate with
+distance-matched control residues from the same receptor.
+[Residue-matched baseline](devguide/pending_proposals/first_scientific_workflow.md#residue-matched-mechanical-baseline)
+
 `allomt.summarize_recovery_panel` reports structural recovery, rank coverage
 and paired comparisons against a declared baseline.
 [Held-out evaluation](devguide/pending_proposals/first_scientific_workflow.md#held-out-structural-recovery)

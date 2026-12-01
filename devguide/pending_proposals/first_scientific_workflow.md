@@ -874,6 +874,88 @@ residues lacked Cα coordinates in 2BTZ. The replay preserved these
 coverage limits. [Execution receipt](../validation/heldout_panel_execution.json) ·
 [Panel summary tests](../../tests/test_recovery_panel.py)
 
+## Residue-matched mechanical baseline
+
+`prioritize_residue_matched_sites` uses the receptor's modeled residues as
+controls even when few other pockets have a comparable size and location.
+Supply self-normalized PRS with one source atom per modeled residue and
+distances to the common modeled functional receivers. The candidate must be
+disjoint from the functional region and project to the same sources in every
+configuration. Candidate and control PRS means use finite responses to every
+receiver on that common axis.
+
+For each modeled candidate source, collect every eligible control residue
+whose distance to its nearest functional receiver is within the declared
+tolerance of the source's corresponding distance. Exclude all groups in the
+candidate and functional selections. Use the same control sets in each
+configuration and require the minimum support for every source. The expected
+site response is the mean of the per-source control medians. Rank candidates
+by their smallest observed-minus-expected PRS across configurations. Report
+missing geometry, incomplete model coverage and insufficient controls as
+distinct outcomes.
+
+The result retains original pocket selections for design review, matched
+residue identities, distances and per-configuration responses. The score
+describes excess modeled response after matching on proximity to the
+functional region. Control residues can recur in different sets and have
+unknown functional status. Pocket shape, connectivity and receptor surface
+exposure remain outside this matching criterion.
+
+```python
+from allomt import evaluate_site_recovery, prioritize_residue_matched_sites
+from pyunitwizard import get_value
+
+residue_matched = prioritize_residue_matched_sites(
+    responses,
+    receptor=analysis.receptor,
+    sites={site.site_id: site.atoms for site in analysis.candidates},
+    functional_atoms=analysis.functional_atoms,
+    geometry=functional_distances,
+    distance_tolerance="0.4 nm",
+    minimum_controls=3,
+    get_value=get_value,
+)
+recovery = evaluate_site_recovery(
+    analysis, reference_mappings, additional_rankings=residue_matched.ranks
+)
+```
+
+The [residue protocol](../validation/residue_matched_protocol.json) keeps the
+0.4 nm tolerance and minimum of three, now applied to each source residue.
+It binds the replay to the manifests of the two previously observed panels.
+Use the existing example with the extra protocol to compare all rankings on
+the same reference matches.
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 \
+  python examples/evaluate_design_panel.py \
+  --structures /path/to/pinned-structures --output /path/to/new-report.json \
+  --manifest devguide/validation/heldout_design_panel.json \
+  --matched-protocol devguide/validation/heldout_matched_protocol.json \
+  --residue-protocol devguide/validation/residue_matched_protocol.json --summarize
+```
+
+| Case | Geometry rank | Distal PRS rank | Matched-pocket rank | Residue-matched rank | Smallest per-source control set on a best-overlap pocket |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| TcTIM | 5 | 1 | 1 | 7 | 114 |
+| Glucokinase | 15 | 5 | 1 | 2 | 83 |
+| PTP1B | 10 | 9 | 8 | 10 | 99 |
+| Caspase-7 | 19 | 3 | Unranked | 3 | 20 |
+| PDK2 | 1 | 41 | Unranked | 41 | 166 |
+| SHP2 | 18 | 24 | Unranked | 27 | 59 |
+
+The residue baseline ranked all 165 distal pockets out of 190 detected
+pockets. Every best-overlap reference in the two panels received a rank.
+Glucokinase moved into the top three relative to distal PRS. TcTIM moved
+out of the top three, and caspase-7 stayed there. Both methods recovered
+two of six reference sites in the top three. The contrasting results
+provide usable mechanical coverage and leave the relative predictive
+value open. These are diagnostic replays because both panels were observed
+before the residue protocol was developed. The prior held-out evaluation
+applies to the pocket protocol only.
+[Execution receipt](../validation/residue_matched_execution.json) ·
+[Analytic controls](../../tests/test_residue_matched_sites.py)
+
 ## Provider boundary checks
 
 The [executable handoff example](../../examples/site_to_pharmacophore.py) uses

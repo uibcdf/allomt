@@ -23,6 +23,7 @@ from allomt import (
     analyze_candidate_sites,
     evaluate_site_recovery,
     prioritize_matched_sites,
+    prioritize_residue_matched_sites,
     summarize_recovery_panel,
 )
 
@@ -166,24 +167,27 @@ def _providers(system, receptor, node_selection, nodes, receivers, protocol):
     return responses, communication or None, unavailable
 
 
-def _compare_matched(apo, nodes, analysis, communication, panel, matched):
-    geometry = None
-    if analysis.regional is not None and analysis.regional.functional.receiver_atoms:
-        receivers = analysis.regional.functional.receiver_atoms
-        lengths = msm.structure.get_distances(
-            apo,
-            selection=nodes,
-            selection_2=receivers,
-            structure_indices=0,
-            pbc=False,
-        )[0]
-        geometry = FunctionalDistances(
-            analysis.receptor,
-            nodes,
-            receivers,
-            lengths,
-            "MolSysMT C-alpha distances at the pinned apo frame; isolated boundary",
-        )
+def _functional_distances(apo, nodes, analysis):
+    if analysis.regional is None or not analysis.regional.functional.receiver_atoms:
+        return None
+    receivers = analysis.regional.functional.receiver_atoms
+    lengths = msm.structure.get_distances(
+        apo,
+        selection=nodes,
+        selection_2=receivers,
+        structure_indices=0,
+        pbc=False,
+    )[0]
+    return FunctionalDistances(
+        analysis.receptor,
+        nodes,
+        receivers,
+        lengths,
+        "MolSysMT C-alpha distances at the pinned apo frame; isolated boundary",
+    )
+
+
+def _compare_matched(geometry, analysis, communication, panel, matched):
     return prioritize_matched_sites(
         analysis,
         geometry=geometry,
@@ -198,7 +202,7 @@ def _compare_matched(apo, nodes, analysis, communication, panel, matched):
     )
 
 
-def _run_case(case, protocol, directory, matched_protocol=None):
+def _run_case(case, protocol, directory, matched_protocol=None, residue_protocol=None):
     apo = _load_structure(directory, case["apo"])
     bound = _load_structure(directory, case["bound"])
     atom_fields, keys = _atom_labels(apo)
@@ -303,10 +307,13 @@ def _run_case(case, protocol, directory, matched_protocol=None):
             receivers,
             protocol,
         )
+    candidate_atoms = {
+        label: pocket.atom_indices for label, pocket in topography.items()
+    }
     analysis = analyze_candidate_sites(
         responses,
         receptor=receptor,
-        sites={label: pocket.atom_indices for label, pocket in topography.items()},
+        sites=candidate_atoms,
         geometry_scores={label: pocket.score for label, pocket in topography.items()},
         functional_atoms=functional,
         control_regions=controls,
@@ -315,18 +322,35 @@ def _run_case(case, protocol, directory, matched_protocol=None):
         max_paths=protocol["max_paths"],
         min_abs_correlation=protocol["min_abs_correlation"],
     )
-    matched = None
+    geometry = None
+    if matched_protocol is not None or residue_protocol is not None:
+        geometry = _functional_distances(apo, nodes, analysis)
+    matched = residue_matched = None
+    additional_rankings = {}
     if matched_protocol is not None:
         matched = _compare_matched(
-            apo, nodes, analysis, communication, protocol, matched_protocol
+            geometry, analysis, communication, protocol, matched_protocol
         )
+        additional_rankings.update(matched.ranks)
+    if residue_protocol is not None:
+        residue_matched = prioritize_residue_matched_sites(
+            responses,
+            receptor=receptor,
+            sites=candidate_atoms,
+            functional_atoms=functional,
+            geometry=geometry,
+            distance_tolerance=residue_protocol["distance_tolerance"],
+            get_value=puw.get_value,
+            minimum_controls=residue_protocol["minimum_controls"],
+        )
+        additional_rankings.update(residue_matched.ranks)
     recovery = evaluate_site_recovery(
         analysis,
         references,
         top_k=protocol["top_k"],
         min_reference_coverage=protocol["min_reference_coverage"],
         min_jaccard=protocol["min_jaccard"],
-        additional_rankings=matched.ranks if matched is not None else None,
+        additional_rankings=additional_rankings or None,
     )
     result = {
         "status": "evaluated",
@@ -343,10 +367,20 @@ def _run_case(case, protocol, directory, matched_protocol=None):
     }
     if matched is not None:
         result["distal_priorities"] = asdict(matched)
+    if residue_matched is not None:
+        result["residue_matched_priorities"] = asdict(residue_matched)
     return result, recovery
 
 
-def main(structures, output, manifest_path, matched_path=None, *, summarize=False):
+def main(
+    structures,
+    output,
+    manifest_path,
+    matched_path=None,
+    *,
+    residue_path=None,
+    summarize=False,
+):
     if output.exists():
         raise FileExistsError(output)
     manifest_bytes = manifest_path.read_bytes()
@@ -362,6 +396,14 @@ def main(structures, output, manifest_path, matched_path=None, *, summarize=Fals
             raise ValueError(
                 "the matched-control protocol must identify the pinned panel"
             )
+    residue = None
+    if residue_path is not None:
+        residue_bytes = residue_path.read_bytes()
+        residue = json.loads(residue_bytes)
+        if residue["schema"] != 1 or manifest_hash not in residue["panel_sha256s"]:
+            raise ValueError(
+                "the residue-matched protocol must identify the pinned panel"
+            )
     results = []
     recoveries = {}
     case_ids = [case["id"] for case in manifest["cases"]]
@@ -371,7 +413,7 @@ def main(structures, output, manifest_path, matched_path=None, *, summarize=Fals
     for case in manifest["cases"]:
         try:
             result, recovery = _run_case(
-                case, manifest["protocol"], structures, matched
+                case, manifest["protocol"], structures, matched, residue
             )
             encoded = json.dumps(result, allow_nan=False)
             print(f"{case['id']} evaluated", file=sys.stderr)
@@ -406,10 +448,17 @@ def main(structures, output, manifest_path, matched_path=None, *, summarize=Fals
             "sha256": sha256(matched_bytes).hexdigest(),
             "protocol": matched,
         }
+    if residue is not None:
+        report["residue_controls"] = {
+            "sha256": sha256(residue_bytes).hexdigest(),
+            "protocol": residue,
+        }
     if summarize:
         methods = ("geometry", "functional_prs", "control_contrast")
         if matched is not None:
             methods += ("distal_functional_prs", "matched_pocket_contrast")
+        if residue is not None:
+            methods += ("residue_matched_contrast",)
         report["panel_summary"] = asdict(
             summarize_recovery_panel(
                 recoveries,
@@ -426,6 +475,11 @@ def main(structures, output, manifest_path, matched_path=None, *, summarize=Fals
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--residue-protocol",
+        type=Path,
+        help="optional pinned distance-matched residue protocol",
+    )
     parser.add_argument(
         "--structures",
         required=True,
@@ -453,6 +507,7 @@ if __name__ == "__main__":
             args.output,
             args.manifest,
             args.matched_protocol,
+            residue_path=args.residue_protocol,
             summarize=args.summarize,
         )
     )

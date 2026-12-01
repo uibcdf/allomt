@@ -44,6 +44,13 @@ from .recovery_panel import (
     RecoveryPanelSummary,
     summarize_recovery_panel,
 )
+from .residue_matched_sites import (
+    ResidueControlSet,
+    ResidueMatchedPocket,
+    ResidueMatchedPriorities,
+    ResidueMatchedResponse,
+    prioritize_residue_matched_sites,
+)
 from .site_assessment import (
     ReceiverResponse,
     ReceptorContext,
@@ -112,6 +119,10 @@ __all__ = [
     "RecoveryPanelSummary",
     "ReferenceMapping",
     "RegionContrast",
+    "ResidueControlSet",
+    "ResidueMatchedPocket",
+    "ResidueMatchedPriorities",
+    "ResidueMatchedResponse",
     "RouteEvidence",
     "RoutePerturbation",
     "RouteStep",
@@ -140,6 +151,7 @@ __all__ = [
     "evaluate_site_recovery",
     "generate_site_pharmacophores",
     "prioritize_matched_sites",
+    "prioritize_residue_matched_sites",
     "prioritize_sites",
     "summarize_recovery_panel",
 ]
