@@ -6,6 +6,7 @@ from allomt import (
     ReceptorContext,
     RouteContactEnsemble,
     RouteContactFrame,
+    RouteFamily,
     compare_ensemble_routes,
 )
 
@@ -134,4 +135,108 @@ def test_comparison_requires_same_contact_definition_and_distinct_route_residues
     with pytest.raises(ValueError, match="distinct residue group"):
         compare_ensemble_routes(
             {"base": _ensemble(())}, reference=REFERENCE, routes={"bad": (0, 4, 3)}
+        )
+
+
+def test_equal_marginals_can_hide_coexisting_or_exclusive_routes():
+    via_one = ((0, 1), (1, 3))
+    via_two = ((0, 2), (2, 3))
+    exclusive = _ensemble(
+        iter((RouteContactFrame(0, via_one), RouteContactFrame(1, via_two)))
+    )
+    together = _ensemble(
+        iter((RouteContactFrame(9, via_one + via_two), RouteContactFrame(10, ())))
+    )
+    comparison = compare_ensemble_routes(
+        {"exclusive": exclusive, "coexisting": together},
+        reference=REFERENCE,
+        routes=PATHS,
+        baseline="exclusive",
+        route_families={"alternatives": RouteFamily(tuple(PATHS), (1, 2))},
+    )
+    assert all(
+        item.direction == "unchanged"
+        for item in comparison.changes["coexisting"].values()
+    )
+    family = comparison.route_families["alternatives"]
+    exclusive_result, together_result = family.ensembles.values()
+    assert exclusive_result.any_route.support_bounds == (1, 1)
+    assert exclusive_result.exactly_one_route.support_bounds == (1, 1)
+    assert exclusive_result.multiple_routes.support_bounds == (0, 0)
+    assert exclusive_result.masks[1].retained.support_bounds == (0.5, 0.5)
+    assert exclusive_result.masks[1].lost.support_bounds == (0.5, 0.5)
+    assert together_result.any_route.support_bounds == (0.5, 0.5)
+    assert together_result.multiple_routes.support_bounds == (0.5, 0.5)
+    assert together_result.masks[1].lost.support_bounds == (0, 0)
+    assert [
+        (row.routes, row.structure_indices, row.frames, row.weight)
+        for row in together_result.patterns
+    ] == [((), (10,), 1, 1), (tuple(PATHS), (9,), 1, 1)]
+    assert family.changes["coexisting"].any_route.direction == "decreased"
+    assert family.changes["coexisting"].multiple_routes.direction == "increased"
+    assert family.changes["coexisting"].mask_loss[1].difference_bounds == (-0.5, -0.5)
+
+
+def test_family_and_masks_use_the_same_weighted_complete_frame_cohort():
+    contacts = ((0, 1), (1, 3))
+    ensemble = _ensemble(
+        (
+            RouteContactFrame(0, contacts, weight=3, observed_atoms=(0, 1, 3)),
+            RouteContactFrame(1, contacts + ((0, 2), (2, 3))),
+        )
+    )
+    comparison = compare_ensemble_routes(
+        {"condition": ensemble},
+        reference=REFERENCE,
+        routes=PATHS,
+        route_families={"alternatives": RouteFamily(tuple(PATHS), (1,))},
+    )
+    assert comparison.ensembles["condition"].route_support["via 1"].coverage == 1
+    outcome = comparison.route_families["alternatives"].ensembles["condition"]
+    assert outcome.any_route.coverage == outcome.masks[1].lost.coverage == 0.25
+    assert outcome.multiple_routes.support_bounds == (0.25, 1)
+    assert outcome.masks[1].retained.support_bounds == (0.25, 1)
+    assert outcome.masks[1].lost.support_bounds == (0, 0.75)
+    assert len(outcome.patterns) == 1
+    assert outcome.patterns[0].weight == 1
+
+
+def test_a_shared_intermediate_can_remove_every_supplied_route():
+    paths = {"short route": (0, 1, 3), "long route": (0, 1, 2, 3)}
+    frames = (RouteContactFrame(0, ((0, 1), (1, 3), (1, 2), (2, 3))),)
+    result = compare_ensemble_routes(
+        {"condition": _ensemble(frames)},
+        reference=REFERENCE,
+        routes=paths,
+        route_families={"alternatives": RouteFamily(tuple(paths), (1,))},
+    )
+    outcome = result.route_families["alternatives"].ensembles["condition"]
+    assert outcome.masks[1].lost == outcome.any_route
+    assert outcome.masks[1].retained.support_bounds == (0, 0)
+
+
+@pytest.mark.parametrize(
+    ("routes", "family", "message"),
+    [
+        (PATHS, RouteFamily(("via 1", "via 1")), "distinct named routes"),
+        (
+            {**PATHS, "via 2": (0, 1, 3)},
+            RouteFamily(tuple(PATHS)),
+            "paths in a family must be distinct",
+        ),
+        (
+            {**PATHS, "via 2": (1, 2, 3)},
+            RouteFamily(tuple(PATHS)),
+            "same ordered endpoints",
+        ),
+        (PATHS, RouteFamily(tuple(PATHS), (0,)), "internal route atoms"),
+    ],
+)
+def test_route_families_reject_ambiguous_paths_and_masks(routes, family, message):
+    with pytest.raises(ValueError, match=message):
+        compare_ensemble_routes(
+            {"condition": _ensemble(())},
+            reference=REFERENCE,
+            routes=routes,
+            route_families={"alternatives": family},
         )

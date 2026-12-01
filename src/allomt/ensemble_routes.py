@@ -1,7 +1,8 @@
 """Measure geometric support for fixed allosteric routes across conformations."""
 
+from collections import defaultdict
 from collections.abc import Iterable, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from itertools import pairwise
 from math import isfinite
 from numbers import Real
@@ -80,6 +81,65 @@ class RouteSupportChange:
 
 
 @dataclass(frozen=True)
+class RouteFamily:
+    """Named routes between the same endpoints and optional intermediate masks."""
+
+    route_labels: tuple[str, ...]
+    mask_atoms: tuple[int, ...] = ()
+
+
+@dataclass(frozen=True)
+class ActiveRoutePattern:
+    """The exact set of routes supported together on observed frames."""
+
+    routes: tuple[str, ...]
+    structure_indices: tuple[int, ...]
+    weight: float
+
+    @property
+    def frames(self) -> int:
+        """Number of observed frames assigned to this pattern."""
+        return len(self.structure_indices)
+
+
+@dataclass(frozen=True)
+class RouteMaskSupport:
+    """Support retained and lost by excluding routes that use one atom."""
+
+    retained: ContactSupport
+    lost: ContactSupport
+
+
+@dataclass(frozen=True)
+class RouteFamilySupport:
+    """Route coexistence and masks on the family's common observation axis."""
+
+    any_route: ContactSupport
+    exactly_one_route: ContactSupport
+    multiple_routes: ContactSupport
+    patterns: tuple[ActiveRoutePattern, ...]
+    masks: dict[int, RouteMaskSupport]
+
+
+@dataclass(frozen=True)
+class RouteFamilyChange:
+    """Changes in joint route availability and sensitivity to each mask."""
+
+    any_route: RouteSupportChange
+    multiple_routes: RouteSupportChange
+    mask_loss: dict[int, RouteSupportChange]
+
+
+@dataclass(frozen=True)
+class RouteFamilyComparison:
+    """A fixed route family compared across the declared conditions."""
+
+    definition: RouteFamily
+    ensembles: dict[str, RouteFamilySupport]
+    changes: dict[str, RouteFamilyChange]
+
+
+@dataclass(frozen=True)
 class EnsembleRouteComparison:
     """Fixed reference routes and their weighted geometric support by condition."""
 
@@ -89,6 +149,7 @@ class EnsembleRouteComparison:
     ensembles: dict[str, EnsembleRouteSupport]
     baseline: str | None
     changes: dict[str, dict[str, RouteSupportChange]]
+    route_families: dict[str, RouteFamilyComparison] = field(default_factory=dict)
 
 
 @dataclass
@@ -125,6 +186,89 @@ class _Counts:
         )
 
 
+@dataclass(frozen=True)
+class _PreparedFamily:
+    definition: RouteFamily
+    nodes: set[int]
+    blocked_routes: dict[int, set[str]]
+
+
+def _prepare_families(families, paths, size):
+    prepared = {}
+    for label, family in families.items():
+        if not isinstance(label, str) or not label.strip():
+            raise ValueError("route family labels must be nonempty strings")
+        names = tuple(family.route_labels)
+        if (
+            isinstance(family.route_labels, str)
+            or len(names) < 2
+            or len(set(names)) != len(names)
+            or set(names) - paths.keys()
+        ):
+            raise ValueError("a family needs at least two distinct named routes")
+        members = {paths[name] for name in names}
+        if len(members) != len(names):
+            raise ValueError("paths in a family must be distinct")
+        if len({(atoms[0], atoms[-1]) for atoms in members}) != 1:
+            raise ValueError("family routes must have the same ordered endpoints")
+        masks = tuple(family.mask_atoms)
+        if masks:
+            masks = _atoms(masks, "family mask atoms", size)
+        blocked = {
+            atom: {name for name in names if atom in paths[name][1:-1]}
+            for atom in masks
+        }
+        if any(not candidates for candidates in blocked.values()):
+            raise ValueError("family masks must identify internal route atoms")
+        prepared[label] = _PreparedFamily(
+            RouteFamily(names, masks), set().union(*members), blocked
+        )
+    return prepared
+
+
+class _FamilyCounts:
+    def __init__(self, family):
+        self.family = family
+        self.any_route = _Counts()
+        self.single_route = _Counts()
+        self.multiple_routes = _Counts()
+        self.patterns = defaultdict(list)
+        self.masks = {atom: (_Counts(), _Counts()) for atom in family.blocked_routes}
+
+    def observe(self, index, observed, active, weight):
+        if not self.family.nodes <= observed:
+            return
+        pattern = tuple(
+            label for label in self.family.definition.route_labels if label in active
+        )
+        self.any_route.observe(weight, bool(pattern))
+        self.single_route.observe(weight, len(pattern) == 1)
+        self.multiple_routes.observe(weight, len(pattern) > 1)
+        self.patterns[pattern].append(index)
+        present = set(pattern)
+        for atom, (retained, lost) in self.masks.items():
+            survives = bool(present - self.family.blocked_routes[atom])
+            retained.observe(weight, survives)
+            lost.observe(weight, bool(pattern) and not survives)
+
+    def summarize(self, total, weights):
+        return RouteFamilySupport(
+            self.any_route.summarize(total),
+            self.single_route.summarize(total),
+            self.multiple_routes.summarize(total),
+            tuple(
+                ActiveRoutePattern(
+                    label, tuple(indices), sum(weights[index] for index in indices)
+                )
+                for label, indices in sorted(self.patterns.items())
+            ),
+            {
+                atom: RouteMaskSupport(retained.summarize(total), lost.summarize(total))
+                for atom, (retained, lost) in self.masks.items()
+            },
+        )
+
+
 def _edge(first, second):
     return (first, second) if first < second else (second, first)
 
@@ -148,13 +292,16 @@ def _frame_contacts(frame, native_to_reference, checked_nodes):
     return {native_to_reference[atom] for atom in observed}, contacts
 
 
-def _measure_ensemble(ensemble, reference, routes, route_edges, needed_nodes, edges):
+def _measure_ensemble(
+    ensemble, reference, routes, route_edges, needed_nodes, edges, families
+):
     native, aligned = _aligned_axis(ensemble, reference)
     correspondence = dict(zip(native, aligned, strict=True))
     size = len(ensemble.receptor.atom_groups)
     weights, total = {}, 0.0
     route_counts = {label: _Counts() for label in routes}
     edge_counts = {pair: _Counts() for pair in edges}
+    family_counts = {label: _FamilyCounts(family) for label, family in families.items()}
     node_weights = dict.fromkeys(needed_nodes, 0.0)
     for frame in ensemble.frames:
         index = _index(frame.structure_index, "structure index")
@@ -177,12 +324,18 @@ def _measure_ensemble(ensemble, reference, routes, route_edges, needed_nodes, ed
         for pair, counts in edge_counts.items():
             if pair[0] in observed and pair[1] in observed:
                 counts.observe(weight, pair in contacts)
+        active = set()
         for label, nodes in routes.items():
             if all(atom in observed for atom in nodes):
-                route_counts[label].observe(weight, route_edges[label] <= contacts)
+                supported = route_edges[label] <= contacts
+                route_counts[label].observe(weight, supported)
+                if supported:
+                    active.add(label)
+        for counts in family_counts.values():
+            counts.observe(index, observed, active, weight)
     if not isfinite(total):
         raise ValueError("ensemble total weight must be finite")
-    return EnsembleRouteSupport(
+    support = EnsembleRouteSupport(
         ensemble.receptor,
         dict(zip(aligned, native, strict=True)),
         weights,
@@ -198,6 +351,10 @@ def _measure_ensemble(ensemble, reference, routes, route_edges, needed_nodes, ed
             for atom, value in node_weights.items()
         },
     )
+    return support, {
+        label: counts.summarize(total, weights)
+        for label, counts in family_counts.items()
+    }
 
 
 def _compare_support(current, baseline):
@@ -222,12 +379,24 @@ def _compare_support(current, baseline):
     return RouteSupportChange(conditional, (low, high), direction)
 
 
+def _compare_family(current, baseline):
+    return RouteFamilyChange(
+        _compare_support(current.any_route, baseline.any_route),
+        _compare_support(current.multiple_routes, baseline.multiple_routes),
+        {
+            atom: _compare_support(mask.lost, baseline.masks[atom].lost)
+            for atom, mask in current.masks.items()
+        },
+    )
+
+
 def compare_ensemble_routes(
     ensembles: Mapping[str, RouteContactEnsemble],
     *,
     reference: ReceptorContext,
     routes: Mapping[str, Iterable[int]],
     baseline: str | None = None,
+    route_families: Mapping[str, RouteFamily] | None = None,
 ) -> EnsembleRouteComparison:
     """Compare simultaneous contact support of fixed routes across conditions.
 
@@ -246,6 +415,12 @@ def compare_ensemble_routes(
     baseline, direction uses the bounds of the full-sample support difference.
     Frame weights and condition assignments are caller supplied. Fractions
     and bounds summarize the input samples and their coverage.
+
+    Optionally group alternative routes with the same ordered endpoints.
+    Evaluate their simultaneous support only where the whole family is
+    observed. A mask excludes paths using one nominated intermediate.
+    Retained and lost support describe the surviving supplied paths on the
+    same frames and weights.
     """
     for values, name in ((ensembles, "ensembles"), (routes, "routes")):
         if not values or any(
@@ -278,10 +453,16 @@ def compare_ensemble_routes(
     }
     edges = sorted(set.union(*route_edges.values()))
     nodes = set().union(*paths.values())
-    evidence = {
-        label: _measure_ensemble(ensemble, reference, paths, route_edges, nodes, edges)
+    families = _prepare_families(
+        route_families or {}, paths, len(reference.atom_groups)
+    )
+    measures = {
+        label: _measure_ensemble(
+            ensemble, reference, paths, route_edges, nodes, edges, families
+        )
         for label, ensemble in ensembles.items()
     }
+    evidence = {label: support for label, (support, _) in measures.items()}
     changes = {}
     if baseline is not None:
         reference_support = evidence[baseline].route_support
@@ -293,6 +474,23 @@ def compare_ensemble_routes(
             for label, outcome in evidence.items()
             if label != baseline
         }
+    family_comparisons = {}
+    for name, family in families.items():
+        support = {label: rows[name] for label, (_, rows) in measures.items()}
+        comparisons = {
+            label: _compare_family(row, support[baseline])
+            for label, row in support.items()
+            if baseline is not None and label != baseline
+        }
+        family_comparisons[name] = RouteFamilyComparison(
+            family.definition, support, comparisons
+        )
     return EnsembleRouteComparison(
-        reference, paths, definitions.pop(), evidence, baseline, changes
+        reference,
+        paths,
+        definitions.pop(),
+        evidence,
+        baseline,
+        changes,
+        family_comparisons,
     )

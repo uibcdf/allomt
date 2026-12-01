@@ -29,12 +29,18 @@ from .distal_footprints import (
     extract_distal_footprints,
 )
 from .ensemble_routes import (
+    ActiveRoutePattern,
     ContactSupport,
     EnsembleRouteComparison,
     EnsembleRouteSupport,
     RouteContactEnsemble,
     RouteContactFrame,
     RouteEdgeSupport,
+    RouteFamily,
+    RouteFamilyChange,
+    RouteFamilyComparison,
+    RouteFamilySupport,
+    RouteMaskSupport,
     RouteSupportChange,
     compare_ensemble_routes,
 )
@@ -157,6 +163,7 @@ from .state_selectivity import (
 )
 
 __all__ = [
+    "ActiveRoutePattern",
     "ApopSizeAdjustment",
     "ApopSizePriorities",
     "CandidateCommunication",
@@ -214,6 +221,11 @@ __all__ = [
     "RouteContactFrame",
     "RouteEdgeSupport",
     "RouteEvidence",
+    "RouteFamily",
+    "RouteFamilyChange",
+    "RouteFamilyComparison",
+    "RouteFamilySupport",
+    "RouteMaskSupport",
     "RoutePerturbation",
     "RouteStep",
     "RouteSupportChange",

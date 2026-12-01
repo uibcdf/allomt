@@ -1,0 +1,232 @@
+{
+  "analytic_control": {
+    "coexisting_any_route": 0.5,
+    "coexisting_mask_loss": 0.0,
+    "exclusive_any_route": 1.0,
+    "exclusive_mask_loss": 0.5,
+    "individual_route_support_all_cases": 0.5
+  },
+  "cases": [
+    {
+      "baseline": "first half",
+      "case": "villin",
+      "contact_definition": "C-alpha distance cutoff 0.8 nm with isolated boundaries",
+      "ensembles": {
+        "first half": {
+          "any_route": 9,
+          "exactly_one_route": 9,
+          "mask_retained_and_lost_frames": {
+            "114": [
+              0,
+              9
+            ],
+            "206": [
+              9,
+              0
+            ]
+          },
+          "multiple_routes": 0,
+          "pattern_frames": [
+            {
+              "routes": [],
+              "structure_indices": [
+                4
+              ],
+              "weight": 1.0
+            },
+            {
+              "routes": [
+                "via A 48"
+              ],
+              "structure_indices": [
+                0,
+                1,
+                2,
+                3,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "weight": 9.0
+            }
+          ]
+        },
+        "second half": {
+          "any_route": 8,
+          "exactly_one_route": 7,
+          "mask_retained_and_lost_frames": {
+            "114": [
+              3,
+              5
+            ],
+            "206": [
+              6,
+              2
+            ]
+          },
+          "multiple_routes": 1,
+          "pattern_frames": [
+            {
+              "routes": [],
+              "structure_indices": [
+                10,
+                11
+              ],
+              "weight": 2.0
+            },
+            {
+              "routes": [
+                "via A 48"
+              ],
+              "structure_indices": [
+                13,
+                15,
+                16,
+                18,
+                19
+              ],
+              "weight": 5.0
+            },
+            {
+              "routes": [
+                "via A 54"
+              ],
+              "structure_indices": [
+                12,
+                17
+              ],
+              "weight": 2.0
+            },
+            {
+              "routes": [
+                "via A 54",
+                "via A 48"
+              ],
+              "structure_indices": [
+                14
+              ],
+              "weight": 1.0
+            }
+          ]
+        }
+      },
+      "inputs": {
+        "topology_sha256": "ded1773f04d7f1a445e5c6a2d9897d885ef0292c7013ac0ebb9718ab111b3ffa",
+        "trajectory_sha256": "6137f2248eb8bc7b95bd1b8c4d91ca04821b988bf095c0807cabe9c163104607"
+      },
+      "mask_residues": {
+        "114": [
+          "A",
+          "48",
+          "LYS"
+        ],
+        "206": [
+          "A",
+          "54",
+          "THR"
+        ]
+      },
+      "previous_route_report_unchanged": true,
+      "report_sha256": "7c60c72e300bf74abcc36df1509e01424482100b95f7149ed0cf5500bbebefe9"
+    },
+    {
+      "baseline": "1TCD",
+      "case": "tctim",
+      "contact_definition": "C-alpha distance cutoff 0.8 nm with isolated boundaries",
+      "ensembles": {
+        "1SUX": {
+          "any_route": 1,
+          "exactly_one_route": 0,
+          "mask_retained_and_lost_frames": {
+            "1411": [
+              1,
+              0
+            ],
+            "1447": [
+              1,
+              0
+            ]
+          },
+          "multiple_routes": 1,
+          "pattern_frames": [
+            {
+              "routes": [
+                "1TCD leading route",
+                "1SUX leading route"
+              ],
+              "structure_indices": [
+                0
+              ],
+              "weight": 1.0
+            }
+          ]
+        },
+        "1TCD": {
+          "any_route": 1,
+          "exactly_one_route": 0,
+          "mask_retained_and_lost_frames": {
+            "1411": [
+              1,
+              0
+            ],
+            "1447": [
+              1,
+              0
+            ]
+          },
+          "multiple_routes": 1,
+          "pattern_frames": [
+            {
+              "routes": [
+                "1TCD leading route",
+                "1SUX leading route"
+              ],
+              "structure_indices": [
+                0
+              ],
+              "weight": 1.0
+            }
+          ]
+        }
+      },
+      "inputs": {
+        "mechanism_sha256": "1fe1d25d89c345546effcbc0c3f8d16eaa0f8b64f8b57cf2abf6751b47415124",
+        "site_id": "POC-16/1",
+        "structures": [
+          {
+            "pdb": "1TCD",
+            "sha256": "6a67597ad4d07d36fad72c7059a80b2297dc1218291b06261cae1f072e3c204d"
+          },
+          {
+            "pdb": "1SUX",
+            "sha256": "2c9eb1c4eb24d65d8f50c9d2a975847a66f1d6c11ca7ed184eaf73623ab85a30"
+          }
+        ]
+      },
+      "mask_residues": {
+        "1411": [
+          "A",
+          "189",
+          "GLU"
+        ],
+        "1447": [
+          "A",
+          "193",
+          "ARG"
+        ]
+      },
+      "previous_route_report_unchanged": true,
+      "report_sha256": "a859e4088c3aca9fe7c61e006b7ec028b77f0d3322a150618cf4c1e113dbe3ff"
+    }
+  ],
+  "default_villin_replay_byte_identical": true,
+  "molsysmt_git_head": "a8bf1f17a94032216e7dcd9b924b2fdba6892375",
+  "molsysmt_version": "0.23.0+1045.gbe9aadc06",
+  "profile": "MolI_dev@3.14 source development environment",
+  "python": "3.14.10",
+  "role": "software_validation",
+  "schema": 1,
+  "tests_passed": 111
+}

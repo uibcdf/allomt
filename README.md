@@ -58,7 +58,8 @@ modeled residues and tests the same communication-node masks across states.
 
 `allomt.compare_ensemble_routes` measures how often all contacts of a fixed
 route coexist in declared frame cohorts and carries incomplete coverage into
-comparisons between conditions.
+comparisons between conditions. Optional route families report coexistence
+and support retained after masking individual intermediates.
 [Ensemble route workflow](devguide/pending_proposals/first_scientific_workflow.md#measuring-route-support-in-ensembles)
 
 `allomt.summarize_recovery_panel` reports structural recovery, rank coverage

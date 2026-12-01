@@ -1111,6 +1111,66 @@ python examples/compare_ensemble_routes.py --case tctim \
 
 [Ensemble route execution receipt](../validation/ensemble_route_execution.json)
 
+### Testing coexistence and redundancy among routes
+
+Pass `route_families` to `compare_ensemble_routes` to evaluate alternatives
+between identical ordered endpoints. Each `RouteFamily` names distinct
+paths already supplied in `routes` and can nominate intermediate atoms
+on the reference axis. Each frame contributes to a family's analysis when
+all nodes in that family are observed. The result records the exact sets of
+supported routes with their original frame indices, including frames without
+a route. It also reports weighted availability of any route, exactly one
+route or multiple routes.
+
+For each nominated atom, exclude every supplied route that uses it. The
+retained statistic counts frames with a surviving route. The lost statistic
+counts frames that supported a route before the mask and lack a surviving
+route after it. Both use the same frame cohort and weight as the unmasked
+family. With a named baseline, the result compares any-route support,
+coexistence and mask losses between conditions. The mask tests redundancy
+within the fixed set of supplied paths.
+
+```python
+from allomt import RouteFamily, compare_ensemble_routes
+
+comparison = compare_ensemble_routes(
+    {"condition A": contacts_a, "condition B": contacts_b},
+    reference=reference_context,
+    routes={"first route": first_route.atoms, "second route": second_route.atoms},
+    route_families={
+        "site to function": RouteFamily(("first route", "second route"), (masked_atom,))
+    },
+    baseline="condition A",
+)
+```
+
+In the analytic control, each individual route has 50% support in two
+cohorts. In the exclusive cohort one route is available in every frame.
+In the coexisting cohort the two routes appear together in half of the
+frames and both are absent in the rest. Masking one route loses support
+in half the exclusive frames and preserves family support in the coexisting
+frames. A weighted control verifies that partial coverage remains visible.
+
+Use `--route-family` with the ensemble replay to nominate the first
+intermediate of each example path. The villin comparison gave the following
+results across two groups of ten equally weighted frames.
+
+| Villin outcome | First half | Second half |
+| --- | ---: | ---: |
+| Neither route present | 1 | 2 |
+| Exactly one route present | 9 | 7 |
+| Both routes present | 0 | 1 |
+| Support lost with the A LYS48 mask | 9 | 5 |
+| Support lost with the A THR54 mask | 0 | 2 |
+
+Both villin routes coexist at original structure index 14.
+Both fixed TcTIM routes coexist in each deposited structure. When either
+A GLU189 or A ARG193 is masked individually, the other route remains
+available in both structures. These are observations at the existing 0.8 nm
+Cα cutoff.
+[Route family execution receipt](../validation/route_family_execution.json) ·
+[Analytic controls](../../tests/test_ensemble_routes.py)
+
 ## MVP workflow and structural evaluation
 
 `analyze_candidate_sites` accepts the prepared receptor, fixed candidate

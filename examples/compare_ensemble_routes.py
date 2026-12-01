@@ -14,6 +14,7 @@ from allomt import (
     ReceptorContext,
     RouteContactEnsemble,
     RouteContactFrame,
+    RouteFamily,
     compare_ensemble_routes,
 )
 
@@ -69,7 +70,23 @@ def _digest(path):
     return sha256(Path(path).read_bytes()).hexdigest()
 
 
-def _villin():
+def _compare(ensembles, reference, paths, baseline, route_family):
+    families = {}
+    if route_family:
+        intermediates = tuple(
+            dict.fromkeys(path[1] for path in paths.values() if len(path) > 2)
+        )
+        families["candidate routes"] = RouteFamily(tuple(paths), intermediates)
+    return compare_ensemble_routes(
+        ensembles,
+        reference=reference,
+        routes=paths,
+        baseline=baseline,
+        route_families=families,
+    )
+
+
+def _villin(route_family):
     fixture = msm.systems["chicken villin HP35"]
     topology = fixture["traj_chicken_villin_HP35_solvated.h5msm"]
     trajectory = fixture["traj_chicken_villin_HP35_solvated.dcd"]
@@ -107,14 +124,12 @@ def _villin():
         )
         for label, frames in windows.items()
     }
-    evidence = compare_ensemble_routes(
-        ensembles, reference=reference, routes=paths, baseline="first half"
-    )
+    evidence = _compare(ensembles, reference, paths, "first half", route_family)
     inputs = {"topology_sha256": topology_sha, "trajectory_sha256": trajectory_sha}
     return evidence, inputs, keys
 
 
-def _tctim(structures, mechanism_report, site_id):
+def _tctim(structures, mechanism_report, site_id, route_family):
     raw = mechanism_report.read_bytes()
     report = json.loads(raw)
     mechanism = report["site_mechanisms"][site_id]
@@ -170,9 +185,7 @@ def _tctim(structures, mechanism_report, site_id):
             "unit weight on the deposited structure",
             reference_atoms=aligned,
         )
-    evidence = compare_ensemble_routes(
-        ensembles, reference=reference, routes=paths, baseline=preferred
-    )
+    evidence = _compare(ensembles, reference, paths, preferred, route_family)
     inputs = {
         "site_id": site_id,
         "mechanism_sha256": sha256(raw).hexdigest(),
@@ -181,17 +194,30 @@ def _tctim(structures, mechanism_report, site_id):
     return evidence, inputs, {int(atom): tuple(names) for atom, names in labels.items()}
 
 
-def main(case, output, *, structures=None, mechanism_report=None, site_id="POC-16/1"):
+def main(
+    case,
+    output,
+    *,
+    structures=None,
+    mechanism_report=None,
+    site_id="POC-16/1",
+    route_family=False,
+):
     if output.exists():
         raise FileExistsError(output)
     if case == "villin":
-        result, inputs, labels = _villin()
+        result, inputs, labels = _villin(route_family)
     else:
         if structures is None or mechanism_report is None:
             raise ValueError(
                 "TcTIM requires pinned structures and a state mechanism report"
             )
-        result, inputs, labels = _tctim(structures, mechanism_report, site_id)
+        result, inputs, labels = _tctim(
+            structures, mechanism_report, site_id, route_family
+        )
+    analysis = asdict(result)
+    if not route_family:
+        del analysis["route_families"]
     report = {
         "case": case,
         "inputs": inputs,
@@ -200,8 +226,14 @@ def main(case, output, *, structures=None, mechanism_report=None, site_id="POC-1
             label: [labels[atom] for atom in path]
             for label, path in result.routes.items()
         },
-        "analysis": asdict(result),
+        "analysis": analysis,
     }
+    if route_family:
+        report["mask_residues"] = {
+            atom: labels[atom]
+            for family in result.route_families.values()
+            for atom in family.definition.mask_atoms
+        }
     payload = json.dumps(report, indent=2, sort_keys=True, allow_nan=False)
     with output.open("x", encoding="utf-8") as stream:
         stream.write(payload + "\n")
@@ -214,6 +246,11 @@ if __name__ == "__main__":
     parser.add_argument("--structures", type=Path)
     parser.add_argument("--mechanism-report", type=Path)
     parser.add_argument("--site", default="POC-16/1")
+    parser.add_argument(
+        "--route-family",
+        action="store_true",
+        help="report joint support and single-intermediate masks",
+    )
     args = parser.parse_args()
     main(
         args.case,
@@ -221,4 +258,5 @@ if __name__ == "__main__":
         structures=args.structures,
         mechanism_report=args.mechanism_report,
         site_id=args.site,
+        route_family=args.route_family,
     )
