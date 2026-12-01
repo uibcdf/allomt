@@ -1,0 +1,331 @@
+{
+  "cases": [
+    {
+      "case": "tctim",
+      "compared_configurations": [
+        "8 angstrom, 5 modes",
+        "8 angstrom, 10 modes",
+        "10 angstrom, 5 modes",
+        "10 angstrom, 10 modes",
+        "12 angstrom, 5 modes",
+        "12 angstrom, 10 modes"
+      ],
+      "footprints": 23,
+      "functional_coverage": {
+        "absent_groups": [],
+        "declared_groups": 6,
+        "minimum_coverage": 1.0,
+        "shared_groups": 6
+      },
+      "inputs": [
+        {
+          "pdb": "1TCD",
+          "sha256": "6a67597ad4d07d36fad72c7059a80b2297dc1218291b06261cae1f072e3c204d"
+        },
+        {
+          "pdb": "1SUX",
+          "sha256": "2c9eb1c4eb24d65d8f50c9d2a975847a66f1d6c11ca7ed184eaf73623ab85a30"
+        }
+      ],
+      "leading_sites": [
+        {
+          "maximum": 0.13484043937124846,
+          "minimum": -0.00776030907744929,
+          "missing_atom_counts": {},
+          "original_groups": 7,
+          "rank": 1,
+          "shared_groups": 7,
+          "site": "POC-11/1"
+        },
+        {
+          "maximum": 0.037735344903624735,
+          "minimum": -0.015313886789506181,
+          "missing_atom_counts": {},
+          "original_groups": 7,
+          "rank": 2,
+          "shared_groups": 7,
+          "site": "POC-17/1"
+        },
+        {
+          "maximum": 0.11494062373518887,
+          "minimum": -0.0186297768923116,
+          "missing_atom_counts": {},
+          "original_groups": 9,
+          "rank": 3,
+          "shared_groups": 9,
+          "site": "POC-14/1"
+        }
+      ],
+      "positive_sites": 0,
+      "ranked_with_incomplete_group_coverage": 0,
+      "report_sha256": "4c9e2f560eb6b1ad36b47f1d516eb5c8586d7b75b51ec491acbd0a06e72f226b",
+      "shared_nodes": 497,
+      "site_status_counts": {
+        "ranked": 23
+      },
+      "strict_comparison": {
+        "already_ranked_scores_unchanged": 22,
+        "byte_identical_to_prior_report": true,
+        "previously_ranked": 22,
+        "recovered_sites": [
+          {
+            "maximum": 0.4369714540001457,
+            "minimum": -0.09705265050851741,
+            "missing_atom_counts": {
+              "1SUX": 1
+            },
+            "original_groups": 13,
+            "rank": 19,
+            "shared_groups": 13,
+            "site": "POC-10/2"
+          }
+        ],
+        "replay_sha256": "b479409f127b3245e25fd37871eec51467a8f02f03825ab0f467253b7019941f"
+      },
+      "unavailable_configurations": {
+        "1SUX": {},
+        "1TCD": {}
+      },
+      "unranked_sites": []
+    },
+    {
+      "case": "ptp1b",
+      "compared_configurations": [
+        "8 angstrom, 5 modes",
+        "8 angstrom, 10 modes",
+        "10 angstrom, 5 modes",
+        "10 angstrom, 10 modes",
+        "12 angstrom, 5 modes",
+        "12 angstrom, 10 modes"
+      ],
+      "coverage_sensitivity": {
+        "added_sites": [
+          {
+            "minimum": -0.9144967498310184,
+            "rank": 2,
+            "site": "POC-10/1"
+          },
+          {
+            "minimum": -5.0254150241341025,
+            "rank": 13,
+            "site": "POC-15/1"
+          },
+          {
+            "minimum": -4.085492770675806,
+            "rank": 12,
+            "site": "POC-19/1"
+          }
+        ],
+        "minimum_site_group_coverage": 0.5,
+        "positive_sites": 0,
+        "ranked_sites": 20,
+        "report_sha256": "d55cabb433f0b19f0c0e4d55726711e180fa2d229ec6f3c43d99df0fd0b96f51"
+      },
+      "footprints": 20,
+      "functional_coverage": {
+        "absent_groups": [],
+        "declared_groups": 3,
+        "minimum_coverage": 1.0,
+        "shared_groups": 3
+      },
+      "inputs": [
+        {
+          "pdb": "1SUG",
+          "sha256": "27e1a7f14fcc4aec9fa02e188fea7ce89971b8c2a70f0ce84a3411a5bbb7d4e3"
+        },
+        {
+          "pdb": "1T49",
+          "sha256": "f834c9a63c4db8be2e0bb19ff1f7fb1fccf783094545c027d889acaebdaccf12"
+        }
+      ],
+      "leading_sites": [
+        {
+          "maximum": 2.8858230743969355,
+          "minimum": -0.7122549782871475,
+          "missing_atom_counts": {},
+          "original_groups": 7,
+          "rank": 1,
+          "shared_groups": 7,
+          "site": "POC-18/1"
+        },
+        {
+          "maximum": 0.969407093925529,
+          "minimum": -0.9334750800089329,
+          "missing_atom_counts": {},
+          "original_groups": 3,
+          "rank": 2,
+          "shared_groups": 3,
+          "site": "POC-17/1"
+        },
+        {
+          "maximum": 12.593186971895232,
+          "minimum": -1.2015667372769918,
+          "missing_atom_counts": {},
+          "original_groups": 6,
+          "rank": 3,
+          "shared_groups": 6,
+          "site": "POC-14/1"
+        }
+      ],
+      "positive_sites": 0,
+      "ranked_with_incomplete_group_coverage": 0,
+      "report_sha256": "21a4c299f215d712fb15fce3e8b1239cde6f410533434c6c16f899fa5996ac9d",
+      "shared_nodes": 281,
+      "site_status_counts": {
+        "insufficient_shared_site_groups": 3,
+        "ranked": 17
+      },
+      "strict_comparison": {
+        "already_ranked_scores_unchanged": 17,
+        "byte_identical_to_prior_report": true,
+        "previously_ranked": 17,
+        "recovered_sites": [],
+        "replay_sha256": "2e45dcca1862ce83a9a3eca218186958037bb53533e92f5ba9e7885be4449d60"
+      },
+      "unavailable_configurations": {
+        "1SUG": {},
+        "1T49": {}
+      },
+      "unranked_sites": [
+        {
+          "maximum": null,
+          "minimum": null,
+          "missing_atom_counts": {
+            "1T49": 12
+          },
+          "original_groups": 8,
+          "rank": null,
+          "shared_groups": 4,
+          "site": "POC-10/1",
+          "status": "insufficient_shared_site_groups"
+        },
+        {
+          "maximum": null,
+          "minimum": null,
+          "missing_atom_counts": {
+            "1T49": 6
+          },
+          "original_groups": 9,
+          "rank": null,
+          "shared_groups": 6,
+          "site": "POC-15/1",
+          "status": "insufficient_shared_site_groups"
+        },
+        {
+          "maximum": null,
+          "minimum": null,
+          "missing_atom_counts": {
+            "1T49": 6
+          },
+          "original_groups": 8,
+          "rank": null,
+          "shared_groups": 5,
+          "site": "POC-19/1",
+          "status": "insufficient_shared_site_groups"
+        }
+      ]
+    },
+    {
+      "case": "gck",
+      "compared_configurations": [
+        "12 angstrom, 5 modes",
+        "12 angstrom, 10 modes"
+      ],
+      "footprints": 36,
+      "functional_coverage": {
+        "absent_groups": [
+          [
+            "A",
+            "168",
+            "THR"
+          ],
+          [
+            "A",
+            "169",
+            "LYS"
+          ]
+        ],
+        "declared_groups": 14,
+        "minimum_coverage": 0.8,
+        "shared_groups": 12
+      },
+      "inputs": [
+        {
+          "pdb": "1V4T",
+          "sha256": "2a0b6c26d27f8791398f816775eb43966a5b23d564a562b74a346496d1b6d664"
+        },
+        {
+          "pdb": "1V4S",
+          "sha256": "adaa363e69977f32d074bcb6d334fd0ebab9d5e5504f1cf47b41c51ecb860d1a"
+        }
+      ],
+      "leading_sites": [
+        {
+          "maximum": 6.716763372840079,
+          "minimum": 1.0394614534093718,
+          "missing_atom_counts": {},
+          "original_groups": 7,
+          "rank": 1,
+          "shared_groups": 7,
+          "site": "POC-32/1"
+        },
+        {
+          "maximum": 9.519513503184433,
+          "minimum": 0.9136016342821671,
+          "missing_atom_counts": {},
+          "original_groups": 8,
+          "rank": 2,
+          "shared_groups": 8,
+          "site": "POC-27/1"
+        },
+        {
+          "maximum": 2.8596738522446086,
+          "minimum": 0.8978957884904175,
+          "missing_atom_counts": {},
+          "original_groups": 14,
+          "rank": 3,
+          "shared_groups": 14,
+          "site": "POC-3/1"
+        }
+      ],
+      "positive_sites": 32,
+      "ranked_with_incomplete_group_coverage": 0,
+      "report_sha256": "521467ecc5e54ef02760d14b82866b0bdd81a967a866f6bbe8c8674e75009ab3",
+      "shared_nodes": 423,
+      "site_status_counts": {
+        "ranked": 36
+      },
+      "strict_comparison": {
+        "status": "insufficient_functional_group_coverage"
+      },
+      "unavailable_configurations": {
+        "1V4S": {},
+        "1V4T": {
+          "10 angstrom, 10 modes": "The AnisotropicNetworkModel network has 7 zero modes; expected 6 rigid modes. Check connectivity and geometric constraints; increase the cutoff or revise the node selection.",
+          "10 angstrom, 5 modes": "The AnisotropicNetworkModel network has 7 zero modes; expected 6 rigid modes. Check connectivity and geometric constraints; increase the cutoff or revise the node selection.",
+          "8 angstrom, 10 modes": "The AnisotropicNetworkModel network has 9 zero modes; expected 6 rigid modes. Check connectivity and geometric constraints; increase the cutoff or revise the node selection.",
+          "8 angstrom, 5 modes": "The AnisotropicNetworkModel network has 9 zero modes; expected 6 rigid modes. Check connectivity and geometric constraints; increase the cutoff or revise the node selection."
+        }
+      },
+      "unranked_sites": []
+    }
+  ],
+  "manifest_sha256": "2a8f87e0c452b36d04b29302c172d9bad6de34101a198b2ca02b6cfcb4faab32",
+  "minimum_site_group_coverage": 0.8,
+  "profile": "MolI_dev@3.14 source development environment",
+  "provider_git_heads": {
+    "elastnetmt": "435161fb37fdc69cb7682f60e7ceb8a10f7d3c40",
+    "molsysmt": "a8bf1f17a94032216e7dcd9b924b2fdba6892375",
+    "topomt": "7318f27c4fe201014cec32387bd0f74d0ef9a30f"
+  },
+  "python": "3.14.10",
+  "role": "software_validation",
+  "runtime": {
+    "elastnetmt": "0.1.0",
+    "molsysmt": "0.23.0+1045.gbe9aadc06",
+    "topomt": "0.5.0+590.g8567b85.dirty"
+  },
+  "schema": 1,
+  "score_unit": "dimensionless",
+  "tests_passed": 83
+}

@@ -76,9 +76,23 @@ def _responses(system, nodes, receivers, protocol):
     return responses, missing
 
 
-def main(structures, output, *, manifest_path=_MANIFEST, case_id="tctim"):
+def main(
+    structures,
+    output,
+    *,
+    manifest_path=_MANIFEST,
+    case_id="tctim",
+    minimum_site_group_coverage=None,
+    minimum_functional_group_coverage=1.0,
+):
     if output.exists():
         raise FileExistsError(output)
+    for name, minimum in (
+        ("site", minimum_site_group_coverage),
+        ("functional", minimum_functional_group_coverage),
+    ):
+        if minimum is not None and not 0 <= minimum <= 1:
+            raise ValueError(f"minimum {name} group coverage must be in [0, 1]")
     manifest_bytes = manifest_path.read_bytes()
     manifest = json.loads(manifest_bytes)
     case = next((row for row in manifest["cases"] if row["id"] == case_id), None)
@@ -95,12 +109,15 @@ def main(structures, output, *, manifest_path=_MANIFEST, case_id="tctim"):
     nodes = tuple(atom for atom in atom_map if first_atoms[atom][-1] == "CA")
     by_group = {first_atoms[atom][:3]: atom for atom in nodes}
     groups = tuple(tuple(group) for group in case["functional_groups"])
+    shared_groups = tuple(group for group in groups if group in by_group)
     missing_groups = tuple(group for group in groups if group not in by_group)
-    if missing_groups:
+    functional_coverage = len(shared_groups) / len(groups) if groups else 0.0
+    if not shared_groups or functional_coverage < minimum_functional_group_coverage:
         raise ValueError(
-            f"functional groups must have shared C-alpha nodes. Missing {missing_groups}"
+            f"insufficient shared C-alpha coverage for functional groups "
+            f"({len(shared_groups)}/{len(groups)}). Missing {missing_groups}"
         )
-    functional = tuple(by_group[group] for group in groups)
+    functional = tuple(by_group[group] for group in shared_groups)
     controls = _controls(first, nodes, functional)
     receivers = tuple(sorted(set(functional).union(*controls.values())))
 
@@ -155,6 +172,7 @@ def main(structures, output, *, manifest_path=_MANIFEST, case_id="tctim"):
         sites=footprint.sites,
         functional_atoms=functional,
         control_regions=controls,
+        minimum_site_group_coverage=minimum_site_group_coverage,
     )
     report = {
         "case": case_id,
@@ -179,6 +197,23 @@ def main(structures, output, *, manifest_path=_MANIFEST, case_id="tctim"):
         "score_unit": result.score_unit,
         "sites": [asdict(site) for site in result.sites],
     }
+    if minimum_site_group_coverage is not None:
+        report["minimum_site_group_coverage"] = result.minimum_site_group_coverage
+        report["site_projections"] = {
+            label: asdict(projection)
+            for label, projection in result.site_projections.items()
+        }
+    if (
+        minimum_site_group_coverage is not None
+        or minimum_functional_group_coverage != 1
+    ):
+        report["functional_group_coverage"] = {
+            "minimum_coverage": minimum_functional_group_coverage,
+            "coverage": functional_coverage,
+            "preferred_groups": groups,
+            "shared_preferred_groups": shared_groups,
+            "missing_preferred_groups": missing_groups,
+        }
     with output.open("x", encoding="utf-8") as stream:
         json.dump(report, stream, indent=2, sort_keys=True, allow_nan=False)
         stream.write("\n")
@@ -190,5 +225,23 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--manifest", type=Path, default=_MANIFEST)
     parser.add_argument("--case", default="tctim")
+    parser.add_argument(
+        "--minimum-site-group-coverage",
+        type=float,
+        help="minimum fraction of original site groups with a shared modeled source",
+    )
+    parser.add_argument(
+        "--minimum-functional-group-coverage",
+        type=float,
+        default=1.0,
+        help="minimum fraction of declared functional groups on the shared C-alpha axis",
+    )
     args = parser.parse_args()
-    main(args.structures, args.output, manifest_path=args.manifest, case_id=args.case)
+    main(
+        args.structures,
+        args.output,
+        manifest_path=args.manifest,
+        case_id=args.case,
+        minimum_site_group_coverage=args.minimum_site_group_coverage,
+        minimum_functional_group_coverage=args.minimum_functional_group_coverage,
+    )

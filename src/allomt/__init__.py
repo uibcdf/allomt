@@ -108,6 +108,7 @@ from .state_selectivity import (
     StateResponses,
     StateSelectiveSite,
     StateSitePriorities,
+    StateSiteProjection,
     prioritize_state_selective_sites,
 )
 
@@ -174,6 +175,7 @@ __all__ = [
     "StateResponses",
     "StateSelectiveSite",
     "StateSitePriorities",
+    "StateSiteProjection",
     "SiteStateComparison",
     "analyze_candidate_sites",
     "assess_functional_modulation",

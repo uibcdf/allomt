@@ -430,11 +430,12 @@ dimensionless score means the preferred contrast was greater in every
 comparison. The per-state profiles retain the original functional and
 control responses for interpreting a high or low score.
 
-Sites with missing original atoms or incomparable modeled sources remain
-visible and unranked. Partially observed responses retain available paired
-comparisons. A rank uses complete finite comparisons. The preferred
-state's functional assessments retain the chosen original atom selections
-for the [pharmacophore handoff](#generating-pharmacophores-from-an-assessed-site).
+In the default atom-mapped comparison, sites with missing original atoms or
+incomparable modeled sources remain visible and unranked. Partially observed
+responses retain available paired comparisons. A rank uses complete finite
+comparisons. In this mode, the preferred state's functional assessments retain
+the chosen original atom selections for the
+[pharmacophore handoff](#generating-pharmacophores-from-an-assessed-site).
 
 ```python
 from allomt import StateResponses, prioritize_state_selective_sites
@@ -496,6 +497,71 @@ retain the ordering and show where the specified preferred-state criterion
 fails. The TcTIM repeat reproduced the numerical results and coverage.
 [Execution receipt](../validation/state_selectivity_execution.json) ·
 [Analytic controls](../../tests/test_state_selectivity.py)
+
+### Comparing sites on shared modeled residues
+
+Set `minimum_site_group_coverage` to compare residue-level models on one
+common modeled source per retained site group. A group must be present on the
+matched source axes in all compared configurations and states. The coverage
+denominator is the number of groups in the original preferred site selection.
+The same floor applies to all sites. The result records every original group,
+the retained preferred groups and their atom indices in each state. A site
+with no shared groups or coverage below the floor stays visible and unranked.
+The scoring rule and finite-observation requirement are the same as
+in the complete atom-mapped comparison.
+
+`StateSelectiveSite.state_atoms` keeps the original preferred site and the
+available mapped atoms in each alternative. `missing_preferred_atoms` keeps
+all absent atom mappings, including those in retained groups. In projected
+mode, the regional assessments use the modeled sources for scoring. For the
+[pharmacophore handoff](#generating-pharmacophores-from-an-assessed-site), use
+an assessment on the original site atoms in the prepared receptor of interest.
+
+The replay optionally applies a separate floor to the manifest's functional
+region. `--minimum-functional-group-coverage` defaults to `1.0`. A lower floor
+allows the replay to use the shared functional Cα nodes on both sides and
+report the missing groups against the declared reference. The controls are
+selected relative to that shared functional region. In the glucokinase pair,
+the common axis includes 12 of the 14 declared functional groups and omits
+chain A THR168 and LYS169. The comparison uses the 1V4T coordinates as preferred.
+[1V4T](https://www.rcsb.org/structure/1V4T) ·
+[1V4S](https://www.rcsb.org/structure/1V4S)
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 \
+  python examples/prioritize_site_states.py \
+  --structures /path/to/pinned-structures --case gck \
+  --minimum-site-group-coverage 0.8 --minimum-functional-group-coverage 0.8 \
+  --output /path/to/new-projected-state-report.json
+```
+
+The replay used a site coverage floor of 0.8 in all three cases. TcTIM and
+PTP1B used the complete declared functional regions. Glucokinase used the
+separate 0.8 functional coverage floor shown above.
+
+| Case | Shared Cα nodes | Compared configurations | Ranked footprints | Positive minimum contrasts |
+| --- | ---: | ---: | ---: | ---: |
+| TcTIM | 497 | 6 | 23 of 23 | 0 |
+| PTP1B | 281 | 6 | 17 of 20 | 0 |
+| Glucokinase | 423 | 2 | 36 of 36 | 32 |
+
+The TcTIM projection recovered `POC-10/2` at rank 19 with all of its source
+groups represented and one missing alternative atom. The three unranked
+PTP1B footprints retained 4 of 8, 6 of 9 and 5 of 8 groups. The projected
+scores and individual contrasts for previously ranked TcTIM and PTP1B
+footprints reproduced their strict values. The default replay reproduced
+both earlier reports byte for byte.
+
+At a site floor of 0.5, PTP1B ranked all 20 footprints. `POC-10/1` entered
+at rank 2 on four of its eight groups. Every minimum remained negative.
+The ranks depend on the coverage criterion even when the score formula
+and functional region are fixed.
+
+The 1V4T model has extra zero modes at the 8 Å and 10 Å cutoffs. Its
+glucokinase comparison therefore covers the two mode counts at 12 Å and the
+12 retained functional groups. The reported positive minima describe those
+two settings.
+[Projection execution receipt](../validation/state_projection_execution.json)
 
 ## Assessing probe-dependent functional modulation
 

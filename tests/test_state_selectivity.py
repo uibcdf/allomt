@@ -188,3 +188,81 @@ def test_state_selectivity_rejects_incompatible_settings_and_groups(inputs):
     )
     with pytest.raises(ValueError, match="groups must correspond one-to-one"):
         prioritize_state_selective_sites(states, **options)
+
+
+def test_group_projection_distinguishes_missing_atoms_from_missing_model_groups(inputs):
+    states, options = inputs
+    states.pop("other B")
+    ref = states["wanted"]
+    groups = (0, 1, 2, 3, 4, 5, 0, 7)
+    states["wanted"] = replace(ref, receptor=replace(ref.receptor, atom_groups=groups))
+    for response in ref.responses.values():
+        response.metadata["node_map"]["group_index"] = groups
+    options["sites"] = {
+        "representative present": (0,),
+        "atom missing in alternative": (6,),
+        "group missing from model": (6, 7),
+        "no modeled groups": (7,),
+    }
+
+    result = prioritize_state_selective_sites(
+        states, **options, minimum_site_group_coverage=0.5
+    )
+    exact, atom_gap, group_gap, no_groups = result.sites
+    assert exact.score == atom_gap.score == group_gap.score == 1
+    assert atom_gap.state_atoms == {"wanted": (6,), "other A": ()}
+    assert atom_gap.missing_preferred_atoms == {"wanted": (), "other A": (6,)}
+    assert group_gap.state_atoms["wanted"] == (6, 7)
+    projection = result.site_projections[group_gap.site_id]
+    assert projection.preferred_groups == (0, 7)
+    assert projection.shared_preferred_groups == (0,)
+    assert projection.coverage == 0.5
+    assert projection.state_sources == {"wanted": (0,), "other A": (7,)}
+    assert result.site_projections[atom_gap.site_id].coverage == 1.0
+    assert result.site_projections[no_groups.site_id].coverage == 0.0
+    assert no_groups.status == "insufficient_shared_site_groups"
+    assert result.ranks[no_groups.site_id] is None
+
+    higher_floor = prioritize_state_selective_sites(
+        states, **options, minimum_site_group_coverage=0.8
+    )
+    assert higher_floor.sites[2].status == "insufficient_shared_site_groups"
+    assert not higher_floor.sites[2].changes
+    assert higher_floor.site_projections[group_gap.site_id] == projection
+    assert (
+        higher_floor.ranks[atom_gap.site_id] == higher_floor.ranks[exact.site_id] == 1
+    )
+
+
+def test_group_projection_uses_only_sources_present_in_all_configurations(inputs):
+    states, options = inputs
+    for state in states.values():
+        response = state.responses["soft"]
+        target = (state.atom_map or IDENTITY)[2]
+        row = response.source_atoms.index(target)
+        response.source_atoms.pop(row)
+        response.raw = response.raw[:row] + response.raw[row + 1 :]
+        response.matrix = response.matrix[:row] + response.matrix[row + 1 :]
+
+    result = prioritize_state_selective_sites(
+        states,
+        **(options | {"sites": {"two groups": (0, 2)}}),
+        minimum_site_group_coverage=0.5,
+    )
+    assert result.site_projections["two groups"].shared_preferred_groups == (0,)
+    assert result.sites[0].score == 1
+
+
+def test_group_projection_rejects_ambiguous_modeled_representatives(inputs):
+    states, options = inputs
+    for label, state in states.items():
+        groups = list(state.receptor.atom_groups)
+        mapping = state.atom_map or IDENTITY
+        groups[mapping[1]] = groups[mapping[0]]
+        states[label] = replace(
+            state, receptor=replace(state.receptor, atom_groups=tuple(groups))
+        )
+    with pytest.raises(ValueError, match="exactly one shared modeled source"):
+        prioritize_state_selective_sites(
+            states, **options, minimum_site_group_coverage=1
+        )

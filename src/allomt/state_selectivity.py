@@ -1,7 +1,7 @@
 """Prioritize fixed intervention sites by a paired response across receptor states."""
 
 from collections.abc import Iterable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from .site_assessment import ReceptorContext, _atoms, _groups, _PerturbationResponse
 from .site_comparison import _check_model_settings
@@ -42,8 +42,18 @@ class StateSelectiveSite:
 
 
 @dataclass(frozen=True)
+class StateSiteProjection:
+    """Original residue groups and the common modeled sources used to score a site."""
+
+    preferred_groups: tuple[int, ...]
+    shared_preferred_groups: tuple[int, ...]
+    coverage: float
+    state_sources: dict[str, tuple[int, ...]]
+
+
+@dataclass(frozen=True)
 class StateSitePriorities:
-    """State selectivity and original regional assessments on the compared axes."""
+    """State selectivity and regional assessments on the compared axes."""
 
     preferred_state: str
     receptors: dict[str, ReceptorContext]
@@ -54,6 +64,8 @@ class StateSitePriorities:
     sites: tuple[StateSelectiveSite, ...]
     ranks: dict[str, int | None]
     score_unit: str = "dimensionless"
+    minimum_site_group_coverage: float | None = None
+    site_projections: dict[str, StateSiteProjection] = field(default_factory=dict)
 
 
 def _labeled_atoms(selections, size, name):
@@ -100,6 +112,42 @@ def _check_paired_axes(reference, member, atom_map, required):
             raise ValueError(
                 "compared PRS source and receiver populations must match after mapping"
             )
+
+
+def _project_site_groups(candidates, states, preferred, common, maps):
+    groups = preferred.receptor.atom_groups
+    shared_sources = set.intersection(
+        *(set(preferred.responses[config].source_atoms) for config in common)
+    )
+    by_group = {}
+    for atom in sorted(shared_sources):
+        if groups[atom] is not None and all(
+            state.receptor.atom_groups[maps[label][atom]] is not None
+            for label, state in states.items()
+        ):
+            by_group.setdefault(groups[atom], []).append(atom)
+
+    projections = {}
+    for site, atoms in candidates.items():
+        if any(groups[atom] is None for atom in atoms):
+            raise ValueError(f"site {site!r} needs an assigned group for each atom")
+        original = tuple(sorted(_groups(atoms, groups)))
+        shared = tuple(group for group in original if group in by_group)
+        if any(len(by_group[group]) != 1 for group in shared):
+            raise ValueError(
+                f"site {site!r} needs exactly one shared modeled source per group"
+            )
+        sources = tuple(by_group[group][0] for group in shared)
+        projections[site] = StateSiteProjection(
+            original,
+            shared,
+            len(shared) / len(original),
+            {
+                label: tuple(mapping[atom] for atom in sources)
+                for label, mapping in maps.items()
+            },
+        )
+    return projections
 
 
 def _projected_sites(region):
@@ -170,6 +218,7 @@ def prioritize_state_selective_sites(
     sites: Mapping[str, Iterable[int]],
     functional_atoms: Iterable[int],
     control_regions: Mapping[str, Iterable[int]],
+    minimum_site_group_coverage: float | None = None,
 ) -> StateSitePriorities:
     """Rank sites by the smallest preferred-minus-alternative regional contrast.
 
@@ -178,14 +227,19 @@ def prioritize_state_selective_sites(
     Compare only configuration labels shared by every state, with matching
     self-normalized PRS model settings and source and receiver populations
     after mapping. Record absent configurations and site atoms explicitly.
+    By default, ranking requires a complete atom map for each original site.
+    Supply a coverage floor in [0, 1] to compare sites by shared modeled
+    residue groups. Each retained group must have a single common modeled
+    source across states and settings. Coverage uses all original site groups
+    as the denominator, and scoring requires at least one shared group.
 
     Subtract each control response from the functional response within each
     state. Compare these contrasts on matched sites, receivers and settings.
     The score is the smallest difference across alternative states, controls
     and configurations, with larger values preferred. It requires complete
-    finite observations on the compared axes. Return the per-state regional
-    assessments for interpreting the comparison and carrying the original
-    atom selections forward to design.
+    finite observations on the compared axes. Regional assessments contain
+    the atoms used for scoring. The per-site records keep the original
+    preferred selection, mapped alternative atoms and all mapping gaps.
     """
     if (
         preferred_state not in states
@@ -196,6 +250,11 @@ def prioritize_state_selective_sites(
     preferred = states[preferred_state]
     if preferred.atom_map is not None:
         raise ValueError("the preferred state uses its original atom indices")
+    if (
+        minimum_site_group_coverage is not None
+        and not 0 <= minimum_site_group_coverage <= 1
+    ):
+        raise ValueError("minimum site group coverage must be in [0, 1]")
     size = len(preferred.receptor.atom_groups)
     candidates = _labeled_atoms(sites, size, "site")
     functional = _atoms(functional_atoms, "functional atoms", size)
@@ -254,11 +313,24 @@ def prioritize_state_selective_sites(
         }
         for site, atoms in candidates.items()
     }
-    covered = {
-        site: atoms
-        for site, atoms in candidates.items()
-        if not any(site_gaps[site].values())
-    }
+    projections = {}
+    if minimum_site_group_coverage is None:
+        covered = {
+            site: atoms
+            for site, atoms in candidates.items()
+            if not any(site_gaps[site].values())
+        }
+    else:
+        if common:
+            projections = _project_site_groups(
+                candidates, states, preferred, common, maps
+            )
+        covered = {
+            site: projection.state_sources[preferred_state]
+            for site, projection in projections.items()
+            if projection.shared_preferred_groups
+            and projection.coverage >= minimum_site_group_coverage
+        }
     regions = {}
     if common and covered:
         for label, state in states.items():
@@ -288,10 +360,12 @@ def prioritize_state_selective_sites(
     evidence = []
     for site, atoms in candidates.items():
         changes, score = (), None
-        if site not in covered:
+        if minimum_site_group_coverage is None and site not in covered:
             status = "unmapped_site_atoms"
         elif not common:
             status = "no_common_configurations"
+        elif site not in covered:
+            status = "insufficient_shared_site_groups"
         elif site in changed:
             status = "different_modeled_sources"
         else:
@@ -324,4 +398,6 @@ def prioritize_state_selective_sites(
         regions,
         tuple(evidence),
         _score_ranks({row.site_id: row.score for row in evidence}),
+        minimum_site_group_coverage=minimum_site_group_coverage,
+        site_projections=projections,
     )
