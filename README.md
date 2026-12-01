@@ -36,6 +36,11 @@ shared candidate cohort.
 internal node pair and relative to similarly sized sites.
 [APOP size comparisons](devguide/pending_proposals/first_scientific_workflow.md#size-comparisons-for-mechanical-apop)
 
+`allomt.prioritize_state_selective_sites` ranks mapped candidates by their
+functional-versus-control response in a preferred state across matched
+model configurations and alternative states.
+[State-selective site workflow](devguide/pending_proposals/first_scientific_workflow.md#prioritizing-sites-for-a-preferred-receptor-state)
+
 `allomt.summarize_recovery_panel` reports structural recovery, rank coverage
 and paired comparisons against a declared baseline.
 [Held-out evaluation](devguide/pending_proposals/first_scientific_workflow.md#held-out-structural-recovery)

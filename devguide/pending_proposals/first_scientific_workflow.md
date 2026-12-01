@@ -411,6 +411,92 @@ original selections, projection coverage and model settings. This comparison
 supports mechanical hypotheses about state-dependent response. Binding affinity
 and the direction of functional modulation require evidence for those endpoints.
 
+## Prioritizing sites for a preferred receptor state
+
+`prioritize_state_selective_sites` compares the same candidate selections
+across a preferred receptor state and one or more alternatives. Supply
+self-normalized PRS configurations and explicit one-to-one atom maps from
+the preferred receptor to the alternatives. Declare the functional region
+and control regions on the preferred receptor. The compared PRS populations
+and model settings must agree under those maps. The result records the
+configuration labels shared by all states and the labels missing in each
+state.
+
+For each control, form the normalized functional-minus-control response
+within each state. Subtract the alternative contrast from the preferred
+contrast. The site score is the smallest difference across matched
+configurations, control regions and alternative states. A positive
+dimensionless score means the preferred contrast was greater in every
+comparison. The per-state profiles retain the original functional and
+control responses for interpreting a high or low score.
+
+Sites with missing original atoms or incomparable modeled sources remain
+visible and unranked. Partially observed responses retain available paired
+comparisons. A rank uses complete finite comparisons. The preferred
+state's functional assessments retain the chosen original atom selections
+for the [pharmacophore handoff](#generating-pharmacophores-from-an-assessed-site).
+
+```python
+from allomt import StateResponses, prioritize_state_selective_sites
+
+priorities = prioritize_state_selective_sites(
+    {
+        "preferred": StateResponses(preferred_context, preferred_prs),
+        "alternative": StateResponses(
+            alternative_context, alternative_prs, preferred_to_alternative_atoms
+        ),
+    },
+    preferred_state="preferred",
+    sites=preferred_sites,
+    functional_atoms=preferred_functional_atoms,
+    control_regions=preferred_control_regions,
+)
+```
+
+The [state comparison example](../../examples/prioritize_site_states.py)
+uses the pinned inputs in the [design manifest](../validation/design_panel.json).
+Match unique protein atom identities by chain, deposited residue number,
+residue name and atom name. Build both elastic networks on the same
+mapped Cα population. Use the manifest's functional selection and choose
+the geometric controls in the preferred structure before transferring them
+to the alternative. Prescreen the preferred structure into contact-connected
+distal footprints, then reuse the exact same group and atom correspondences
+for every configuration.
+
+The TcTIM replay prefers the 1TCD coordinates and uses the 1SUX
+ligand-bound coordinates as the alternative. Its elastic models use the
+protein coordinates from each deposition. The pairing exercises sensitivity
+to the declared structures and controls for software validation.
+[1TCD](https://www.rcsb.org/structure/1TCD) ·
+[1SUX](https://www.rcsb.org/structure/1SUX)
+
+The PTP1B replay uses the same preparation convention with 1SUG as the
+preferred coordinates and 1T49 as the alternative. Run the example with
+`--case ptp1b` to use that pair.
+[1SUG](https://www.rcsb.org/structure/1SUG) ·
+[1T49](https://www.rcsb.org/structure/1T49)
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 \
+  python examples/prioritize_site_states.py \
+  --structures /path/to/pinned-structures --case tctim \
+  --output /path/to/new-state-report.json
+```
+
+| Case | Shared Cα nodes | Compared configurations | Ranked footprints | Best minimum contrast |
+| --- | ---: | ---: | ---: | ---: |
+| TcTIM | 497 | 6 | 22 of 23 | −0.00776 |
+| PTP1B | 281 | 6 | 17 of 20 | −0.71225 |
+
+Every unranked footprint lacked a complete atom correspondence in the
+alternative structure. Both top-ranked footprints had positive differences
+in individual comparisons. Every ranked footprint had a negative minimum
+across the declared controls and model settings. The rankings therefore
+retain the ordering and show where the specified preferred-state criterion
+fails. The TcTIM repeat reproduced the numerical results and coverage.
+[Execution receipt](../validation/state_selectivity_execution.json) ·
+[Analytic controls](../../tests/test_state_selectivity.py)
+
 ## Assessing probe-dependent functional modulation
 
 Use `assess_functional_modulation` when a matched assay reports one endpoint in

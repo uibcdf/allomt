@@ -103,6 +103,13 @@ from .spectral_evidence import (
     SpectralSiteScore,
     assess_spectral_site_evidence,
 )
+from .state_selectivity import (
+    StateContrastChange,
+    StateResponses,
+    StateSelectiveSite,
+    StateSitePriorities,
+    prioritize_state_selective_sites,
+)
 
 __all__ = [
     "ApopSizeAdjustment",
@@ -163,6 +170,10 @@ __all__ = [
     "SiteScore",
     "SpectralSiteEvidence",
     "SpectralSiteScore",
+    "StateContrastChange",
+    "StateResponses",
+    "StateSelectiveSite",
+    "StateSitePriorities",
     "SiteStateComparison",
     "analyze_candidate_sites",
     "assess_functional_modulation",
@@ -182,5 +193,6 @@ __all__ = [
     "prioritize_matched_sites",
     "prioritize_residue_matched_sites",
     "prioritize_sites",
+    "prioritize_state_selective_sites",
     "summarize_recovery_panel",
 ]

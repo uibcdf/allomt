@@ -1,0 +1,155 @@
+{
+  "cases": [
+    {
+      "case": "tctim",
+      "compared_configurations": [
+        "8 angstrom, 5 modes",
+        "8 angstrom, 10 modes",
+        "10 angstrom, 5 modes",
+        "10 angstrom, 10 modes",
+        "12 angstrom, 5 modes",
+        "12 angstrom, 10 modes"
+      ],
+      "footprints": 23,
+      "inputs": [
+        {
+          "pdb": "1TCD",
+          "sha256": "6a67597ad4d07d36fad72c7059a80b2297dc1218291b06261cae1f072e3c204d"
+        },
+        {
+          "pdb": "1SUX",
+          "sha256": "2c9eb1c4eb24d65d8f50c9d2a975847a66f1d6c11ca7ed184eaf73623ab85a30"
+        }
+      ],
+      "leading_sites": [
+        {
+          "maximum": 0.13484043937124846,
+          "minimum": -0.00776030907744929,
+          "rank": 1,
+          "site": "POC-11/1"
+        },
+        {
+          "maximum": 0.037735344903624735,
+          "minimum": -0.015313886789506181,
+          "rank": 2,
+          "site": "POC-17/1"
+        },
+        {
+          "maximum": 0.11494062373518887,
+          "minimum": -0.0186297768923116,
+          "rank": 3,
+          "site": "POC-14/1"
+        }
+      ],
+      "mapped_protein_atoms": 3802,
+      "parent_pockets": 23,
+      "positive_sites": 0,
+      "preferred_state": "1TCD",
+      "report_sha256": "b479409f127b3245e25fd37871eec51467a8f02f03825ab0f467253b7019941f",
+      "runtime_versions": {
+        "elastnetmt": "0.1.0",
+        "molsysmt": "0.23.0+1045.gbe9aadc06",
+        "topomt": "0.5.0+590.g8567b85.dirty"
+      },
+      "shared_nodes": 497,
+      "site_status_counts": {
+        "ranked": 22,
+        "unmapped_site_atoms": 1
+      },
+      "unavailable_configurations": {
+        "1SUX": {},
+        "1TCD": {}
+      },
+      "unmapped_site_atom_counts": {
+        "POC-10/2": {
+          "1SUX": 1
+        }
+      }
+    },
+    {
+      "case": "ptp1b",
+      "compared_configurations": [
+        "8 angstrom, 5 modes",
+        "8 angstrom, 10 modes",
+        "10 angstrom, 5 modes",
+        "10 angstrom, 10 modes",
+        "12 angstrom, 5 modes",
+        "12 angstrom, 10 modes"
+      ],
+      "footprints": 20,
+      "inputs": [
+        {
+          "pdb": "1SUG",
+          "sha256": "27e1a7f14fcc4aec9fa02e188fea7ce89971b8c2a70f0ce84a3411a5bbb7d4e3"
+        },
+        {
+          "pdb": "1T49",
+          "sha256": "f834c9a63c4db8be2e0bb19ff1f7fb1fccf783094545c027d889acaebdaccf12"
+        }
+      ],
+      "leading_sites": [
+        {
+          "maximum": 2.8858230743969355,
+          "minimum": -0.7122549782871475,
+          "rank": 1,
+          "site": "POC-18/1"
+        },
+        {
+          "maximum": 0.969407093925529,
+          "minimum": -0.9334750800089329,
+          "rank": 2,
+          "site": "POC-17/1"
+        },
+        {
+          "maximum": 12.593186971895232,
+          "minimum": -1.2015667372769918,
+          "rank": 3,
+          "site": "POC-14/1"
+        }
+      ],
+      "mapped_protein_atoms": 2296,
+      "parent_pockets": 19,
+      "positive_sites": 0,
+      "preferred_state": "1SUG",
+      "report_sha256": "2e45dcca1862ce83a9a3eca218186958037bb53533e92f5ba9e7885be4449d60",
+      "runtime_versions": {
+        "elastnetmt": "0.1.0",
+        "molsysmt": "0.23.0+1045.gbe9aadc06",
+        "topomt": "0.5.0+590.g8567b85.dirty"
+      },
+      "shared_nodes": 281,
+      "site_status_counts": {
+        "ranked": 17,
+        "unmapped_site_atoms": 3
+      },
+      "unavailable_configurations": {
+        "1SUG": {},
+        "1T49": {}
+      },
+      "unmapped_site_atom_counts": {
+        "POC-10/1": {
+          "1T49": 12
+        },
+        "POC-15/1": {
+          "1T49": 6
+        },
+        "POC-19/1": {
+          "1T49": 6
+        }
+      }
+    }
+  ],
+  "manifest_sha256": "2a8f87e0c452b36d04b29302c172d9bad6de34101a198b2ca02b6cfcb4faab32",
+  "profile": "MolI_dev@3.14 source development environment",
+  "provider_git_heads": {
+    "elastnetmt": "435161fb37fdc69cb7682f60e7ceb8a10f7d3c40",
+    "molsysmt": "a8bf1f17a94032216e7dcd9b924b2fdba6892375",
+    "topomt": "7318f27c4fe201014cec32387bd0f74d0ef9a30f"
+  },
+  "python": "3.14.10",
+  "role": "software_validation",
+  "schema": 1,
+  "score_unit": "dimensionless",
+  "tctim_replay_same_numerical_and_coverage_fields": true,
+  "tests_passed": 80
+}

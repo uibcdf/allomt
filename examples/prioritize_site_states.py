@@ -1,0 +1,194 @@
+"""Replay state selectivity on a fixed pocket cohort and two deposited states."""
+
+import argparse
+import json
+from collections import Counter
+from dataclasses import asdict
+from hashlib import sha256
+from pathlib import Path
+
+import elastnetmt as enm
+import molsysmt as msm
+import topomt
+from evaluate_design_panel import (
+    _atom_labels,
+    _controls,
+    _get_footprints,
+    _load_structure,
+)
+
+from allomt import (
+    ReceptorContext,
+    StateResponses,
+    analyze_candidate_sites,
+    prioritize_state_selective_sites,
+)
+
+_MANIFEST = (
+    Path(__file__).resolve().parents[1] / "devguide/validation/design_panel.json"
+)
+
+
+def _protein_atoms(system, chains):
+    fields, keys = _atom_labels(system)
+    atoms = {
+        atom: (*key, fields["atom_name"][atom])
+        for atom, key in enumerate(keys)
+        if key[0] in chains and fields["group_type"][atom] == "amino acid"
+    }
+    return fields, atoms
+
+
+def _atom_correspondence(preferred, alternative):
+    counts = Counter(preferred.values())
+    target_counts = Counter(alternative.values())
+    lookup = {key: atom for atom, key in alternative.items() if target_counts[key] == 1}
+    return {
+        atom: lookup[key]
+        for atom, key in preferred.items()
+        if counts[key] == 1 and key in lookup
+    }
+
+
+def _responses(system, nodes, receivers, protocol):
+    selection = f"atom_index in {list(nodes)}"
+    responses, missing = {}, {}
+    for cutoff in protocol["cutoffs_angstrom"]:
+        distance = f"{cutoff} angstrom"
+        model = enm.AnisotropicNetworkModel(
+            system, selection=selection, cutoff=distance, pbc=False
+        )
+        if set(model.atom_indices) != set(nodes):
+            raise ValueError("the model must use the shared C-alpha population")
+        indices = {atom: position for position, atom in enumerate(model.atom_indices)}
+        receiver_positions = [indices[atom] for atom in receivers]
+        counts = protocol["mode_counts"]
+        try:
+            spectrum = model.get_low_modes(max(counts))
+        except (enm.DegenerateNetworkError, enm.InvalidSpectrumError) as error:
+            for count in counts:
+                missing[f"{distance}, {count} modes"] = str(error)
+            continue
+        for count in counts:
+            responses[f"{distance}, {count} modes"] = spectrum.perturbation_response(
+                receivers=receiver_positions, n_modes=count
+            )
+    return responses, missing
+
+
+def main(structures, output, *, manifest_path=_MANIFEST, case_id="tctim"):
+    if output.exists():
+        raise FileExistsError(output)
+    manifest_bytes = manifest_path.read_bytes()
+    manifest = json.loads(manifest_bytes)
+    case = next((row for row in manifest["cases"] if row["id"] == case_id), None)
+    if case is None:
+        raise ValueError("the chosen case must be present in the structure manifest")
+    protocol = manifest["protocol"]
+    preferred, alternative = case["apo"], case["bound"]
+    first = _load_structure(structures, preferred)
+    second = _load_structure(structures, alternative)
+    chains = case["chains"]
+    first_fields, first_atoms = _protein_atoms(first, chains)
+    second_fields, second_atoms = _protein_atoms(second, chains)
+    atom_map = _atom_correspondence(first_atoms, second_atoms)
+    nodes = tuple(atom for atom in atom_map if first_atoms[atom][-1] == "CA")
+    by_group = {first_atoms[atom][:3]: atom for atom in nodes}
+    groups = tuple(tuple(group) for group in case["functional_groups"])
+    missing_groups = tuple(group for group in groups if group not in by_group)
+    if missing_groups:
+        raise ValueError(
+            f"functional groups must have shared C-alpha nodes. Missing {missing_groups}"
+        )
+    functional = tuple(by_group[group] for group in groups)
+    controls = _controls(first, nodes, functional)
+    receivers = tuple(sorted(set(functional).union(*controls.values())))
+
+    reference_id, alternative_id = preferred["pdb"], alternative["pdb"]
+    reference = ReceptorContext(
+        preferred["sha256"],
+        "+".join(chains),
+        tuple(first_fields["group_index"]),
+        chemical_state=reference_id,
+    )
+    member = ReceptorContext(
+        alternative["sha256"],
+        "+".join(chains),
+        tuple(second_fields["group_index"]),
+        chemical_state=alternative_id,
+    )
+    chain_query = " or ".join(f"chain_id == {json.dumps(chain)}" for chain in chains)
+    pockets = topomt.get_topography(
+        first,
+        selection=f'group_type == "amino acid" and ({chain_query})',
+        structure_index=0,
+        method=protocol["detector"],
+        implementation=protocol["implementation"],
+    )
+    inventory = analyze_candidate_sites(
+        {},
+        receptor=reference,
+        sites={label: pocket.atom_indices for label, pocket in pockets.items()},
+        functional_atoms=functional,
+        control_regions=controls,
+    )
+    footprint_protocol = {"contact_threshold": "4 angstrom", "minimum_groups": 3}
+    footprint = _get_footprints(
+        first,
+        tuple(atom for atom in first_atoms if first_fields["atom_type"][atom] != "H"),
+        inventory,
+        footprint_protocol,
+    )
+    ref_responses, ref_missing = _responses(first, nodes, receivers, protocol)
+    alt_responses, alt_missing = _responses(
+        second,
+        tuple(atom_map[atom] for atom in nodes),
+        tuple(atom_map[atom] for atom in receivers),
+        protocol,
+    )
+    result = prioritize_state_selective_sites(
+        {
+            reference_id: StateResponses(reference, ref_responses),
+            alternative_id: StateResponses(member, alt_responses, atom_map),
+        },
+        preferred_state=reference_id,
+        sites=footprint.sites,
+        functional_atoms=functional,
+        control_regions=controls,
+    )
+    report = {
+        "case": case_id,
+        "manifest_sha256": sha256(manifest_bytes).hexdigest(),
+        "inputs": [preferred, alternative],
+        "preferred_state": result.preferred_state,
+        "runtime": {
+            module.__name__: module.__version__ for module in (enm, msm, topomt)
+        },
+        "shared_nodes": len(nodes),
+        "mapped_protein_atoms": len(atom_map),
+        "parent_pockets": len(pockets),
+        "footprint_protocol": footprint_protocol,
+        "preferred_functional_atoms": functional,
+        "preferred_control_regions": controls,
+        "compared_configurations": result.common_configurations,
+        "unavailable_configurations": {
+            reference_id: ref_missing,
+            alternative_id: alt_missing,
+        },
+        "ranks": result.ranks,
+        "score_unit": result.score_unit,
+        "sites": [asdict(site) for site in result.sites],
+    }
+    with output.open("x", encoding="utf-8") as stream:
+        json.dump(report, stream, indent=2, sort_keys=True, allow_nan=False)
+        stream.write("\n")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--structures", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--manifest", type=Path, default=_MANIFEST)
+    parser.add_argument("--case", default="tctim")
+    args = parser.parse_args()
+    main(args.structures, args.output, manifest_path=args.manifest, case_id=args.case)
