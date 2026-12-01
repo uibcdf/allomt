@@ -1141,8 +1141,8 @@ fields reproduced both earlier parent reports byte for byte.
 `assess_spectral_site_evidence` takes ElastNetMT `ModeShiftScan` results
 and maps them onto fixed AlloMT site selections. ESSA uses ElastNetMT's
 aggregation of the observed residue shifts. The mechanical APOP rank uses
-the mean percent shift from perturbing each whole selection. Hydrophobicity
-is outside this mechanical comparison. Each measurement retains its units,
+only the mean percent shift from perturbing each whole selection. Each
+measurement retains its units,
 missing groups and the provider's scan parameters, original node map and
 attribution. Full modeled group coverage is required for a rank.
 
@@ -1173,11 +1173,16 @@ combined = combine_site_ranks(
 The [spectral protocol](../validation/spectral_evidence_protocol.json) pins
 two existing footprint reports. The replay verifies the receptor and uses
 exactly the recorded footprints, original bound contact references and
-recovery thresholds. The GNM uses Cα nodes, an isolated boundary and a
+recovery thresholds. The protocol selects PTP1B, LFA-1, CDK2 and M2, the
+four receptors with fewer than 300 Cα nodes. It limits the cost of this
+diagnostic run while using every recorded footprint for each included case.
+The GNM uses Cα nodes, an isolated boundary and a
 10 Å cutoff. ESSA matches 10 reference modes against 15 candidates after
 augmentation with each residue's observed heavy atoms. APOP uses an
 internal spring of 10 and matches five reference modes against 15
-candidates. Scores come from the public ElastNetMT operations.
+candidates. Scores come from the public ElastNetMT operations with
+certified partial spectra. The example supports bounded case-level
+parallelism through `--workers`.
 
 ```bash
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 \
@@ -1185,8 +1190,33 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 \
   --baseline-report /path/to/pinned-footprint-report.json \
   --structures /path/to/pinned-structures \
   --protocol devguide/validation/spectral_evidence_protocol.json \
-  --output /path/to/new-spectral-report.json
+  --output /path/to/new-spectral-report.json --workers 3
 ```
+
+| Case | Footprints | Residue PRS rank | ESSA rank | Mechanical APOP rank | PRS + ESSA | PRS + APOP |
+| --- | ---: | --- | ---: | ---: | --- | --- |
+| PTP1B | 20 | 10 | 4 | 6 | 4 | 5 |
+| LFA-1 | 11 | Unranked | 1 | 1 | Unranked | Unranked |
+| CDK2 | 31 | 11 | 10 | 28 | 4 | 23 |
+| M2 | 16 | 14 | 6 | 1 | 13 | 6 |
+
+Both spectral methods scored all 78 footprints. ESSA recovered one of the
+four references in the top three and mechanical APOP recovered two. Residue
+PRS and both equal-weight combinations recovered zero. LFA-1 lacked
+sufficient residue PRS controls for either combination and both spectral
+methods ranked its structural match first. The paired comparisons keep the
+original reference matches and their Jaccard scores.
+
+Across cases, the within-case Spearman correlation between APOP shift and
+footprint group count ranged from 0.45 to 0.89. The corresponding ESSA
+correlations ranged from −0.18 to 0.64. These descriptive results support
+retaining the individual mechanical scores alongside the optional rank
+combinations. This replay characterizes the recorded cases and a single
+GNM setting. The provider checks also verified a live-to-archive round trip
+and checked the dense and certified sparse shifts on small ESSA and APOP
+selections.
+[Execution receipt](../validation/spectral_evidence_execution.json) ·
+[Analytic controls](../../tests/test_spectral_evidence.py)
 
 ## Provider boundary checks
 

@@ -1,0 +1,527 @@
+{
+  "glua2_essa_solver_probe": {
+    "certified_sparse_wall_seconds": 9.92,
+    "dense_wall_seconds": 34.2,
+    "gnm_positions": [
+      12,
+      24,
+      36
+    ],
+    "maximum_absolute_shift_difference_percent": 3.6e-13
+  },
+  "lfa1_apop_solver_probe": {
+    "maximum_absolute_shift_difference_percent": 1.4e-12,
+    "selections": [
+      [
+        12,
+        24,
+        36
+      ],
+      [
+        36,
+        42,
+        71
+      ]
+    ]
+  },
+  "native_archive_roundtrip_verified": true,
+  "panels": {
+    "design": {
+      "baseline_report_sha256": "2b70689bec3cc0fc5145152cfbb21875460b74fa7f0f2664817f87919f62dd46",
+      "case_results": [
+        {
+          "candidate_count": 20,
+          "case": "ptp1b",
+          "consensus_coverage": {
+            "residue_prs_and_apop": 20,
+            "residue_prs_and_essa": 20
+          },
+          "matched_sites": [
+            "POC-10/1",
+            "POC-19/1"
+          ],
+          "ranks": {
+            "apop_mechanical_shift": 6,
+            "essa_mean_shift": 4,
+            "residue_matched_contrast": 10,
+            "residue_prs_and_apop": 5,
+            "residue_prs_and_essa": 4
+          },
+          "score_vs_group_count_spearman": {
+            "apop_mechanical_shift": 0.7042283267151801,
+            "essa_mean_shift": -0.18176087482173656
+          },
+          "spectral_coverage": {
+            "apop_mechanical_shift": 20,
+            "essa_mean_shift": 20
+          },
+          "unavailable_scans": {}
+        }
+      ],
+      "elastnetmt_version": "0.1.0",
+      "report_sha256": "143b21e1f9248e33bfdbf2c03870b12dacbacf663080c898c636e797e478c63a",
+      "summary": {
+        "cases": [
+          "ptp1b"
+        ],
+        "methods": [
+          {
+            "available_ranks": 1,
+            "cases_by_outcome": {
+              "failed": [],
+              "not_detected": [],
+              "rank_miss": [
+                "ptp1b"
+              ],
+              "recovered": [],
+              "reference_unresolved": [],
+              "unranked": []
+            },
+            "method": "residue_matched_contrast",
+            "recovered": 0,
+            "recovery_among_ranked": 0.0,
+            "recovery_fraction": 0.0,
+            "resolved_references": 1
+          },
+          {
+            "available_ranks": 1,
+            "cases_by_outcome": {
+              "failed": [],
+              "not_detected": [],
+              "rank_miss": [
+                "ptp1b"
+              ],
+              "recovered": [],
+              "reference_unresolved": [],
+              "unranked": []
+            },
+            "method": "essa_mean_shift",
+            "recovered": 0,
+            "recovery_among_ranked": 0.0,
+            "recovery_fraction": 0.0,
+            "resolved_references": 1
+          },
+          {
+            "available_ranks": 1,
+            "cases_by_outcome": {
+              "failed": [],
+              "not_detected": [],
+              "rank_miss": [
+                "ptp1b"
+              ],
+              "recovered": [],
+              "reference_unresolved": [],
+              "unranked": []
+            },
+            "method": "apop_mechanical_shift",
+            "recovered": 0,
+            "recovery_among_ranked": 0.0,
+            "recovery_fraction": 0.0,
+            "resolved_references": 1
+          },
+          {
+            "available_ranks": 1,
+            "cases_by_outcome": {
+              "failed": [],
+              "not_detected": [],
+              "rank_miss": [
+                "ptp1b"
+              ],
+              "recovered": [],
+              "reference_unresolved": [],
+              "unranked": []
+            },
+            "method": "residue_prs_and_essa",
+            "recovered": 0,
+            "recovery_among_ranked": 0.0,
+            "recovery_fraction": 0.0,
+            "resolved_references": 1
+          },
+          {
+            "available_ranks": 1,
+            "cases_by_outcome": {
+              "failed": [],
+              "not_detected": [],
+              "rank_miss": [
+                "ptp1b"
+              ],
+              "recovered": [],
+              "reference_unresolved": [],
+              "unranked": []
+            },
+            "method": "residue_prs_and_apop",
+            "recovered": 0,
+            "recovery_among_ranked": 0.0,
+            "recovery_fraction": 0.0,
+            "resolved_references": 1
+          }
+        ],
+        "paired": [
+          {
+            "baseline": "residue_matched_contrast",
+            "better": 1,
+            "method": "essa_mean_shift",
+            "only_baseline_ranked": [],
+            "only_method_ranked": [],
+            "paired": [
+              {
+                "baseline_rank": 10,
+                "case": "ptp1b",
+                "method_rank": 4
+              }
+            ],
+            "tied": 0,
+            "worse": 0
+          },
+          {
+            "baseline": "residue_matched_contrast",
+            "better": 1,
+            "method": "apop_mechanical_shift",
+            "only_baseline_ranked": [],
+            "only_method_ranked": [],
+            "paired": [
+              {
+                "baseline_rank": 10,
+                "case": "ptp1b",
+                "method_rank": 6
+              }
+            ],
+            "tied": 0,
+            "worse": 0
+          },
+          {
+            "baseline": "residue_matched_contrast",
+            "better": 1,
+            "method": "residue_prs_and_essa",
+            "only_baseline_ranked": [],
+            "only_method_ranked": [],
+            "paired": [
+              {
+                "baseline_rank": 10,
+                "case": "ptp1b",
+                "method_rank": 4
+              }
+            ],
+            "tied": 0,
+            "worse": 0
+          },
+          {
+            "baseline": "residue_matched_contrast",
+            "better": 1,
+            "method": "residue_prs_and_apop",
+            "only_baseline_ranked": [],
+            "only_method_ranked": [],
+            "paired": [
+              {
+                "baseline_rank": 10,
+                "case": "ptp1b",
+                "method_rank": 5
+              }
+            ],
+            "tied": 0,
+            "worse": 0
+          }
+        ],
+        "top_k": 3
+      }
+    },
+    "four_target": {
+      "baseline_report_sha256": "b709fd834109c39273c4331e47dcadfdebaa4ae1e9ae1fec1611ca506c119c59",
+      "case_results": [
+        {
+          "candidate_count": 11,
+          "case": "lfa1",
+          "consensus_coverage": {
+            "residue_prs_and_apop": 10,
+            "residue_prs_and_essa": 10
+          },
+          "matched_sites": [
+            "POC-7/1"
+          ],
+          "ranks": {
+            "apop_mechanical_shift": 1,
+            "essa_mean_shift": 1,
+            "residue_matched_contrast": null,
+            "residue_prs_and_apop": null,
+            "residue_prs_and_essa": null
+          },
+          "score_vs_group_count_spearman": {
+            "apop_mechanical_shift": 0.4527150512485464,
+            "essa_mean_shift": 0.050814954731979695
+          },
+          "spectral_coverage": {
+            "apop_mechanical_shift": 11,
+            "essa_mean_shift": 11
+          },
+          "unavailable_scans": {}
+        },
+        {
+          "candidate_count": 31,
+          "case": "cdk2",
+          "consensus_coverage": {
+            "residue_prs_and_apop": 31,
+            "residue_prs_and_essa": 31
+          },
+          "matched_sites": [
+            "POC-4/1"
+          ],
+          "ranks": {
+            "apop_mechanical_shift": 28,
+            "essa_mean_shift": 10,
+            "residue_matched_contrast": 11,
+            "residue_prs_and_apop": 23,
+            "residue_prs_and_essa": 4
+          },
+          "score_vs_group_count_spearman": {
+            "apop_mechanical_shift": 0.7857138904916364,
+            "essa_mean_shift": 0.0746265522283723
+          },
+          "spectral_coverage": {
+            "apop_mechanical_shift": 31,
+            "essa_mean_shift": 31
+          },
+          "unavailable_scans": {}
+        },
+        {
+          "candidate_count": 16,
+          "case": "m2",
+          "consensus_coverage": {
+            "residue_prs_and_apop": 16,
+            "residue_prs_and_essa": 16
+          },
+          "matched_sites": [
+            "POC-16/1"
+          ],
+          "ranks": {
+            "apop_mechanical_shift": 1,
+            "essa_mean_shift": 6,
+            "residue_matched_contrast": 14,
+            "residue_prs_and_apop": 6,
+            "residue_prs_and_essa": 13
+          },
+          "score_vs_group_count_spearman": {
+            "apop_mechanical_shift": 0.8891255913955132,
+            "essa_mean_shift": 0.637430072223249
+          },
+          "spectral_coverage": {
+            "apop_mechanical_shift": 16,
+            "essa_mean_shift": 16
+          },
+          "unavailable_scans": {}
+        }
+      ],
+      "elastnetmt_version": "0.1.0",
+      "report_sha256": "20a13c2d15e9393ab1c409cd5e37d26e9a2b0c6e3e9bfeeb9592131c51f0aa4f",
+      "summary": {
+        "cases": [
+          "lfa1",
+          "cdk2",
+          "m2"
+        ],
+        "methods": [
+          {
+            "available_ranks": 2,
+            "cases_by_outcome": {
+              "failed": [],
+              "not_detected": [],
+              "rank_miss": [
+                "cdk2",
+                "m2"
+              ],
+              "recovered": [],
+              "reference_unresolved": [],
+              "unranked": [
+                "lfa1"
+              ]
+            },
+            "method": "residue_matched_contrast",
+            "recovered": 0,
+            "recovery_among_ranked": 0.0,
+            "recovery_fraction": 0.0,
+            "resolved_references": 3
+          },
+          {
+            "available_ranks": 3,
+            "cases_by_outcome": {
+              "failed": [],
+              "not_detected": [],
+              "rank_miss": [
+                "cdk2",
+                "m2"
+              ],
+              "recovered": [
+                "lfa1"
+              ],
+              "reference_unresolved": [],
+              "unranked": []
+            },
+            "method": "essa_mean_shift",
+            "recovered": 1,
+            "recovery_among_ranked": 0.3333333333333333,
+            "recovery_fraction": 0.3333333333333333,
+            "resolved_references": 3
+          },
+          {
+            "available_ranks": 3,
+            "cases_by_outcome": {
+              "failed": [],
+              "not_detected": [],
+              "rank_miss": [
+                "cdk2"
+              ],
+              "recovered": [
+                "lfa1",
+                "m2"
+              ],
+              "reference_unresolved": [],
+              "unranked": []
+            },
+            "method": "apop_mechanical_shift",
+            "recovered": 2,
+            "recovery_among_ranked": 0.6666666666666666,
+            "recovery_fraction": 0.6666666666666666,
+            "resolved_references": 3
+          },
+          {
+            "available_ranks": 2,
+            "cases_by_outcome": {
+              "failed": [],
+              "not_detected": [],
+              "rank_miss": [
+                "cdk2",
+                "m2"
+              ],
+              "recovered": [],
+              "reference_unresolved": [],
+              "unranked": [
+                "lfa1"
+              ]
+            },
+            "method": "residue_prs_and_essa",
+            "recovered": 0,
+            "recovery_among_ranked": 0.0,
+            "recovery_fraction": 0.0,
+            "resolved_references": 3
+          },
+          {
+            "available_ranks": 2,
+            "cases_by_outcome": {
+              "failed": [],
+              "not_detected": [],
+              "rank_miss": [
+                "cdk2",
+                "m2"
+              ],
+              "recovered": [],
+              "reference_unresolved": [],
+              "unranked": [
+                "lfa1"
+              ]
+            },
+            "method": "residue_prs_and_apop",
+            "recovered": 0,
+            "recovery_among_ranked": 0.0,
+            "recovery_fraction": 0.0,
+            "resolved_references": 3
+          }
+        ],
+        "paired": [
+          {
+            "baseline": "residue_matched_contrast",
+            "better": 2,
+            "method": "essa_mean_shift",
+            "only_baseline_ranked": [],
+            "only_method_ranked": [
+              "lfa1"
+            ],
+            "paired": [
+              {
+                "baseline_rank": 11,
+                "case": "cdk2",
+                "method_rank": 10
+              },
+              {
+                "baseline_rank": 14,
+                "case": "m2",
+                "method_rank": 6
+              }
+            ],
+            "tied": 0,
+            "worse": 0
+          },
+          {
+            "baseline": "residue_matched_contrast",
+            "better": 1,
+            "method": "apop_mechanical_shift",
+            "only_baseline_ranked": [],
+            "only_method_ranked": [
+              "lfa1"
+            ],
+            "paired": [
+              {
+                "baseline_rank": 11,
+                "case": "cdk2",
+                "method_rank": 28
+              },
+              {
+                "baseline_rank": 14,
+                "case": "m2",
+                "method_rank": 1
+              }
+            ],
+            "tied": 0,
+            "worse": 1
+          },
+          {
+            "baseline": "residue_matched_contrast",
+            "better": 2,
+            "method": "residue_prs_and_essa",
+            "only_baseline_ranked": [],
+            "only_method_ranked": [],
+            "paired": [
+              {
+                "baseline_rank": 11,
+                "case": "cdk2",
+                "method_rank": 4
+              },
+              {
+                "baseline_rank": 14,
+                "case": "m2",
+                "method_rank": 13
+              }
+            ],
+            "tied": 0,
+            "worse": 0
+          },
+          {
+            "baseline": "residue_matched_contrast",
+            "better": 1,
+            "method": "residue_prs_and_apop",
+            "only_baseline_ranked": [],
+            "only_method_ranked": [],
+            "paired": [
+              {
+                "baseline_rank": 11,
+                "case": "cdk2",
+                "method_rank": 23
+              },
+              {
+                "baseline_rank": 14,
+                "case": "m2",
+                "method_rank": 6
+              }
+            ],
+            "tied": 0,
+            "worse": 1
+          }
+        ],
+        "top_k": 3
+      }
+    }
+  },
+  "protocol_sha256": "e72a462c2fab56ca9bdd66aa5e40c781ae5f4105cfa26a2eaac2c9bf35e6fd5f",
+  "provider_environment_receipt": "design_panel_execution.json",
+  "role": "diagnostic_replay",
+  "schema": 1,
+  "tests_passed": 73
+}

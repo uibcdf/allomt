@@ -3,8 +3,10 @@
 import argparse
 import json
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict
 from hashlib import sha256
+from multiprocessing import get_context
 from pathlib import Path
 
 import elastnetmt as enm
@@ -154,7 +156,25 @@ def _run_case(row, structures, protocol, criteria):
     }, recovery
 
 
-def main(baseline_path, structures, protocol_path, output):
+def _evaluate_case(arguments):
+    row, structures, protocol, criteria = arguments
+    label = row["case"]["id"]
+    try:
+        result, recovery = _run_case(row, structures, protocol, criteria)
+        json.dumps(result, allow_nan=False)
+    except Exception as error:
+        recovery = None
+        result = {
+            "case": label,
+            "status": "failed",
+            "error_type": type(error).__name__,
+            "error": str(error),
+        }
+    print(f"{label} {result['status']}", file=sys.stderr, flush=True)
+    return result, recovery
+
+
+def main(baseline_path, structures, protocol_path, output, *, workers=1):
     if output.exists():
         raise FileExistsError(output)
     baseline_bytes = baseline_path.read_bytes()
@@ -170,23 +190,25 @@ def main(baseline_path, structures, protocol_path, output):
         )
     baseline = json.loads(baseline_bytes)
     criteria = baseline["protocol"]
-    rows, recoveries = [], {}
-    for row in baseline["results"]:
-        label = row["case"]["id"]
-        try:
-            result, recovery = _run_case(row, structures, protocol, criteria)
-            json.dumps(result, allow_nan=False)
-        except Exception as error:
-            recovery = None
-            result = {
-                "case": label,
-                "status": "failed",
-                "error_type": type(error).__name__,
-                "error": str(error),
-            }
-        print(f"{label} {result['status']}", file=sys.stderr, flush=True)
-        rows.append(result)
-        recoveries[label] = recovery
+    selected = set(protocol["case_ids"])
+    jobs = [
+        (row, structures, protocol, criteria)
+        for row in baseline["results"]
+        if row["case"]["id"] in selected
+    ]
+    if not jobs or workers < 1:
+        raise ValueError(
+            "supply a protocol with matching cases and a positive worker count"
+        )
+    if workers == 1:
+        outcomes = tuple(map(_evaluate_case, jobs))
+    else:
+        with ProcessPoolExecutor(
+            max_workers=min(workers, len(jobs)), mp_context=get_context("spawn")
+        ) as pool:
+            outcomes = tuple(pool.map(_evaluate_case, jobs))
+    rows = [row for row, _ in outcomes]
+    recoveries = {row["case"]: recovery for row, recovery in outcomes}
     report = {
         "schema": 1,
         "baseline_report_sha256": baseline_hash,
@@ -215,7 +237,16 @@ if __name__ == "__main__":
     parser.add_argument("--structures", type=Path, required=True)
     parser.add_argument("--protocol", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument(
+        "--workers", type=int, default=1, help="maximum concurrent receptor cases"
+    )
     args = parser.parse_args()
     raise SystemExit(
-        main(args.baseline_report, args.structures, args.protocol, args.output)
+        main(
+            args.baseline_report,
+            args.structures,
+            args.protocol,
+            args.output,
+            workers=args.workers,
+        )
     )

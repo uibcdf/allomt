@@ -5,14 +5,21 @@
     "2b70689bec3cc0fc5145152cfbb21875460b74fa7f0f2664817f87919f62dd46",
     "b709fd834109c39273c4331e47dcadfdebaa4ae1e9ae1fec1611ca506c119c59"
   ],
+  "case_ids": ["ptp1b", "lfa1", "cdk2", "m2"],
   "cutoff": "10 angstrom",
   "essa": {
     "reference_modes": 10,
-    "candidate_modes": 15
+    "candidate_modes": 15,
+    "sparse": true,
+    "eigen_tolerance": 1e-8,
+    "max_iterations": 100
   },
   "apop": {
     "reference_modes": 5,
     "candidate_modes": 15,
-    "pocket_spring": 10.0
+    "pocket_spring": 10.0,
+    "sparse": true,
+    "eigen_tolerance": 1e-8,
+    "max_iterations": 100
   }
 }
