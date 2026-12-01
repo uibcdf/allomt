@@ -4,12 +4,14 @@ from types import SimpleNamespace
 import pytest
 
 from allomt import (
+    CommunicationModel,
     FunctionalDistances,
     ReceptorContext,
     StateDesignObjective,
     StateResponses,
     assess_sites,
     capture_site_features,
+    explain_state_design_site,
     prioritize_residue_matched_state_sites,
     prioritize_state_design_sites,
 )
@@ -309,4 +311,90 @@ def test_design_objective_validates_score_and_configuration_requirements():
     with pytest.raises(ValueError, match="distinct"):
         StateDesignObjective(
             {"regional_selectivity": 0}, "regional_selectivity", ("base", "base")
+        )
+
+
+def test_mechanism_preserves_controls_and_masks_the_same_nodes_in_both_states(
+    state_design,
+):
+    nx = pytest.importorskip("networkx")
+    objective = StateDesignObjective(
+        {"residue_selectivity": -100}, "residue_selectivity"
+    )
+    state_design["sites"] = {"two sources": (0, 1, 8), "single source": (0, 8)}
+    design = prioritize_state_design_sites(
+        **state_design,
+        control_regions={"control": (7,)},
+        objectives={"paired": objective},
+        minimum_controls=2,
+        record_source_contrasts=True,
+    )
+    nodes = (0, 1, 2, 3, 6)
+    correlation = tuple(tuple(1.0 if x == y else 0.5 for y in nodes) for x in nodes)
+    first, other = (state_design["states"][name] for name in ("preferred", "member"))
+    second_axis = tuple(other.atom_map[atom] for atom in reversed(nodes))
+    preferred_graph = CommunicationModel(
+        first.receptor, nodes, ((0, 2), (2, 6)), correlation, "first graph"
+    )
+    alternate_graph = CommunicationModel(
+        other.receptor,
+        second_axis,
+        tuple(
+            (other.atom_map[left], other.atom_map[right])
+            for left, right in ((1, 3), (3, 6))
+        ),
+        correlation,
+        "alternative graph",
+    )
+    models = {
+        "preferred": {"base": preferred_graph, "wide": preferred_graph},
+        "member": {"base": alternate_graph},
+    }
+    result = explain_state_design_site(
+        design,
+        site_id="two sources",
+        communication_models=models,
+        graph_backend=nx,
+        max_paths=1,
+    )
+
+    assert result.site.preferred_atoms == (0, 1, 8)
+    assert result.control_sets == {0: (2, 3), 1: (2, 3)}
+    assert result.paired_score == -48.5
+    first_source, second_source = result.residue_sensitivity
+    assert (first_source.score_without, first_source.score_loss) == (-50, 1.5)
+    assert (second_source.score_without, second_source.score_loss) == (-47, -1.5)
+    assert tuple(row.configuration for row in first_source.contrasts_without) == (
+        "base",
+        "wide",
+    )
+    assert result.communication_labels == {
+        "1": ("preferred", "base"),
+        "2": ("member", "base"),
+    }
+    assert result.missing_communication_configurations == {
+        "preferred": (),
+        "member": ("wide",),
+    }
+    assert [config.paths for config in result.communication.configurations] == [
+        ((0, 2, 6),),
+        ((1, 3, 6),),
+    ]
+    masks = {mask.atom: mask for mask in result.communication.perturbations}
+    assert [row.after_path for row in masks[2].outcomes] == [None, (1, 3, 6)]
+    assert [row.after_path for row in masks[3].outcomes] == [(0, 2, 6), None]
+
+    no_graphs = explain_state_design_site(
+        design, site_id="single source", communication_models={}, graph_backend=None
+    )
+    assert no_graphs.communication is None
+    assert set(no_graphs.missing_communication_configurations["preferred"]) == {
+        "base",
+        "wide",
+    }
+    assert no_graphs.residue_sensitivity[0].score_without is None
+    models["member"]["base"] = replace(alternate_graph, reference_atoms=nodes)
+    with pytest.raises(ValueError, match="correspondence differs"):
+        explain_state_design_site(
+            design, site_id="two sources", communication_models=models, graph_backend=nx
         )

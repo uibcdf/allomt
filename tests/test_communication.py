@@ -102,6 +102,20 @@ def test_disconnected_model_has_no_ranked_route(branched_case):
     )
 
 
+def test_cross_model_mask_can_disconnect_a_single_retained_route(branched_case):
+    nx = pytest.importorskip("networkx")
+    models, options = branched_case
+    first = replace(models["first"], contacts=((0, 1), (1, 3)))
+    result = compare_communication_routes(
+        {"first": first}, graph_backend=nx, **options, mask_across_configurations=True
+    )
+    mask = result.perturbations[0]
+    assert mask.atom == 1
+    assert mask.alternative_route is None
+    assert mask.outcomes[0].before_path == (0, 1, 3)
+    assert mask.outcomes[0].after_path is None
+
+
 def test_multiple_site_nodes_are_route_endpoints_without_internal_shortcuts(
     branched_case,
 ):

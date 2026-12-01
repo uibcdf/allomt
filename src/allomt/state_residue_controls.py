@@ -1,7 +1,7 @@
 """Measure site-specific mechanical differences with paired residue controls."""
 
 from collections.abc import Callable, Iterable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from math import isfinite
 from statistics import fmean, median
 
@@ -30,6 +30,24 @@ class StateResidueContrast:
     site_change: float
     control_change: float
     excess_change: float
+
+
+@dataclass(frozen=True)
+class ResidueSourceContrast:
+    """The paired change of one source and the median change of its controls."""
+
+    preferred_atom: int
+    site_change: float
+    control_change: float
+
+
+@dataclass(frozen=True)
+class StateResidueSourceContrasts:
+    """Source-level observations for a matched state and configuration pair."""
+
+    alternative_state: str
+    configuration: str
+    sources: tuple[ResidueSourceContrast, ...]
 
 
 @dataclass(frozen=True)
@@ -64,6 +82,9 @@ class ResidueMatchedStatePriorities:
     sites: tuple[ResidueMatchedStateSite, ...]
     ranks: dict[str, int | None]
     score_unit: str = "dimensionless"
+    source_contrasts: dict[str, tuple[StateResidueSourceContrasts, ...]] = field(
+        default_factory=dict
+    )
 
 
 def _paired_observations(
@@ -121,10 +142,18 @@ def _paired_observations(
 
 
 def _site_contrasts(
-    sources, site_groups, atom_groups, distances, pool, deltas, tolerance, minimum
+    sources,
+    site_groups,
+    atom_groups,
+    distances,
+    pool,
+    deltas,
+    tolerance,
+    minimum,
+    record_source_contrasts,
 ):
     if any(set(sources) - values.keys() for values in distances.values()):
-        return {}, (), "missing_distances"
+        return {}, (), (), "missing_distances"
     eligible = tuple(atom for atom in pool if atom_groups[atom] not in site_groups)
     controls = {
         source: tuple(
@@ -138,21 +167,35 @@ def _site_contrasts(
         for source in sources
     }
     if any(len(atoms) < minimum for atoms in controls.values()):
-        return controls, (), "insufficient_controls"
+        return controls, (), (), "insufficient_controls"
     required = set(sources).union(*controls.values())
     if any(required - changes.keys() for changes in deltas.values()):
-        return controls, (), "insufficient_prs_coverage"
+        return controls, (), (), "insufficient_prs_coverage"
 
-    rows = []
+    rows, detail = [], []
     for (label, config), changes in deltas.items():
-        observed = fmean(changes[source] for source in sources)
-        expected = fmean(
+        site_changes = tuple(changes[source] for source in sources)
+        control_changes = tuple(
             median(changes[atom] for atom in atoms) for atoms in controls.values()
         )
+        observed, expected = fmean(site_changes), fmean(control_changes)
         rows.append(
             StateResidueContrast(label, config, observed, expected, observed - expected)
         )
-    return controls, tuple(rows), "ranked"
+        if record_source_contrasts:
+            detail.append(
+                StateResidueSourceContrasts(
+                    label,
+                    config,
+                    tuple(
+                        ResidueSourceContrast(atom, site_change, control_change)
+                        for atom, site_change, control_change in zip(
+                            sources, site_changes, control_changes, strict=True
+                        )
+                    ),
+                )
+            )
+    return controls, tuple(rows), tuple(detail), "ranked"
 
 
 def prioritize_residue_matched_state_sites(
@@ -166,6 +209,7 @@ def prioritize_residue_matched_state_sites(
     get_value: Callable[..., object],
     minimum_controls: int = 3,
     minimum_site_group_coverage: float = 1.0,
+    record_source_contrasts: bool = False,
 ) -> ResidueMatchedStatePriorities:
     """Rank the excess preferred-minus-alternative response of a site.
 
@@ -184,7 +228,9 @@ def prioritize_residue_matched_state_sites(
     the average of the per-source medians of paired control changes. Rank by
     the smallest excess across shared configurations and alternative states.
     Control IDs and nearest distances use the preferred atom axis. Distances
-    are extracted in nm and contrast scores are dimensionless.
+    are extracted in nm and contrast scores are dimensionless. Enable
+    ``record_source_contrasts`` to retain each ranked site's source changes
+    and matched control medians for residue-level sensitivity analysis.
     """
     preferred = _preferred_response(states, preferred_state)
     if geometry.keys() != states.keys():
@@ -223,7 +269,7 @@ def prioritize_residue_matched_state_sites(
             )
         )
 
-    evidence = []
+    evidence, source_contrasts = [], {}
     for label, atoms in candidates.items():
         projection = projections.get(label)
         controls, rows = {}, ()
@@ -237,7 +283,7 @@ def prioritize_residue_matched_state_sites(
         ):
             status = "insufficient_shared_site_groups"
         else:
-            controls, rows, status = _site_contrasts(
+            controls, rows, detail, status = _site_contrasts(
                 projection.state_sources[preferred_state],
                 set(projection.preferred_groups),
                 groups,
@@ -246,7 +292,10 @@ def prioritize_residue_matched_state_sites(
                 deltas,
                 tolerance,
                 minimum,
+                record_source_contrasts,
             )
+            if detail:
+                source_contrasts[label] = detail
         evidence.append(
             ResidueMatchedStateSite(
                 label,
@@ -273,4 +322,5 @@ def prioritize_residue_matched_state_sites(
         minimum_site_group_coverage,
         tuple(evidence),
         _score_ranks({site.site_id: site.score for site in evidence}),
+        source_contrasts=source_contrasts,
     )

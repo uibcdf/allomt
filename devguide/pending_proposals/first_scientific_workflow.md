@@ -695,6 +695,78 @@ The regional and paired-control results reproduced the previous report bytes
 in all three cases.
 [Shortlist execution receipt](../validation/state_design_shortlists_execution.json)
 
+### Explaining a state-selective site
+
+Enable `record_source_contrasts=True` in `prioritize_state_design_sites`.
+`explain_state_design_site` accepts a shortlisted site or a comparator with
+a complete paired residue score. It records the paired site response and
+control median per modeled source and comparison. For each residue, leave
+its contribution out of the site and control averages and recompute the
+minimum across the same settings and alternatives. A positive `score_loss`
+means the score falls without that source. The remaining sources retain the
+original control sets. For a single-source site the leave-one-out score is
+undefined.
+
+Supply `CommunicationModel` results by state and configuration. Use the same
+prepared receptors and supply models on mutually mapped residue axes. The
+modeled endpoints are the site sources and functional receivers used for
+the paired score. Common graph configurations are compared on preferred
+atom indices, with their state and model labels retained. Missing graph
+configurations are recorded alongside the available evidence.
+
+The route analysis masks the same proposed intermediate on every graph with
+a baseline route. It records the leading surviving route or disconnection.
+Source omission measures the sensitivity of the reported contrast. A node
+mask tests alternative routes on the contact graph at fixed correlations.
+Both can motivate specific mechanistic perturbation hypotheses.
+
+```python
+import networkx as nx
+
+from allomt import explain_state_design_site
+
+mechanism = explain_state_design_site(
+    design,
+    site_id="POC-16/1",
+    communication_models=models_by_state_and_configuration,
+    graph_backend=nx,
+    max_paths=3,
+    min_abs_correlation=0.2,
+)
+```
+
+The example calls the public MolSysMT contact and ElastNetMT correlation
+operations on the shared Cα models. Use `--explain-site` once per candidate
+or comparator. The software check used the leading TcTIM residue-selective
+site and the leading glucokinase site for both contrasts. Comparators had a
+nonpositive paired score and were chosen by closest modeled group count,
+then closest mean distance to the functional region in the preferred state.
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 \
+  python examples/prioritize_site_states.py \
+  --structures /path/to/pinned-structures --case tctim \
+  --minimum-site-group-coverage 0.8 --residue-control-tolerance '0.4 nm' \
+  --design-shortlists --explain-site POC-16/1 --explain-site POC-17/1 \
+  --output /path/to/new-site-mechanisms.json
+```
+
+| Case and site | Paired score | Largest decrease when one source is omitted | Compared settings with different leading routes |
+| --- | ---: | --- | ---: |
+| TcTIM `POC-16/1` | 0.01057 | A ASN230, 0.00379 | 5 of 6 |
+| TcTIM `POC-17/1` | −0.00246 | A ASN107, 0.00250 | 0 of 6 |
+| Glucokinase `POC-3/1` | 0.70201 | A TYR61, 0.08048 | 2 of 2 |
+| Glucokinase `POC-16/1` | −0.23273 | A HIS218, 0.02758 | 2 of 2 |
+
+Both leading sites kept a positive paired score under every single-source
+omission. In glucokinase `POC-3/1`, masking A VAL207 changed the leading
+route in both 1V4T graphs. Masking A PRO59 changed the leading route in both
+1V4S graphs. The TcTIM candidate's two masks each rerouted two of the six
+graphs in each state. The case replay reproduced the previous numerical
+observations and shortlists. The receipt identifies the runtime versions.
+[Mechanism execution receipt](../validation/state_mechanism_execution.json) ·
+[Analytic control](../../tests/test_state_residue_controls.py)
+
 ## Assessing probe-dependent functional modulation
 
 Use `assess_functional_modulation` when a matched assay reports one endpoint in

@@ -1,0 +1,289 @@
+{
+  "cases": [
+    {
+      "case": "tctim",
+      "compared_configurations": [
+        "8 angstrom, 5 modes",
+        "8 angstrom, 10 modes",
+        "10 angstrom, 5 modes",
+        "10 angstrom, 10 modes",
+        "12 angstrom, 5 modes",
+        "12 angstrom, 10 modes"
+      ],
+      "inputs": [
+        {
+          "pdb": "1TCD",
+          "sha256": "6a67597ad4d07d36fad72c7059a80b2297dc1218291b06261cae1f072e3c204d"
+        },
+        {
+          "pdb": "1SUX",
+          "sha256": "2c9eb1c4eb24d65d8f50c9d2a975847a66f1d6c11ca7ed184eaf73623ab85a30"
+        }
+      ],
+      "manifest_sha256": "2a8f87e0c452b36d04b29302c172d9bad6de34101a198b2ca02b6cfcb4faab32",
+      "previous_shortlist_sha256": "2d8ca8e49d984467682a7c59e6806f484d43e3778b963b7d8b010edd755d9e28",
+      "prior_mechanical_observations_and_shortlists_reproduced": true,
+      "report_sha256": "1fe1d25d89c345546effcbc0c3f8d16eaa0f8b64f8b57cf2abf6751b47415124",
+      "sites": [
+        {
+          "highest_score_loss": {
+            "residue": [
+              "A",
+              "230",
+              "ASN"
+            ],
+            "score_loss": 0.0037866973353288943,
+            "score_without": 0.006782834625326647
+          },
+          "mean_preferred_functional_distance_nm": 1.7250475139713306,
+          "modeled_groups": 7,
+          "paired_score": 0.010569531960655541,
+          "pairs_with_different_leading_routes": 5,
+          "proposed_masks": [
+            {
+              "outcomes_by_state": {
+                "1SUX": {
+                  "rerouted": 2,
+                  "unchanged": 4
+                },
+                "1TCD": {
+                  "rerouted": 2,
+                  "unchanged": 4
+                }
+              },
+              "residue": [
+                "A",
+                "190",
+                "LEU"
+              ]
+            },
+            {
+              "outcomes_by_state": {
+                "1SUX": {
+                  "rerouted": 2,
+                  "unchanged": 4
+                },
+                "1TCD": {
+                  "rerouted": 2,
+                  "unchanged": 4
+                }
+              },
+              "residue": [
+                "A",
+                "145",
+                "LEU"
+              ]
+            }
+          ],
+          "role": "lead",
+          "route_graphs": 12,
+          "routes": 21,
+          "score_without_source_range": [
+            0.006782834625326647,
+            0.012932982080922964
+          ],
+          "site_id": "POC-16/1"
+        },
+        {
+          "highest_score_loss": {
+            "residue": [
+              "A",
+              "107",
+              "ASN"
+            ],
+            "score_loss": 0.0025025672118764476,
+            "score_without": -0.004958645277497054
+          },
+          "mean_preferred_functional_distance_nm": 1.3402509894300805,
+          "modeled_groups": 7,
+          "paired_score": -0.0024560780656206066,
+          "pairs_with_different_leading_routes": 0,
+          "proposed_masks": [
+            {
+              "outcomes_by_state": {
+                "1SUX": {
+                  "rerouted": 2,
+                  "unchanged": 4
+                },
+                "1TCD": {
+                  "rerouted": 2,
+                  "unchanged": 4
+                }
+              },
+              "residue": [
+                "A",
+                "108",
+                "GLU"
+              ]
+            }
+          ],
+          "role": "size_then_distance_comparator",
+          "route_graphs": 12,
+          "routes": 8,
+          "score_without_source_range": [
+            -0.004958645277497054,
+            -0.0003297508421172355
+          ],
+          "site_id": "POC-17/1"
+        }
+      ],
+      "unavailable_prs_configurations": {
+        "1SUX": [],
+        "1TCD": []
+      }
+    },
+    {
+      "case": "gck",
+      "compared_configurations": [
+        "12 angstrom, 5 modes",
+        "12 angstrom, 10 modes"
+      ],
+      "inputs": [
+        {
+          "pdb": "1V4T",
+          "sha256": "2a0b6c26d27f8791398f816775eb43966a5b23d564a562b74a346496d1b6d664"
+        },
+        {
+          "pdb": "1V4S",
+          "sha256": "adaa363e69977f32d074bcb6d334fd0ebab9d5e5504f1cf47b41c51ecb860d1a"
+        }
+      ],
+      "manifest_sha256": "2a8f87e0c452b36d04b29302c172d9bad6de34101a198b2ca02b6cfcb4faab32",
+      "previous_shortlist_sha256": "83468aba49af3f17cb75c43740718852a34051f1d7d60e857b6e79181c0d6b6e",
+      "prior_mechanical_observations_and_shortlists_reproduced": true,
+      "report_sha256": "3bfae6279358b37216597e4cbfa70d291ec17d6ad14353dc537219165a29a983",
+      "sites": [
+        {
+          "highest_score_loss": {
+            "residue": [
+              "A",
+              "61",
+              "TYR"
+            ],
+            "score_loss": 0.08047918520426645,
+            "score_without": 0.6215322728816007
+          },
+          "mean_preferred_functional_distance_nm": 1.8092346981485403,
+          "modeled_groups": 14,
+          "paired_score": 0.7020114580858672,
+          "pairs_with_different_leading_routes": 2,
+          "proposed_masks": [
+            {
+              "outcomes_by_state": {
+                "1V4S": {
+                  "rerouted": 2
+                },
+                "1V4T": {
+                  "unchanged": 2
+                }
+              },
+              "residue": [
+                "A",
+                "59",
+                "PRO"
+              ]
+            },
+            {
+              "outcomes_by_state": {
+                "1V4S": {
+                  "unchanged": 2
+                },
+                "1V4T": {
+                  "rerouted": 2
+                }
+              },
+              "residue": [
+                "A",
+                "207",
+                "VAL"
+              ]
+            }
+          ],
+          "role": "lead",
+          "route_graphs": 4,
+          "routes": 9,
+          "score_without_source_range": [
+            0.6215322728816007,
+            0.749936362859356
+          ],
+          "site_id": "POC-3/1"
+        },
+        {
+          "highest_score_loss": {
+            "residue": [
+              "A",
+              "218",
+              "HIS"
+            ],
+            "score_loss": 0.027583187153694233,
+            "score_without": -0.2603101828678333
+          },
+          "mean_preferred_functional_distance_nm": 2.2720377065337916,
+          "modeled_groups": 12,
+          "paired_score": -0.23272699571413907,
+          "pairs_with_different_leading_routes": 2,
+          "proposed_masks": [
+            {
+              "outcomes_by_state": {
+                "1V4S": {
+                  "unchanged": 2
+                },
+                "1V4T": {
+                  "unchanged": 2
+                }
+              },
+              "residue": [
+                "A",
+                "216",
+                "GLU"
+              ]
+            }
+          ],
+          "role": "size_then_distance_comparator",
+          "route_graphs": 4,
+          "routes": 10,
+          "score_without_source_range": [
+            -0.2603101828678333,
+            -0.2117258536366034
+          ],
+          "site_id": "POC-16/1"
+        }
+      ],
+      "unavailable_prs_configurations": {
+        "1V4S": [],
+        "1V4T": [
+          "8 angstrom, 5 modes",
+          "8 angstrom, 10 modes",
+          "10 angstrom, 5 modes",
+          "10 angstrom, 10 modes"
+        ]
+      }
+    }
+  ],
+  "distance_tolerance_nm": 0.4,
+  "max_paths_per_graph": 3,
+  "minimum_absolute_route_correlation": 0.2,
+  "minimum_controls": 3,
+  "minimum_site_group_coverage": 0.8,
+  "previous_replay_runtime_versions": {
+    "elastnetmt": "0.1.0",
+    "molsysmt": "0.23.0+1045.gbe9aadc06",
+    "topomt": "0.5.0+590.g8567b85.dirty"
+  },
+  "profile": "MolI_dev@3.14 source development environment",
+  "provider_git_heads": {
+    "elastnetmt": "435161fb37fdc69cb7682f60e7ceb8a10f7d3c40",
+    "molsysmt": "a8bf1f17a94032216e7dcd9b924b2fdba6892375",
+    "topomt": "7318f27c4fe201014cec32387bd0f74d0ef9a30f"
+  },
+  "python": "3.14.10",
+  "role": "software_validation",
+  "runtime_versions": {
+    "elastnetmt": "0.2.0",
+    "molsysmt": "0.23.0+1045.gbe9aadc06",
+    "topomt": "0.5.0+590.g8567b85.dirty"
+  },
+  "schema": 1,
+  "score_unit": "dimensionless",
+  "tests_passed": 92
+}

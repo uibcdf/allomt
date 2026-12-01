@@ -52,6 +52,10 @@ explicit score and PRS configuration requirements. Each shortlist keeps the
 original preferred-receptor selections for downstream assessment.
 [State design objectives](devguide/pending_proposals/first_scientific_workflow.md#shortlists-for-state-selective-design)
 
+`allomt.explain_state_design_site` measures a site's sensitivity to individual
+modeled residues and tests the same communication-node masks across states.
+[State mechanism workflow](devguide/pending_proposals/first_scientific_workflow.md#explaining-a-state-selective-site)
+
 `allomt.summarize_recovery_panel` reports structural recovery, rank coverage
 and paired comparisons against a declared baseline.
 [Held-out evaluation](devguide/pending_proposals/first_scientific_workflow.md#held-out-structural-recovery)

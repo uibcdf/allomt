@@ -90,7 +90,7 @@ class RoutePerturbation:
     atom: int
     group: int
     disrupted_route: tuple[int, ...]
-    alternative_route: tuple[int, ...]
+    alternative_route: tuple[int, ...] | None
     outcomes: tuple[PerturbationOutcome, ...]
 
 
@@ -244,11 +244,15 @@ def _routes(configurations, contacts, reference):
     return tuple(sorted(routes, key=priority))
 
 
-def _mask(atom, route, alternative, configurations, graphs, contacts, backend):
-    shared = set(route.supported_in).intersection(alternative.supported_in)
+def _mask(atom, route, alternative, configurations, graphs, contacts, backend, across):
+    covered = (
+        {config.label for config in configurations if config.paths}
+        if across
+        else set(route.supported_in).intersection(alternative.supported_in)
+    )
     outcomes = []
     for config in configurations:
-        if config.label not in shared:
+        if config.label not in covered:
             continue
         graph = graphs[config.label].copy()
         graph.remove_node(atom)
@@ -267,13 +271,17 @@ def _mask(atom, route, alternative, configurations, graphs, contacts, backend):
         )
     group = route.groups[route.atoms.index(atom)]
     return RoutePerturbation(
-        atom, group, route.atoms, alternative.atoms, tuple(outcomes)
+        atom,
+        group,
+        route.atoms,
+        alternative.atoms if alternative else None,
+        tuple(outcomes),
     )
 
 
-def _perturbations(routes, configurations, graphs, contacts, backend):
+def _perturbations(routes, configurations, graphs, contacts, backend, across):
     for first, second in combinations(routes, 2):
-        if not set(first.supported_in).intersection(second.supported_in):
+        if not across and not set(first.supported_in).intersection(second.supported_in):
             continue
         proposals = []
         for route, alternative in ((first, second), (second, first)):
@@ -291,10 +299,26 @@ def _perturbations(routes, configurations, graphs, contacts, backend):
                         graphs,
                         contacts,
                         backend,
+                        across,
                     )
                 )
         if proposals:
             return tuple(proposals)
+    if across:
+        route = next((route for route in routes if len(route.atoms) > 2), None)
+        if route is not None:
+            return (
+                _mask(
+                    route.atoms[1],
+                    route,
+                    None,
+                    configurations,
+                    graphs,
+                    contacts,
+                    backend,
+                    across,
+                ),
+            )
     return ()
 
 
@@ -308,6 +332,7 @@ def compare_communication_routes(
     graph_backend,
     max_paths: int = 5,
     min_abs_correlation: float = 0.0,
+    mask_across_configurations: bool = False,
 ) -> CommunicationAnalysis:
     """Find contact-supported routes on comparable residue networks.
 
@@ -322,9 +347,11 @@ def compare_communication_routes(
     excluded remain visible. Rank is position in the retained list.
 
     Route-specific perturbations mask an exclusive interior node on either
-    of the first co-supported alternatives. The reread of the masked graph
-    reports the leading surviving path. This is a graph perturbation on
-    supplied evidence and a hypothesis for further mechanistic testing.
+    of the first co-supported alternatives. Set ``mask_across_configurations``
+    to compare the same masks wherever a baseline path exists, including
+    configurations with different leading routes. The first interior node of
+    a retained route is used when no route pair yields an exclusive node.
+    The masked graph reports the leading surviving path or disconnection.
     """
     if not models or any(
         not isinstance(label, str) or not label.strip() for label in models
@@ -387,7 +414,14 @@ def compare_communication_routes(
         unmapped_functional,
         configurations,
         routes,
-        _perturbations(routes, configurations, graphs, contacts, graph_backend),
+        _perturbations(
+            routes,
+            configurations,
+            graphs,
+            contacts,
+            graph_backend,
+            mask_across_configurations,
+        ),
         limit,
         min_abs_correlation,
     )

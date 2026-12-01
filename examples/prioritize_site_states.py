@@ -20,10 +20,12 @@ from evaluate_design_panel import (
 )
 
 from allomt import (
+    CommunicationModel,
     ReceptorContext,
     StateDesignObjective,
     StateResponses,
     analyze_candidate_sites,
+    explain_state_design_site,
     prioritize_residue_matched_state_sites,
     prioritize_state_design_sites,
     prioritize_state_selective_sites,
@@ -55,9 +57,9 @@ def _atom_correspondence(preferred, alternative):
     }
 
 
-def _responses(system, nodes, receivers, protocol):
+def _responses(system, nodes, receivers, protocol, *, communication_receptor=None):
     selection = f"atom_index in {list(nodes)}"
-    responses, missing = {}, {}
+    responses, missing, communication = {}, {}, {}
     for cutoff in protocol["cutoffs_angstrom"]:
         distance = f"{cutoff} angstrom"
         model = enm.AnisotropicNetworkModel(
@@ -74,11 +76,30 @@ def _responses(system, nodes, receivers, protocol):
             for count in counts:
                 missing[f"{distance}, {count} modes"] = str(error)
             continue
+        if communication_receptor is not None:
+            (contacts,) = msm.structure.get_contacts(
+                system,
+                selection=model.atom_indices,
+                structure_indices=communication_receptor.structure_index,
+                threshold=distance,
+                pbc=False,
+                output_type="pairs",
+                output_indices="atom",
+            )
         for count in counts:
-            responses[f"{distance}, {count} modes"] = spectrum.perturbation_response(
+            label = f"{distance}, {count} modes"
+            responses[label] = spectrum.perturbation_response(
                 receivers=receiver_positions, n_modes=count
             )
-    return responses, missing
+            if communication_receptor is not None:
+                communication[label] = CommunicationModel(
+                    communication_receptor,
+                    tuple(model.atom_indices),
+                    contacts,
+                    spectrum.get_cross_correlations(n_modes=count),
+                    f"MolSysMT contact map; ElastNetMT ANM; {label}; isolated boundary",
+                )
+    return responses, missing, communication
 
 
 def _design_objectives(protocol):
@@ -115,9 +136,12 @@ def main(
     minimum_functional_group_coverage=1.0,
     residue_control_tolerance=None,
     design_shortlists=False,
+    explain_sites=(),
 ):
     if output.exists():
         raise FileExistsError(output)
+    if explain_sites and not design_shortlists:
+        raise ValueError("site explanations require design shortlists")
     if design_shortlists and (
         residue_control_tolerance is None or minimum_site_group_coverage is None
     ):
@@ -193,13 +217,22 @@ def main(
         inventory,
         footprint_protocol,
     )
-    ref_responses, ref_missing = _responses(first, nodes, receivers, protocol)
+    if set(explain_sites) - footprint.sites.keys():
+        raise ValueError("site explanations must identify existing footprints")
+    ref_responses, ref_missing, ref_graphs = _responses(
+        first,
+        nodes,
+        receivers,
+        protocol,
+        communication_receptor=reference if explain_sites else None,
+    )
     alt_nodes = tuple(atom_map[atom] for atom in nodes)
-    alt_responses, alt_missing = _responses(
+    alt_responses, alt_missing, alt_graphs = _responses(
         second,
         alt_nodes,
         tuple(atom_map[atom] for atom in receivers),
         protocol,
+        communication_receptor=member if explain_sites else None,
     )
     states = {
         reference_id: StateResponses(reference, ref_responses),
@@ -248,6 +281,7 @@ def main(
                 **matched_options,
                 control_regions=controls,
                 objectives=_design_objectives(protocol),
+                record_source_contrasts=bool(explain_sites),
             )
             matched = design.residue_matched
         else:
@@ -303,7 +337,9 @@ def main(
             "missing_preferred_groups": missing_groups,
         }
     if matched is not None:
-        report["residue_matched_state_priorities"] = asdict(matched)
+        matched_report = asdict(matched)
+        del matched_report["source_contrasts"]
+        report["residue_matched_state_priorities"] = matched_report
     if design is not None:
         report["design_evidence"] = [asdict(site) for site in design.sites]
         report["design_shortlists"] = {
@@ -312,6 +348,26 @@ def main(
                 "ranked_site_ids": tuple(shortlist.preferred_sites),
             }
             for label, shortlist in design.shortlists.items()
+        }
+    if explain_sites:
+        import networkx as nx
+
+        models = {reference_id: ref_graphs, alternative_id: alt_graphs}
+        report["site_mechanisms"] = {
+            label: asdict(
+                explain_state_design_site(
+                    design,
+                    site_id=label,
+                    communication_models=models,
+                    graph_backend=nx,
+                    max_paths=3,
+                    min_abs_correlation=0.2,
+                )
+            )
+            for label in explain_sites
+        }
+        report["mechanism_reference_labels"] = {
+            atom: first_atoms[atom][:3] for atom in nodes
         }
     payload = json.dumps(report, indent=2, sort_keys=True, allow_nan=False)
     with output.open("x", encoding="utf-8") as stream:
@@ -344,6 +400,13 @@ if __name__ == "__main__":
         action="store_true",
         help="add design shortlists with explicit positive contrasts and model coverage",
     )
+    parser.add_argument(
+        "--explain-site",
+        action="append",
+        default=[],
+        metavar="SITE_ID",
+        help="explain a named site or comparator with fixed residue controls and graph masks",
+    )
     args = parser.parse_args()
     main(
         args.structures,
@@ -354,4 +417,5 @@ if __name__ == "__main__":
         minimum_functional_group_coverage=args.minimum_functional_group_coverage,
         residue_control_tolerance=args.residue_control_tolerance,
         design_shortlists=args.design_shortlists,
+        explain_sites=args.explain_site,
     )

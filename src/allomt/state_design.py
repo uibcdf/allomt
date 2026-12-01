@@ -142,6 +142,7 @@ def prioritize_state_design_sites(
     objectives: Mapping[str, StateDesignObjective],
     minimum_controls: int = 3,
     minimum_site_group_coverage: float = 1.0,
+    record_source_contrasts: bool = False,
 ) -> StateDesignPriorities:
     """Make separate design shortlists from the same matched response evidence.
 
@@ -157,7 +158,8 @@ def prioritize_state_design_sites(
 
     A site qualifies only when every required score exceeds its bound and
     all requested configuration labels are shared by every state. Keep the
-    two analyses, all observed scores and each exclusion reason. Eligible
+    two analyses, all observed scores and each exclusion reason. Enable
+    ``record_source_contrasts`` to retain paired contributions by residue. Eligible
     selections on the original receptor can be passed to ``assess_sites``.
     """
     if not objectives or any(
@@ -176,6 +178,7 @@ def prioritize_state_design_sites(
         get_value=get_value,
         minimum_controls=minimum_controls,
         minimum_site_group_coverage=minimum_site_group_coverage,
+        record_source_contrasts=record_source_contrasts,
     )
     regional = prioritize_state_selective_sites(
         states,
