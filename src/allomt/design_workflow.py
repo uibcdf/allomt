@@ -83,7 +83,7 @@ def analyze_candidate_sites(
     sites: Mapping[str, Iterable[int]],
     functional_atoms: Iterable[int],
     control_regions: Mapping[str, Iterable[int]],
-    geometry_scores: Mapping[str, float | None],
+    geometry_scores: Mapping[str, float | None] | None = None,
     site_scores: Mapping[str, Iterable[SiteScore]] | None = None,
     communication_models: Mapping[str, CommunicationModel] | None = None,
     graph_backend=None,
@@ -93,7 +93,8 @@ def analyze_candidate_sites(
     """Compare the same candidates by geometry and functional-region response.
 
     Use self-normalized ElastNetMT PRS and the original receptor atom indices.
-    Geometry scores must have the declared greater-is-better orientation. The
+    Supplied geometry scores must have the declared greater-is-better
+    orientation. Use None to omit the geometry ranking. The
     mechanical rankings use the minimum functional PRS across settings and
     the minimum functional-minus-control contrast. Each ranking uses complete
     evidence for its own comparison; ties share rank and absent scores stay
@@ -106,7 +107,7 @@ def analyze_candidate_sites(
     set yields an empty analysis, supporting explicit detector misses. Supply
     an empty response mapping to retain geometry when mechanical evidence is unavailable.
     """
-    if set(geometry_scores) - sites.keys():
+    if geometry_scores is not None and set(geometry_scores) - sites.keys():
         raise ValueError("geometry scores must identify declared candidate sites")
     if communication_models is not None and graph_backend is None:
         raise ValueError("communication models require a graph backend")
@@ -124,19 +125,19 @@ def analyze_candidate_sites(
         raise ValueError("control regions must be disjoint from the functional atoms")
 
     candidates = []
-    scores = {
-        method: {} for method in ("geometry", "functional_prs", "control_contrast")
-    }
+    scores = {"geometry": {}} if geometry_scores is not None else {}
+    scores.update(functional_prs={}, control_contrast={})
     for site_id, selection in sites.items():
         if not isinstance(site_id, str) or not site_id.strip():
             raise ValueError("candidate site IDs must be nonempty strings")
         atoms = _atoms(selection, f"site {site_id!r}", size)
         groups = tuple(sorted(_groups(atoms, receptor.atom_groups)))
         candidates.append(DesignCandidate(site_id, atoms, groups))
-        value = geometry_scores.get(site_id)
-        if value is not None and not isfinite(value):
-            raise ValueError("geometry scores must be finite or absent")
-        scores["geometry"][site_id] = None if value is None else float(value)
+        if geometry_scores is not None:
+            value = geometry_scores.get(site_id)
+            if value is not None and not isfinite(value):
+                raise ValueError("geometry scores must be finite or absent")
+            scores["geometry"][site_id] = None if value is None else float(value)
         scores["functional_prs"][site_id] = None
         scores["control_contrast"][site_id] = None
 

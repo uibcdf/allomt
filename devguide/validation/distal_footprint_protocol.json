@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "role": "diagnostic_replay",
+  "panel_sha256s": [
+    "2a8f87e0c452b36d04b29302c172d9bad6de34101a198b2ca02b6cfcb4faab32",
+    "db278c51ef9001c19c2b16d86b004719b8bd9bf7c3bb8f14866d2c26b14d6592"
+  ],
+  "contact_threshold": "4 angstrom",
+  "minimum_groups": 3
+}

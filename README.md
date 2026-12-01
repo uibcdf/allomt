@@ -23,6 +23,10 @@ distance-matched control residues from the same receptor.
 [Residue-matched baseline](devguide/pending_proposals/first_scientific_workflow.md#residue-matched-mechanical-baseline)
 · [Independent evaluation](devguide/pending_proposals/first_scientific_workflow.md#independent-evaluation-of-residue-matched-ranking)
 
+`allomt.extract_distal_footprints` derives contact-connected selections from
+detected pockets and retains their parent pocket identities.
+[Distal footprint workflow](devguide/pending_proposals/first_scientific_workflow.md#distal-footprints-from-detected-pockets)
+
 `allomt.summarize_recovery_panel` reports structural recovery, rank coverage
 and paired comparisons against a declared baseline.
 [Held-out evaluation](devguide/pending_proposals/first_scientific_workflow.md#held-out-structural-recovery)

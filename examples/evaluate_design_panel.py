@@ -20,8 +20,10 @@ from allomt import (
     FunctionalDistances,
     ReceptorContext,
     ReferenceMapping,
+    ResidueContacts,
     analyze_candidate_sites,
     evaluate_site_recovery,
+    extract_distal_footprints,
     prioritize_matched_sites,
     prioritize_residue_matched_sites,
     summarize_recovery_panel,
@@ -205,7 +207,89 @@ def _compare_matched(geometry, analysis, communication, panel, matched):
     )
 
 
-def _run_case(case, protocol, directory, matched_protocol=None, residue_protocol=None):
+def _residue_priorities(responses, analysis, geometry, protocol):
+    return prioritize_residue_matched_sites(
+        responses,
+        receptor=analysis.receptor,
+        sites={site.site_id: site.atoms for site in analysis.candidates},
+        functional_atoms=analysis.functional_atoms,
+        geometry=geometry,
+        distance_tolerance=protocol["distance_tolerance"],
+        get_value=puw.get_value,
+        minimum_controls=protocol["minimum_controls"],
+    )
+
+
+def _get_footprints(apo, heavy_atoms, analysis, protocol):
+    threshold = protocol["contact_threshold"]
+    (atom_pairs,) = msm.structure.get_contacts(
+        apo,
+        selection=heavy_atoms,
+        structure_indices=0,
+        threshold=threshold,
+        pbc=False,
+        output_type="pairs",
+        output_indices="atom",
+    )
+    groups = analysis.receptor.atom_groups
+    contacts = {
+        tuple(sorted((groups[first], groups[second])))
+        for first, second in atom_pairs
+        if groups[first] != groups[second]
+    }
+    return extract_distal_footprints(
+        ResidueContacts(
+            analysis.receptor,
+            tuple(sorted({groups[atom] for atom in heavy_atoms})),
+            tuple(sorted(contacts)),
+            f"MolSysMT heavy-atom contacts at {threshold}; isolated apo frame",
+        ),
+        sites={site.site_id: site.atoms for site in analysis.candidates},
+        functional_atoms=analysis.functional_atoms,
+        graph_backend=nx,
+        minimum_groups=protocol["minimum_groups"],
+    )
+
+
+def _assess_footprints(
+    footprints, responses, controls, references, panel, geometry, residue_protocol
+):
+    analysis = analyze_candidate_sites(
+        responses,
+        receptor=footprints.receptor,
+        sites=footprints.sites,
+        functional_atoms=footprints.functional_atoms,
+        control_regions=controls,
+    )
+    residue = None
+    if residue_protocol is not None:
+        residue = _residue_priorities(responses, analysis, geometry, residue_protocol)
+    recovery = evaluate_site_recovery(
+        analysis,
+        references,
+        top_k=panel["top_k"],
+        min_reference_coverage=panel["min_reference_coverage"],
+        min_jaccard=panel["min_jaccard"],
+        additional_rankings=residue.ranks if residue is not None else None,
+    )
+    result = {
+        "projection": asdict(footprints),
+        "scores": analysis.scores,
+        "recovery": asdict(recovery),
+    }
+    if residue is not None:
+        result["residue_matched_priorities"] = asdict(residue)
+    return result
+
+
+def _run_case(
+    case,
+    protocol,
+    directory,
+    matched_protocol=None,
+    residue_protocol=None,
+    footprint_protocol=None,
+):
     apo = _load_structure(directory, case["apo"])
     bound = _load_structure(directory, case["bound"])
     atom_fields, keys = _atom_labels(apo)
@@ -337,15 +421,8 @@ def _run_case(case, protocol, directory, matched_protocol=None, residue_protocol
         )
         additional_rankings.update(matched.ranks)
     if residue_protocol is not None:
-        residue_matched = prioritize_residue_matched_sites(
-            responses,
-            receptor=receptor,
-            sites=candidate_atoms,
-            functional_atoms=functional,
-            geometry=geometry,
-            distance_tolerance=residue_protocol["distance_tolerance"],
-            get_value=puw.get_value,
-            minimum_controls=residue_protocol["minimum_controls"],
+        residue_matched = _residue_priorities(
+            responses, analysis, geometry, residue_protocol
         )
         additional_rankings.update(residue_matched.ranks)
     recovery = evaluate_site_recovery(
@@ -373,6 +450,20 @@ def _run_case(case, protocol, directory, matched_protocol=None, residue_protocol
         result["distal_priorities"] = asdict(matched)
     if residue_matched is not None:
         result["residue_matched_priorities"] = asdict(residue_matched)
+    if footprint_protocol is not None:
+        heavy_atoms = tuple(
+            atom for atom in protein if atom_fields["atom_type"][atom] != "H"
+        )
+        footprints = _get_footprints(apo, heavy_atoms, analysis, footprint_protocol)
+        result["distal_footprints"] = _assess_footprints(
+            footprints,
+            responses,
+            controls,
+            references,
+            protocol,
+            geometry,
+            residue_protocol,
+        )
     return result, recovery
 
 
@@ -383,6 +474,7 @@ def main(
     matched_path=None,
     *,
     residue_path=None,
+    footprint_path=None,
     summarize=False,
     baseline=None,
 ):
@@ -409,6 +501,12 @@ def main(
             raise ValueError(
                 "the residue-matched protocol must identify the pinned panel"
             )
+    footprint = None
+    if footprint_path is not None:
+        footprint_bytes = footprint_path.read_bytes()
+        footprint = json.loads(footprint_bytes)
+        if footprint["schema"] != 1 or manifest_hash not in footprint["panel_sha256s"]:
+            raise ValueError("the footprint protocol must identify the pinned panel")
     if baseline is not None and not summarize:
         raise ValueError("a comparison baseline requires --summarize")
     if summarize:
@@ -429,7 +527,7 @@ def main(
     for case in manifest["cases"]:
         try:
             result, recovery = _run_case(
-                case, manifest["protocol"], structures, matched, residue
+                case, manifest["protocol"], structures, matched, residue, footprint
             )
             encoded = json.dumps(result, allow_nan=False)
             print(f"{case['id']} evaluated", file=sys.stderr)
@@ -469,6 +567,11 @@ def main(
             "sha256": sha256(residue_bytes).hexdigest(),
             "protocol": residue,
         }
+    if footprint is not None:
+        report["footprint_protocol"] = {
+            "sha256": sha256(footprint_bytes).hexdigest(),
+            "protocol": footprint,
+        }
     if summarize:
         report["panel_summary"] = asdict(
             summarize_recovery_panel(
@@ -490,6 +593,11 @@ if __name__ == "__main__":
         "--residue-protocol",
         type=Path,
         help="optional pinned distance-matched residue protocol",
+    )
+    parser.add_argument(
+        "--footprint-protocol",
+        type=Path,
+        help="optional pinned contact-connected distal footprint protocol",
     )
     parser.add_argument(
         "--structures",
@@ -523,6 +631,7 @@ if __name__ == "__main__":
             args.manifest,
             args.matched_protocol,
             residue_path=args.residue_protocol,
+            footprint_path=args.footprint_protocol,
             summarize=args.summarize,
             baseline=args.baseline,
         )

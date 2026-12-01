@@ -1044,6 +1044,98 @@ conditions. LFA-1, M2 and GluA2 each had unavailable low-cutoff model
 configurations, retained in the report. Two full runs produced identical
 reports. [Execution receipt](../validation/residue_holdout_execution.json)
 
+## Distal footprints from detected pockets
+
+`extract_distal_footprints` derives site selections when a detected pocket
+extends into the declared functional region. Provide residue contacts from
+the same prepared receptor, their group coverage and their provenance. The
+operation removes all atoms from functional groups and retains connected
+components of the remaining pocket groups. Every path stays within the
+retained groups of that parent pocket. Different components receive separate
+site IDs. The result records atoms removed for functional overlap, atoms
+outside contact coverage and components below the requested minimum size.
+
+Each footprint retains only atom indices from its parent pocket. Identical
+atom selections across parent pockets share one footprint and all parent
+records retain the link. The result supplies site selections for mechanical
+assessment and, on a chemically prepared receptor, for the existing
+PharmacophoreMT handoff. The parent geometry score describes the detected
+pocket. Call `analyze_candidate_sites` with `geometry_scores=None` to assess
+the footprints without a geometry ranking.
+
+```python
+from allomt import ResidueContacts, analyze_candidate_sites, extract_distal_footprints
+
+footprints = extract_distal_footprints(
+    ResidueContacts(
+        analysis.receptor,
+        covered_group_indices,
+        original_group_pairs,
+        contact_provenance,
+    ),
+    sites={site.site_id: site.atoms for site in analysis.candidates},
+    functional_atoms=analysis.functional_atoms,
+    graph_backend=nx,
+    minimum_groups=3,
+)
+footprint_analysis = analyze_candidate_sites(
+    responses,
+    receptor=footprints.receptor,
+    sites=footprints.sites,
+    functional_atoms=footprints.functional_atoms,
+    control_regions=analysis.control_regions,
+)
+```
+
+The [footprint protocol](../validation/distal_footprint_protocol.json) retains
+components of at least three groups connected by heavy-atom contacts within
+4 Å. The example builds contacts with MolSysMT on the pinned apo frame and
+projects its atom pairs onto the prepared receptor group map. Derived scores
+reuse the existing PRS models, functional receivers and control criteria.
+The original parent analysis remains available in the same report.
+
+Footprints and parent pockets have separate candidate and rank axes. Each
+evaluation uses its own best Jaccard overlap against the same full bound-ligand
+contact references, including any functional residues in those references.
+This replay uses two previously observed panels for diagnosis. It records
+localization, coverage and rank on the derived selections.
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 \
+  python examples/evaluate_design_panel.py \
+  --structures /path/to/pinned-structures --output /path/to/new-report.json \
+  --manifest devguide/validation/residue_holdout_panel.json \
+  --matched-protocol devguide/validation/residue_holdout_matched_protocol.json \
+  --residue-protocol devguide/validation/residue_holdout_protocol.json \
+  --footprint-protocol devguide/validation/distal_footprint_protocol.json \
+  --summarize --baseline distal_functional_prs
+```
+
+| Case | Parent best Jaccard | Footprint best Jaccard | Parent residue-matched rank | Footprint residue-matched rank |
+| --- | ---: | ---: | --- | --- |
+| TcTIM | 0.222 | 0.222 | 7 | 7 |
+| Glucokinase | 0.105 | 0.105 | 2 | 3 |
+| PTP1B | 0.176 | 0.176 | 10 | 10 |
+| LFA-1 | 0.318 | 0.318 | Unranked | Unranked |
+| CDK2 | 0.263 | 0.176 | Unranked | 11 |
+| M2 | 0.500 | 0.476 | Unranked | 14 |
+| GluA2 | 0.319 | 0.348 | Unranked | 7 |
+
+The seven cases yielded 161 unique footprints from 156 detected pockets.
+The best structural footprint in each case came from a parent that matched
+that case's reference. GluA2 retained all 23 reference groups in a footprint
+of 66 groups, after removing six shared functional groups from its
+72-group parent. CDK2 and M2 had lower best overlap after extraction.
+LFA-1 still lacked sufficient residue controls.
+
+Residue matching ranked six of seven reference matches on the footprint
+axis. Glucokinase was its only top-three recovery. The operation recovers
+mechanical coverage for the three previously excluded pockets, and the
+results leave predictive value for new cases open. Removing the footprint
+fields reproduced both earlier parent reports byte for byte.
+[Execution receipt](../validation/distal_footprint_execution.json) ·
+[Analytic controls](../../tests/test_distal_footprints.py)
+
 ## Provider boundary checks
 
 The [executable handoff example](../../examples/site_to_pharmacophore.py) uses

@@ -1,0 +1,400 @@
+{
+  "panels": {
+    "design": {
+      "case_results": [
+        {
+          "best_overlap_footprints": [
+            {
+              "group_count": 8,
+              "parent_ids": [
+                "POC-5"
+              ],
+              "residue_matching": "ranked",
+              "site_id": "POC-5/1"
+            }
+          ],
+          "best_overlap_parent_ids": [
+            "POC-5"
+          ],
+          "case": "tctim",
+          "footprint_best_jaccard": 0.2222222222222222,
+          "footprint_outcomes": {
+            "control_contrast": "rank_miss",
+            "functional_prs": "recovered",
+            "residue_matched_contrast": "rank_miss"
+          },
+          "footprint_ranks": {
+            "control_contrast": 16,
+            "functional_prs": 2,
+            "residue_matched_contrast": 7
+          },
+          "footprint_residue_status_counts": {
+            "ranked": 23
+          },
+          "parent_best_jaccard": 0.2222222222222222,
+          "parent_outcomes": {
+            "control_contrast": "rank_miss",
+            "distal_functional_prs": "recovered",
+            "functional_prs": "recovered",
+            "geometry": "rank_miss",
+            "matched_pocket_contrast": "recovered",
+            "residue_matched_contrast": "rank_miss"
+          },
+          "parent_pockets": 23,
+          "parent_ranks": {
+            "control_contrast": 16,
+            "distal_functional_prs": 1,
+            "functional_prs": 3,
+            "geometry": 5,
+            "matched_pocket_contrast": 1,
+            "residue_matched_contrast": 7
+          },
+          "parents_with_footprints": 23,
+          "unique_footprints": 23
+        },
+        {
+          "best_overlap_footprints": [
+            {
+              "group_count": 7,
+              "parent_ids": [
+                "POC-15"
+              ],
+              "residue_matching": "ranked",
+              "site_id": "POC-15/1"
+            }
+          ],
+          "best_overlap_parent_ids": [
+            "POC-15"
+          ],
+          "case": "gck",
+          "footprint_best_jaccard": 0.10526315789473684,
+          "footprint_outcomes": {
+            "control_contrast": "rank_miss",
+            "functional_prs": "rank_miss",
+            "residue_matched_contrast": "recovered"
+          },
+          "footprint_ranks": {
+            "control_contrast": 35,
+            "functional_prs": 6,
+            "residue_matched_contrast": 3
+          },
+          "footprint_residue_status_counts": {
+            "ranked": 36
+          },
+          "parent_best_jaccard": 0.10526315789473684,
+          "parent_outcomes": {
+            "control_contrast": "rank_miss",
+            "distal_functional_prs": "rank_miss",
+            "functional_prs": "rank_miss",
+            "geometry": "rank_miss",
+            "matched_pocket_contrast": "recovered",
+            "residue_matched_contrast": "recovered"
+          },
+          "parent_pockets": 35,
+          "parent_ranks": {
+            "control_contrast": 33,
+            "distal_functional_prs": 5,
+            "functional_prs": 7,
+            "geometry": 15,
+            "matched_pocket_contrast": 1,
+            "residue_matched_contrast": 2
+          },
+          "parents_with_footprints": 35,
+          "unique_footprints": 36
+        },
+        {
+          "best_overlap_footprints": [
+            {
+              "group_count": 8,
+              "parent_ids": [
+                "POC-10"
+              ],
+              "residue_matching": "ranked",
+              "site_id": "POC-10/1"
+            },
+            {
+              "group_count": 8,
+              "parent_ids": [
+                "POC-19"
+              ],
+              "residue_matching": "ranked",
+              "site_id": "POC-19/1"
+            }
+          ],
+          "best_overlap_parent_ids": [
+            "POC-10",
+            "POC-19"
+          ],
+          "case": "ptp1b",
+          "footprint_best_jaccard": 0.17647058823529413,
+          "footprint_outcomes": {
+            "control_contrast": "rank_miss",
+            "functional_prs": "rank_miss",
+            "residue_matched_contrast": "rank_miss"
+          },
+          "footprint_ranks": {
+            "control_contrast": 8,
+            "functional_prs": 11,
+            "residue_matched_contrast": 10
+          },
+          "footprint_residue_status_counts": {
+            "ranked": 20
+          },
+          "parent_best_jaccard": 0.17647058823529413,
+          "parent_outcomes": {
+            "control_contrast": "rank_miss",
+            "distal_functional_prs": "rank_miss",
+            "functional_prs": "rank_miss",
+            "geometry": "rank_miss",
+            "matched_pocket_contrast": "rank_miss",
+            "residue_matched_contrast": "rank_miss"
+          },
+          "parent_pockets": 19,
+          "parent_ranks": {
+            "control_contrast": 7,
+            "distal_functional_prs": 9,
+            "functional_prs": 11,
+            "geometry": 10,
+            "matched_pocket_contrast": 8,
+            "residue_matched_contrast": 10
+          },
+          "parents_with_footprints": 19,
+          "unique_footprints": 20
+        }
+      ],
+      "manifest_sha256": "2a8f87e0c452b36d04b29302c172d9bad6de34101a198b2ca02b6cfcb4faab32",
+      "prior_report_sha256_after_removing_footprint_fields": "2a98313d51e1b7b61239e376a77bf4c2aac4aea3f05edb62a27a8f0ecd6e8bb4",
+      "report_sha256": "2b70689bec3cc0fc5145152cfbb21875460b74fa7f0f2664817f87919f62dd46",
+      "runtime_reported_versions": {
+        "elastnetmt": "0.1.0",
+        "molsysmt": "0+unknown",
+        "networkx": "3.7",
+        "python": "3.14.10",
+        "pyunitwizard": "0.29.5+5.g4b68ca4",
+        "topomt": "1.0.0+70.g303bd33.dirty"
+      }
+    },
+    "four_target": {
+      "case_results": [
+        {
+          "best_overlap_footprints": [
+            {
+              "group_count": 20,
+              "parent_ids": [
+                "POC-7"
+              ],
+              "residue_matching": "insufficient_controls",
+              "site_id": "POC-7/1"
+            }
+          ],
+          "best_overlap_parent_ids": [
+            "POC-7"
+          ],
+          "case": "lfa1",
+          "footprint_best_jaccard": 0.3181818181818182,
+          "footprint_outcomes": {
+            "control_contrast": "recovered",
+            "functional_prs": "rank_miss",
+            "residue_matched_contrast": "unranked"
+          },
+          "footprint_ranks": {
+            "control_contrast": 3,
+            "functional_prs": 10,
+            "residue_matched_contrast": null
+          },
+          "footprint_residue_status_counts": {
+            "insufficient_controls": 1,
+            "ranked": 10
+          },
+          "parent_best_jaccard": 0.3181818181818182,
+          "parent_outcomes": {
+            "control_contrast": "recovered",
+            "distal_functional_prs": "rank_miss",
+            "functional_prs": "rank_miss",
+            "geometry": "rank_miss",
+            "matched_pocket_contrast": "unranked",
+            "residue_matched_contrast": "unranked"
+          },
+          "parent_pockets": 11,
+          "parent_ranks": {
+            "control_contrast": 3,
+            "distal_functional_prs": 8,
+            "functional_prs": 10,
+            "geometry": 7,
+            "matched_pocket_contrast": null,
+            "residue_matched_contrast": null
+          },
+          "parents_with_footprints": 11,
+          "unique_footprints": 11
+        },
+        {
+          "best_overlap_footprints": [
+            {
+              "group_count": 3,
+              "parent_ids": [
+                "POC-4"
+              ],
+              "residue_matching": "ranked",
+              "site_id": "POC-4/1"
+            }
+          ],
+          "best_overlap_parent_ids": [
+            "POC-4"
+          ],
+          "case": "cdk2",
+          "footprint_best_jaccard": 0.17647058823529413,
+          "footprint_outcomes": {
+            "control_contrast": "rank_miss",
+            "functional_prs": "rank_miss",
+            "residue_matched_contrast": "rank_miss"
+          },
+          "footprint_ranks": {
+            "control_contrast": 17,
+            "functional_prs": 6,
+            "residue_matched_contrast": 11
+          },
+          "footprint_residue_status_counts": {
+            "ranked": 31
+          },
+          "parent_best_jaccard": 0.2631578947368421,
+          "parent_outcomes": {
+            "control_contrast": "rank_miss",
+            "distal_functional_prs": "unranked",
+            "functional_prs": "rank_miss",
+            "geometry": "rank_miss",
+            "matched_pocket_contrast": "unranked",
+            "residue_matched_contrast": "unranked"
+          },
+          "parent_pockets": 30,
+          "parent_ranks": {
+            "control_contrast": 18,
+            "distal_functional_prs": null,
+            "functional_prs": 4,
+            "geometry": 4,
+            "matched_pocket_contrast": null,
+            "residue_matched_contrast": null
+          },
+          "parents_with_footprints": 28,
+          "unique_footprints": 31
+        },
+        {
+          "best_overlap_footprints": [
+            {
+              "group_count": 20,
+              "parent_ids": [
+                "POC-16"
+              ],
+              "residue_matching": "ranked",
+              "site_id": "POC-16/1"
+            }
+          ],
+          "best_overlap_parent_ids": [
+            "POC-16"
+          ],
+          "case": "m2",
+          "footprint_best_jaccard": 0.47619047619047616,
+          "footprint_outcomes": {
+            "control_contrast": "rank_miss",
+            "functional_prs": "rank_miss",
+            "residue_matched_contrast": "rank_miss"
+          },
+          "footprint_ranks": {
+            "control_contrast": 7,
+            "functional_prs": 11,
+            "residue_matched_contrast": 14
+          },
+          "footprint_residue_status_counts": {
+            "ranked": 16
+          },
+          "parent_best_jaccard": 0.5,
+          "parent_outcomes": {
+            "control_contrast": "rank_miss",
+            "distal_functional_prs": "unranked",
+            "functional_prs": "rank_miss",
+            "geometry": "rank_miss",
+            "matched_pocket_contrast": "unranked",
+            "residue_matched_contrast": "unranked"
+          },
+          "parent_pockets": 16,
+          "parent_ranks": {
+            "control_contrast": 7,
+            "distal_functional_prs": null,
+            "functional_prs": 10,
+            "geometry": 16,
+            "matched_pocket_contrast": null,
+            "residue_matched_contrast": null
+          },
+          "parents_with_footprints": 15,
+          "unique_footprints": 16
+        },
+        {
+          "best_overlap_footprints": [
+            {
+              "group_count": 66,
+              "parent_ids": [
+                "POC-1"
+              ],
+              "residue_matching": "ranked",
+              "site_id": "POC-1/1"
+            }
+          ],
+          "best_overlap_parent_ids": [
+            "POC-1"
+          ],
+          "case": "glua2",
+          "footprint_best_jaccard": 0.3484848484848485,
+          "footprint_outcomes": {
+            "control_contrast": "rank_miss",
+            "functional_prs": "rank_miss",
+            "residue_matched_contrast": "rank_miss"
+          },
+          "footprint_ranks": {
+            "control_contrast": 14,
+            "functional_prs": 11,
+            "residue_matched_contrast": 7
+          },
+          "footprint_residue_status_counts": {
+            "ranked": 24
+          },
+          "parent_best_jaccard": 0.3194444444444444,
+          "parent_outcomes": {
+            "control_contrast": "rank_miss",
+            "distal_functional_prs": "unranked",
+            "functional_prs": "rank_miss",
+            "geometry": "recovered",
+            "matched_pocket_contrast": "unranked",
+            "residue_matched_contrast": "unranked"
+          },
+          "parent_pockets": 22,
+          "parent_ranks": {
+            "control_contrast": 12,
+            "distal_functional_prs": null,
+            "functional_prs": 11,
+            "geometry": 1,
+            "matched_pocket_contrast": null,
+            "residue_matched_contrast": null
+          },
+          "parents_with_footprints": 22,
+          "unique_footprints": 24
+        }
+      ],
+      "manifest_sha256": "db278c51ef9001c19c2b16d86b004719b8bd9bf7c3bb8f14866d2c26b14d6592",
+      "prior_report_sha256_after_removing_footprint_fields": "a4ffec225819970ecd2642d9a4ccc95bfc0ac9529d67fe126fbeb08df54c7f21",
+      "report_sha256": "b709fd834109c39273c4331e47dcadfdebaa4ae1e9ae1fec1611ca506c119c59",
+      "runtime_reported_versions": {
+        "elastnetmt": "0.1.0",
+        "molsysmt": "0+unknown",
+        "networkx": "3.7",
+        "python": "3.14.10",
+        "pyunitwizard": "0.29.5+5.g4b68ca4",
+        "topomt": "1.0.0+70.g303bd33.dirty"
+      }
+    }
+  },
+  "projection_repeat_verified_for_all_cases": true,
+  "protocol_sha256": "81dfa58d87e194e2c85e60986fb019917d778d1d20a7b43afa5e15b301a5e452",
+  "provider_environment_receipt": "design_panel_execution.json",
+  "role": "diagnostic_replay",
+  "schema": 1,
+  "tests_passed": 68
+}

@@ -17,6 +17,12 @@ from .design_workflow import (
     DesignCandidate,
     analyze_candidate_sites,
 )
+from .distal_footprints import (
+    DistalFootprints,
+    PocketFootprints,
+    ResidueContacts,
+    extract_distal_footprints,
+)
 from .functional_modulation import (
     FunctionalAssay,
     FunctionalChange,
@@ -98,6 +104,7 @@ __all__ = [
     "ConfigurationPriorities",
     "DesignAnalysis",
     "DesignCandidate",
+    "DistalFootprints",
     "DistalSitePriorities",
     "FunctionalAssay",
     "FunctionalChange",
@@ -110,6 +117,7 @@ __all__ = [
     "PairedRankComparison",
     "PanelMethodRecovery",
     "PerturbationOutcome",
+    "PocketFootprints",
     "PoseEvaluation",
     "RankingRecovery",
     "ReceiverChange",
@@ -119,6 +127,7 @@ __all__ = [
     "RecoveryPanelSummary",
     "ReferenceMapping",
     "RegionContrast",
+    "ResidueContacts",
     "ResidueControlSet",
     "ResidueMatchedPocket",
     "ResidueMatchedPriorities",
@@ -149,6 +158,7 @@ __all__ = [
     "compare_site_states",
     "evaluate_site_poses",
     "evaluate_site_recovery",
+    "extract_distal_footprints",
     "generate_site_pharmacophores",
     "prioritize_matched_sites",
     "prioritize_residue_matched_sites",

@@ -68,6 +68,18 @@ def test_workflow_evaluates_the_same_structural_match_under_each_ranking(inputs)
     }
 
 
+def test_geometry_ranks_require_the_caller_to_declare_geometry(inputs):
+    responses, options = inputs
+    declared = analyze_candidate_sites(responses, **(options | {"geometry_scores": {}}))
+    derived = analyze_candidate_sites(
+        responses, **(options | {"geometry_scores": None})
+    )
+    assert all(rank is None for rank in declared.ranks["geometry"].values())
+    assert derived.ranks == {
+        key: value for key, value in declared.ranks.items() if key != "geometry"
+    }
+
+
 @pytest.mark.parametrize(
     ("reference_groups", "expected_groups", "outcome"),
     [
