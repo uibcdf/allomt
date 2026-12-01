@@ -621,6 +621,80 @@ after removing the new paired analysis field.
 [Paired-control execution receipt](../validation/state_residue_controls_execution.json) ·
 [Analytic controls](../../tests/test_state_residue_controls.py)
 
+### Shortlists for state-selective design
+
+`prioritize_state_design_sites` runs the regional and paired residue
+comparisons on the same PRS results, common site groups and functional
+receivers. Define a `StateDesignObjective` for each design question and choose
+the score that orders its candidates. The objective can require any
+combination of three dimensionless contrasts.
+
+| Score | Requirement expressed by a positive score |
+| --- | --- |
+| `preferred_regional_contrast` | The site perturbation produces a larger response at the functional region than at every declared control region in the preferred state. |
+| `regional_selectivity` | Each matched functional-minus-control contrast is larger in the preferred state than in the alternatives. |
+| `residue_selectivity` | Every paired change at the site exceeds the baseline from distance-matched residue controls. |
+
+Each required score must strictly exceed its declared bound. If the objective
+names required configurations, every label must be shared by all states.
+Retain the observed contrasts when a required setting is unavailable. Each
+shortlist records the missing settings and each candidate's unavailable
+scores or scores at or below the bound. Competing objectives can be compared
+without aggregating their ranks or changing the underlying observations.
+
+```python
+from allomt import StateDesignObjective, prioritize_state_design_sites
+
+objective = StateDesignObjective(
+    require_above={"regional_selectivity": 0.0, "residue_selectivity": 0.0},
+    order_by="residue_selectivity",
+    required_configurations=("12 angstrom, 5 modes", "12 angstrom, 10 modes"),
+)
+design = prioritize_state_design_sites(
+    states,
+    preferred_state=preferred_state,
+    sites=preferred_sites,
+    functional_atoms=preferred_functional_atoms,
+    control_regions=preferred_control_regions,
+    geometry=functional_distances_by_state,
+    distance_tolerance="0.4 nm",
+    get_value=get_value,
+    objectives={"paired preference": objective},
+    minimum_site_group_coverage=0.8,
+)
+selections = design.shortlists["paired preference"].preferred_sites
+```
+
+`preferred_sites` contains the ranked selections on the original preferred
+receptor, including atoms outside the mechanical model. Pass those selections
+and the preferred `ReceptorContext` to `assess_sites` on the selected PRS
+configuration before [feature capture](#generating-pharmacophores-from-an-assessed-site).
+Use the same prepared receptor for both calls. The analytic handoff verifies
+that feature capture receives the original atom selection.
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 \
+  python examples/prioritize_site_states.py \
+  --structures /path/to/pinned-structures --case gck \
+  --minimum-site-group-coverage 0.8 --minimum-functional-group-coverage 0.8 \
+  --residue-control-tolerance '0.4 nm' --design-shortlists \
+  --output /path/to/new-state-design-shortlists.json
+```
+
+| Case | Positive residue selectivity | Positive by both comparisons | Both and positive preferred contrast | Both with all planned configurations |
+| --- | ---: | ---: | ---: | ---: |
+| TcTIM | 4 | 0 | 0 | 0 |
+| PTP1B | 2 | 0 | 0 | 0 |
+| Glucokinase | 16 | 12 | 0 | 0 |
+
+In glucokinase, the 12 joint candidates fell at or below zero on at least one
+functional-minus-control comparison in 1V4T. A separate objective required
+all six planned configurations and found four unavailable at 8 Å and 10 Å.
+The shortlist records these as different reasons for withholding a candidate.
+The regional and paired-control results reproduced the previous report bytes
+in all three cases.
+[Shortlist execution receipt](../validation/state_design_shortlists_execution.json)
+
 ## Assessing probe-dependent functional modulation
 
 Use `assess_functional_modulation` when a matched assay reports one endpoint in

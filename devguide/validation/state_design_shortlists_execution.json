@@ -1,0 +1,273 @@
+{
+  "cases": [
+    {
+      "case": "tctim",
+      "compared_configurations": [
+        "8 angstrom, 5 modes",
+        "8 angstrom, 10 modes",
+        "10 angstrom, 5 modes",
+        "10 angstrom, 10 modes",
+        "12 angstrom, 5 modes",
+        "12 angstrom, 10 modes"
+      ],
+      "functional_groups": {
+        "declared": 6,
+        "shared": 6
+      },
+      "inputs": [
+        {
+          "pdb": "1TCD",
+          "sha256": "6a67597ad4d07d36fad72c7059a80b2297dc1218291b06261cae1f072e3c204d"
+        },
+        {
+          "pdb": "1SUX",
+          "sha256": "2c9eb1c4eb24d65d8f50c9d2a975847a66f1d6c11ca7ed184eaf73623ab85a30"
+        }
+      ],
+      "joint_candidates_preferred_contrast_range": null,
+      "manifest_sha256": "2a8f87e0c452b36d04b29302c172d9bad6de34101a198b2ca02b6cfcb4faab32",
+      "paired_baseline_sha256": "8ef55d525be0e504cfcc1a2f86770e21ea5520150dcb74d0c985def16ec967c2",
+      "report_sha256": "2d8ca8e49d984467682a7c59e6806f484d43e3778b963b7d8b010edd755d9e28",
+      "shortlists": {
+        "positive_by_both_comparisons": {
+          "missing_configurations": [],
+          "selected_site_ids": [],
+          "site_status_counts": {
+            "below_or_at_bound": 23
+          }
+        },
+        "positive_by_both_with_all_configurations": {
+          "missing_configurations": [],
+          "selected_site_ids": [],
+          "site_status_counts": {
+            "below_or_at_bound": 23
+          }
+        },
+        "positive_by_both_with_preferred_contrast": {
+          "missing_configurations": [],
+          "selected_site_ids": [],
+          "site_status_counts": {
+            "below_or_at_bound": 23
+          }
+        },
+        "positive_residue_selectivity": {
+          "lead_site_scores": {
+            "preferred_regional_contrast": -1.2058763056907749,
+            "regional_selectivity": -0.05612610845638066,
+            "residue_selectivity": 0.010569531960655541
+          },
+          "missing_configurations": [],
+          "selected_site_ids": [
+            "POC-16/1",
+            "POC-9/1",
+            "POC-3/1",
+            "POC-2/1"
+          ],
+          "site_status_counts": {
+            "below_or_at_bound": 19,
+            "eligible": 4
+          }
+        }
+      },
+      "underlying_observations_unchanged": true
+    },
+    {
+      "case": "ptp1b",
+      "compared_configurations": [
+        "8 angstrom, 5 modes",
+        "8 angstrom, 10 modes",
+        "10 angstrom, 5 modes",
+        "10 angstrom, 10 modes",
+        "12 angstrom, 5 modes",
+        "12 angstrom, 10 modes"
+      ],
+      "functional_groups": {
+        "declared": 3,
+        "shared": 3
+      },
+      "inputs": [
+        {
+          "pdb": "1SUG",
+          "sha256": "27e1a7f14fcc4aec9fa02e188fea7ce89971b8c2a70f0ce84a3411a5bbb7d4e3"
+        },
+        {
+          "pdb": "1T49",
+          "sha256": "f834c9a63c4db8be2e0bb19ff1f7fb1fccf783094545c027d889acaebdaccf12"
+        }
+      ],
+      "joint_candidates_preferred_contrast_range": null,
+      "manifest_sha256": "2a8f87e0c452b36d04b29302c172d9bad6de34101a198b2ca02b6cfcb4faab32",
+      "paired_baseline_sha256": "98bb3d168d803aff9d9943e65b2b42e23c8b6d9de4243aa6e78ad238c75c5124",
+      "report_sha256": "81698cd4e3c94fc251f00686e0263b4e60b45f0dd1b852155d7fc004dfb5b15a",
+      "shortlists": {
+        "positive_by_both_comparisons": {
+          "missing_configurations": [],
+          "selected_site_ids": [],
+          "site_status_counts": {
+            "below_or_at_bound": 17,
+            "missing_scores": 3
+          }
+        },
+        "positive_by_both_with_all_configurations": {
+          "missing_configurations": [],
+          "selected_site_ids": [],
+          "site_status_counts": {
+            "below_or_at_bound": 17,
+            "missing_scores": 3
+          }
+        },
+        "positive_by_both_with_preferred_contrast": {
+          "missing_configurations": [],
+          "selected_site_ids": [],
+          "site_status_counts": {
+            "below_or_at_bound": 17,
+            "missing_scores": 3
+          }
+        },
+        "positive_residue_selectivity": {
+          "lead_site_scores": {
+            "preferred_regional_contrast": -19.396938034841213,
+            "regional_selectivity": -14.908603148572034,
+            "residue_selectivity": 0.07995337487411999
+          },
+          "missing_configurations": [],
+          "selected_site_ids": [
+            "POC-13/1",
+            "POC-7/1"
+          ],
+          "site_status_counts": {
+            "below_or_at_bound": 15,
+            "eligible": 2,
+            "missing_scores": 3
+          }
+        }
+      },
+      "underlying_observations_unchanged": true
+    },
+    {
+      "case": "gck",
+      "compared_configurations": [
+        "12 angstrom, 5 modes",
+        "12 angstrom, 10 modes"
+      ],
+      "functional_groups": {
+        "declared": 14,
+        "shared": 12
+      },
+      "inputs": [
+        {
+          "pdb": "1V4T",
+          "sha256": "2a0b6c26d27f8791398f816775eb43966a5b23d564a562b74a346496d1b6d664"
+        },
+        {
+          "pdb": "1V4S",
+          "sha256": "adaa363e69977f32d074bcb6d334fd0ebab9d5e5504f1cf47b41c51ecb860d1a"
+        }
+      ],
+      "joint_candidates_preferred_contrast_range": [
+        -2.6842074984074737,
+        -0.00031860299165620276
+      ],
+      "manifest_sha256": "2a8f87e0c452b36d04b29302c172d9bad6de34101a198b2ca02b6cfcb4faab32",
+      "paired_baseline_sha256": "0746fd8bac7e212a6028b5aaaecdb3c691ed6a122a1192ef807cab6e11b24aba",
+      "report_sha256": "83468aba49af3f17cb75c43740718852a34051f1d7d60e857b6e79181c0d6b6e",
+      "shortlists": {
+        "positive_by_both_comparisons": {
+          "lead_site_scores": {
+            "preferred_regional_contrast": -0.00031860299165620276,
+            "regional_selectivity": 0.8978957884904175,
+            "residue_selectivity": 0.7020114580858672
+          },
+          "missing_configurations": [],
+          "selected_site_ids": [
+            "POC-3/1",
+            "POC-27/1",
+            "POC-32/1",
+            "POC-4/1",
+            "POC-19/1",
+            "POC-1/1",
+            "POC-22/1",
+            "POC-31/1",
+            "POC-20/1",
+            "POC-2/4",
+            "POC-13/1",
+            "POC-7/1"
+          ],
+          "site_status_counts": {
+            "below_or_at_bound": 24,
+            "eligible": 12
+          }
+        },
+        "positive_by_both_with_all_configurations": {
+          "missing_configurations": [
+            "8 angstrom, 5 modes",
+            "8 angstrom, 10 modes",
+            "10 angstrom, 5 modes",
+            "10 angstrom, 10 modes"
+          ],
+          "selected_site_ids": [],
+          "site_status_counts": {
+            "missing_configurations": 36
+          }
+        },
+        "positive_by_both_with_preferred_contrast": {
+          "missing_configurations": [],
+          "selected_site_ids": [],
+          "site_status_counts": {
+            "below_or_at_bound": 36
+          }
+        },
+        "positive_residue_selectivity": {
+          "lead_site_scores": {
+            "preferred_regional_contrast": -1.9377254991581627,
+            "regional_selectivity": -0.20127154223380117,
+            "residue_selectivity": 0.853918436039328
+          },
+          "missing_configurations": [],
+          "selected_site_ids": [
+            "POC-17/1",
+            "POC-15/1",
+            "POC-34/1",
+            "POC-3/1",
+            "POC-27/1",
+            "POC-32/1",
+            "POC-4/1",
+            "POC-19/1",
+            "POC-1/1",
+            "POC-11/1",
+            "POC-22/1",
+            "POC-31/1",
+            "POC-20/1",
+            "POC-2/4",
+            "POC-13/1",
+            "POC-7/1"
+          ],
+          "site_status_counts": {
+            "below_or_at_bound": 20,
+            "eligible": 16
+          }
+        }
+      },
+      "underlying_observations_unchanged": true
+    }
+  ],
+  "distance_tolerance_nm": 0.4,
+  "minimum_controls": 3,
+  "minimum_site_group_coverage": 0.8,
+  "profile": "MolI_dev@3.14 source development environment",
+  "provider_git_heads": {
+    "elastnetmt": "435161fb37fdc69cb7682f60e7ceb8a10f7d3c40",
+    "molsysmt": "a8bf1f17a94032216e7dcd9b924b2fdba6892375",
+    "topomt": "7318f27c4fe201014cec32387bd0f74d0ef9a30f"
+  },
+  "python": "3.14.10",
+  "role": "software_validation",
+  "runtime_versions": {
+    "elastnetmt": "0.1.0",
+    "molsysmt": "0.23.0+1045.gbe9aadc06",
+    "topomt": "0.5.0+590.g8567b85.dirty"
+  },
+  "schema": 1,
+  "score_unit": "dimensionless",
+  "tests_passed": 90
+}

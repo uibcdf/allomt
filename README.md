@@ -47,6 +47,11 @@ candidate's functional response with the changes at the same distance-matched
 control residues across states.
 [Paired control workflow](devguide/pending_proposals/first_scientific_workflow.md#paired-residue-controls-across-states)
 
+`allomt.prioritize_state_design_sites` builds separate site shortlists under
+explicit score and PRS configuration requirements. Each shortlist keeps the
+original preferred-receptor selections for downstream assessment.
+[State design objectives](devguide/pending_proposals/first_scientific_workflow.md#shortlists-for-state-selective-design)
+
 `allomt.summarize_recovery_panel` reports structural recovery, rank coverage
 and paired comparisons against a declared baseline.
 [Held-out evaluation](devguide/pending_proposals/first_scientific_workflow.md#held-out-structural-recovery)

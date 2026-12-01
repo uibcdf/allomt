@@ -21,9 +21,11 @@ from evaluate_design_panel import (
 
 from allomt import (
     ReceptorContext,
+    StateDesignObjective,
     StateResponses,
     analyze_candidate_sites,
     prioritize_residue_matched_state_sites,
+    prioritize_state_design_sites,
     prioritize_state_selective_sites,
 )
 
@@ -79,6 +81,30 @@ def _responses(system, nodes, receivers, protocol):
     return responses, missing
 
 
+def _design_objectives(protocol):
+    paired = {"residue_selectivity": 0.0}
+    both = {**paired, "regional_selectivity": 0.0}
+    all_configs = tuple(
+        f"{cutoff} angstrom, {count} modes"
+        for cutoff in protocol["cutoffs_angstrom"]
+        for count in protocol["mode_counts"]
+    )
+    return {
+        "positive_residue_selectivity": StateDesignObjective(
+            paired, "residue_selectivity"
+        ),
+        "positive_by_both_comparisons": StateDesignObjective(
+            both, "residue_selectivity"
+        ),
+        "positive_by_both_with_preferred_contrast": StateDesignObjective(
+            {**both, "preferred_regional_contrast": 0.0}, "residue_selectivity"
+        ),
+        "positive_by_both_with_all_configurations": StateDesignObjective(
+            both, "residue_selectivity", all_configs
+        ),
+    }
+
+
 def main(
     structures,
     output,
@@ -88,9 +114,16 @@ def main(
     minimum_site_group_coverage=None,
     minimum_functional_group_coverage=1.0,
     residue_control_tolerance=None,
+    design_shortlists=False,
 ):
     if output.exists():
         raise FileExistsError(output)
+    if design_shortlists and (
+        residue_control_tolerance is None or minimum_site_group_coverage is None
+    ):
+        raise ValueError(
+            "design shortlists require a residue control tolerance and a site coverage floor"
+        )
     for name, minimum in (
         ("site", minimum_site_group_coverage),
         ("functional", minimum_functional_group_coverage),
@@ -172,13 +205,62 @@ def main(
         reference_id: StateResponses(reference, ref_responses),
         alternative_id: StateResponses(member, alt_responses, atom_map),
     }
-    result = prioritize_state_selective_sites(
-        states,
-        preferred_state=reference_id,
-        sites=footprint.sites,
-        functional_atoms=functional,
-        control_regions=controls,
-        minimum_site_group_coverage=minimum_site_group_coverage,
+    selection_options = {
+        "preferred_state": reference_id,
+        "sites": footprint.sites,
+        "functional_atoms": functional,
+    }
+    design = matched = None
+    if residue_control_tolerance is not None:
+        native = {
+            reference_id: (first, reference, nodes, functional),
+            alternative_id: (
+                second,
+                member,
+                alt_nodes,
+                tuple(atom_map[atom] for atom in functional),
+            ),
+        }
+        geometry = {
+            label: _distances_for_receivers(
+                system,
+                receptor,
+                tuple(sorted(source_atoms)),
+                tuple(sorted(target_atoms)),
+                f"MolSysMT C-alpha distances at pinned {label} frame, isolated boundary",
+            )
+            for label, (system, receptor, source_atoms, target_atoms) in native.items()
+        }
+        matched_options = {
+            **selection_options,
+            "geometry": geometry,
+            "distance_tolerance": residue_control_tolerance,
+            "get_value": puw.get_value,
+            "minimum_site_group_coverage": (
+                1.0
+                if minimum_site_group_coverage is None
+                else minimum_site_group_coverage
+            ),
+        }
+        if design_shortlists:
+            design = prioritize_state_design_sites(
+                states,
+                **matched_options,
+                control_regions=controls,
+                objectives=_design_objectives(protocol),
+            )
+            matched = design.residue_matched
+        else:
+            matched = prioritize_residue_matched_state_sites(states, **matched_options)
+    result = (
+        design.regional
+        if design is not None
+        else prioritize_state_selective_sites(
+            states,
+            **selection_options,
+            control_regions=controls,
+            minimum_site_group_coverage=minimum_site_group_coverage,
+        )
     )
     report = {
         "case": case_id,
@@ -220,41 +302,17 @@ def main(
             "shared_preferred_groups": shared_groups,
             "missing_preferred_groups": missing_groups,
         }
-    if residue_control_tolerance is not None:
-        native = {
-            reference_id: (first, reference, nodes, functional),
-            alternative_id: (
-                second,
-                member,
-                alt_nodes,
-                tuple(atom_map[atom] for atom in functional),
-            ),
-        }
-        geometry = {
-            label: _distances_for_receivers(
-                system,
-                receptor,
-                tuple(sorted(source_atoms)),
-                tuple(sorted(target_atoms)),
-                f"MolSysMT C-alpha distances at pinned {label} frame, isolated boundary",
-            )
-            for label, (system, receptor, source_atoms, target_atoms) in native.items()
-        }
-        matched = prioritize_residue_matched_state_sites(
-            states,
-            preferred_state=reference_id,
-            sites=footprint.sites,
-            functional_atoms=functional,
-            geometry=geometry,
-            distance_tolerance=residue_control_tolerance,
-            get_value=puw.get_value,
-            minimum_site_group_coverage=(
-                1.0
-                if minimum_site_group_coverage is None
-                else minimum_site_group_coverage
-            ),
-        )
+    if matched is not None:
         report["residue_matched_state_priorities"] = asdict(matched)
+    if design is not None:
+        report["design_evidence"] = [asdict(site) for site in design.sites]
+        report["design_shortlists"] = {
+            label: {
+                **asdict(shortlist),
+                "ranked_site_ids": tuple(shortlist.preferred_sites),
+            }
+            for label, shortlist in design.shortlists.items()
+        }
     payload = json.dumps(report, indent=2, sort_keys=True, allow_nan=False)
     with output.open("x", encoding="utf-8") as stream:
         stream.write(payload + "\n")
@@ -281,6 +339,11 @@ if __name__ == "__main__":
         "--residue-control-tolerance",
         help="add the paired residue baseline with this distance tolerance including units",
     )
+    parser.add_argument(
+        "--design-shortlists",
+        action="store_true",
+        help="add design shortlists with explicit positive contrasts and model coverage",
+    )
     args = parser.parse_args()
     main(
         args.structures,
@@ -290,4 +353,5 @@ if __name__ == "__main__":
         minimum_site_group_coverage=args.minimum_site_group_coverage,
         minimum_functional_group_coverage=args.minimum_functional_group_coverage,
         residue_control_tolerance=args.residue_control_tolerance,
+        design_shortlists=args.design_shortlists,
     )

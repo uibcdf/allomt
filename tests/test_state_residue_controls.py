@@ -6,8 +6,12 @@ import pytest
 from allomt import (
     FunctionalDistances,
     ReceptorContext,
+    StateDesignObjective,
     StateResponses,
+    assess_sites,
+    capture_site_features,
     prioritize_residue_matched_state_sites,
+    prioritize_state_design_sites,
 )
 
 
@@ -19,6 +23,8 @@ def _prs(receptor, sources, receiver, values, label):
         matrix=tuple((value,) for value in values),
         normalized=True,
         n_modes=5,
+        total_modes=10,
+        attribution={},
         metadata={
             "type": "analytic",
             "boundary": "isolated",
@@ -192,3 +198,115 @@ def test_state_residue_controls_record_missing_state_geometry_and_configurations
     assert result.common_configurations == ()
     assert all(site.status == "no_common_configurations" for site in result.sites)
     assert all(rank is None for rank in result.ranks.values())
+
+
+@pytest.fixture
+def state_design(control_pair):
+    for label, state in control_pair["states"].items():
+        receiver = 7 if state.atom_map is None else state.atom_map[7]
+        for config, item in state.responses.items():
+            control_value = (
+                {"base": 7, "wide": 8}[config] if label == "preferred" else 6
+            )
+            values = [row[0] for row in item.matrix]
+            if label == "preferred" and config == "wide":
+                values[0] = 7
+            item.receiver_atoms += (receiver,)
+            item.matrix = tuple((value, control_value) for value in values)
+            item.raw = ((1.0, 1.0),) * len(values)
+    return control_pair
+
+
+def test_design_objectives_distinguish_preference_from_preferred_state_function(
+    state_design,
+):
+    both = {"regional_selectivity": 0, "residue_selectivity": 0}
+    result = prioritize_state_design_sites(
+        **state_design,
+        control_regions={"control": (7,)},
+        objectives={
+            "joint": StateDesignObjective(both, "residue_selectivity"),
+            "preferred response": StateDesignObjective(
+                {**both, "preferred_regional_contrast": 0}, "residue_selectivity"
+            ),
+            "strict bound": StateDesignObjective(
+                {"residue_selectivity": 2}, "residue_selectivity"
+            ),
+            "extra required": StateDesignObjective(
+                both, "residue_selectivity", ("extra",)
+            ),
+        },
+    )
+    candidate = result.sites[0]
+    assert candidate.scores == {
+        "preferred_regional_contrast": -1,
+        "regional_selectivity": 3,
+        "residue_selectivity": 2,
+    }
+    joint = result.shortlists["joint"]
+    assert joint.preferred_sites == {"candidate": (0, 8), "partial": (0, 7)}
+    assert joint.decisions["candidate"].rank == joint.decisions["partial"].rank == 1
+    assert joint.decisions["isolated"].status == "missing_scores"
+    assert joint.decisions["isolated"].missing_scores == ("residue_selectivity",)
+    preferred = result.shortlists["preferred response"].decisions["candidate"]
+    assert preferred.status == "below_or_at_bound"
+    assert preferred.scores_at_or_below_bound == ("preferred_regional_contrast",)
+    assert (
+        result.shortlists["strict bound"].decisions["candidate"].status
+        == "below_or_at_bound"
+    )
+    coverage = result.shortlists["extra required"]
+    assert coverage.missing_configurations == ("extra",)
+    assert coverage.preferred_sites == {}
+    assert coverage.decisions["candidate"].status == "missing_configurations"
+
+
+def test_design_shortlist_passes_original_atoms_to_feature_capture(state_design):
+    objective = StateDesignObjective({"residue_selectivity": 0}, "residue_selectivity")
+    result = prioritize_state_design_sites(
+        **state_design,
+        control_regions={"control": (7,)},
+        objectives={"paired": objective},
+    )
+    preferred = state_design["states"]["preferred"]
+    assessment = assess_sites(
+        preferred.responses["base"],
+        receptor=preferred.receptor,
+        sites=result.shortlists["paired"].preferred_sites,
+        functional_atoms=state_design["functional_atoms"],
+    )
+    system = object()
+
+    def capture(receptor, *, selection, structure_index, chemical_state, features):
+        assert receptor is system
+        assert selection == [0, 8]
+        return {
+            "selected_atom_indices": selection,
+            "structure_index": structure_index,
+            "chemical_state": chemical_state,
+            "features": [],
+        }
+
+    features = capture_site_features(
+        system,
+        assessment,
+        site_id="candidate",
+        source_id=preferred.receptor.source_id,
+        capture=capture,
+        families=["hb donor"],
+    )
+    assert features.site.source_atoms == (0,)
+    assert features.site.site_atoms == (0, 8)
+
+
+def test_design_objective_validates_score_and_configuration_requirements():
+    with pytest.raises(ValueError, match="supported score bounds"):
+        StateDesignObjective({"regional_selectivity": 0}, "residue_selectivity")
+    with pytest.raises(ValueError, match="finite"):
+        StateDesignObjective(
+            {"regional_selectivity": float("nan")}, "regional_selectivity"
+        )
+    with pytest.raises(ValueError, match="distinct"):
+        StateDesignObjective(
+            {"regional_selectivity": 0}, "regional_selectivity", ("base", "base")
+        )
