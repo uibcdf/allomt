@@ -56,6 +56,20 @@ These comparisons are available as reference exercises when validating the
 relevant tools. The current implementation sequence is maintained in AlloMT #2.
 [Development sequence](../pending_proposals/first_scientific_workflow.md#how)
 
+An MVP feasibility check recomputed native `fpocket4` scores on the pinned
+1TCD fixture. TopoMT returned 23 finite scores. Each archived pocket matched
+one recomputed pocket by exact atom membership. The loaded development
+runtime reported `0.5.0+590.g8567b85.dirty`.
+
+The local MolSysMT 1SUX fixture has SHA-256
+`f974f24b2a9212239266c7d6e55b65f7f7e9bb2f18f90e4057392df1007a8ac3`.
+With a 4 Å heavy-atom contact check, the deposited BTS instance contacted
+three amino acid groups across chains A and B. All three deposited chain,
+residue number and name combinations also appeared in the apo fixture.
+The evaluation still requires the recorded assembly and sequence/structure
+correspondence and a declared rule for equivalent chain mappings.
+[Proposed MVP acceptance](../ROADMAP.md#proposed-mvp-acceptance-milestone)
+
 The proposed first question is whether elastic-network scores improve the
 prioritization of a crystallographically located interface pocket on apo 1TCD,
 and which mechanical responses a perturbation of that pocket produces near

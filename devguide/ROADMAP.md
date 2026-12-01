@@ -98,6 +98,39 @@ Individual operations remain available for other compositions.
    and consume provider results at their declared endpoints.
    [Validation objective](PROPOSED_EXTENSIONS.md#p07--calibrated-comparisons-and-a-scientific-validation-workbench)
 
+### Proposed MVP acceptance milestone
+
+Deliver the evaluation increment under AlloMT #2 as one usable workflow for
+an allosteric design question. Starting with prepared receptors, declared
+functional regions and pocket or provider inputs, run the candidate comparison,
+model sensitivity analysis and communication hypotheses together. Return an
+inspectable result with the original selections, configuration evidence and
+coverage for each candidate. Carry the selected receptor atoms forward to
+PharmacophoreMT. Binding and docking results come from BindingMT when needed.
+
+Evaluate the same detected pockets using the native geometry score and the
+available mechanical measures. Freeze the case inputs, reference mapping and
+recovery criteria before inspecting rankings for independent cases. Report
+localization overlap, reference coverage and rank at a declared cutoff in the
+list. Distinguish a reference missed by pocket generation from a missed rank,
+an unranked candidate with unavailable model evidence and an unresolved case.
+Keep functional measurements with their probe, intervention, endpoint and
+uncertainty when available.
+
+Use 1TCD and the mapped 1SUX BTS interface as a development reference for
+localization and assembly handling. Include cases from distinct protein
+families with held-out structural references and exercise an analytic missing
+or negative control. AlloBench is a candidate source for independently mapped
+allosteric and active sites. This first panel checks repeatability, coverage and
+failure behavior. Performance and functional claims follow the scope of the
+available reference evidence. [1TCD reference protocol](research/1tcd_study_plan.md) ·
+[AlloBench study](https://doi.org/10.1021/acsomega.5c01263)
+
+Close this milestone when a documented command can reproduce the comparison
+and inspectable results from versioned inputs in a clean environment. Record
+the executed provider versions and report failures alongside successful cases.
+Keep the individual operations available for other scientific workflows.
+
 ## Later integration and delivery
 
 Assess visualization, additional mechanisms/methods, portable results, scientific

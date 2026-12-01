@@ -31,6 +31,7 @@ and provider results for verification.
 [R08 ownership](DESIGN_DISCUSSION.md#r08--allosteric-comparisons-and-provider-ownership-2026-11-30) ·
 [First development increment](pending_proposals/first_scientific_workflow.md) ·
 [Implementation milestones](ROADMAP.md#implementation-milestones) ·
+[Proposed MVP acceptance](ROADMAP.md#proposed-mvp-acceptance-milestone) ·
 [1TCD reference protocol](research/1tcd_study_plan.md)
 
 ## Design records
