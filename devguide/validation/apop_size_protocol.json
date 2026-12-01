@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "role": "diagnostic_replay",
+  "baseline_report_sha256s": [
+    "2b70689bec3cc0fc5145152cfbb21875460b74fa7f0f2664817f87919f62dd46",
+    "b709fd834109c39273c4331e47dcadfdebaa4ae1e9ae1fec1611ca506c119c59"
+  ],
+  "spectral_protocol_sha256s": [
+    "e72a462c2fab56ca9bdd66aa5e40c781ae5f4105cfa26a2eaac2c9bf35e6fd5f",
+    "de4b35c097201124073b22e7ddd233c4e17ff6f4aee086eff3c69c2e6a9f6b07",
+    "1dd98ba1de10dffa4d23a31461f6e779288d9f725a1334f4b7dde1301b905154"
+  ],
+  "max_size_ratio": 1.5,
+  "minimum_controls": 3
+}

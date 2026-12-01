@@ -1,0 +1,314 @@
+{
+  "apop_only_cli_reproduced_lfa1_measurements_and_ranks": true,
+  "glua2_probe": {
+    "reference_modes": 5,
+    "standard_candidate_modes": 15,
+    "standard_outcome": "unresolved_candidate_mode_cluster",
+    "widened_candidate_modes": 20
+  },
+  "offline_replay_python_site_packages_disabled": true,
+  "protocol_sha256": "d0f664ef37eaf23deef7d24b215984a9ab7a84dd6df9e0691d4ca6a76ca14f9b",
+  "reports": {
+    "glua2": {
+      "baseline_report_sha256": "b709fd834109c39273c4331e47dcadfdebaa4ae1e9ae1fec1611ca506c119c59",
+      "cases": [
+        {
+          "candidate_count": 24,
+          "case": "glua2",
+          "measurements": {
+            "apop_mechanical_shift": {
+              "scored_sites": 24,
+              "spearman_with_group_count": 0.4007760998641922
+            },
+            "apop_shift_per_pair": {
+              "scored_sites": 24,
+              "spearman_with_group_count": -0.16075328646486384
+            },
+            "apop_size_matched_excess": {
+              "scored_sites": 22,
+              "spearman_with_group_count": 0.15268923708077298
+            }
+          },
+          "ranks": {
+            "apop_mechanical_shift": 1,
+            "apop_shift_per_pair": 20,
+            "apop_size_matched_excess": null
+          },
+          "reference_controls": [
+            {
+              "group_count": 66,
+              "site": "POC-1/1",
+              "size_controls": 0,
+              "status": "insufficient_controls"
+            }
+          ],
+          "unavailable_scans": {}
+        }
+      ],
+      "repeat_report_sha256": "82abbe289292ccc421c0b2e36c4a11acc83316e01c21a88940429ff4de4dd006",
+      "report_sha256": "82abbe289292ccc421c0b2e36c4a11acc83316e01c21a88940429ff4de4dd006",
+      "spectral_report_sha256": "ab70f5409bbd43cc03b2bae42df5c37a524da3ad560e6bfd2e8fe72eb7094b90"
+    },
+    "prior-design": {
+      "baseline_report_sha256": "2b70689bec3cc0fc5145152cfbb21875460b74fa7f0f2664817f87919f62dd46",
+      "cases": [
+        {
+          "candidate_count": 20,
+          "case": "ptp1b",
+          "measurements": {
+            "apop_mechanical_shift": {
+              "scored_sites": 20,
+              "spearman_with_group_count": 0.7042283267151801
+            },
+            "apop_shift_per_pair": {
+              "scored_sites": 20,
+              "spearman_with_group_count": -0.17719784030738334
+            },
+            "apop_size_matched_excess": {
+              "scored_sites": 18,
+              "spearman_with_group_count": 0.35100959779235863
+            }
+          },
+          "ranks": {
+            "apop_mechanical_shift": 6,
+            "apop_shift_per_pair": 6,
+            "apop_size_matched_excess": 6
+          },
+          "reference_controls": [
+            {
+              "group_count": 8,
+              "site": "POC-10/1",
+              "size_controls": 12,
+              "status": "ranked"
+            },
+            {
+              "group_count": 8,
+              "site": "POC-19/1",
+              "size_controls": 11,
+              "status": "ranked"
+            }
+          ],
+          "unavailable_scans": {}
+        }
+      ],
+      "repeat_report_sha256": "c2b89db29fda50c81d6a52c4e73cae15d6c9b966c56b07992e9c3c11258d0e52",
+      "report_sha256": "c2b89db29fda50c81d6a52c4e73cae15d6c9b966c56b07992e9c3c11258d0e52",
+      "spectral_report_sha256": "143b21e1f9248e33bfdbf2c03870b12dacbacf663080c898c636e797e478c63a"
+    },
+    "prior-four": {
+      "baseline_report_sha256": "b709fd834109c39273c4331e47dcadfdebaa4ae1e9ae1fec1611ca506c119c59",
+      "cases": [
+        {
+          "candidate_count": 11,
+          "case": "lfa1",
+          "measurements": {
+            "apop_mechanical_shift": {
+              "scored_sites": 11,
+              "spearman_with_group_count": 0.4527150512485464
+            },
+            "apop_shift_per_pair": {
+              "scored_sites": 11,
+              "spearman_with_group_count": -0.18940119491010612
+            },
+            "apop_size_matched_excess": {
+              "scored_sites": 10,
+              "spearman_with_group_count": 0.049547240460065166
+            }
+          },
+          "ranks": {
+            "apop_mechanical_shift": 1,
+            "apop_shift_per_pair": 1,
+            "apop_size_matched_excess": null
+          },
+          "reference_controls": [
+            {
+              "group_count": 20,
+              "site": "POC-7/1",
+              "size_controls": 0,
+              "status": "insufficient_controls"
+            }
+          ],
+          "unavailable_scans": {}
+        },
+        {
+          "candidate_count": 31,
+          "case": "cdk2",
+          "measurements": {
+            "apop_mechanical_shift": {
+              "scored_sites": 31,
+              "spearman_with_group_count": 0.7857138904916364
+            },
+            "apop_shift_per_pair": {
+              "scored_sites": 31,
+              "spearman_with_group_count": -0.12464870985283984
+            },
+            "apop_size_matched_excess": {
+              "scored_sites": 31,
+              "spearman_with_group_count": 0.00650694733326407
+            }
+          },
+          "ranks": {
+            "apop_mechanical_shift": 28,
+            "apop_shift_per_pair": 12,
+            "apop_size_matched_excess": 16
+          },
+          "reference_controls": [
+            {
+              "group_count": 3,
+              "site": "POC-4/1",
+              "size_controls": 6,
+              "status": "ranked"
+            }
+          ],
+          "unavailable_scans": {}
+        },
+        {
+          "candidate_count": 16,
+          "case": "m2",
+          "measurements": {
+            "apop_mechanical_shift": {
+              "scored_sites": 16,
+              "spearman_with_group_count": 0.8891255913955132
+            },
+            "apop_shift_per_pair": {
+              "scored_sites": 16,
+              "spearman_with_group_count": -0.026807806775744115
+            },
+            "apop_size_matched_excess": {
+              "scored_sites": 13,
+              "spearman_with_group_count": 0.3146862077883887
+            }
+          },
+          "ranks": {
+            "apop_mechanical_shift": 1,
+            "apop_shift_per_pair": 12,
+            "apop_size_matched_excess": null
+          },
+          "reference_controls": [
+            {
+              "group_count": 20,
+              "site": "POC-16/1",
+              "size_controls": 0,
+              "status": "insufficient_controls"
+            }
+          ],
+          "unavailable_scans": {}
+        }
+      ],
+      "repeat_report_sha256": "99aeb1d68e84105c431ffd680284c9d55c60af179451182730c0c904d9d0726f",
+      "report_sha256": "99aeb1d68e84105c431ffd680284c9d55c60af179451182730c0c904d9d0726f",
+      "spectral_report_sha256": "20a13c2d15e9393ab1c409cd5e37d26e9a2b0c6e3e9bfeeb9592131c51f0aa4f"
+    },
+    "probe-design": {
+      "baseline_report_sha256": "2b70689bec3cc0fc5145152cfbb21875460b74fa7f0f2664817f87919f62dd46",
+      "cases": [
+        {
+          "candidate_count": 23,
+          "case": "tctim",
+          "measurements": {
+            "apop_mechanical_shift": {
+              "scored_sites": 23,
+              "spearman_with_group_count": 0.7274278029575953
+            },
+            "apop_shift_per_pair": {
+              "scored_sites": 23,
+              "spearman_with_group_count": 0.021114006720261928
+            },
+            "apop_size_matched_excess": {
+              "scored_sites": 21,
+              "spearman_with_group_count": 0.37273155785059753
+            }
+          },
+          "ranks": {
+            "apop_mechanical_shift": 4,
+            "apop_shift_per_pair": 1,
+            "apop_size_matched_excess": 2
+          },
+          "reference_controls": [
+            {
+              "group_count": 8,
+              "site": "POC-5/1",
+              "size_controls": 16,
+              "status": "ranked"
+            }
+          ],
+          "unavailable_scans": {}
+        },
+        {
+          "candidate_count": 36,
+          "case": "gck",
+          "measurements": {
+            "apop_mechanical_shift": {
+              "scored_sites": 36,
+              "spearman_with_group_count": 0.7636120967227594
+            },
+            "apop_shift_per_pair": {
+              "scored_sites": 36,
+              "spearman_with_group_count": 0.1812732874462856
+            },
+            "apop_size_matched_excess": {
+              "scored_sites": 36,
+              "spearman_with_group_count": 0.29370697039932997
+            }
+          },
+          "ranks": {
+            "apop_mechanical_shift": 27,
+            "apop_shift_per_pair": 27,
+            "apop_size_matched_excess": 29
+          },
+          "reference_controls": [
+            {
+              "group_count": 7,
+              "site": "POC-15/1",
+              "size_controls": 22,
+              "status": "ranked"
+            }
+          ],
+          "unavailable_scans": {}
+        }
+      ],
+      "repeat_report_sha256": "04d0b814d76bfff40d5573bcf1c70041fe94f13f1e44b6d0fea332e774b1cb81",
+      "report_sha256": "04d0b814d76bfff40d5573bcf1c70041fe94f13f1e44b6d0fea332e774b1cb81",
+      "spectral_report_sha256": "0662593ee2158c14af778297cadcc10e0a6d4614d90b0053e45453630ad0ff6f"
+    },
+    "probe-four": {
+      "baseline_report_sha256": "b709fd834109c39273c4331e47dcadfdebaa4ae1e9ae1fec1611ca506c119c59",
+      "cases": [
+        {
+          "case": "glua2",
+          "ranks": {
+            "apop_mechanical_shift": null,
+            "apop_shift_per_pair": null,
+            "apop_size_matched_excess": null
+          },
+          "unavailable_scans": {
+            "apop": {
+              "error": "The GaussianNetworkModel eigendecomposition is invalid: requested mode boundary crosses an unresolved eigenvalue cluster; request the full cluster. Check the coordinates, matrix construction and numerical backend.",
+              "error_type": "InvalidSpectrumError"
+            }
+          }
+        }
+      ],
+      "repeat_report_sha256": "4b4549478d50a2d2b9b5c0ad137fb3a508551b108e3c203250b5ae77de1d49da",
+      "report_sha256": "4b4549478d50a2d2b9b5c0ad137fb3a508551b108e3c203250b5ae77de1d49da",
+      "spectral_report_sha256": "9cb8ab6ed0a4ac4093ef8d192e659394bdc1a6527f6c44ed58f8df0847913d6f"
+    }
+  },
+  "role": "diagnostic_replay",
+  "schema": 1,
+  "standard_15_candidate_mode_review": {
+    "available_reference_ranks": {
+      "apop_mechanical_shift": 6,
+      "apop_shift_per_pair": 6,
+      "apop_size_matched_excess": 4
+    },
+    "candidate_count": 137,
+    "evaluable_cases": 6,
+    "top_three": {
+      "apop_mechanical_shift": 2,
+      "apop_shift_per_pair": 2,
+      "apop_size_matched_excess": 1
+    }
+  },
+  "tests_passed": 76
+}

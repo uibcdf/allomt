@@ -10,11 +10,10 @@ from multiprocessing import get_context
 from pathlib import Path
 
 import elastnetmt as enm
+from _recorded_footprints import RESIDUE_PRS, recorded_footprints
 from evaluate_design_panel import _atom_labels, _load_structure
 
 from allomt import (
-    DesignAnalysis,
-    DesignCandidate,
     ReceptorContext,
     ReferenceMapping,
     assess_spectral_site_evidence,
@@ -23,34 +22,18 @@ from allomt import (
     summarize_recovery_panel,
 )
 
-_BASELINE = "residue_matched_contrast"
 _METHODS = {
     "essa_mean_shift": "residue_prs_and_essa",
     "apop_mechanical_shift": "residue_prs_and_apop",
 }
 
 
-def _footprints(row):
-    prior = row["distal_footprints"]
-    projection = prior["projection"]
-    sites = {
-        site["site_id"]: DesignCandidate(
-            site["site_id"], tuple(site["atoms"]), tuple(site["groups"])
-        )
-        for parent in projection["pockets"]
-        for site in parent["footprints"]
+def _enabled_methods(protocol):
+    return {
+        method: consensus
+        for method, consensus in _METHODS.items()
+        if method.split("_", 1)[0] in protocol
     }
-    return DesignAnalysis(
-        ReceptorContext(**projection["receptor"]),
-        tuple(projection["functional_atoms"]),
-        row["analysis"]["control_regions"],
-        tuple(sites.values()),
-        prior["scores"],
-        {_BASELINE: prior["residue_matched_priorities"]["ranks"][_BASELINE]},
-        None,
-        None,
-        None,
-    )
 
 
 def _run_scans(model, positions, protocol):
@@ -64,7 +47,7 @@ def _run_scans(model, positions, protocol):
     )
     for name, operation, selection in operations:
         try:
-            if selection:
+            if selection and name in protocol:
                 scans[name] = operation(model, selection, **protocol[name])
         except (enm.DegenerateNetworkError, enm.InvalidSpectrumError) as error:
             unavailable[name] = {
@@ -76,7 +59,7 @@ def _run_scans(model, positions, protocol):
 
 def _run_case(row, structures, protocol, criteria):
     case = row["case"]
-    analysis = _footprints(row)
+    analysis = recorded_footprints(row)
     receptor = analysis.receptor
     apo = _load_structure(structures, case["apo"])
     fields, keys = _atom_labels(apo)
@@ -125,14 +108,15 @@ def _run_case(row, structures, protocol, criteria):
         receptor, {site.site_id: site.atoms for site in analysis.candidates}, **scans
     )
     unranked = dict.fromkeys(selections)
+    methods = _enabled_methods(protocol)
     spectral_ranks = {
-        method: evidence.ranks.get(method, unranked) for method in _METHODS
+        method: evidence.ranks.get(method, unranked) for method in methods
     }
     consensus = {
         name: combine_site_ranks(
-            {_BASELINE: analysis.ranks[_BASELINE], method: spectral_ranks[method]}
+            {RESIDUE_PRS: analysis.ranks[RESIDUE_PRS], method: spectral_ranks[method]}
         )
-        for method, name in _METHODS.items()
+        for method, name in methods.items()
     }
     extra = spectral_ranks | {name: result.ranks for name, result in consensus.items()}
     prior = row["distal_footprints"]["recovery"]
@@ -190,6 +174,9 @@ def main(baseline_path, structures, protocol_path, output, *, workers=1):
         )
     baseline = json.loads(baseline_bytes)
     criteria = baseline["protocol"]
+    methods = _enabled_methods(protocol)
+    if not methods:
+        raise ValueError("the spectral protocol must enable at least one scan")
     selected = set(protocol["case_ids"])
     jobs = [
         (row, structures, protocol, criteria)
@@ -219,8 +206,8 @@ def main(baseline_path, structures, protocol_path, output, *, workers=1):
         "summary": asdict(
             summarize_recovery_panel(
                 recoveries,
-                methods=(_BASELINE, *_METHODS, *_METHODS.values()),
-                baseline=_BASELINE,
+                methods=(RESIDUE_PRS, *methods, *methods.values()),
+                baseline=RESIDUE_PRS,
                 top_k=criteria["top_k"],
             )
         ),

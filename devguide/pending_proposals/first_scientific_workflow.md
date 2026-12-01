@@ -1218,6 +1218,76 @@ selections.
 [Execution receipt](../validation/spectral_evidence_execution.json) ·
 [Analytic controls](../../tests/test_spectral_evidence.py)
 
+## Size comparisons for mechanical APOP
+
+`prioritize_apop_size_adjusted` takes the mechanical APOP measurements
+from one scan on the same receptor, with one modeled node per residue
+group. It exposes two alternative geometric comparisons on the original
+site IDs.
+
+- `apop_shift_per_pair` divides the mean percent shift by the number of
+  unordered pairs among a site's modeled nodes. It measures the shift per
+  perturbed pair under the same APOP protocol.
+- `apop_size_matched_excess` subtracts the median raw shift of candidate
+  sites with disjoint groups and a similar modeled group count. The replay
+  requires at least three controls and a larger-to-smaller size ratio at
+  most 1.5. The result records the control IDs, median and unavailable scores.
+
+These are descriptive adjustments for candidate size. The per-pair score
+uses the number of pairs while the physical effect of each pair still
+depends on its position and pre-existing spring. Both alternative rankings
+use complete group coverage and require at least two modeled nodes. The
+raw APOP measurement remains available with the two control-based views.
+
+```python
+from allomt import prioritize_apop_size_adjusted
+
+size_adjusted = prioritize_apop_size_adjusted(spectral)
+```
+
+The [size protocol](../validation/apop_size_protocol.json) uses the recorded
+structural footprint matches and permits the previous spectral reports.
+The [APOP probe](../validation/apop_probe_protocol.json) adds TcTIM,
+glucokinase and GluA2 without running ESSA. For GluA2 the five GNM reference
+modes qualified and the 15-candidate window crossed an unresolved cluster.
+The [numerical coverage protocol](../validation/apop_glua2_protocol.json)
+checks a window of 20 candidate modes on that case.
+
+```bash
+python examples/evaluate_apop_size.py \
+  --baseline-report /path/to/pinned-footprint-report.json \
+  --spectral-report /path/to/compatible-apop-report.json \
+  --protocol devguide/validation/apop_size_protocol.json \
+  --output /path/to/new-size-report.json
+```
+
+| Case | Mechanical APOP rank | Shift-per-pair rank | Size-matched excess rank |
+| --- | ---: | ---: | --- |
+| PTP1B | 6 | 6 | 6 |
+| LFA-1 | 1 | 1 | Unranked |
+| CDK2 | 28 | 12 | 16 |
+| M2 | 1 | 12 | Unranked |
+| TcTIM | 4 | 1 | 2 |
+| Glucokinase | 27 | 27 | 29 |
+| GluA2 with the 20-candidate window | 1 | 20 | Unranked |
+
+Across the six cases with the 15-candidate window, the within-case Spearman
+correlation with group count ranged from 0.45 to 0.89 for raw shifts and
+from −0.19 to 0.18 for shifts per pair. Both ranks covered all 137
+footprints. Each recovered two references in the top three. Raw APOP
+recovered LFA-1 and M2. The per-pair ranking recovered LFA-1 and TcTIM.
+The matched excess ranked four references and recovered TcTIM in the top
+three. The reference footprints for LFA-1 and M2 had zero size controls.
+
+GluA2 completed with 20 candidate modes. Its 66-group reference footprint
+ranked first by raw shift and twentieth by shift per pair. It also had
+zero size controls. The numerical coverage replay is reported separately
+from the common 15-candidate window. The size comparison reruns from
+the saved reports with the Python standard library and AlloMT, preserving
+the structural matches and original raw APOP ranks.
+[Execution receipt](../validation/apop_size_execution.json) ·
+[Analytic controls](../../tests/test_apop_size.py)
+
 ## Provider boundary checks
 
 The [executable handoff example](../../examples/site_to_pharmacophore.py) uses

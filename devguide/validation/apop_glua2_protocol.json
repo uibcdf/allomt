@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "role": "numerical_coverage_replay",
+  "baseline_report_sha256s": [
+    "b709fd834109c39273c4331e47dcadfdebaa4ae1e9ae1fec1611ca506c119c59"
+  ],
+  "case_ids": ["glua2"],
+  "cutoff": "10 angstrom",
+  "apop": {
+    "reference_modes": 5,
+    "candidate_modes": 20,
+    "pocket_spring": 10.0,
+    "sparse": true,
+    "eigen_tolerance": 1e-8,
+    "max_iterations": 100
+  }
+}

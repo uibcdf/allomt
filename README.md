@@ -32,6 +32,10 @@ to site selections. `allomt.combine_site_ranks` compares ranks on their
 shared candidate cohort.
 [Spectral evidence workflow](devguide/pending_proposals/first_scientific_workflow.md#spectral-evidence-for-prioritizing-distal-footprints)
 
+`allomt.prioritize_apop_size_adjusted` compares mechanical APOP shifts per
+internal node pair and relative to similarly sized sites.
+[APOP size comparisons](devguide/pending_proposals/first_scientific_workflow.md#size-comparisons-for-mechanical-apop)
+
 `allomt.summarize_recovery_panel` reports structural recovery, rank coverage
 and paired comparisons against a declared baseline.
 [Held-out evaluation](devguide/pending_proposals/first_scientific_workflow.md#held-out-structural-recovery)

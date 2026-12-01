@@ -1,5 +1,10 @@
 """Prediction and characterization of allosteric mechanisms."""
 
+from .apop_size import (
+    ApopSizeAdjustment,
+    ApopSizePriorities,
+    prioritize_apop_size_adjusted,
+)
 from .communication import (
     CommunicationAnalysis,
     CommunicationConfiguration,
@@ -100,6 +105,8 @@ from .spectral_evidence import (
 )
 
 __all__ = [
+    "ApopSizeAdjustment",
+    "ApopSizePriorities",
     "CandidateCommunication",
     "CandidateOverlap",
     "CandidatePose",
@@ -171,6 +178,7 @@ __all__ = [
     "evaluate_site_recovery",
     "extract_distal_footprints",
     "generate_site_pharmacophores",
+    "prioritize_apop_size_adjusted",
     "prioritize_matched_sites",
     "prioritize_residue_matched_sites",
     "prioritize_sites",

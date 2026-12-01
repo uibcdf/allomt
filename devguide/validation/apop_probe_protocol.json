@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "role": "additional_apop_replay",
+  "baseline_report_sha256s": [
+    "2b70689bec3cc0fc5145152cfbb21875460b74fa7f0f2664817f87919f62dd46",
+    "b709fd834109c39273c4331e47dcadfdebaa4ae1e9ae1fec1611ca506c119c59"
+  ],
+  "case_ids": ["tctim", "gck", "glua2"],
+  "cutoff": "10 angstrom",
+  "apop": {
+    "reference_modes": 5,
+    "candidate_modes": 15,
+    "pocket_spring": 10.0,
+    "sparse": true,
+    "eigen_tolerance": 1e-8,
+    "max_iterations": 100
+  }
+}
