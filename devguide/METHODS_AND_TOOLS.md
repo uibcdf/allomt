@@ -93,7 +93,7 @@ further inputs are needed for the negotiated objectives.
    retain the pocket score, ESSA mode shifts, ESSA2 fluctuation changes,
    APOP-style terms and functional-region response with their definitions and
    coverage. Use the same mapped receptor atoms for the pharmacophore handoff
-   where chemical preparation permits.
+   where chemical preparation permits. [Matched site rankings](pending_proposals/first_scientific_workflow.md#prioritizing-sites-for-a-functional-region)
 3. Offer paired comparisons across states, variants and assemblies. Match
    source and receiver identities, align structures for directional comparisons,
    and retain the model settings and missing positions. Raw responses require

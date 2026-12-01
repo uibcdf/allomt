@@ -21,9 +21,16 @@ from .site_pharmacophores import (
     capture_site_features,
     generate_site_pharmacophores,
 )
+from .site_prioritization import (
+    ConfigurationPriorities,
+    SitePrioritization,
+    SitePriority,
+    prioritize_sites,
+)
 
 __all__ = [
     "CandidatePose",
+    "ConfigurationPriorities",
     "PoseEvaluation",
     "ReceiverChange",
     "ReceiverResponse",
@@ -32,6 +39,8 @@ __all__ = [
     "SiteFeatureInventory",
     "SitePharmacophores",
     "SitePoseEvaluations",
+    "SitePrioritization",
+    "SitePriority",
     "SiteResponse",
     "SiteScore",
     "SiteStateComparison",
@@ -40,4 +49,5 @@ __all__ = [
     "compare_site_states",
     "evaluate_site_poses",
     "generate_site_pharmacophores",
+    "prioritize_sites",
 ]

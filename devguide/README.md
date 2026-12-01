@@ -9,6 +9,8 @@ The current deliverable is reusable tooling for allostery studies in
 pharmacophore-guided molecular design. AlloMT #2 defines the first increment
 around site assessment, a declared functional region and a mapped handoff to
 PharmacophoreMT. `assess_sites` produces mapped mechanical evidence.
+`prioritize_sites` ranks candidates at common functional receivers and reports
+which ranks vary across elastic-network settings.
 `compare_site_states` compares normalized site-to-functional-region PRS for
 matched receptors using ElastNetMT numerical results.
 `capture_site_features` and `generate_site_pharmacophores` preserve that site

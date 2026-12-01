@@ -74,6 +74,10 @@ declared intervention and endpoint. [Component responsibilities](../COMPONENT_RE
    region. Use the paired result as mechanical evidence for the allosteric
    design question. Coordinate general state or ensemble preparation with
    LandscapeMT. [Paired response](#comparing-allosteric-response-across-receptor-states)
+5. Prioritize the same candidate sites for a declared functional region over
+   a grid of model settings on one receptor state. Preserve the eligible
+   comparison cohort and report coverage and rank ranges.
+   [Site prioritization](#prioritizing-sites-for-a-functional-region)
 
 Use the [scientific scope](../SCIENTIFIC_SCOPE.md) and provider contracts for
 units, selections, provenance, uncertainty and unsupported outcomes. Issue #2
@@ -141,6 +145,65 @@ indices. The surrounding application controls provider acquisition and
 execution. The implementation preserves provider attribution, cutoff units
 and dimensionless score definitions, with validation of correspondence across
 inputs at the point of interpretation.
+
+## Prioritizing sites for a functional region
+
+Create an assessment per elastic-network configuration with the same prepared
+receptor, candidate atom selections and functional atom selection. Supply the
+candidate selections from TopoMT or the caller. A configuration can vary the
+cutoff, number of retained modes or other declared network settings. Use the
+same original receptor atom indices for each run.
+
+```python
+from allomt import assess_sites, prioritize_sites
+
+assessments = {
+    label: assess_sites(
+        response,
+        receptor=receptor,
+        sites=site_selections,
+        functional_atoms=functional_atoms,
+        site_scores=complementary_evidence,
+    )
+    for label, response in responses_by_configuration.items()
+}
+priorities = prioritize_sites(assessments)
+
+for configuration in priorities.configurations:
+    for entry in configuration.sites:
+        print(
+            configuration.label,
+            entry.site.site_id,
+            entry.rank,
+            entry.mean_normalized_prs,
+            entry.site.scores,
+        )
+```
+
+Each candidate's score is the mean of its normalized PRS means at the modeled
+receiver atoms common to every configuration. Receivers have equal weight.
+Each receiver mean uses all finite off-diagonal pairs with the site's modeled
+sources. A score requires at least one pair per receiver and complete finite
+coverage of all those pairs. `receiver_atoms` records the common receptor
+indices. The assessment retains the original selections, projection gaps and
+overlaps. Partial projection to the modeled source or receiver axis remains
+visible in each result.
+
+All configurations rank the same candidates by decreasing score. A candidate
+needs a score in every configuration and the same modeled source atom set in
+each. Exact ties share rank and keep input order within the tie. `rank_ranges`
+reports the best and worst positions over the supplied settings.
+`unranked_sites` records `insufficient_coverage` or `different_source_atoms`.
+Unranked entries appear after ranked entries and retain any available scores.
+An empty common receiver set leaves every site unranked.
+
+Optional `SiteScore` entries can carry the provider's ESSA pocket mean shift,
+APOP score or another measurement, each with its definition, unit and provenance.
+These values accompany the PRS rank as complementary evidence. Use
+`entry.site.site_id` and its configuration's assessment to call
+`capture_site_features` on the same prepared receptor. Rank ranges describe
+sensitivity to the tested configurations. A prediction of activation or
+inhibition needs evidence for a specific intervention and functional endpoint.
 
 ## Generating pharmacophores from an assessed site
 
@@ -311,6 +374,16 @@ independent means of the matched finite off-diagonal differences. The unit
 tests also exercise reordered atoms, undefined changes and incompatible inputs.
 [Paired comparison tests](../../tests/test_site_comparison.py)
 
+The site prioritization replayed 18 full-dimer PRS archives across cutoff and
+mode settings, nine for each chain, with two control receivers per chain. The
+public readers used ElastNetMT `8361603` and MolSysMT `a8bf1f17a`.
+Each run assessed the same 23 TopoMT selections. For each chain, 14 sites had
+complete normalized PRS on the modeled pairs and nine lacked a projected
+source. The replay checked all 252 scores and ranks directly against the saved
+PRS matrices and confirmed that the attached ESSA and APOP scores, original
+site selections and unranked entries stayed associated with their site IDs.
+[Prioritization tests](../../tests/test_site_prioritization.py)
+
 Run `python examples/site_to_pharmacophore.py` with the provider source revisions
 and dependencies identified above available in a development environment. The
 example qualifies the exercised calls on these source inputs.
@@ -414,6 +487,9 @@ This comparison supplies a reference assessment for the relevant tools.
   correspondence and method evidence.
 - Compare normalized response across two prepared states with an explicit atom
   map, matched model settings and visible projection coverage.
+- Prioritize candidates on common functional receivers over labeled settings
+  with comparable site coverage, visible unranked outcomes and retained atom
+  selections for the provider handoff.
 
 Repository receiving remains uibcdf/allomt#1. The
 [admission record](../ADMISSION.md) tracks the completed central admission and
