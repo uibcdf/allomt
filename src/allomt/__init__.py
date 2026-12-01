@@ -22,6 +22,7 @@ from .site_assessment import (
     assess_sites,
 )
 from .site_comparison import ReceiverChange, SiteStateComparison, compare_site_states
+from .site_motion import ReceiverMotion, SiteMotionComparison, compare_site_motion
 from .site_pharmacophores import (
     SiteFeatureInventory,
     SitePharmacophores,
@@ -44,10 +45,12 @@ __all__ = [
     "FunctionalReadout",
     "PoseEvaluation",
     "ReceiverChange",
+    "ReceiverMotion",
     "ReceiverResponse",
     "ReceptorContext",
     "SiteAssessment",
     "SiteFeatureInventory",
+    "SiteMotionComparison",
     "SitePharmacophores",
     "SitePoseEvaluations",
     "SitePrioritization",
@@ -58,6 +61,7 @@ __all__ = [
     "assess_functional_modulation",
     "assess_sites",
     "capture_site_features",
+    "compare_site_motion",
     "compare_site_states",
     "evaluate_site_poses",
     "generate_site_pharmacophores",

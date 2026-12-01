@@ -82,6 +82,9 @@ declared intervention and endpoint. [Component responsibilities](../COMPONENT_RE
    observations are available for a declared intervention and probe. Preserve
    the baseline response, the intervention-only effect and the uncertainty.
    [Functional comparison](#assessing-probe-dependent-functional-modulation)
+7. Test whether the response to a specified directional perturbation agrees
+   with an aligned structural change at mapped functional receivers.
+   [Directional motion comparison](#comparing-a-site-perturbation-with-structural-motion)
 
 Use the [scientific scope](../SCIENTIFIC_SCOPE.md) and provider contracts for
 units, selections, provenance, uncertainty and unsupported outcomes. Issue #2
@@ -405,6 +408,64 @@ The analytic controls also checked explicit rate-unit intake under an alternate
 PyUnitWizard session policy.
 [Analytic controls](../../tests/test_functional_modulation.py)
 
+## Comparing a site perturbation with structural motion
+
+Use `compare_site_motion` to ask whether the movement predicted after a
+specified force at a candidate site points in the same direction as a
+structural change at a declared functional region. Supply live or reopened
+ElastNetMT `ForceResponseSamples`. The force source atoms must fall on the
+declared site or its modeled groups. The force response uses the model's
+original Cartesian axes. Directional PRS comparisons to structural changes
+provide the motivation for this analysis.
+[Atilgan et al. (2010)](https://pmc.ncbi.nlm.nih.gov/articles/PMC2913187/)
+
+Align the observed structure to the force model's reference structure using
+declared anchors, for example with MolSysMT `least_rmsd_fit`. Subtract reference
+coordinates from aligned observed coordinates for the explicitly matched
+atoms. Pass the displacements as a length quantity in `observed_atoms` order.
+Use original reference indices for the site and functional selections and
+original observed indices for the displacement rows. `atom_map` links the
+two index spaces. The caller determines the correspondence and alignment.
+
+```python
+from elastnetmt import ForceResponseSamples
+from pyunitwizard import get_value
+
+from allomt import compare_site_motion
+
+motion = compare_site_motion(
+    ForceResponseSamples.load(force_archive),
+    reference_receptor=reference_context,
+    observed_receptor=observed_context,
+    site_id="candidate site",
+    site_atoms=site_atoms,
+    functional_atoms=functional_atoms,
+    atom_map=reference_to_observed_atoms,
+    observed_atoms=observed_atom_order,
+    observed_displacements=aligned_deltas,
+    alignment=alignment_description,
+    get_value=get_value,
+)
+```
+
+The signed cosine ranges from −1 for opposite directions to +1 for matching
+directions. The regional value compares the concatenated vectors on matched
+atoms, so atoms with larger vector magnitudes contribute more. Each matched
+receiver also has its own cosine. A zero-length vector leaves its cosine
+undefined, and an empty match leaves the regional cosine undefined. The result
+identifies unmodeled functional atoms and modeled atoms without observations,
+using reference indices. It retains both receptor contexts and the force
+sources, vectors, model settings and attribution. Use a distal functional
+selection when testing communication away from the force sources. Structural
+agreement supports a directional hypothesis for this force and alignment.
+Functional effect and causal pathway require their own evidence.
+
+The source integration reopened a directional response archive generated on a
+four-atom geometric control with ElastNetMT `8361603` and MolSysMT `a8bf1f17a`.
+Aligned control motions in both directions gave cosines of −1 and +1 with a
+permuted atom map and angstrom inputs under an alternate unit policy.
+[Directional comparison tests](../../tests/test_site_motion.py)
+
 ## Provider boundary checks
 
 The [executable handoff example](../../examples/site_to_pharmacophore.py) uses
@@ -560,6 +621,8 @@ This comparison supplies a reference assessment for the relevant tools.
   selections for the provider handoff.
 - Report the contrast on a declared functional endpoint using matched inputs,
   explicit units, and distinct bounded, unresolved and missing outcomes.
+- Compare directional force response to aligned structural motion on exact atom
+  matches, with visible observation coverage and recorded force provenance.
 
 Repository receiving remains uibcdf/allomt#1. The
 [admission record](../ADMISSION.md) tracks the completed central admission and

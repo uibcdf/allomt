@@ -21,6 +21,8 @@ PharmacophoreMT enumeration. `evaluate_site_poses` checks prepared ligand poses
 against those hypotheses in the receptor's declared coordinate frame.
 Use `assess_functional_modulation` to interpret matched functional readouts
 for a declared probe and intervention, with their uncertainty and units.
+Use `compare_site_motion` to compare a specified directional perturbation
+with an aligned structural change at the functional region.
 [AlloMT #2](https://git.uibcdf.org/MolI/allomt/issues/2) ·
 [Usage and validation](devguide/pending_proposals/first_scientific_workflow.md#using-the-site-assessment) ·
 [Site prioritization](devguide/pending_proposals/first_scientific_workflow.md#prioritizing-sites-for-a-functional-region) ·
@@ -28,6 +30,7 @@ for a declared probe and intervention, with their uncertainty and units.
 [Pharmacophore handoff](devguide/pending_proposals/first_scientific_workflow.md#generating-pharmacophores-from-an-assessed-site) ·
 [Pose evaluation](devguide/pending_proposals/first_scientific_workflow.md#evaluating-placed-candidate-poses) ·
 [Functional modulation](devguide/pending_proposals/first_scientific_workflow.md#assessing-probe-dependent-functional-modulation) ·
+[Directional motion comparison](devguide/pending_proposals/first_scientific_workflow.md#comparing-a-site-perturbation-with-structural-motion) ·
 [Provider example](examples/site_to_pharmacophore.py)
 
 The design discussion spans several rounds. [The developer guide](devguide/README.md)

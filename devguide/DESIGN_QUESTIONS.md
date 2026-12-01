@@ -76,6 +76,11 @@ How should path/network stability be assessed across replicas, alternative
 estimators, resolutions and functional states? What intervention would help
 discriminate a proposed communication mechanism from a correlation pattern?
 
+An implemented structural comparison tests directional agreement at exact
+atom matches for a specified perturbation. The appropriate perturbation,
+structural anchors and evidence for a communication path remain open.
+[Directional motion comparison](pending_proposals/first_scientific_workflow.md#comparing-a-site-perturbation-with-structural-motion)
+
 ## Q05 — Accuracy, cost and rapid screening
 
 Related needs: N01, N04, N07.

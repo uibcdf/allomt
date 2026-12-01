@@ -167,22 +167,28 @@ def _project(atoms, axis, atom_groups):
     return positions, unmapped
 
 
+def _check_node_map(metadata, receptor, required_atoms, response_name):
+    node_map = metadata.get("node_map") or {}
+    atoms = node_map.get("atom_index")
+    groups = node_map.get("group_index")
+    if atoms is None or groups is None:
+        raise ValueError(
+            f"{response_name} metadata must include original atom and group indices"
+        )
+    atoms = _atoms(atoms, "model node map", len(receptor.atom_groups))
+    expected_groups = tuple(receptor.atom_groups[atom] for atom in atoms)
+    if tuple(groups) != expected_groups or not set(required_atoms) <= set(atoms):
+        raise ValueError(
+            f"{response_name} node map does not agree with the receptor atom-to-group map"
+        )
+    return atoms
+
+
 def _check_response(response, receptor, sources, receivers):
     metadata = response.metadata
     if metadata.get("source_frame") != receptor.structure_index:
         raise ValueError("PRS source_frame must match the receptor structure_index")
-    node_map = metadata.get("node_map") or {}
-    atoms = node_map.get("atom_index")
-    groups = node_map.get("group_index")
-    size = len(receptor.atom_groups)
-    if atoms is None or groups is None:
-        raise ValueError("PRS metadata must include original atom and group indices")
-    atoms = _atoms(atoms, "model node map", size)
-    expected_groups = tuple(receptor.atom_groups[atom] for atom in atoms)
-    if tuple(groups) != expected_groups or not set(sources + receivers) <= set(atoms):
-        raise ValueError(
-            "PRS node map does not agree with the receptor atom-to-group map"
-        )
+    _check_node_map(metadata, receptor, sources + receivers, "PRS")
     unit = metadata.get("units")
     if not isinstance(unit, str) or not unit.strip():
         raise ValueError("PRS metadata must declare the raw response units")
