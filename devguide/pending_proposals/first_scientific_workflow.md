@@ -956,6 +956,94 @@ applies to the pocket protocol only.
 [Execution receipt](../validation/residue_matched_execution.json) ·
 [Analytic controls](../../tests/test_residue_matched_sites.py)
 
+## Independent evaluation of residue-matched ranking
+
+The [independent manifest](../validation/residue_holdout_panel.json) introduces
+four targets across four families. The [residue protocol](../validation/residue_holdout_protocol.json)
+and [pocket protocol](../validation/residue_holdout_matched_protocol.json) bind
+the fixed comparison settings to that manifest. The panel and both protocols
+were committed before scoring. Use the same 0.4 nm tolerance and three
+controls, the original detector and elastic-model settings, and the original
+top-three recovery endpoint. Compare paired ranks against distal functional
+PRS and retain the geometry and pocket-control ranks as separate results.
+
+- **LFA-1** uses chain A of the isolated αI domain in 1LFA and 1CQP, with
+  the five MIDAS residues as functional receivers. The input crystal contains
+  manganese, and only the protein coordinates enter the model. Lovastatin
+  (`803`) in 1CQP defines the structural reference.
+  [1LFA](https://www.rcsb.org/structure/1LFA) ·
+  [1CQP](https://www.rcsb.org/structure/1CQP)
+- **CDK2** uses the monomeric kinase domain in 1HCL, ATP contacts in 1HCK
+  as the catalytic reference region, and EF3019 (`8FI`) in 7S7A for the
+  allosteric reference. The two bound-ligand contact sets share Tyr15, Lys33,
+  Phe80 and Asp145. [1HCL](https://www.rcsb.org/structure/1HCL) ·
+  [1HCK](https://www.rcsb.org/structure/1HCK) ·
+  [7S7A](https://www.rcsb.org/structure/7S7A)
+- **M2 muscarinic receptor** uses the active, iperoxo-bound chain A of 4MQS
+  and the same chain of 4MQT with LY2119620 (`2CU`). Omit the nanobody from
+  the receptor model and use the iperoxo contacts in 4MQS as the functional
+  region. Tyr426 belongs to both reference contact sets.
+  [4MQS](https://www.rcsb.org/structure/4MQS) ·
+  [4MQT](https://www.rcsb.org/structure/4MQT)
+- **GluA2** uses the N775S ligand-binding-domain dimer from the 6GIV and 6HCC
+  assembly 1 mmCIF files. The 6GIV crystal contains glutamate and bromide.
+  The two free glutamate instances with group ID 301 define the functional
+  region, while TDPAM02 (`FXW`) in 6HCC defines the interfacial reference.
+  Use protein chains A and A-2 in 6GIV and A and B in 6HCC, with both subunit
+  correspondences checked as in the other symmetric dimers.
+  [6GIV](https://www.rcsb.org/structure/6GIV) ·
+  [6HCC](https://www.rcsb.org/structure/6HCC)
+
+Case selection included reference contact sets with and without shared
+functional residues. This exposes the effect of the distal eligibility rule
+on sites close to the declared functional region. Use the same mapped
+best-overlap pocket or tied pockets for each ranking. The references are
+ligand contact sets, with a 4 Å distance cutoff. The evaluation measures
+structural retrieval on the supplied receptor representation.
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 \
+  python examples/evaluate_design_panel.py \
+  --structures /path/to/pinned-structures --output /path/to/new-report.json \
+  --manifest devguide/validation/residue_holdout_panel.json \
+  --matched-protocol devguide/validation/residue_holdout_matched_protocol.json \
+  --residue-protocol devguide/validation/residue_holdout_protocol.json \
+  --summarize --baseline distal_functional_prs
+```
+
+Replay with the providers pinned in the original
+[environment receipt](../validation/design_panel_execution.json).
+
+| Case | Best Jaccard | Geometry rank | Functional-control contrast rank | Distal PRS rank | Residue-matched result |
+| --- | ---: | ---: | ---: | --- | --- |
+| LFA-1 | 0.318 | 7 | 3 | 8 | Unranked, insufficient controls |
+| CDK2 | 0.263 | 4 | 18 | Unranked | Unranked, overlaps functional region |
+| M2 | 0.500 | 16 | 7 | Unranked | Unranked, overlaps functional region |
+| GluA2 | 0.319 | 1 | 12 | Unranked | Unranked, overlaps functional region |
+
+All four reference contact sets mapped fully to their receptor. Each had
+a detected pocket with positive overlap. Geometry recovered GluA2 in the
+top three and functional-control contrast recovered LFA-1. Both of the
+matched-control methods returned zero of four references in the top three
+and zero available reference ranks. The residue comparison ranked 60 of 79
+detected pockets across the panel. The four best-overlap pockets expose
+two coverage limits.
+
+- In LFA-1, two of the modeled sources had one residue control each,
+  below the required three. The site had zero eligible pocket controls.
+- The best pockets for CDK2, M2 and GluA2 shared two, two and six groups
+  with their functional regions, respectively. The GluA2 reference contact
+  set was disjoint, while the detected pocket contained 72 groups and
+  extended into the functional region of both subunits.
+
+The paired comparison has no jointly ranked reference for residue matching
+and distal PRS. Its result characterizes eligibility and control coverage.
+The conditional recovery fraction for residue matching is undefined. Use
+the residue contrast as optional evidence when a site meets both coverage
+conditions. LFA-1, M2 and GluA2 each had unavailable low-cutoff model
+configurations, retained in the report. Two full runs produced identical
+reports. [Execution receipt](../validation/residue_holdout_execution.json)
+
 ## Provider boundary checks
 
 The [executable handoff example](../../examples/site_to_pharmacophore.py) uses

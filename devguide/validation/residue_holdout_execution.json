@@ -1,0 +1,478 @@
+{
+  "cases": [
+    {
+      "best_jaccard": 0.3181818181818182,
+      "best_overlap_pockets": [
+        {
+          "eligible_pocket_controls": 0,
+          "minimum_excess_prs": null,
+          "pocket_group_count": 20,
+          "pocket_matching": "insufficient_controls",
+          "residue_matching": "insufficient_controls",
+          "shared_pocket_and_functional_groups": [],
+          "site": "POC-7",
+          "smallest_control_set": 1,
+          "sources_below_minimum_controls": [
+            {
+              "atom": 1768,
+              "control_count": 1
+            },
+            {
+              "atom": 1776,
+              "control_count": 1
+            }
+          ]
+        }
+      ],
+      "case": "lfa1",
+      "detected_pocket_count": 11,
+      "functional_groups_without_ca": [],
+      "outcomes": {
+        "control_contrast": "recovered",
+        "distal_functional_prs": "rank_miss",
+        "functional_prs": "rank_miss",
+        "geometry": "rank_miss",
+        "matched_pocket_contrast": "unranked",
+        "residue_matched_contrast": "unranked"
+      },
+      "ranks": {
+        "control_contrast": 3,
+        "distal_functional_prs": 8,
+        "functional_prs": 10,
+        "geometry": 7,
+        "matched_pocket_contrast": null,
+        "residue_matched_contrast": null
+      },
+      "reference_coverage": {
+        "as_deposited": 1.0
+      },
+      "residue_matching_status_counts": {
+        "insufficient_controls": 1,
+        "overlaps_functional_region": 2,
+        "ranked": 8
+      },
+      "shared_reference_and_functional_groups": {
+        "as_deposited": []
+      },
+      "unavailable_configurations": {
+        "8 angstrom, 10 modes": {
+          "error": "The AnisotropicNetworkModel network has 10 zero modes; expected 6 rigid modes. Check connectivity and geometric constraints; increase the cutoff or revise the node selection.",
+          "error_type": "DegenerateNetworkError"
+        },
+        "8 angstrom, 5 modes": {
+          "error": "The AnisotropicNetworkModel network has 10 zero modes; expected 6 rigid modes. Check connectivity and geometric constraints; increase the cutoff or revise the node selection.",
+          "error_type": "DegenerateNetworkError"
+        }
+      }
+    },
+    {
+      "best_jaccard": 0.2631578947368421,
+      "best_overlap_pockets": [
+        {
+          "eligible_pocket_controls": 0,
+          "minimum_excess_prs": null,
+          "pocket_group_count": 7,
+          "pocket_matching": "overlaps_functional_region",
+          "residue_matching": "overlaps_functional_region",
+          "shared_pocket_and_functional_groups": [
+            [
+              "A",
+              "64",
+              "VAL"
+            ],
+            [
+              "A",
+              "80",
+              "PHE"
+            ]
+          ],
+          "site": "POC-4",
+          "smallest_control_set": null,
+          "sources_below_minimum_controls": []
+        }
+      ],
+      "case": "cdk2",
+      "detected_pocket_count": 30,
+      "functional_groups_without_ca": [],
+      "outcomes": {
+        "control_contrast": "rank_miss",
+        "distal_functional_prs": "unranked",
+        "functional_prs": "rank_miss",
+        "geometry": "rank_miss",
+        "matched_pocket_contrast": "unranked",
+        "residue_matched_contrast": "unranked"
+      },
+      "ranks": {
+        "control_contrast": 18,
+        "distal_functional_prs": null,
+        "functional_prs": 4,
+        "geometry": 4,
+        "matched_pocket_contrast": null,
+        "residue_matched_contrast": null
+      },
+      "reference_coverage": {
+        "as_deposited": 1.0
+      },
+      "residue_matching_status_counts": {
+        "overlaps_functional_region": 9,
+        "ranked": 21
+      },
+      "shared_reference_and_functional_groups": {
+        "as_deposited": [
+          [
+            "A",
+            "145",
+            "ASP"
+          ],
+          [
+            "A",
+            "15",
+            "TYR"
+          ],
+          [
+            "A",
+            "33",
+            "LYS"
+          ],
+          [
+            "A",
+            "80",
+            "PHE"
+          ]
+        ]
+      },
+      "unavailable_configurations": {}
+    },
+    {
+      "best_jaccard": 0.5,
+      "best_overlap_pockets": [
+        {
+          "eligible_pocket_controls": 0,
+          "minimum_excess_prs": null,
+          "pocket_group_count": 22,
+          "pocket_matching": "overlaps_functional_region",
+          "residue_matching": "overlaps_functional_region",
+          "shared_pocket_and_functional_groups": [
+            [
+              "A",
+              "104",
+              "TYR"
+            ],
+            [
+              "A",
+              "426",
+              "TYR"
+            ]
+          ],
+          "site": "POC-16",
+          "smallest_control_set": null,
+          "sources_below_minimum_controls": []
+        }
+      ],
+      "case": "m2",
+      "detected_pocket_count": 16,
+      "functional_groups_without_ca": [],
+      "outcomes": {
+        "control_contrast": "rank_miss",
+        "distal_functional_prs": "unranked",
+        "functional_prs": "rank_miss",
+        "geometry": "rank_miss",
+        "matched_pocket_contrast": "unranked",
+        "residue_matched_contrast": "unranked"
+      },
+      "ranks": {
+        "control_contrast": 7,
+        "distal_functional_prs": null,
+        "functional_prs": 10,
+        "geometry": 16,
+        "matched_pocket_contrast": null,
+        "residue_matched_contrast": null
+      },
+      "reference_coverage": {
+        "as_deposited": 1.0
+      },
+      "residue_matching_status_counts": {
+        "overlaps_functional_region": 2,
+        "ranked": 14
+      },
+      "shared_reference_and_functional_groups": {
+        "as_deposited": [
+          [
+            "A",
+            "426",
+            "TYR"
+          ]
+        ]
+      },
+      "unavailable_configurations": {
+        "8 angstrom, 10 modes": {
+          "error": "The AnisotropicNetworkModel network has 7 zero modes; expected 6 rigid modes. Check connectivity and geometric constraints; increase the cutoff or revise the node selection.",
+          "error_type": "DegenerateNetworkError"
+        },
+        "8 angstrom, 5 modes": {
+          "error": "The AnisotropicNetworkModel network has 7 zero modes; expected 6 rigid modes. Check connectivity and geometric constraints; increase the cutoff or revise the node selection.",
+          "error_type": "DegenerateNetworkError"
+        }
+      }
+    },
+    {
+      "best_jaccard": 0.3194444444444444,
+      "best_overlap_pockets": [
+        {
+          "eligible_pocket_controls": 0,
+          "minimum_excess_prs": null,
+          "pocket_group_count": 72,
+          "pocket_matching": "overlaps_functional_region",
+          "residue_matching": "overlaps_functional_region",
+          "shared_pocket_and_functional_groups": [
+            [
+              "A",
+              "141",
+              "GLY"
+            ],
+            [
+              "A",
+              "142",
+              "SER"
+            ],
+            [
+              "A",
+              "96",
+              "ARG"
+            ],
+            [
+              "A-2",
+              "141",
+              "GLY"
+            ],
+            [
+              "A-2",
+              "142",
+              "SER"
+            ],
+            [
+              "A-2",
+              "96",
+              "ARG"
+            ]
+          ],
+          "site": "POC-1",
+          "smallest_control_set": null,
+          "sources_below_minimum_controls": []
+        }
+      ],
+      "case": "glua2",
+      "detected_pocket_count": 22,
+      "functional_groups_without_ca": [],
+      "outcomes": {
+        "control_contrast": "rank_miss",
+        "distal_functional_prs": "unranked",
+        "functional_prs": "rank_miss",
+        "geometry": "recovered",
+        "matched_pocket_contrast": "unranked",
+        "residue_matched_contrast": "unranked"
+      },
+      "ranks": {
+        "control_contrast": 12,
+        "distal_functional_prs": null,
+        "functional_prs": 11,
+        "geometry": 1,
+        "matched_pocket_contrast": null,
+        "residue_matched_contrast": null
+      },
+      "reference_coverage": {
+        "aligned_subunits": 1.0,
+        "exchanged_subunits": 1.0
+      },
+      "residue_matching_status_counts": {
+        "overlaps_functional_region": 5,
+        "ranked": 17
+      },
+      "shared_reference_and_functional_groups": {
+        "aligned_subunits": [],
+        "exchanged_subunits": []
+      },
+      "unavailable_configurations": {
+        "10 angstrom, 10 modes": {
+          "error": "The AnisotropicNetworkModel network has 8 zero modes; expected 6 rigid modes. Check connectivity and geometric constraints; increase the cutoff or revise the node selection.",
+          "error_type": "DegenerateNetworkError"
+        },
+        "10 angstrom, 5 modes": {
+          "error": "The AnisotropicNetworkModel network has 8 zero modes; expected 6 rigid modes. Check connectivity and geometric constraints; increase the cutoff or revise the node selection.",
+          "error_type": "DegenerateNetworkError"
+        },
+        "8 angstrom, 10 modes": {
+          "error": "The AnisotropicNetworkModel network has 10 zero modes; expected 6 rigid modes. Check connectivity and geometric constraints; increase the cutoff or revise the node selection.",
+          "error_type": "DegenerateNetworkError"
+        },
+        "8 angstrom, 5 modes": {
+          "error": "The AnisotropicNetworkModel network has 10 zero modes; expected 6 rigid modes. Check connectivity and geometric constraints; increase the cutoff or revise the node selection.",
+          "error_type": "DegenerateNetworkError"
+        }
+      }
+    }
+  ],
+  "manifest_sha256": "db278c51ef9001c19c2b16d86b004719b8bd9bf7c3bb8f14866d2c26b14d6592",
+  "method_summary": [
+    {
+      "available_ranks": 4,
+      "cases_by_outcome": {
+        "failed": [],
+        "not_detected": [],
+        "rank_miss": [
+          "lfa1",
+          "cdk2",
+          "m2"
+        ],
+        "recovered": [
+          "glua2"
+        ],
+        "reference_unresolved": [],
+        "unranked": []
+      },
+      "method": "geometry",
+      "recovered": 1,
+      "recovery_among_ranked": 0.25,
+      "recovery_fraction": 0.25,
+      "resolved_references": 4
+    },
+    {
+      "available_ranks": 4,
+      "cases_by_outcome": {
+        "failed": [],
+        "not_detected": [],
+        "rank_miss": [
+          "lfa1",
+          "cdk2",
+          "m2",
+          "glua2"
+        ],
+        "recovered": [],
+        "reference_unresolved": [],
+        "unranked": []
+      },
+      "method": "functional_prs",
+      "recovered": 0,
+      "recovery_among_ranked": 0.0,
+      "recovery_fraction": 0.0,
+      "resolved_references": 4
+    },
+    {
+      "available_ranks": 4,
+      "cases_by_outcome": {
+        "failed": [],
+        "not_detected": [],
+        "rank_miss": [
+          "cdk2",
+          "m2",
+          "glua2"
+        ],
+        "recovered": [
+          "lfa1"
+        ],
+        "reference_unresolved": [],
+        "unranked": []
+      },
+      "method": "control_contrast",
+      "recovered": 1,
+      "recovery_among_ranked": 0.25,
+      "recovery_fraction": 0.25,
+      "resolved_references": 4
+    },
+    {
+      "available_ranks": 1,
+      "cases_by_outcome": {
+        "failed": [],
+        "not_detected": [],
+        "rank_miss": [
+          "lfa1"
+        ],
+        "recovered": [],
+        "reference_unresolved": [],
+        "unranked": [
+          "cdk2",
+          "m2",
+          "glua2"
+        ]
+      },
+      "method": "distal_functional_prs",
+      "recovered": 0,
+      "recovery_among_ranked": 0.0,
+      "recovery_fraction": 0.0,
+      "resolved_references": 4
+    },
+    {
+      "available_ranks": 0,
+      "cases_by_outcome": {
+        "failed": [],
+        "not_detected": [],
+        "rank_miss": [],
+        "recovered": [],
+        "reference_unresolved": [],
+        "unranked": [
+          "lfa1",
+          "cdk2",
+          "m2",
+          "glua2"
+        ]
+      },
+      "method": "matched_pocket_contrast",
+      "recovered": 0,
+      "recovery_among_ranked": null,
+      "recovery_fraction": 0.0,
+      "resolved_references": 4
+    },
+    {
+      "available_ranks": 0,
+      "cases_by_outcome": {
+        "failed": [],
+        "not_detected": [],
+        "rank_miss": [],
+        "recovered": [],
+        "reference_unresolved": [],
+        "unranked": [
+          "lfa1",
+          "cdk2",
+          "m2",
+          "glua2"
+        ]
+      },
+      "method": "residue_matched_contrast",
+      "recovered": 0,
+      "recovery_among_ranked": null,
+      "recovery_fraction": 0.0,
+      "resolved_references": 4
+    }
+  ],
+  "pocket_protocol_sha256": "ced4ade38b496be0fb543dadceab6826adae4fc476ca5f9153f6f440b9c4ddd0",
+  "protocol_committed_before_scoring": "1c249ff82459e420d3322292bcfc45a94d7cfcfa",
+  "provider_environment_receipt": "design_panel_execution.json",
+  "repeat_report_sha256": "a4ffec225819970ecd2642d9a4ccc95bfc0ac9529d67fe126fbeb08df54c7f21",
+  "report_sha256": "a4ffec225819970ecd2642d9a4ccc95bfc0ac9529d67fe126fbeb08df54c7f21",
+  "residue_protocol_sha256": "402ec7c95be1a43a688d0650a8b2c09c0d461523d0bb86d5bc68b7923f7f0042",
+  "residue_vs_distal_prs": {
+    "baseline": "distal_functional_prs",
+    "better": 0,
+    "method": "residue_matched_contrast",
+    "only_baseline_ranked": [
+      "lfa1"
+    ],
+    "only_method_ranked": [],
+    "paired": [],
+    "tied": 0,
+    "worse": 0
+  },
+  "role": "held_out_evaluation",
+  "runtime_reported_versions": {
+    "elastnetmt": "0.1.0",
+    "molsysmt": "0+unknown",
+    "networkx": "3.7",
+    "python": "3.14.10",
+    "pyunitwizard": "0.29.5+5.g4b68ca4",
+    "topomt": "1.0.0+70.g303bd33.dirty"
+  },
+  "schema": 1,
+  "tests_passed": 64,
+  "top_k": 3,
+  "unchanged_prior_design_report_sha256": "2a98313d51e1b7b61239e376a77bf4c2aac4aea3f05edb62a27a8f0ecd6e8bb4"
+}

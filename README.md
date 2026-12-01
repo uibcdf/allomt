@@ -21,6 +21,7 @@ modeled size and distance. [Matched-control workflow](devguide/pending_proposals
 `allomt.prioritize_residue_matched_sites` compares each candidate with
 distance-matched control residues from the same receptor.
 [Residue-matched baseline](devguide/pending_proposals/first_scientific_workflow.md#residue-matched-mechanical-baseline)
+· [Independent evaluation](devguide/pending_proposals/first_scientific_workflow.md#independent-evaluation-of-residue-matched-ranking)
 
 `allomt.summarize_recovery_panel` reports structural recovery, rank coverage
 and paired comparisons against a declared baseline.
