@@ -43,6 +43,7 @@ from .pose_evaluation import (
     SitePoseEvaluations,
     evaluate_site_poses,
 )
+from .rank_consensus import SiteRankConsensus, combine_site_ranks
 from .recovery_panel import (
     PairedRank,
     PairedRankComparison,
@@ -91,6 +92,11 @@ from .site_regions import (
     SiteRegionComparison,
     SiteRegionEvidence,
     compare_site_regions,
+)
+from .spectral_evidence import (
+    SpectralSiteEvidence,
+    SpectralSiteScore,
+    assess_spectral_site_evidence,
 )
 
 __all__ = [
@@ -141,17 +147,22 @@ __all__ = [
     "SitePharmacophores",
     "SitePoseEvaluations",
     "SitePrioritization",
+    "SiteRankConsensus",
     "SitePriority",
     "SiteRecovery",
     "SiteRegionComparison",
     "SiteRegionEvidence",
     "SiteResponse",
     "SiteScore",
+    "SpectralSiteEvidence",
+    "SpectralSiteScore",
     "SiteStateComparison",
     "analyze_candidate_sites",
     "assess_functional_modulation",
     "assess_sites",
+    "assess_spectral_site_evidence",
     "capture_site_features",
+    "combine_site_ranks",
     "compare_communication_routes",
     "compare_site_motion",
     "compare_site_regions",

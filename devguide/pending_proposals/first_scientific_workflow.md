@@ -1136,6 +1136,58 @@ fields reproduced both earlier parent reports byte for byte.
 [Execution receipt](../validation/distal_footprint_execution.json) ·
 [Analytic controls](../../tests/test_distal_footprints.py)
 
+## Spectral evidence for prioritizing distal footprints
+
+`assess_spectral_site_evidence` takes ElastNetMT `ModeShiftScan` results
+and maps them onto fixed AlloMT site selections. ESSA uses ElastNetMT's
+aggregation of the observed residue shifts. The mechanical APOP rank uses
+the mean percent shift from perturbing each whole selection. Hydrophobicity
+is outside this mechanical comparison. Each measurement retains its units,
+missing groups and the provider's scan parameters, original node map and
+attribution. Full modeled group coverage is required for a rank.
+
+ESSA and APOP report sensitivity in low-frequency modes. PRS adds a
+response at the declared functional region. `combine_site_ranks` compares
+the two kinds of evidence using the sum of equally weighted ranks. It first
+recalculates each rank on the common scored cohort, preserves ties, and
+records the missing methods for excluded sites. The rank sum is an ordinal
+comparison with the stated methods and cohort.
+
+```python
+from allomt import assess_spectral_site_evidence, combine_site_ranks
+
+spectral = assess_spectral_site_evidence(
+    footprints.receptor,
+    footprints.sites,
+    essa=essa_scan,
+    apop=apop_scan,
+)
+combined = combine_site_ranks(
+    {
+        "residue_prs": residue_priorities.ranks["residue_matched_contrast"],
+        "essa": spectral.ranks["essa_mean_shift"],
+    }
+)
+```
+
+The [spectral protocol](../validation/spectral_evidence_protocol.json) pins
+two existing footprint reports. The replay verifies the receptor and uses
+exactly the recorded footprints, original bound contact references and
+recovery thresholds. The GNM uses Cα nodes, an isolated boundary and a
+10 Å cutoff. ESSA matches 10 reference modes against 15 candidates after
+augmentation with each residue's observed heavy atoms. APOP uses an
+internal spring of 10 and matches five reference modes against 15
+candidates. Scores come from the public ElastNetMT operations.
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 \
+  python examples/evaluate_spectral_panel.py \
+  --baseline-report /path/to/pinned-footprint-report.json \
+  --structures /path/to/pinned-structures \
+  --protocol devguide/validation/spectral_evidence_protocol.json \
+  --output /path/to/new-spectral-report.json
+```
+
 ## Provider boundary checks
 
 The [executable handoff example](../../examples/site_to_pharmacophore.py) uses
