@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "protocol": {
+    "detector": "fpocket4",
+    "implementation": "native",
+    "reference_contact_angstrom": 4,
+    "cutoffs_angstrom": [8, 10, 12],
+    "mode_counts": [5, 10],
+    "max_paths": 3,
+    "min_abs_correlation": 0.2,
+    "top_k": 3,
+    "min_reference_coverage": 0.5,
+    "min_jaccard": 0.0
+  },
+  "cases": [
+    {
+      "id": "tctim",
+      "role": "development",
+      "family": "triosephosphate isomerase",
+      "apo": {"pdb": "1TCD", "sha256": "6a67597ad4d07d36fad72c7059a80b2297dc1218291b06261cae1f072e3c204d"},
+      "bound": {"pdb": "1SUX", "sha256": "2c9eb1c4eb24d65d8f50c9d2a975847a66f1d6c11ca7ed184eaf73623ab85a30"},
+      "assembly": 1,
+      "chains": ["A", "B"],
+      "ligand": "BTS",
+      "reference_source": "https://www.rcsb.org/structure/1SUX",
+      "reference_groups": [["A", "71", "ARG"], ["A", "75", "PHE"], ["B", "102", "TYR"]],
+      "chain_maps": {"as_deposited": {"A": "A", "B": "B"}, "exchanged_subunits": {"A": "B", "B": "A"}},
+      "functional_groups": [["A", "14", "LYS"], ["A", "96", "HIS"], ["A", "168", "GLU"], ["B", "14", "LYS"], ["B", "96", "HIS"], ["B", "168", "GLU"]]
+    },
+    {
+      "id": "gck",
+      "role": "independent",
+      "family": "hexokinase",
+      "apo": {"pdb": "1V4T", "sha256": "2a0b6c26d27f8791398f816775eb43966a5b23d564a562b74a346496d1b6d664"},
+      "bound": {"pdb": "1V4S", "sha256": "adaa363e69977f32d074bcb6d334fd0ebab9d5e5504f1cf47b41c51ecb860d1a"},
+      "assembly": 1,
+      "chains": ["A"],
+      "ligand": "MRK",
+      "reference_source": "https://www.rcsb.org/structure/1V4S",
+      "reference_groups": [["A", "61", "TYR"], ["A", "62", "VAL"], ["A", "63", "ARG"], ["A", "64", "SER"], ["A", "65", "THR"], ["A", "66", "PRO"], ["A", "210", "MET"], ["A", "211", "ILE"], ["A", "214", "TYR"], ["A", "215", "TYR"], ["A", "220", "CYS"], ["A", "235", "MET"], ["A", "452", "VAL"], ["A", "455", "VAL"]],
+      "chain_maps": {"as_deposited": {"A": "A"}},
+      "functional_source": "GLC contacts at 4 angstrom in 1V4S",
+      "functional_ligand": "GLC",
+      "functional_groups": [["A", "151", "SER"], ["A", "152", "PHE"], ["A", "153", "PRO"], ["A", "168", "THR"], ["A", "169", "LYS"], ["A", "204", "ASN"], ["A", "205", "ASP"], ["A", "225", "ILE"], ["A", "229", "GLY"], ["A", "230", "CYS"], ["A", "231", "ASN"], ["A", "256", "GLU"], ["A", "287", "GLN"], ["A", "290", "GLU"]]
+    },
+    {
+      "id": "ptp1b",
+      "role": "independent",
+      "family": "protein tyrosine phosphatase",
+      "apo": {"pdb": "1SUG", "sha256": "27e1a7f14fcc4aec9fa02e188fea7ce89971b8c2a70f0ce84a3411a5bbb7d4e3"},
+      "bound": {"pdb": "1T49", "sha256": "f834c9a63c4db8be2e0bb19ff1f7fb1fccf783094545c027d889acaebdaccf12"},
+      "assembly": 1,
+      "chains": ["A"],
+      "ligand": "892",
+      "reference_source": "https://www.rcsb.org/structure/1T49",
+      "reference_groups": [["A", "189", "ALA"], ["A", "192", "LEU"], ["A", "193", "ASN"], ["A", "196", "PHE"], ["A", "197", "LYS"], ["A", "200", "GLU"], ["A", "276", "GLU"], ["A", "277", "GLY"], ["A", "279", "LYS"], ["A", "280", "PHE"], ["A", "281", "ILE"], ["A", "282", "MET"]],
+      "chain_maps": {"as_deposited": {"A": "A"}},
+      "functional_source": "https://pubmed.ncbi.nlm.nih.gov/20236928/",
+      "functional_groups": [["A", "181", "ASP"], ["A", "215", "CYS"], ["A", "221", "ARG"]]
+    }
+  ]
+}

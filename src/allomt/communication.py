@@ -11,6 +11,10 @@ from .site_assessment import ReceptorContext, _atoms, _index, _project
 _START, _END = -1, -2
 
 
+class _EndpointOverlapError(ValueError):
+    """The projected source and receiver selections overlap."""
+
+
 @dataclass(frozen=True)
 class CommunicationModel:
     """Contact pairs in original atom indices and correlations in node order."""
@@ -348,7 +352,9 @@ def compare_communication_routes(
     sources = tuple(nodes[row] for row in site_rows)
     receivers = tuple(nodes[row] for row in functional_rows)
     if set(sources).intersection(receivers):
-        raise ValueError("site and functional nodes must be disjoint after projection")
+        raise _EndpointOverlapError(
+            "site and functional nodes must be disjoint after projection"
+        )
 
     contacts, graphs, configurations = {}, {}, []
     for label, model in models.items():

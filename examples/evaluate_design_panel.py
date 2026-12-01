@@ -1,0 +1,336 @@
+"""Replay the AlloMT MVP against pinned apo and bound structures."""
+
+import argparse
+import json
+import platform
+import sys
+from dataclasses import asdict
+from hashlib import sha256
+from pathlib import Path
+from statistics import fmean
+
+import elastnetmt as enm
+import molsysmt as msm
+import networkx as nx
+import pyunitwizard as puw
+import topomt
+
+from allomt import (
+    CommunicationModel,
+    ReceptorContext,
+    ReferenceMapping,
+    analyze_candidate_sites,
+    evaluate_site_recovery,
+)
+
+_MANIFEST = (
+    Path(__file__).resolve().parents[1] / "devguide/validation/design_panel.json"
+)
+
+
+def _load_structure(directory, entry):
+    path = directory / f"{entry['pdb']}.pdb"
+    digest = sha256(path.read_bytes()).hexdigest()
+    if digest != entry["sha256"]:
+        raise ValueError(
+            f"{entry['pdb']} has SHA-256 {digest} instead of the pinned input"
+        )
+    return msm.convert(path, to_form="molsysmt.MolSys", structure_indices=0)
+
+
+def _atom_labels(system):
+    fields = msm.get(
+        system,
+        element="atom",
+        chain_id=True,
+        group_id=True,
+        group_index=True,
+        group_name=True,
+        group_type=True,
+        atom_name=True,
+        atom_type=True,
+        output_type="dictionary",
+    )
+    keys = tuple(
+        (str(chain), str(number), str(residue))
+        for chain, number, residue in zip(
+            fields["chain_id"], fields["group_id"], fields["group_name"], strict=True
+        )
+    )
+    return fields, keys
+
+
+def _reference_groups(system, fields, keys, ligand, chains, cutoff):
+    ligands = [
+        i
+        for i, label in enumerate(keys)
+        if label[2] == ligand and fields["atom_type"][i] != "H"
+    ]
+    protein = [
+        i
+        for i, label in enumerate(keys)
+        if label[0] in chains
+        and fields["group_type"][i] == "amino acid"
+        and fields["atom_type"][i] != "H"
+    ]
+    (pairs,) = msm.structure.get_contacts(
+        system,
+        selection=ligands,
+        selection_2=protein,
+        structure_indices=0,
+        threshold=f"{cutoff} angstrom",
+        pbc=False,
+        output_type="pairs",
+        output_indices="atom",
+    )
+    return {keys[int(atom)] for _, atom in pairs}
+
+
+def _controls(system, nodes, functional):
+    lengths = msm.structure.get_distances(
+        system,
+        selection=nodes,
+        selection_2=functional,
+        structure_indices=0,
+        pbc=False,
+    )
+    distances = puw.get_value(lengths, to_unit="nm")[0]
+    excluded = set(functional)
+    others = sorted(
+        (fmean(row), atom)
+        for atom, row in zip(nodes, distances, strict=True)
+        if atom not in excluded
+    )
+    count = len(functional)
+    if len(others) < 2 * count:
+        raise ValueError("too few non-functional nodes for two equally sized controls")
+    return {
+        "nearest_nonfunctional": tuple(atom for _, atom in others[:count]),
+        "farthest_nonfunctional": tuple(atom for _, atom in others[-count:]),
+    }
+
+
+def _providers(system, receptor, node_selection, nodes, receivers, protocol):
+    responses, communication = {}, {}
+    unavailable = {}
+    node_position = {atom: i for i, atom in enumerate(nodes)}
+    receiver_positions = [node_position[atom] for atom in receivers]
+    mode_counts = protocol["mode_counts"]
+    for cutoff in protocol["cutoffs_angstrom"]:
+        distance = f"{cutoff} angstrom"
+        model = enm.AnisotropicNetworkModel(
+            system, selection=node_selection, cutoff=distance, pbc=False
+        )
+        if tuple(model.atom_indices) != nodes:
+            raise ValueError("the ENM does not preserve the prepared node order")
+        (pairs,) = msm.structure.get_contacts(
+            system,
+            selection=nodes,
+            structure_indices=0,
+            threshold=distance,
+            pbc=False,
+            output_type="pairs",
+            output_indices="atom",
+        )
+        try:
+            spectrum = model.get_low_modes(max(mode_counts))
+        except (enm.DegenerateNetworkError, enm.InvalidSpectrumError) as error:
+            for count in mode_counts:
+                unavailable[f"{distance}, {count} modes"] = {
+                    "error_type": type(error).__name__,
+                    "error": str(error),
+                }
+            continue
+        for count in mode_counts:
+            label = f"{distance}, {count} modes"
+            responses[label] = spectrum.perturbation_response(
+                receivers=receiver_positions, n_modes=count
+            )
+            communication[label] = CommunicationModel(
+                receptor,
+                nodes,
+                pairs,
+                spectrum.get_cross_correlations(n_modes=count),
+                f"MolSysMT contacts; ElastNetMT ANM; {label}; isolated boundary",
+            )
+    return responses, communication or None, unavailable
+
+
+def _run_case(case, protocol, directory):
+    apo = _load_structure(directory, case["apo"])
+    bound = _load_structure(directory, case["bound"])
+    atom_fields, keys = _atom_labels(apo)
+    bound_fields, bound_keys = _atom_labels(bound)
+    cutoff = protocol["reference_contact_angstrom"]
+    chains = case["chains"]
+    observed = _reference_groups(
+        bound, bound_fields, bound_keys, case["ligand"], chains, cutoff
+    )
+    frozen_reference = {tuple(group) for group in case["reference_groups"]}
+    if observed != frozen_reference:
+        raise ValueError(
+            "the contact readback differs from the frozen experimental reference"
+        )
+    declared_function = tuple(tuple(group) for group in case["functional_groups"])
+    if "functional_ligand" in case:
+        observed_function = _reference_groups(
+            bound, bound_fields, bound_keys, case["functional_ligand"], chains, cutoff
+        )
+        if observed_function != set(declared_function):
+            raise ValueError(
+                "the substrate contact readback differs from the frozen functional region"
+            )
+
+    groups = atom_fields["group_index"]
+    protein = tuple(
+        i
+        for i, key in enumerate(keys)
+        if key[0] in chains and atom_fields["group_type"][i] == "amino acid"
+    )
+    group_ids = {}
+    for i in protein:
+        if group_ids.setdefault(keys[i], int(groups[i])) != groups[i]:
+            raise ValueError(
+                "a deposited residue identity matches more than one prepared group"
+            )
+    nodes = tuple(i for i in protein if atom_fields["atom_name"][i] == "CA")
+    node_by_key = {keys[i]: i for i in nodes}
+    if len(node_by_key) != len(nodes):
+        raise ValueError(
+            "a deposited residue identity has more than one representative atom"
+        )
+
+    references = []
+    for label, chain_map in case["chain_maps"].items():
+        keys_on_apo = {
+            (chain_map[chain], number, name) for chain, number, name in frozen_reference
+        }
+        references.append(
+            ReferenceMapping(
+                label,
+                case["reference_source"],
+                len(frozen_reference),
+                tuple(
+                    sorted(group_ids[key] for key in keys_on_apo if key in group_ids)
+                ),
+            )
+        )
+    functional = tuple(
+        node_by_key[key] for key in declared_function if key in node_by_key
+    )
+    if not functional:
+        raise ValueError("the declared functional region has no mapped C-alpha atoms")
+    controls = _controls(apo, nodes, functional)
+    chain_query = " or ".join(f"chain_id == {json.dumps(chain)}" for chain in chains)
+    protein_selection = f'group_type == "amino acid" and ({chain_query})'
+    topography = topomt.get_topography(
+        apo,
+        selection=protein_selection,
+        structure_index=0,
+        method=protocol["detector"],
+        implementation=protocol["implementation"],
+    )
+    receptor = ReceptorContext(case["apo"]["sha256"], "+".join(chains), tuple(groups))
+    responses, communication, unavailable = {}, None, {}
+    if len(topography):
+        receivers = sorted(set(functional).union(*controls.values()))
+        responses, communication, unavailable = _providers(
+            apo,
+            receptor,
+            f'atom_name == "CA" and ({protein_selection})',
+            nodes,
+            receivers,
+            protocol,
+        )
+    analysis = analyze_candidate_sites(
+        responses,
+        receptor=receptor,
+        sites={label: pocket.atom_indices for label, pocket in topography.items()},
+        geometry_scores={label: pocket.score for label, pocket in topography.items()},
+        functional_atoms=functional,
+        control_regions=controls,
+        communication_models=communication,
+        graph_backend=nx,
+        max_paths=protocol["max_paths"],
+        min_abs_correlation=protocol["min_abs_correlation"],
+    )
+    recovery = evaluate_site_recovery(
+        analysis,
+        references,
+        top_k=protocol["top_k"],
+        min_reference_coverage=protocol["min_reference_coverage"],
+        min_jaccard=protocol["min_jaccard"],
+    )
+    return {
+        "status": "evaluated",
+        "functional_assay_evidence": "unavailable",
+        "unavailable_configurations": unavailable,
+        "functional_groups_without_ca": [
+            key for key in declared_function if key not in node_by_key
+        ],
+        "reference_coverage": {
+            reference.label: reference.coverage for reference in recovery.references
+        },
+        "analysis": asdict(analysis),
+        "recovery": asdict(recovery),
+    }
+
+
+def main(structures, output, manifest_path):
+    if output.exists():
+        raise FileExistsError(output)
+    manifest_bytes = manifest_path.read_bytes()
+    manifest = json.loads(manifest_bytes)
+    if manifest["schema"] != 1:
+        raise ValueError("unsupported design panel schema")
+    results = []
+    failed = False
+    for case in manifest["cases"]:
+        try:
+            result = _run_case(case, manifest["protocol"], structures)
+            encoded = json.dumps(result, allow_nan=False)
+            print(f"{case['id']} evaluated", file=sys.stderr)
+        except Exception as error:
+            failed = True
+            encoded = json.dumps(
+                {
+                    "status": "failed",
+                    "error_type": type(error).__name__,
+                    "error": str(error),
+                }
+            )
+            print(f"{case['id']} failed with {type(error).__name__}", file=sys.stderr)
+        results.append({"case": case, **json.loads(encoded)})
+    report = {
+        "schema": 1,
+        "manifest_sha256": sha256(manifest_bytes).hexdigest(),
+        "protocol": manifest["protocol"],
+        "runtime": {
+            "python": platform.python_version(),
+            **{
+                module.__name__: module.__version__
+                for module in (enm, msm, nx, puw, topomt)
+            },
+        },
+        "results": results,
+    }
+    with output.open("x", encoding="utf-8") as stream:
+        json.dump(report, stream, indent=2, sort_keys=True, allow_nan=False)
+        stream.write("\n")
+    return int(failed)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--structures",
+        required=True,
+        type=Path,
+        help="directory containing the pinned PDB files",
+    )
+    parser.add_argument(
+        "--output", required=True, type=Path, help="new JSON report path"
+    )
+    parser.add_argument("--manifest", default=_MANIFEST, type=Path)
+    args = parser.parse_args()
+    raise SystemExit(main(args.structures, args.output, args.manifest))

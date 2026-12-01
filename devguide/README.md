@@ -5,10 +5,12 @@ GitHub issue mappings and recovery status.
 
 ## Development checkpoint
 
-The current deliverable is reusable tooling for allostery studies in
-pharmacophore-guided molecular design. AlloMT #2 defines the first increment
-around site assessment, a declared functional region and a mapped handoff to
-PharmacophoreMT. `assess_sites` produces mapped mechanical evidence.
+AlloMT #2 delivers an integrated design workflow and a structural evaluation
+panel. `analyze_candidate_sites` compares the same pockets by native geometry,
+functional PRS and contrast against controls, then evaluates communication for
+the leading candidate. `evaluate_site_recovery` checks the rankings against
+independently mapped reference sites. The design workflow retains the original
+selection for PharmacophoreMT. `assess_sites` produces mapped mechanical evidence.
 `prioritize_sites` ranks candidates at common functional receivers and reports
 which ranks vary across elastic-network settings.
 `compare_site_regions` tests whether that response is stronger at the declared
@@ -31,7 +33,7 @@ and provider results for verification.
 [R08 ownership](DESIGN_DISCUSSION.md#r08--allosteric-comparisons-and-provider-ownership-2026-11-30) ·
 [First development increment](pending_proposals/first_scientific_workflow.md) ·
 [Implementation milestones](ROADMAP.md#implementation-milestones) ·
-[Proposed MVP acceptance](ROADMAP.md#proposed-mvp-acceptance-milestone) ·
+[MVP workflow and replay](pending_proposals/first_scientific_workflow.md#mvp-workflow-and-structural-evaluation) ·
 [1TCD reference protocol](research/1tcd_study_plan.md)
 
 ## Design records

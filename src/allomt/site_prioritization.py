@@ -67,24 +67,30 @@ def _normalized_mean(site, receiver_atoms):
     return fmean(values) if values else None
 
 
-def _rank_sites(sites, scores, unranked):
-    ranked = [site_id for site_id in sites if site_id not in unranked]
+def _score_ranks(scores):
+    ranked = [site_id for site_id, score in scores.items() if score is not None]
     ranked.sort(key=scores.__getitem__, reverse=True)
-    priorities = []
+    ranks = {}
     previous = None
     rank = 1
     for position, site_id in enumerate(ranked, start=1):
         score = scores[site_id]
         if score != previous:
             rank = position
-        priorities.append(SitePriority(sites[site_id], score, rank))
+        ranks[site_id] = rank
         previous = score
-    priorities.extend(
-        SitePriority(site, scores[site_id], None)
-        for site_id, site in sites.items()
-        if site_id in unranked
+    ranks.update((site_id, None) for site_id, score in scores.items() if score is None)
+    return ranks
+
+
+def _rank_sites(sites, scores, unranked):
+    ranks = _score_ranks(
+        {site_id: None if site_id in unranked else scores[site_id] for site_id in sites}
     )
-    return tuple(priorities)
+    return tuple(
+        SitePriority(sites[site_id], scores[site_id], rank)
+        for site_id, rank in ranks.items()
+    )
 
 
 def prioritize_sites(assessments: Mapping[str, SiteAssessment]) -> SitePrioritization:

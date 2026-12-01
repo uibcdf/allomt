@@ -100,6 +100,10 @@ Individual operations remain available for other compositions.
 
 ### Proposed MVP acceptance milestone
 
+The source workflow and first structural panel are implemented. The recorded
+results define which recovery and communication outcomes were observed.
+[MVP replay and evidence](pending_proposals/first_scientific_workflow.md#mvp-workflow-and-structural-evaluation)
+
 Deliver the evaluation increment under AlloMT #2 as one usable workflow for
 an allosteric design question. Starting with prepared receptors, declared
 functional regions and pocket or provider inputs, run the candidate comparison,

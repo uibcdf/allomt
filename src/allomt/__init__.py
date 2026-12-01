@@ -11,6 +11,12 @@ from .communication import (
     RouteStep,
     compare_communication_routes,
 )
+from .design_workflow import (
+    CandidateCommunication,
+    DesignAnalysis,
+    DesignCandidate,
+    analyze_candidate_sites,
+)
 from .functional_modulation import (
     FunctionalAssay,
     FunctionalChange,
@@ -46,6 +52,13 @@ from .site_prioritization import (
     SitePriority,
     prioritize_sites,
 )
+from .site_recovery import (
+    CandidateOverlap,
+    RankingRecovery,
+    ReferenceMapping,
+    SiteRecovery,
+    evaluate_site_recovery,
+)
 from .site_regions import (
     RegionContrast,
     SiteRegionComparison,
@@ -54,22 +67,28 @@ from .site_regions import (
 )
 
 __all__ = [
+    "CandidateCommunication",
+    "CandidateOverlap",
     "CandidatePose",
     "CommunicationAnalysis",
     "CommunicationConfiguration",
     "CommunicationModel",
     "CommunicationRoute",
     "ConfigurationPriorities",
+    "DesignAnalysis",
+    "DesignCandidate",
     "FunctionalAssay",
     "FunctionalChange",
     "FunctionalModulation",
     "FunctionalReadout",
     "PerturbationOutcome",
     "PoseEvaluation",
+    "RankingRecovery",
     "ReceiverChange",
     "ReceiverMotion",
     "ReceiverResponse",
     "ReceptorContext",
+    "ReferenceMapping",
     "RegionContrast",
     "RouteEvidence",
     "RoutePerturbation",
@@ -81,11 +100,13 @@ __all__ = [
     "SitePoseEvaluations",
     "SitePrioritization",
     "SitePriority",
+    "SiteRecovery",
     "SiteRegionComparison",
     "SiteRegionEvidence",
     "SiteResponse",
     "SiteScore",
     "SiteStateComparison",
+    "analyze_candidate_sites",
     "assess_functional_modulation",
     "assess_sites",
     "capture_site_features",
@@ -94,6 +115,7 @@ __all__ = [
     "compare_site_regions",
     "compare_site_states",
     "evaluate_site_poses",
+    "evaluate_site_recovery",
     "generate_site_pharmacophores",
     "prioritize_sites",
 ]

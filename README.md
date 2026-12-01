@@ -8,6 +8,12 @@
 **Allostery MultiToolkit** — prediction and characterization of allosteric
 mechanisms, being developed as a MolSysSuite scientific component within MolI.
 
+Use `allomt.analyze_candidate_sites` to compare geometric and mechanical
+rankings, retain the original candidate selections and assess communication
+routes for the leading contrast. `allomt.evaluate_site_recovery` scores their
+structural recovery against independently mapped reference sites.
+[MVP workflow and replay](devguide/pending_proposals/first_scientific_workflow.md#mvp-workflow-and-structural-evaluation)
+
 Use `allomt.assess_sites` to evaluate mapped mechanical responses at a functional
 region for one or more candidate sites. The result retains the original receptor
 selection for pharmacophore modeling. It consumes live or reopened ElastNetMT

@@ -4,7 +4,7 @@ issue: uibcdf/allomt#2
 status: active
 opened: 2026-11-15
 closed:
-verification: inspected
+verification: reproduced
 area: [scientific-design]
 guard:
 normative:
@@ -93,6 +93,9 @@ declared intervention and endpoint. [Component responsibilities](../COMPONENT_RE
    functional region on aligned nodes. Test whether masking an interior
    residue discriminates between supported alternatives.
    [Communication hypotheses](#comparing-communication-routes-and-perturbations)
+10. Run ranked candidate comparison and communication in one workflow. Check
+    recovery against frozen structural references on distinct protein families.
+    [MVP workflow and replay](#mvp-workflow-and-structural-evaluation)
 
 Use the [scientific scope](../SCIENTIFIC_SCOPE.md) and provider contracts for
 units, selections, provenance, uncertainty and unsupported outcomes. Issue #2
@@ -618,6 +621,102 @@ The 1TCD replay used MolSysMT `a8bf1f17a`, ElastNetMT `8361603` and NetworkX
 distinct paths in the union of their first three paths. All eight were eligible
 across all four graphs. Masking original molecule-wide group index `189`
 changed the leading path in the 10 Å graphs and preserved it in the 8 Å graphs.
+
+## MVP workflow and structural evaluation
+
+`analyze_candidate_sites` accepts the prepared receptor, fixed candidate
+selections, geometry scores, functional and control selections, and labeled PRS
+responses. It compares three rankings over the same detected candidate set.
+
+| Ranking | Score, greater first |
+| --- | --- |
+| `geometry` | Unmodified detector score on the prepared receptor |
+| `functional_prs` | Minimum of the functional-region mean normalized PRS across available compatible configurations |
+| `control_contrast` | Minimum functional-minus-control normalized PRS difference across the reported configurations and controls |
+
+Ranks share positions for exact ties. Missing comparisons remain unranked.
+The result keeps the original atom and residue selections, per-configuration
+coverage, scores and contrasts. It selects the leading complete contrast and,
+when contact/correlation models are supplied, checks its communication routes
+and possible graph perturbations. If the selected pocket overlaps the modeled
+functional endpoints, the report records that outcome explicitly.
+
+Use `evaluate_site_recovery` with reference residue groups mapped independently
+of those rankings. For each adequate mapping, it evaluates Jaccard overlap and
+the fraction of mapped reference groups covered by each candidate. All
+candidates tied for the highest positive Jaccard at the declared threshold
+become reference matches. Every method is judged on the same matches. The
+report distinguishes `not_detected`, `rank_miss`, `unranked`, `reference_unresolved`
+and `recovered`. For symmetry alternatives the report evaluates each mapping
+individually. Unannotated pockets have unknown functional status.
+
+The [frozen panel](../validation/design_panel.json) pins RCSB PDB input hashes,
+assemblies, reference ligands, residue correspondences, functional selections,
+network settings and the top-three recovery criterion. The runner recomputes
+the 4 Å heavy-atom contacts from each bound structure and checks them against
+the manifest. TopoMT and ElastNetMT operate on the corresponding apo structures.
+The near and far controls use the same number of Cα atoms as the mapped
+functional selection, chosen by mean distance to that selection. The analytic
+tests exercise known missing, unranked and unresolved inputs. The panel uses
+structural reference evidence, and the report keeps functional assay evidence
+unavailable when the matched measurements are absent.
+[TcTIM/1SUX](https://www.rcsb.org/structure/1SUX) ·
+[Glucokinase/1V4S](https://www.rcsb.org/structure/1V4S) ·
+[PTP1B/1T49](https://www.rcsb.org/structure/1T49) ·
+[Control tests](../../tests/test_design_workflow.py)
+
+Download the six pinned `.pdb` files from the RCSB PDB coordinate download
+endpoint into a local input directory. The runner expects `1TCD.pdb`,
+`1SUX.pdb`, `1V4T.pdb`, `1V4S.pdb`, `1SUG.pdb` and `1T49.pdb` as named at
+`https://files.rcsb.org/download/`. With AlloMT, MolSysMT, TopoMT,
+ElastNetMT, PyUnitWizard, and NetworkX available in the documented development
+environment, run the [panel command](../../examples/evaluate_design_panel.py).
+It checks the coordinate hashes and writes a new JSON report with provider
+versions, reference coverage, model failures, scores and route evidence.
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 \
+  python examples/evaluate_design_panel.py \
+  --structures /path/to/pinned-pdb-files --output /path/to/new-report.json
+```
+
+To pass a selected site to PharmacophoreMT, use `analysis.selected.site_id`
+with `analysis.regional.functional.configurations[0].assessment` in
+`capture_site_features`. Supply the same chemically prepared receptor, or
+explicitly map the selection if preparation changes its atom axis. The
+[chemical control](../../examples/site_to_pharmacophore.py) exercises this
+handoff with the provider's public feature and hypothesis operations.
+
+The isolated replay evaluated all three cases. The best-overlap candidates
+had the following ranks on the frozen settings.
+
+| Case | Detected pockets | Best Jaccard | Geometry rank | Functional PRS rank | Control contrast rank |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| TcTIM, development | 23 | 0.222 | 5 | 3 | 16 |
+| Glucokinase, independent | 35 | 0.105 | 15 | 7 | 33 |
+| PTP1B, independent | 19 | 0.176 | 10 | 11 | 7 |
+
+The prepared apo structures covered all annotated reference groups. Two of
+the 14 declared glucokinase functional groups lacked Cα atoms in 1V4T. ANM
+at 8 and 10 Å had additional zero modes in that structure. The report records
+the four affected cutoff/mode combinations and uses the two 12 Å mode
+windows for the available mechanical ranks. The 12 Å setting was added to
+the planned grid after the numerical preflight and before inspecting any
+rankings. All rank criteria and reference residue mappings stayed fixed.
+The highest control contrast in glucokinase had overlapping communication
+endpoints. TcTIM and PTP1B produced alternative routes for their leading
+contrast candidates. The structural panel observed top-three recovery only
+for functional PRS in the development case. The retained analysis supports
+comparison of methods, with predictive accuracy to be established on larger
+independent sets.
+
+The replay used a fresh Python environment with editable hooks disabled,
+provider source snapshots at recorded commits and a reused installed package
+layer with pinned native extension bytes. The source run and the installed
+local candidate wheel produced byte-identical JSON reports. The component's
+hosted and published-artifact gates
+have their own receiving record. [Execution receipt](../validation/design_panel_execution.json) ·
+[Admission status](../ADMISSION.md)
 
 ## Provider boundary checks
 

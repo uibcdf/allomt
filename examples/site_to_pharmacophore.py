@@ -12,6 +12,7 @@ from pharmacophoremt.screening import PoseEvaluator
 from allomt import (
     CandidatePose,
     ReceptorContext,
+    analyze_candidate_sites,
     assess_sites,
     capture_site_features,
     evaluate_site_poses,
@@ -60,6 +61,17 @@ def main():
     assert tuple(row.atom_index for row in site.receivers) == tuple(receiver_atoms)
     assert np.isfinite([row.dci for row in site.receivers]).all()
 
+    workflow = analyze_candidate_sites(
+        {"GNM": response},
+        receptor=receptor,
+        sites={site.site_id: site.site_atoms},
+        geometry_scores={},
+        functional_atoms=receiver_atoms[:1],
+        control_regions={"other receiver": receiver_atoms[1:]},
+    )
+    assert workflow.selected.atoms == site.site_atoms
+    assessment = workflow.regional.functional.configurations[0].assessment
+    (site,) = assessment.sites
     capture = capture_site_features(
         system,
         assessment,

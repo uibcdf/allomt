@@ -1,0 +1,200 @@
+{
+  "byte_identical_source_and_wheel_reports": true,
+  "case_results": [
+    {
+      "available_models": [
+        "8 angstrom, 5 modes",
+        "8 angstrom, 10 modes",
+        "10 angstrom, 5 modes",
+        "10 angstrom, 10 modes",
+        "12 angstrom, 5 modes",
+        "12 angstrom, 10 modes"
+      ],
+      "best_jaccard": 0.2222222222222222,
+      "candidate_count": 23,
+      "case": "tctim",
+      "communication": "available",
+      "functional_groups_without_ca": [],
+      "matched_sites": [
+        "POC-5"
+      ],
+      "recovery": [
+        {
+          "best_rank": 5,
+          "method": "geometry",
+          "outcome": "rank_miss"
+        },
+        {
+          "best_rank": 3,
+          "method": "functional_prs",
+          "outcome": "recovered"
+        },
+        {
+          "best_rank": 16,
+          "method": "control_contrast",
+          "outcome": "rank_miss"
+        }
+      ],
+      "reference_coverage": {
+        "as_deposited": 1.0,
+        "exchanged_subunits": 1.0
+      },
+      "role": "development",
+      "route_count": 14,
+      "selected": "POC-15",
+      "unavailable_models": {}
+    },
+    {
+      "available_models": [
+        "12 angstrom, 5 modes",
+        "12 angstrom, 10 modes"
+      ],
+      "best_jaccard": 0.10526315789473684,
+      "candidate_count": 35,
+      "case": "gck",
+      "communication": "overlapping_endpoints",
+      "functional_groups_without_ca": [
+        [
+          "A",
+          "168",
+          "THR"
+        ],
+        [
+          "A",
+          "169",
+          "LYS"
+        ]
+      ],
+      "matched_sites": [
+        "POC-15"
+      ],
+      "recovery": [
+        {
+          "best_rank": 15,
+          "method": "geometry",
+          "outcome": "rank_miss"
+        },
+        {
+          "best_rank": 7,
+          "method": "functional_prs",
+          "outcome": "rank_miss"
+        },
+        {
+          "best_rank": 33,
+          "method": "control_contrast",
+          "outcome": "rank_miss"
+        }
+      ],
+      "reference_coverage": {
+        "as_deposited": 1.0
+      },
+      "role": "independent",
+      "route_count": 0,
+      "selected": "POC-28",
+      "unavailable_models": {
+        "10 angstrom, 10 modes": {
+          "error": "The AnisotropicNetworkModel network has 7 zero modes; expected 6 rigid modes. Check connectivity and geometric constraints; increase the cutoff or revise the node selection.",
+          "error_type": "DegenerateNetworkError"
+        },
+        "10 angstrom, 5 modes": {
+          "error": "The AnisotropicNetworkModel network has 7 zero modes; expected 6 rigid modes. Check connectivity and geometric constraints; increase the cutoff or revise the node selection.",
+          "error_type": "DegenerateNetworkError"
+        },
+        "8 angstrom, 10 modes": {
+          "error": "The AnisotropicNetworkModel network has 9 zero modes; expected 6 rigid modes. Check connectivity and geometric constraints; increase the cutoff or revise the node selection.",
+          "error_type": "DegenerateNetworkError"
+        },
+        "8 angstrom, 5 modes": {
+          "error": "The AnisotropicNetworkModel network has 9 zero modes; expected 6 rigid modes. Check connectivity and geometric constraints; increase the cutoff or revise the node selection.",
+          "error_type": "DegenerateNetworkError"
+        }
+      }
+    },
+    {
+      "available_models": [
+        "8 angstrom, 5 modes",
+        "8 angstrom, 10 modes",
+        "10 angstrom, 5 modes",
+        "10 angstrom, 10 modes",
+        "12 angstrom, 5 modes",
+        "12 angstrom, 10 modes"
+      ],
+      "best_jaccard": 0.17647058823529413,
+      "candidate_count": 19,
+      "case": "ptp1b",
+      "communication": "available",
+      "functional_groups_without_ca": [],
+      "matched_sites": [
+        "POC-10",
+        "POC-19"
+      ],
+      "recovery": [
+        {
+          "best_rank": 10,
+          "method": "geometry",
+          "outcome": "rank_miss"
+        },
+        {
+          "best_rank": 11,
+          "method": "functional_prs",
+          "outcome": "rank_miss"
+        },
+        {
+          "best_rank": 7,
+          "method": "control_contrast",
+          "outcome": "rank_miss"
+        }
+      ],
+      "reference_coverage": {
+        "as_deposited": 1.0
+      },
+      "role": "independent",
+      "route_count": 18,
+      "selected": "POC-17",
+      "unavailable_models": {}
+    }
+  ],
+  "environment": {
+    "base_packages": {
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1"
+    },
+    "description": "Fresh Python virtual environment with editable hooks disabled, provider Git snapshots and reused installed dependency artifacts.",
+    "generated_pharmacophoremt_version_file_sha256": "0527a92df332707243aa7d2df2e4a56bad44298c4ed3f9ddbfdb3c65c5b66c4b",
+    "provider_source_commits": {
+      "ackredit": "a95a95beece69748e1d5c5d936a7d4e58a1e786a",
+      "argdigest": "81f1c55e59a00f5afa3d5469b43cb23fc53833fe",
+      "depdigest": "5ef6b22c8dc1ddec99cf33f030d9ec70d693bc4b",
+      "elastnetmt": "836160304b3d25b212e6dcf449fa4b97c93dedad",
+      "lindelint": "150b2a4010bbed6918be96f209c4d90c9dddd1a0",
+      "molsysmt": "a8bf1f17a94032216e7dcd9b924b2fdba6892375",
+      "pharmacophoremt": "7011064f2bb5df32a8d535b4d07a180cfc362ea7",
+      "pyunitwizard": "e26492d6eace02d64307b99e214d533be41fffe6",
+      "recorda": "747447ab4248a2ef116f500f7bbb8330fe815ec7",
+      "smonitor": "1bf41a09aacc0d0db04aa8d64e9102ce08fde454",
+      "topomt": "8bb1be087382cb8c61bc937792e6f6460d44bca1"
+    },
+    "reused_native_extension_sha256": {
+      "elastnetmt/_rust.abi3.so": "64fd8de8420baf39822e9ff9e114b4ab3c72f0ffa12d88697c5b6cca038d84d7",
+      "molsysmt/_rust.abi3.so": "c567789636c5b9d38baf445a05eeb6f41a26575ba26995331efcce001e610ed4"
+    },
+    "runtime_reported_versions": {
+      "elastnetmt": "0.1.0",
+      "molsysmt": "0+unknown",
+      "networkx": "3.7",
+      "python": "3.14.10",
+      "pyunitwizard": "0.29.5+5.g4b68ca4",
+      "topomt": "1.0.0+70.g303bd33.dirty"
+    }
+  },
+  "local_candidate_wheel": {
+    "name": "allomt-0.1.0+24.g1128c1f.dirty-py3-none-any.whl",
+    "sha256": "c562320d791349ca48318d6f5987962b4f98bc4453cf690374026465a2621636"
+  },
+  "manifest_sha256": "2a8f87e0c452b36d04b29302c172d9bad6de34101a198b2ca02b6cfcb4faab32",
+  "passed_local_tests": 53,
+  "prepared_pharmacophore_handoff_verified": true,
+  "report_sha256": "91011ccbe0b1e27a23accf0c83215d6ab5c15aff16f6e0161ec8b0c036fc438a",
+  "schema": 1
+}
