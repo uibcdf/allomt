@@ -44,6 +44,12 @@ from .ensemble_routes import (
     RouteSupportChange,
     compare_ensemble_routes,
 )
+from .ensemble_site_availability import (
+    EnsembleSiteRouteComparison,
+    SiteFrameAvailability,
+    SiteRouteSupport,
+    compare_ensemble_site_availability,
+)
 from .functional_modulation import (
     FunctionalAssay,
     FunctionalChange,
@@ -181,6 +187,7 @@ __all__ = [
     "DistalSitePriorities",
     "EnsembleRouteComparison",
     "EnsembleRouteSupport",
+    "EnsembleSiteRouteComparison",
     "FunctionalAssay",
     "FunctionalChange",
     "FunctionalDistances",
@@ -231,6 +238,7 @@ __all__ = [
     "RouteSupportChange",
     "SiteAssessment",
     "SiteFeatureInventory",
+    "SiteFrameAvailability",
     "SiteMotionComparison",
     "SitePharmacophores",
     "SitePoseEvaluations",
@@ -241,6 +249,7 @@ __all__ = [
     "SiteRegionComparison",
     "SiteRegionEvidence",
     "SiteResponse",
+    "SiteRouteSupport",
     "SiteResidueSensitivity",
     "SiteScore",
     "SpectralSiteEvidence",
@@ -269,6 +278,7 @@ __all__ = [
     "combine_site_ranks",
     "compare_communication_routes",
     "compare_ensemble_routes",
+    "compare_ensemble_site_availability",
     "compare_mutation_modulation",
     "compare_site_motion",
     "compare_site_regions",

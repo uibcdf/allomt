@@ -62,6 +62,11 @@ comparisons between conditions. Optional route families report coexistence
 and support retained after masking individual intermediates.
 [Ensemble route workflow](devguide/pending_proposals/first_scientific_workflow.md#measuring-route-support-in-ensembles)
 
+`allomt.compare_ensemble_site_availability` joins a site observation and an
+allosteric route family on the original frame axis, with coverage and optional
+intermediate masks.
+[Joint site and route evidence](devguide/pending_proposals/first_scientific_workflow.md#joining-site-availability-with-route-support)
+
 `allomt.summarize_recovery_panel` reports structural recovery, rank coverage
 and paired comparisons against a declared baseline.
 [Held-out evaluation](devguide/pending_proposals/first_scientific_workflow.md#held-out-structural-recovery)

@@ -1,0 +1,170 @@
+{
+  "analytic_controls": {
+    "different_frame_joint": 0.0,
+    "partial_joint_full_cohort_bounds": [
+      0.15384615384615385,
+      0.46153846153846156
+    ],
+    "same_frame_joint": 0.5,
+    "site_and_route_marginals": [
+      0.5,
+      0.5
+    ]
+  },
+  "cases": [
+    {
+      "case": "villin",
+      "ensembles": {
+        "first half": {
+          "geometry_provenance": "MolSysMT 0.23.0+1045.gbe9aadc06 C-alpha contacts on the same original frames",
+          "masked_simultaneous_frames": {
+            "114": 0,
+            "206": 0
+          },
+          "route_supporting_frames": 9,
+          "simultaneous_structure_indices": [],
+          "site_supporting_frames": 0
+        },
+        "second half": {
+          "geometry_provenance": "MolSysMT 0.23.0+1045.gbe9aadc06 C-alpha contacts on the same original frames",
+          "masked_simultaneous_frames": {
+            "114": 0,
+            "206": 0
+          },
+          "route_supporting_frames": 8,
+          "simultaneous_structure_indices": [],
+          "site_supporting_frames": 0
+        }
+      },
+      "inputs": {
+        "topology_sha256": "ded1773f04d7f1a445e5c6a2d9897d885ef0292c7013ac0ebb9718ab111b3ffa",
+        "trajectory_sha256": "6137f2248eb8bc7b95bd1b8c4d91ca04821b988bf095c0807cabe9c163104607"
+      },
+      "molsysmt_version": "0.23.0+1045.gbe9aadc06",
+      "observation_details": {
+        "marker_residues": [
+          [
+            "A",
+            "43",
+            "SER"
+          ],
+          [
+            "A",
+            "52",
+            "GLY"
+          ]
+        ]
+      },
+      "report_sha256": "83e7256a611c366f462a24c49df75ab569c4663487e2cbcbf05af0cb3ecd095c",
+      "route_family_replay_byte_identical": true,
+      "site_definition": "C-alpha contact between chain A residues 43 and 52 at 0.8 nm"
+    },
+    {
+      "case": "tctim",
+      "ensembles": {
+        "1SUX": {
+          "geometry_provenance": "TopoMT 0.5.0+590.g8567b85.dirty, fpocket4 native at original frame 0",
+          "masked_simultaneous_frames": {
+            "1411": 1,
+            "1447": 1
+          },
+          "route_supporting_frames": 1,
+          "simultaneous_structure_indices": [
+            0
+          ],
+          "site_supporting_frames": 1
+        },
+        "1TCD": {
+          "geometry_provenance": "TopoMT 0.5.0+590.g8567b85.dirty, fpocket4 native at original frame 0",
+          "masked_simultaneous_frames": {
+            "1411": 1,
+            "1447": 1
+          },
+          "route_supporting_frames": 1,
+          "simultaneous_structure_indices": [
+            0
+          ],
+          "site_supporting_frames": 1
+        }
+      },
+      "inputs": {
+        "mechanism_sha256": "1fe1d25d89c345546effcbc0c3f8d16eaa0f8b64f8b57cf2abf6751b47415124",
+        "site_id": "POC-16/1",
+        "structures": [
+          {
+            "pdb": "1TCD",
+            "sha256": "6a67597ad4d07d36fad72c7059a80b2297dc1218291b06261cae1f072e3c204d"
+          },
+          {
+            "pdb": "1SUX",
+            "sha256": "2c9eb1c4eb24d65d8f50c9d2a975847a66f1d6c11ca7ed184eaf73623ab85a30"
+          }
+        ]
+      },
+      "molsysmt_version": "0.23.0+1045.gbe9aadc06",
+      "observation_details": {
+        "detected": {
+          "1SUX": {
+            "best_pocket": "POC-8",
+            "footprint_overlap": 1.0,
+            "missing_residues": []
+          },
+          "1TCD": {
+            "best_pocket": "POC-16",
+            "footprint_overlap": 1.0,
+            "missing_residues": []
+          }
+        },
+        "footprint_residues": [
+          [
+            "A",
+            "192",
+            "ARG"
+          ],
+          [
+            "A",
+            "205",
+            "ALA"
+          ],
+          [
+            "A",
+            "227",
+            "ARG"
+          ],
+          [
+            "A",
+            "228",
+            "ASP"
+          ],
+          [
+            "A",
+            "230",
+            "ASN"
+          ],
+          [
+            "A",
+            "4",
+            "LYS"
+          ],
+          [
+            "A",
+            "5",
+            "PRO"
+          ]
+        ]
+      },
+      "report_sha256": "94c272344689c50579c3a34a6aedcbea08da9f3755e2093095600480bb920e84",
+      "route_family_replay_byte_identical": true,
+      "site_definition": "One detected pocket includes at least 80% of the fixed footprint's residues"
+    }
+  ],
+  "profile": "MolI_dev@3.14 source development environment",
+  "providers": {
+    "molsysmt": "a8bf1f17a94032216e7dcd9b924b2fdba6892375",
+    "topomt": "7318f27c4fe201014cec32387bd0f74d0ef9a30f"
+  },
+  "python": "3.14.10",
+  "role": "software_validation",
+  "schema": 1,
+  "tests_passed": 119
+}

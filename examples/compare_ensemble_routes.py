@@ -15,11 +15,15 @@ from allomt import (
     RouteContactEnsemble,
     RouteContactFrame,
     RouteFamily,
+    SiteFrameAvailability,
     compare_ensemble_routes,
+    compare_ensemble_site_availability,
 )
 
 _CUTOFF = "0.8 nm"
 _CONTACTS = f"C-alpha distance cutoff {_CUTOFF} with isolated boundaries"
+_FAMILY = "candidate routes"
+_MINIMUM_FOOTPRINT_COVERAGE = 0.8
 
 
 def _contacts(system, nodes, frames):
@@ -76,7 +80,7 @@ def _compare(ensembles, reference, paths, baseline, route_family):
         intermediates = tuple(
             dict.fromkeys(path[1] for path in paths.values() if len(path) > 2)
         )
-        families["candidate routes"] = RouteFamily(tuple(paths), intermediates)
+        families[_FAMILY] = RouteFamily(tuple(paths), intermediates)
     return compare_ensemble_routes(
         ensembles,
         reference=reference,
@@ -86,7 +90,7 @@ def _compare(ensembles, reference, paths, baseline, route_family):
     )
 
 
-def _villin(route_family):
+def _villin(route_family, site_availability):
     fixture = msm.systems["chicken villin HP35"]
     topology = fixture["traj_chicken_villin_HP35_solvated.h5msm"]
     trajectory = fixture["traj_chicken_villin_HP35_solvated.dcd"]
@@ -126,10 +130,33 @@ def _villin(route_family):
     }
     evidence = _compare(ensembles, reference, paths, "first half", route_family)
     inputs = {"topology_sha256": topology_sha, "trajectory_sha256": trajectory_sha}
-    return evidence, inputs, keys
+    geometry = None
+    if site_availability:
+        marker = tuple(sorted((ca["43"], ca["52"])))
+        observations = {
+            label: SiteFrameAvailability(
+                reference,
+                {
+                    row.structure_index: len(row.contacts) > 0
+                    if row.observed_atoms is None
+                    else None
+                    for row in _contact_frames(system, marker, frames)
+                },
+                f"MolSysMT {msm.__version__} C-alpha contacts on the same original frames",
+            )
+            for label, frames in windows.items()
+        }
+        geometry = _site_route_support(
+            evidence,
+            "villin geometric control",
+            f"C-alpha contact between chain A residues 43 and 52 at {_CUTOFF}",
+            observations,
+            {"marker_residues": [keys[atom] for atom in marker]},
+        )
+    return evidence, inputs, keys, geometry
 
 
-def _tctim(structures, mechanism_report, site_id, route_family):
+def _tctim(structures, mechanism_report, site_id, route_family, site_availability):
     raw = mechanism_report.read_bytes()
     report = json.loads(raw)
     mechanism = report["site_mechanisms"][site_id]
@@ -147,7 +174,7 @@ def _tctim(structures, mechanism_report, site_id, route_family):
     reference_nodes = set().union(*paths.values())
     mapped = report["residue_matched_state_priorities"]["alternative_atom_maps"]
     labels = report["mechanism_reference_labels"]
-    ensembles = {}
+    ensembles, contexts = {}, {}
     for item in report["inputs"]:
         label = item["pdb"]
         system = _load_structure(structures, item)
@@ -185,13 +212,96 @@ def _tctim(structures, mechanism_report, site_id, route_family):
             "unit weight on the deposited structure",
             reference_atoms=aligned,
         )
+        if site_availability:
+            contexts[label] = (system, receptor, fields, keys)
     evidence = _compare(ensembles, reference, paths, preferred, route_family)
     inputs = {
         "site_id": site_id,
         "mechanism_sha256": sha256(raw).hexdigest(),
         "structures": report["inputs"],
     }
-    return evidence, inputs, {int(atom): tuple(names) for atom, names in labels.items()}
+    geometry = None
+    if site_availability:
+        preferred_keys = contexts[preferred][3]
+        footprint = {
+            preferred_keys[atom] for atom in mechanism["site"]["preferred_atoms"]
+        }
+        geometry = _tctim_site_geometry(evidence, contexts, site_id, footprint)
+    return (
+        evidence,
+        inputs,
+        {int(atom): tuple(names) for atom, names in labels.items()},
+        geometry,
+    )
+
+
+def _tctim_site_geometry(evidence, contexts, site_id, footprint):
+    import topomt
+
+    observations, details = {}, {}
+    for label, (system, receptor, fields, keys) in contexts.items():
+        chains = " or ".join(
+            f"chain_id == {json.dumps(chain)}" for chain in receptor.assembly.split("+")
+        )
+        pockets = topomt.get_topography(
+            system,
+            selection=f'group_type == "amino acid" and ({chains})',
+            structure_index=0,
+            method="fpocket4",
+            implementation="native",
+        )
+        covered = {
+            key
+            for kind, key in zip(fields["group_type"], keys, strict=True)
+            if kind == "amino acid"
+        }
+        missing = footprint - covered
+        overlaps = {
+            name: len(
+                footprint.intersection(keys[atom] for atom in pocket.atom_indices)
+            )
+            / len(footprint)
+            for name, pocket in pockets.items()
+        }
+        best = max(overlaps, key=overlaps.get, default=None)
+        coverage = overlaps.get(best, 0.0)
+        available = None if missing else coverage >= _MINIMUM_FOOTPRINT_COVERAGE
+        observations[label] = SiteFrameAvailability(
+            receptor,
+            {0: available},
+            f"TopoMT {topomt.__version__}, fpocket4 native at original frame 0",
+        )
+        details[label] = {
+            "best_pocket": best,
+            "footprint_overlap": coverage,
+            "missing_residues": sorted(missing),
+        }
+    return _site_route_support(
+        evidence,
+        site_id,
+        f"One detected pocket includes at least {_MINIMUM_FOOTPRINT_COVERAGE:.0%} of the fixed footprint's residues",
+        observations,
+        {"footprint_residues": sorted(footprint), "detected": details},
+    )
+
+
+def _site_route_support(evidence, site_id, definition, observations, details):
+    options = {
+        "site_id": site_id,
+        "site_definition": definition,
+        "route_family": _FAMILY,
+        "availability": observations,
+    }
+    return {
+        "observation_details": details,
+        "unmasked": asdict(compare_ensemble_site_availability(evidence, **options)),
+        "masks": {
+            atom: asdict(
+                compare_ensemble_site_availability(evidence, **options, mask_atom=atom)
+            )
+            for atom in evidence.route_families[_FAMILY].definition.mask_atoms
+        },
+    }
 
 
 def main(
@@ -202,18 +312,20 @@ def main(
     mechanism_report=None,
     site_id="POC-16/1",
     route_family=False,
+    site_availability=False,
 ):
     if output.exists():
         raise FileExistsError(output)
+    route_family = route_family or site_availability
     if case == "villin":
-        result, inputs, labels = _villin(route_family)
+        result, inputs, labels, geometry = _villin(route_family, site_availability)
     else:
         if structures is None or mechanism_report is None:
             raise ValueError(
                 "TcTIM requires pinned structures and a state mechanism report"
             )
-        result, inputs, labels = _tctim(
-            structures, mechanism_report, site_id, route_family
+        result, inputs, labels, geometry = _tctim(
+            structures, mechanism_report, site_id, route_family, site_availability
         )
     analysis = asdict(result)
     if not route_family:
@@ -234,6 +346,8 @@ def main(
             for family in result.route_families.values()
             for atom in family.definition.mask_atoms
         }
+    if geometry is not None:
+        report["site_route_support"] = geometry
     payload = json.dumps(report, indent=2, sort_keys=True, allow_nan=False)
     with output.open("x", encoding="utf-8") as stream:
         stream.write(payload + "\n")
@@ -251,6 +365,11 @@ if __name__ == "__main__":
         action="store_true",
         help="report joint support and single-intermediate masks",
     )
+    parser.add_argument(
+        "--site-availability",
+        action="store_true",
+        help="join the route family with a frame-specific site geometry observation",
+    )
     args = parser.parse_args()
     main(
         args.case,
@@ -259,4 +378,5 @@ if __name__ == "__main__":
         mechanism_report=args.mechanism_report,
         site_id=args.site,
         route_family=args.route_family,
+        site_availability=args.site_availability,
     )

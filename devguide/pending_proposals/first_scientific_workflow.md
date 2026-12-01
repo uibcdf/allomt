@@ -1171,6 +1171,62 @@ Cα cutoff.
 [Route family execution receipt](../validation/route_family_execution.json) ·
 [Analytic controls](../../tests/test_ensemble_routes.py)
 
+### Joining site availability with route support
+
+Use `compare_ensemble_site_availability` to check how often a site meets a
+declared geometry criterion and at least one of its supplied routes is
+supported in the same conformation. Pass the existing route comparison and
+the name of a measured route family. Site observations carry the same prepared
+receptor identity and original structure indices, with provenance describing
+their source. TopoMT can supply pocket observations, and the caller declares
+the site criterion and correspondence across states.
+
+In each ensemble, `True` marks site availability and `False` marks an
+observed absence. Missing entries and `None` preserve unknown availability.
+An observed absence of either the site or the route establishes joint absence
+for that frame. Observing both establishes joint presence. Other incomplete
+frames widen the bounds on full-sample simultaneous support. The result
+retains original joint-positive indices. Conditional route support also reports
+coverage among the frames with known site presence or known site absence.
+
+```python
+from allomt import SiteFrameAvailability, compare_ensemble_site_availability
+
+result = compare_ensemble_site_availability(
+    comparison,
+    site_id="candidate",
+    site_definition="One detected pocket spans the declared footprint",
+    route_family="site to function",
+    availability={
+        "condition A": SiteFrameAvailability(
+            receptor_a, {0: True, 1: False, 2: None}, geometry_provenance
+        )
+    },
+)
+```
+
+An optional `mask_atom` selects a previously evaluated intermediate mask
+from the same family. Compare unmasked and masked simultaneous support on the
+original ensemble weights. The baseline of the route comparison is reused
+for differences in joint support between conditions.
+
+Run the ensemble replay with `--site-availability`. For the TcTIM example,
+availability requires one TopoMT `fpocket4` native pocket to contain at least
+80% of the fixed `POC-16/1` footprint residues. Both structures have complete
+footprint coverage. `POC-16` in 1TCD and `POC-8` in 1SUX each contain all seven
+reference residues. Each deposited structure supports a candidate route and
+the joint event survives both individual intermediate masks. Local pocket
+labels identify detections on their own structures.
+
+The villin check uses the Cα distance criterion between chain A SER43 and
+GLY52 at 0.8 nm as an independent geometric control. The marker is absent in
+all twenty observed frames. The two windows retain route support in nine and
+eight frames, respectively, with zero joint-positive frames in both windows.
+In the analytic comparison both marginals are 50% in two ensembles, while
+joint support is 50% with aligned events and 0% with separated events.
+[Site and route execution receipt](../validation/ensemble_site_availability_execution.json) ·
+[Analytic controls](../../tests/test_ensemble_site_availability.py)
+
 ## MVP workflow and structural evaluation
 
 `analyze_candidate_sites` accepts the prepared receptor, fixed candidate
