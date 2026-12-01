@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "role": "held_out_evaluation",
+  "panel_sha256s": [
+    "db278c51ef9001c19c2b16d86b004719b8bd9bf7c3bb8f14866d2c26b14d6592"
+  ],
+  "distance_tolerance": "0.4 nm",
+  "minimum_controls": 3
+}

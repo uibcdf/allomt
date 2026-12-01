@@ -67,13 +67,16 @@ def _atom_labels(system):
     return fields, keys
 
 
-def _reference_groups(system, fields, keys, ligand, chains, cutoff, ligand_chain=None):
+def _reference_groups(
+    system, fields, keys, ligand, chains, cutoff, ligand_chain=None, ligand_group_ids=()
+):
     ligands = [
         i
         for i, label in enumerate(keys)
         if label[2] == ligand
         and fields["atom_type"][i] != "H"
         and (ligand_chain is None or label[0] == ligand_chain)
+        and (not ligand_group_ids or label[1] in ligand_group_ids)
     ]
     if not ligands:
         raise ValueError(f"no heavy atoms found for the declared ligand {ligand}")
@@ -214,7 +217,7 @@ def _run_case(case, protocol, directory, matched_protocol=None, residue_protocol
         bound_fields,
         bound_keys,
         case["ligand"],
-        chains,
+        case.get("bound_chains", chains),
         cutoff,
         case.get("ligand_chain"),
     )
@@ -240,6 +243,7 @@ def _run_case(case, protocol, directory, matched_protocol=None, residue_protocol
             case["functional_ligand"],
             chains,
             cutoff,
+            ligand_group_ids=case.get("functional_ligand_group_ids", ()),
         )
         if observed_function != set(declared_function):
             raise ValueError(
@@ -380,6 +384,7 @@ def main(
     *,
     residue_path=None,
     summarize=False,
+    baseline=None,
 ):
     if output.exists():
         raise FileExistsError(output)
@@ -404,6 +409,17 @@ def main(
             raise ValueError(
                 "the residue-matched protocol must identify the pinned panel"
             )
+    if baseline is not None and not summarize:
+        raise ValueError("a comparison baseline requires --summarize")
+    if summarize:
+        methods = ("geometry", "functional_prs", "control_contrast")
+        if matched is not None:
+            methods += ("distal_functional_prs", "matched_pocket_contrast")
+        if residue is not None:
+            methods += ("residue_matched_contrast",)
+        baseline = "geometry" if baseline is None else baseline
+        if baseline not in methods:
+            raise ValueError("the comparison baseline must be an enabled ranking")
     results = []
     recoveries = {}
     case_ids = [case["id"] for case in manifest["cases"]]
@@ -454,16 +470,11 @@ def main(
             "protocol": residue,
         }
     if summarize:
-        methods = ("geometry", "functional_prs", "control_contrast")
-        if matched is not None:
-            methods += ("distal_functional_prs", "matched_pocket_contrast")
-        if residue is not None:
-            methods += ("residue_matched_contrast",)
         report["panel_summary"] = asdict(
             summarize_recovery_panel(
                 recoveries,
                 methods=methods,
-                baseline="geometry",
+                baseline=baseline,
                 top_k=manifest["protocol"]["top_k"],
             )
         )
@@ -500,6 +511,10 @@ if __name__ == "__main__":
         action="store_true",
         help="include coverage and paired rank summaries",
     )
+    parser.add_argument(
+        "--baseline",
+        help="enabled ranking for paired comparisons with --summarize (default: geometry)",
+    )
     args = parser.parse_args()
     raise SystemExit(
         main(
@@ -509,5 +524,6 @@ if __name__ == "__main__":
             args.matched_protocol,
             residue_path=args.residue_protocol,
             summarize=args.summarize,
+            baseline=args.baseline,
         )
     )

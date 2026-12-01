@@ -1,0 +1,296 @@
+{
+  "schema": 1,
+  "protocol": {
+    "detector": "fpocket4",
+    "implementation": "native",
+    "reference_contact_angstrom": 4,
+    "cutoffs_angstrom": [
+      8,
+      10,
+      12
+    ],
+    "mode_counts": [
+      5,
+      10
+    ],
+    "max_paths": 3,
+    "min_abs_correlation": 0.2,
+    "top_k": 3,
+    "min_reference_coverage": 0.5,
+    "min_jaccard": 0.0
+  },
+  "cases": [
+    {
+      "id": "lfa1",
+      "role": "held_out",
+      "family": "integrin alpha I domain",
+      "apo": {
+        "pdb": "1LFA",
+        "sha256": "06fbcbf859a8da88c3cae50a00431bfa97f41fd44351456bcb4a7d40bbe16a9a"
+      },
+      "bound": {
+        "pdb": "1CQP",
+        "sha256": "2bddf7371ded4bc2f2aab06a23601e4427354739d48d2f8aae7d73a770e5b351"
+      },
+      "assembly": 1,
+      "chains": [
+        "A"
+      ],
+      "ligand": "803",
+      "ligand_chain": "A",
+      "reference_source": "https://www.rcsb.org/structure/1CQP",
+      "reference_groups": [
+        ["A", "132", "LEU"],
+        ["A", "233", "VAL"],
+        ["A", "235", "ILE"],
+        ["A", "257", "TYR"],
+        ["A", "287", "LYS"],
+        ["A", "298", "LEU"],
+        ["A", "301", "GLU"],
+        ["A", "302", "LEU"],
+        ["A", "305", "LYS"]
+      ],
+      "chain_maps": {
+        "as_deposited": {
+          "A": "A"
+        }
+      },
+      "functional_source": "https://www.rcsb.org/structure/1LFA",
+      "functional_groups": [
+        ["A", "137", "ASP"],
+        ["A", "139", "SER"],
+        ["A", "141", "SER"],
+        ["A", "206", "THR"],
+        ["A", "239", "ASP"]
+      ]
+    },
+    {
+      "id": "cdk2",
+      "role": "held_out",
+      "family": "cyclin-dependent protein kinase",
+      "apo": {
+        "pdb": "1HCL",
+        "sha256": "4c44cc9de5eb61b5ad197f7d3058fa59327d7ea3c721c3ca3945cc8c3d41f9ae"
+      },
+      "bound": {
+        "pdb": "7S7A",
+        "sha256": "44d6fb573c7086f5fc2351d6b1acf16cf3fdd4cf7610600a207dd0df0a048a00"
+      },
+      "assembly": 1,
+      "chains": [
+        "A"
+      ],
+      "ligand": "8FI",
+      "ligand_chain": "A",
+      "reference_source": "https://www.rcsb.org/structure/7S7A",
+      "reference_groups": [
+        ["A", "118", "CYS"],
+        ["A", "123", "VAL"],
+        ["A", "145", "ASP"],
+        ["A", "146", "PHE"],
+        ["A", "148", "LEU"],
+        ["A", "149", "ALA"],
+        ["A", "15", "TYR"],
+        ["A", "152", "PHE"],
+        ["A", "33", "LYS"],
+        ["A", "35", "ILE"],
+        ["A", "52", "ILE"],
+        ["A", "55", "LEU"],
+        ["A", "58", "LEU"],
+        ["A", "63", "ILE"],
+        ["A", "76", "LEU"],
+        ["A", "78", "LEU"],
+        ["A", "80", "PHE"]
+      ],
+      "chain_maps": {
+        "as_deposited": {
+          "A": "A"
+        }
+      },
+      "functional_source": "https://www.rcsb.org/structure/1HCK",
+      "functional_structure": {
+        "pdb": "1HCK",
+        "sha256": "69f780603cd713311a23b744ea79b3af207d8eecd782d7a5b4bcf76ae6a979cc"
+      },
+      "functional_ligand": "ATP",
+      "functional_groups": [
+        ["A", "10", "ILE"],
+        ["A", "127", "ASP"],
+        ["A", "129", "LYS"],
+        ["A", "13", "GLY"],
+        ["A", "131", "GLN"],
+        ["A", "132", "ASN"],
+        ["A", "134", "LEU"],
+        ["A", "14", "THR"],
+        ["A", "145", "ASP"],
+        ["A", "15", "TYR"],
+        ["A", "16", "GLY"],
+        ["A", "18", "VAL"],
+        ["A", "31", "ALA"],
+        ["A", "33", "LYS"],
+        ["A", "64", "VAL"],
+        ["A", "80", "PHE"],
+        ["A", "81", "GLU"],
+        ["A", "82", "PHE"],
+        ["A", "83", "LEU"],
+        ["A", "86", "ASP"]
+      ]
+    },
+    {
+      "id": "m2",
+      "role": "held_out",
+      "family": "class A G protein-coupled receptor",
+      "apo": {
+        "pdb": "4MQS",
+        "sha256": "ec46471ca53e1131d70f0977e528e94658fd48a22a96f2ade5f578820b763267"
+      },
+      "bound": {
+        "pdb": "4MQT",
+        "sha256": "fe0f8d48e300dbdd7a87103bea6faa90470d94ce4c68a1d28d1a70390748aeb3"
+      },
+      "assembly": 1,
+      "chains": [
+        "A"
+      ],
+      "ligand": "2CU",
+      "ligand_chain": "A",
+      "reference_source": "https://www.rcsb.org/structure/4MQT",
+      "reference_groups": [
+        ["A", "172", "GLU"],
+        ["A", "177", "TYR"],
+        ["A", "181", "PHE"],
+        ["A", "410", "ASN"],
+        ["A", "414", "ALA"],
+        ["A", "419", "ASN"],
+        ["A", "422", "TRP"],
+        ["A", "423", "THR"],
+        ["A", "426", "TYR"],
+        ["A", "80", "TYR"],
+        ["A", "83", "TYR"]
+      ],
+      "chain_maps": {
+        "as_deposited": {
+          "A": "A"
+        }
+      },
+      "functional_source": "https://www.rcsb.org/structure/4MQS",
+      "functional_structure": {
+        "pdb": "4MQS",
+        "sha256": "ec46471ca53e1131d70f0977e528e94658fd48a22a96f2ade5f578820b763267"
+      },
+      "functional_ligand": "IXO",
+      "functional_groups": [
+        ["A", "103", "ASP"],
+        ["A", "104", "TYR"],
+        ["A", "107", "SER"],
+        ["A", "108", "ASN"],
+        ["A", "111", "VAL"],
+        ["A", "155", "TRP"],
+        ["A", "194", "ALA"],
+        ["A", "195", "PHE"],
+        ["A", "400", "TRP"],
+        ["A", "403", "TYR"],
+        ["A", "404", "ASN"],
+        ["A", "426", "TYR"],
+        ["A", "429", "CYS"],
+        ["A", "430", "TYR"]
+      ]
+    },
+    {
+      "id": "glua2",
+      "role": "held_out",
+      "family": "ionotropic glutamate receptor",
+      "apo": {
+        "pdb": "6GIV",
+        "file": "6GIV-assembly1.cif",
+        "sha256": "5a71e7ebd77efce0f2e327dc1be1775a1a503428580152dc48b320768a93c526"
+      },
+      "bound": {
+        "pdb": "6HCC",
+        "file": "6HCC-assembly1.cif",
+        "sha256": "a98f1d1d5eb3d12597b3ba318abec8d79b44791f0cb5dfe757daf0d0bfd4a1f2"
+      },
+      "assembly": 1,
+      "chains": [
+        "A",
+        "A-2"
+      ],
+      "ligand": "FXW",
+      "ligand_chain": "C",
+      "reference_source": "https://www.rcsb.org/structure/6HCC",
+      "reference_groups": [
+        ["A", "104", "LYS"],
+        ["A", "105", "PRO"],
+        ["A", "106", "PHE"],
+        ["A", "107", "MET"],
+        ["A", "108", "SER"],
+        ["A", "217", "SER"],
+        ["A", "218", "LYS"],
+        ["A", "219", "GLY"],
+        ["A", "239", "LEU"],
+        ["A", "242", "SER"],
+        ["A", "92", "ILE"],
+        ["B", "104", "LYS"],
+        ["B", "105", "PRO"],
+        ["B", "106", "PHE"],
+        ["B", "107", "MET"],
+        ["B", "108", "SER"],
+        ["B", "217", "SER"],
+        ["B", "218", "LYS"],
+        ["B", "219", "GLY"],
+        ["B", "239", "LEU"],
+        ["B", "242", "SER"],
+        ["B", "247", "LEU"],
+        ["B", "92", "ILE"]
+      ],
+      "chain_maps": {
+        "aligned_subunits": {
+          "A": "A",
+          "B": "A-2"
+        },
+        "exchanged_subunits": {
+          "A": "A-2",
+          "B": "A"
+        }
+      },
+      "functional_source": "https://www.rcsb.org/structure/6GIV",
+      "functional_structure": {
+        "pdb": "6GIV",
+        "file": "6GIV-assembly1.cif",
+        "sha256": "5a71e7ebd77efce0f2e327dc1be1775a1a503428580152dc48b320768a93c526"
+      },
+      "functional_ligand": "GLU",
+      "functional_groups": [
+        ["A", "138", "LEU"],
+        ["A", "141", "GLY"],
+        ["A", "142", "SER"],
+        ["A", "143", "THR"],
+        ["A", "193", "GLU"],
+        ["A", "220", "TYR"],
+        ["A", "61", "TYR"],
+        ["A", "89", "PRO"],
+        ["A", "90", "LEU"],
+        ["A", "91", "THR"],
+        ["A", "96", "ARG"],
+        ["A-2", "138", "LEU"],
+        ["A-2", "141", "GLY"],
+        ["A-2", "142", "SER"],
+        ["A-2", "143", "THR"],
+        ["A-2", "193", "GLU"],
+        ["A-2", "220", "TYR"],
+        ["A-2", "61", "TYR"],
+        ["A-2", "89", "PRO"],
+        ["A-2", "90", "LEU"],
+        ["A-2", "91", "THR"],
+        ["A-2", "96", "ARG"]
+      ],
+      "bound_chains": [
+        "A",
+        "B"
+      ],
+      "functional_ligand_group_ids": [
+        "301"
+      ]
+    }
+  ]
+}
