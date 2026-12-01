@@ -22,10 +22,12 @@ from evaluate_design_panel import (
 from allomt import (
     CommunicationModel,
     ReceptorContext,
+    ResidueIdentity,
     StateDesignObjective,
     StateResponses,
     analyze_candidate_sites,
     explain_state_design_site,
+    map_mutation_hypothesis,
     prioritize_residue_matched_state_sites,
     prioritize_state_design_sites,
     prioritize_state_selective_sites,
@@ -353,21 +355,36 @@ def main(
         import networkx as nx
 
         models = {reference_id: ref_graphs, alternative_id: alt_graphs}
-        report["site_mechanisms"] = {
-            label: asdict(
-                explain_state_design_site(
-                    design,
-                    site_id=label,
-                    communication_models=models,
-                    graph_backend=nx,
-                    max_paths=3,
-                    min_abs_correlation=0.2,
-                )
+        mechanisms = {
+            label: explain_state_design_site(
+                design,
+                site_id=label,
+                communication_models=models,
+                graph_backend=nx,
+                max_paths=3,
+                min_abs_correlation=0.2,
             )
             for label in explain_sites
         }
+        report["site_mechanisms"] = {
+            label: asdict(mechanism) for label, mechanism in mechanisms.items()
+        }
         report["mechanism_reference_labels"] = {
             atom: first_atoms[atom][:3] for atom in nodes
+        }
+        residues_by_group = {
+            reference.atom_groups[atom]: ResidueIdentity(*first_atoms[atom][:3])
+            for atom in nodes
+        }
+        report["mutation_hypotheses"] = {
+            label: asdict(
+                map_mutation_hypothesis(
+                    mechanism,
+                    reference_construct=reference_id,
+                    residues_by_group=residues_by_group,
+                )
+            )
+            for label, mechanism in mechanisms.items()
         }
     payload = json.dumps(report, indent=2, sort_keys=True, allow_nan=False)
     with output.open("x", encoding="utf-8") as stream:

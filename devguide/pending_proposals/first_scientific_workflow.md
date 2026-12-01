@@ -831,6 +831,72 @@ The analytic controls also checked explicit rate-unit intake under an alternate
 PyUnitWizard session policy.
 [Analytic controls](../../tests/test_functional_modulation.py)
 
+### Comparing assayed variants and their double mutant
+
+Wrap each `assess_functional_modulation` result in a `FunctionalVariant`.
+Use the same declared reference construct, readout scale, probe and
+intervention levels, assay conditions, units and site ID. Each measured
+construct has its own `FunctionalAssay.target`. A variant records its exact
+substitutions relative to the reference by chain, residue ID, original name
+and replacement name. Supply a common normalization across constructs.
+
+`compare_mutation_modulation` reports variant minus reference for the signed
+modulation, basal readout and probe effect without intervention. The caller
+declares one neutral margin in the assay unit and may choose an increase or
+decrease of the signed modulation as the goal. Each interval is propagated
+from the jointly covered observations. Incomplete assays retain available
+basal and probe contrasts. A point estimate without bounds has unresolved
+direction. The basal and probe contrasts give functional context for the
+modulation comparison.
+
+```python
+from allomt import (
+    FunctionalVariant,
+    ResidueIdentity,
+    ResidueSubstitution,
+    compare_mutation_modulation,
+)
+
+substitution = ResidueSubstitution(ResidueIdentity("A", "10A", "SER"), "ALA")
+reference = FunctionalVariant("reference construct", reference_profile)
+variant = FunctionalVariant("reference construct", variant_profile, (substitution,))
+comparison = compare_mutation_modulation(
+    reference, variant, neutral_margin=0.5, desired_change="increase"
+)
+```
+
+For `assess_mutation_epistasis`, supply two single mutants at distinct
+positions and their exact double, all on the same reference. If `M` denotes
+the modulation contrast, the additive expectation is `M_A + M_B - M_ref`
+and epistasis is `M_AB - M_A - M_B + M_ref`. Each construct contributes
+once to the epistasis bounds. The result includes the observed changes
+from either single to the double and each variant's comparison with the
+reference, so a compensating effect can be interpreted on the measured scale.
+
+Use `map_mutation_hypothesis` to connect a site mechanism to a declared
+assay reference and its numbering scheme. Supply a mapping from preferred
+receptor group indices to `ResidueIdentity` records. The output identifies
+modeled site sources and tested route intermediates, preserves the prepared
+receptor and site provenance, and lists groups with unavailable residue
+labels. Pass it as `hypothesis` to either comparison to link substitutions
+by exact construct, site, chain, residue ID and reference residue name.
+Substitutions outside the mapped hypothesis remain visible.
+
+The analytic control reproduced modulation of +4 in the reference, 0 in
+the first single, +3 in the second single and +4 in the double. The first
+single retained basal activity and the probe effect within the declared
+margin. The additive expectation was −1 and the epistasis contrast was +5
+with bounds [4.5, 5.5]. With the combined condition unavailable for the double,
+the additive expectation remained available and the epistasis contrast was
+unavailable.
+
+The TcTIM and glucokinase replays exercise the structural trace through the
+`mutation_hypotheses` field added by `--explain-site`. It labels the modeled
+site residues and tested intermediates in the deposited numbering scheme.
+Assay comparisons in this increment use the analytic controls.
+[Analytic controls](../../tests/test_functional_mutation.py) ·
+[Execution receipt](../validation/functional_mutation_execution.json)
+
 ## Comparing a site perturbation with structural motion
 
 Use `compare_site_motion` to ask whether the movement predicted after a

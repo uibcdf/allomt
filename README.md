@@ -75,6 +75,11 @@ PharmacophoreMT enumeration. `evaluate_site_poses` checks prepared ligand poses
 against those hypotheses in the receptor's declared coordinate frame.
 Use `assess_functional_modulation` to interpret matched functional readouts
 for a declared probe and intervention, with their uncertainty and units.
+Use `compare_mutation_modulation` and `assess_mutation_epistasis` to compare
+assayed sequence variants, retain basal and probe changes, and link observed
+substitutions to a site mechanism.
+[Mutation workflow](devguide/pending_proposals/first_scientific_workflow.md#comparing-assayed-variants-and-their-double-mutant)
+
 Use `compare_site_motion` to compare a specified directional perturbation
 with an aligned structural change at the functional region.
 Use `compare_communication_routes` to compare alternative contact-supported

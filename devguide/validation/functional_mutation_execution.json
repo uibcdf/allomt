@@ -1,0 +1,136 @@
+{
+  "analytic_assay": {
+    "add_second_to_first": {
+      "bounds": [
+        3.75,
+        4.25
+      ],
+      "unit": "dimensionless",
+      "value": 4.0
+    },
+    "additive_modulation": {
+      "bounds": [
+        -1.375,
+        -0.625
+      ],
+      "unit": "dimensionless",
+      "value": -1.0
+    },
+    "double_modulation": 4.0,
+    "epistasis": {
+      "bounds": [
+        4.5,
+        5.5
+      ],
+      "unit": "dimensionless",
+      "value": 5.0
+    },
+    "first_basal_direction": "within_margin",
+    "first_minus_reference": {
+      "bounds": [
+        -4.25,
+        -3.75
+      ],
+      "unit": "dimensionless",
+      "value": -4.0
+    },
+    "first_modulation": 0.0,
+    "first_probe_effect_direction": "within_margin",
+    "neutral_margin": 0.5,
+    "partial_cycle_additive_modulation_available": true,
+    "partial_cycle_epistasis_direction": "missing_conditions",
+    "reference_modulation": 4.0,
+    "second_basal_change": {
+      "bounds": [
+        1.9375,
+        2.0625
+      ],
+      "unit": "dimensionless",
+      "value": 2.0
+    },
+    "second_modulation": 3.0
+  },
+  "profile": "MolI_dev@3.14 source development environment",
+  "provider_git_heads": {
+    "elastnetmt": "c920dea3aa1b0ab5ad135d175cc3b24a43d988e0",
+    "molsysmt": "a8bf1f17a94032216e7dcd9b924b2fdba6892375",
+    "topomt": "7318f27c4fe201014cec32387bd0f74d0ef9a30f"
+  },
+  "python": "3.14.10",
+  "role": "software_validation",
+  "runtime_versions": {
+    "elastnetmt": "0.2.0",
+    "molsysmt": "0.23.0+1045.gbe9aadc06",
+    "topomt": "0.5.0+590.g8567b85.dirty"
+  },
+  "schema": 1,
+  "structural_trace": [
+    {
+      "case": "tctim",
+      "inputs": [
+        {
+          "pdb": "1TCD",
+          "sha256": "6a67597ad4d07d36fad72c7059a80b2297dc1218291b06261cae1f072e3c204d"
+        },
+        {
+          "pdb": "1SUX",
+          "sha256": "2c9eb1c4eb24d65d8f50c9d2a975847a66f1d6c11ca7ed184eaf73623ab85a30"
+        }
+      ],
+      "manifest_sha256": "2a8f87e0c452b36d04b29302c172d9bad6de34101a198b2ca02b6cfcb4faab32",
+      "new_report_sha256": "03e340244f689f85e1b6e498ee4bc2061a4f903f6539fa90791ba51ba3606273",
+      "previous_mechanism_report_fields_reproduced": true,
+      "previous_mechanism_report_sha256": "1fe1d25d89c345546effcbc0c3f8d16eaa0f8b64f8b57cf2abf6751b47415124",
+      "sites": [
+        {
+          "reference_construct": "1TCD",
+          "route_mask_count": 2,
+          "site_id": "POC-16/1",
+          "site_source_count": 7,
+          "unmapped_groups": []
+        },
+        {
+          "reference_construct": "1TCD",
+          "route_mask_count": 1,
+          "site_id": "POC-17/1",
+          "site_source_count": 7,
+          "unmapped_groups": []
+        }
+      ]
+    },
+    {
+      "case": "gck",
+      "inputs": [
+        {
+          "pdb": "1V4T",
+          "sha256": "2a0b6c26d27f8791398f816775eb43966a5b23d564a562b74a346496d1b6d664"
+        },
+        {
+          "pdb": "1V4S",
+          "sha256": "adaa363e69977f32d074bcb6d334fd0ebab9d5e5504f1cf47b41c51ecb860d1a"
+        }
+      ],
+      "manifest_sha256": "2a8f87e0c452b36d04b29302c172d9bad6de34101a198b2ca02b6cfcb4faab32",
+      "new_report_sha256": "7920e652894eb9ed809957d4e142144df2fe62f3b4b50ac8c686a185ad6dce11",
+      "previous_mechanism_report_fields_reproduced": true,
+      "previous_mechanism_report_sha256": "3bfae6279358b37216597e4cbfa70d291ec17d6ad14353dc537219165a29a983",
+      "sites": [
+        {
+          "reference_construct": "1V4T",
+          "route_mask_count": 1,
+          "site_id": "POC-16/1",
+          "site_source_count": 12,
+          "unmapped_groups": []
+        },
+        {
+          "reference_construct": "1V4T",
+          "route_mask_count": 2,
+          "site_id": "POC-3/1",
+          "site_source_count": 14,
+          "unmapped_groups": []
+        }
+      ]
+    }
+  ],
+  "tests_passed": 97
+}

@@ -7,11 +7,13 @@ from allomt import (
     CommunicationModel,
     FunctionalDistances,
     ReceptorContext,
+    ResidueIdentity,
     StateDesignObjective,
     StateResponses,
     assess_sites,
     capture_site_features,
     explain_state_design_site,
+    map_mutation_hypothesis,
     prioritize_residue_matched_state_sites,
     prioritize_state_design_sites,
 )
@@ -383,6 +385,25 @@ def test_mechanism_preserves_controls_and_masks_the_same_nodes_in_both_states(
     masks = {mask.atom: mask for mask in result.communication.perturbations}
     assert [row.after_path for row in masks[2].outcomes] == [None, (1, 3, 6)]
     assert [row.after_path for row in masks[3].outcomes] == [(0, 2, 6), None]
+
+    residues = {
+        0: ResidueIdentity("A", "10A", "SER"),
+        2: ResidueIdentity("A", "12", "GLY"),
+    }
+    hypothesis = map_mutation_hypothesis(
+        result,
+        reference_construct="assayed reference",
+        residues_by_group=residues,
+    )
+    assert hypothesis.source_id == result.receptor.source_id
+    assert hypothesis.reference_construct == "assayed reference"
+    assert hypothesis.site_id == "two sources"
+    assert hypothesis.unmapped_groups == (1, 3)
+    source, intermediate = hypothesis.residues
+    assert source.roles == ("site_source",) and source.residue == residues[0]
+    assert source.source_score_loss == 1.5
+    assert intermediate.roles == ("route_mask",) and intermediate.residue == residues[2]
+    assert intermediate.source_score_loss is None
 
     no_graphs = explain_state_design_site(
         design, site_id="single source", communication_models={}, graph_backend=None
