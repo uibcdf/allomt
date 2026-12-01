@@ -35,6 +35,12 @@ describe a supported neutral result versus insufficient
 evidence? How should site geometry and mechanical susceptibility be kept distinct
 from intervention-specific pharmacology? See accepted objectives P01–P03.
 
+The first implemented functional comparison uses four matched conditions at
+fixed probe and intervention levels. It reports a contrast on the declared
+endpoint scale with an explicit margin and uncertainty. Endpoint and assay
+selection, dose dependence and predictive models remain open.
+[Functional comparison contract](pending_proposals/first_scientific_workflow.md#assessing-probe-dependent-functional-modulation)
+
 As scientific motivation, a primary study of LY2033298 at muscarinic receptors
 reported different modulation signs depending on the orthosteric probe and
 measured pathway, and differences between affinity and signaling effects.

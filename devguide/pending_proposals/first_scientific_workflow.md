@@ -78,6 +78,10 @@ declared intervention and endpoint. [Component responsibilities](../COMPONENT_RE
    a grid of model settings on one receptor state. Preserve the eligible
    comparison cohort and report coverage and rank ranges.
    [Site prioritization](#prioritizing-sites-for-a-functional-region)
+6. Interpret the direction of functional modulation when comparable endpoint
+   observations are available for a declared intervention and probe. Preserve
+   the baseline response, the intervention-only effect and the uncertainty.
+   [Functional comparison](#assessing-probe-dependent-functional-modulation)
 
 Use the [scientific scope](../SCIENTIFIC_SCOPE.md) and provider contracts for
 units, selections, provenance, uncertainty and unsupported outcomes. Issue #2
@@ -337,6 +341,70 @@ original selections, projection coverage and model settings. This comparison
 supports mechanical hypotheses about state-dependent response. Binding affinity
 and the direction of functional modulation require evidence for those endpoints.
 
+## Assessing probe-dependent functional modulation
+
+Use `assess_functional_modulation` when a matched assay reports one endpoint in
+four conditions at fixed probe and intervention levels. Record the target
+construct, readout, ligand identities and levels, and matching assay conditions.
+An optional `site_id` links the comparison to a candidate site hypothesis.
+Provide provenance for each observation. Probe and pathway matter because the
+direction of modulation can vary with both.
+[Experimental example of probe dependence](https://pubmed.ncbi.nlm.nih.gov/21989256/)
+
+```python
+from allomt import FunctionalAssay, FunctionalReadout, assess_functional_modulation
+
+assay = FunctionalAssay(
+    target="reference construct",
+    endpoint="normalized signaling response",
+    probe="reference probe at level A",
+    intervention="candidate at level B",
+    conditions="matched analytic control",
+    unit="dimensionless",
+    site_id="candidate pocket",
+)
+
+result = assess_functional_modulation(
+    assay,
+    basal=FunctionalReadout(1, assay.unit, "control, basal", (0.875, 1.125)),
+    probe_only=FunctionalReadout(4, assay.unit, "control, probe", (3.875, 4.125)),
+    intervention_only=FunctionalReadout(
+        11, assay.unit, "control, intervention", (10.875, 11.125)
+    ),
+    combined=FunctionalReadout(12, assay.unit, "control, combined", (11.875, 12.125)),
+    neutral_margin=0.5,
+)
+```
+
+The contrast is `(combined - intervention_only) - (probe_only - basal)`. It
+measures departure from additivity on the declared endpoint scale. In the
+analytic example, the intervention alone changes the baseline by +10. The
+probe raises the readout by 3 without the intervention and by 1 with it, so
+the modulation is −2 with bounds [−2.5, −1.5]. The result is `decreased`.
+For a probe that lowers the endpoint, an upward shift can mean weaker
+suppression. Establish the physiological meaning of the readout before
+interpreting the contrast as activation or inhibition.
+
+Supply values already expressed on the same additive scale and in the exact
+assay unit. For physical units, use the shared PyUnitWizard conversion at
+acquisition and extract in the explicit assay unit. Bounds and `neutral_margin`
+use that same unit. The margin is the caller's smallest meaningful change for
+this comparison. The result retains the original unit and records of all four
+conditions.
+
+The operation propagates bounds through subtraction. Interpret the output
+range under the caller's joint coverage of the four inputs. The direction is
+`increased` or `decreased` when the whole range lies strictly above or below
+the neutrality band. `within_margin` requires the entire range to lie inside
+the band. An overlapping range or a point estimate alone yields `unresolved`.
+Use `None` for an unavailable condition. The tool returns `missing_conditions`
+and preserves any partial contrasts supported by the inputs. This comparison
+describes an assay-level interaction at the recorded levels. A molecular
+mechanism and prediction at other levels require evidence for those questions.
+The analytic controls also checked explicit rate-unit intake under an alternate
+PyUnitWizard session policy.
+[Analytic controls](../../tests/test_functional_modulation.py)
+
 ## Provider boundary checks
 
 The [executable handoff example](../../examples/site_to_pharmacophore.py) uses
@@ -490,6 +558,8 @@ This comparison supplies a reference assessment for the relevant tools.
 - Prioritize candidates on common functional receivers over labeled settings
   with comparable site coverage, visible unranked outcomes and retained atom
   selections for the provider handoff.
+- Report the contrast on a declared functional endpoint using matched inputs,
+  explicit units, and distinct bounded, unresolved and missing outcomes.
 
 Repository receiving remains uibcdf/allomt#1. The
 [admission record](../ADMISSION.md) tracks the completed central admission and

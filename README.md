@@ -19,12 +19,15 @@ receivers in two receptor states. Use `capture_site_features` and
 `generate_site_pharmacophores` to carry the selected site into a bounded
 PharmacophoreMT enumeration. `evaluate_site_poses` checks prepared ligand poses
 against those hypotheses in the receptor's declared coordinate frame.
+Use `assess_functional_modulation` to interpret matched functional readouts
+for a declared probe and intervention, with their uncertainty and units.
 [AlloMT #2](https://git.uibcdf.org/MolI/allomt/issues/2) ·
 [Usage and validation](devguide/pending_proposals/first_scientific_workflow.md#using-the-site-assessment) ·
 [Site prioritization](devguide/pending_proposals/first_scientific_workflow.md#prioritizing-sites-for-a-functional-region) ·
 [Receptor-state comparison](devguide/pending_proposals/first_scientific_workflow.md#comparing-allosteric-response-across-receptor-states) ·
 [Pharmacophore handoff](devguide/pending_proposals/first_scientific_workflow.md#generating-pharmacophores-from-an-assessed-site) ·
 [Pose evaluation](devguide/pending_proposals/first_scientific_workflow.md#evaluating-placed-candidate-poses) ·
+[Functional modulation](devguide/pending_proposals/first_scientific_workflow.md#assessing-probe-dependent-functional-modulation) ·
 [Provider example](examples/site_to_pharmacophore.py)
 
 The design discussion spans several rounds. [The developer guide](devguide/README.md)

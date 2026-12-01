@@ -13,6 +13,8 @@ PharmacophoreMT. `assess_sites` produces mapped mechanical evidence.
 which ranks vary across elastic-network settings.
 `compare_site_states` compares normalized site-to-functional-region PRS for
 matched receptors using ElastNetMT numerical results.
+`assess_functional_modulation` estimates how an intervention changes the
+response to a declared probe using four matched functional readouts.
 `capture_site_features` and `generate_site_pharmacophores` preserve that site
 through feature capture and bounded hypothesis enumeration. `evaluate_site_poses`
 links the ligand pose evaluation to the same site and records the hypothesis

@@ -1,5 +1,12 @@
 """Prediction and characterization of allosteric mechanisms."""
 
+from .functional_modulation import (
+    FunctionalAssay,
+    FunctionalChange,
+    FunctionalModulation,
+    FunctionalReadout,
+    assess_functional_modulation,
+)
 from .pose_evaluation import (
     CandidatePose,
     PoseEvaluation,
@@ -31,6 +38,10 @@ from .site_prioritization import (
 __all__ = [
     "CandidatePose",
     "ConfigurationPriorities",
+    "FunctionalAssay",
+    "FunctionalChange",
+    "FunctionalModulation",
+    "FunctionalReadout",
     "PoseEvaluation",
     "ReceiverChange",
     "ReceiverResponse",
@@ -44,6 +55,7 @@ __all__ = [
     "SiteResponse",
     "SiteScore",
     "SiteStateComparison",
+    "assess_functional_modulation",
     "assess_sites",
     "capture_site_features",
     "compare_site_states",
