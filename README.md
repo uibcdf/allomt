@@ -56,6 +56,11 @@ original preferred-receptor selections for downstream assessment.
 modeled residues and tests the same communication-node masks across states.
 [State mechanism workflow](devguide/pending_proposals/first_scientific_workflow.md#explaining-a-state-selective-site)
 
+`allomt.compare_ensemble_routes` measures how often all contacts of a fixed
+route coexist in declared frame cohorts and carries incomplete coverage into
+comparisons between conditions.
+[Ensemble route workflow](devguide/pending_proposals/first_scientific_workflow.md#measuring-route-support-in-ensembles)
+
 `allomt.summarize_recovery_panel` reports structural recovery, rank coverage
 and paired comparisons against a declared baseline.
 [Held-out evaluation](devguide/pending_proposals/first_scientific_workflow.md#held-out-structural-recovery)

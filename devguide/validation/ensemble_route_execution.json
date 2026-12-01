@@ -1,0 +1,275 @@
+{
+  "cases": [
+    {
+      "baseline": "first half",
+      "case": "villin",
+      "changes": {
+        "second half": {
+          "via A 48": {
+            "difference_bounds": [
+              -0.30000000000000004,
+              -0.30000000000000004
+            ],
+            "difference_in_observed": -0.30000000000000004,
+            "direction": "decreased"
+          },
+          "via A 54": {
+            "difference_bounds": [
+              0.3,
+              0.3
+            ],
+            "difference_in_observed": 0.3,
+            "direction": "increased"
+          }
+        }
+      },
+      "contact_definition": "C-alpha distance cutoff 0.8 nm with isolated boundaries",
+      "ensembles": {
+        "first half": {
+          "original_structure_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "route_coverage": 1.0,
+          "route_supporting_frames": {
+            "via A 48": 9,
+            "via A 54": 0
+          }
+        },
+        "second half": {
+          "original_structure_indices": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "route_coverage": 1.0,
+          "route_supporting_frames": {
+            "via A 48": 6,
+            "via A 54": 3
+          }
+        }
+      },
+      "inputs": {
+        "topology_sha256": "ded1773f04d7f1a445e5c6a2d9897d885ef0292c7013ac0ebb9718ab111b3ffa",
+        "trajectory_sha256": "6137f2248eb8bc7b95bd1b8c4d91ca04821b988bf095c0807cabe9c163104607"
+      },
+      "report_sha256": "84a7fb21c351d593401a68501e76536714aa5c8e87f042f3faea4d9768bb82f7",
+      "route_residues": {
+        "via A 48": [
+          [
+            "A",
+            "44",
+            "ASP"
+          ],
+          [
+            "A",
+            "48",
+            "LYS"
+          ],
+          [
+            "A",
+            "51",
+            "PHE"
+          ]
+        ],
+        "via A 54": [
+          [
+            "A",
+            "44",
+            "ASP"
+          ],
+          [
+            "A",
+            "54",
+            "THR"
+          ],
+          [
+            "A",
+            "51",
+            "PHE"
+          ]
+        ]
+      }
+    },
+    {
+      "baseline": "1TCD",
+      "case": "tctim",
+      "changes": {
+        "1SUX": {
+          "1SUX leading route": {
+            "difference_bounds": [
+              0.0,
+              0.0
+            ],
+            "difference_in_observed": 0.0,
+            "direction": "unchanged"
+          },
+          "1TCD leading route": {
+            "difference_bounds": [
+              0.0,
+              0.0
+            ],
+            "difference_in_observed": 0.0,
+            "direction": "unchanged"
+          }
+        }
+      },
+      "contact_definition": "C-alpha distance cutoff 0.8 nm with isolated boundaries",
+      "ensembles": {
+        "1SUX": {
+          "original_structure_indices": [
+            0
+          ],
+          "route_coverage": 1.0,
+          "route_supporting_frames": {
+            "1SUX leading route": 1,
+            "1TCD leading route": 1
+          }
+        },
+        "1TCD": {
+          "original_structure_indices": [
+            0
+          ],
+          "route_coverage": 1.0,
+          "route_supporting_frames": {
+            "1SUX leading route": 1,
+            "1TCD leading route": 1
+          }
+        }
+      },
+      "inputs": {
+        "mechanism_sha256": "1fe1d25d89c345546effcbc0c3f8d16eaa0f8b64f8b57cf2abf6751b47415124",
+        "site_id": "POC-16/1",
+        "structures": [
+          {
+            "pdb": "1TCD",
+            "sha256": "6a67597ad4d07d36fad72c7059a80b2297dc1218291b06261cae1f072e3c204d"
+          },
+          {
+            "pdb": "1SUX",
+            "sha256": "2c9eb1c4eb24d65d8f50c9d2a975847a66f1d6c11ca7ed184eaf73623ab85a30"
+          }
+        ]
+      },
+      "report_sha256": "afb9e7654eab134a1536ab4ffbe95650cc6e941498b74c6116da631af982dea9",
+      "route_residues": {
+        "1SUX leading route": [
+          [
+            "A",
+            "192",
+            "ARG"
+          ],
+          [
+            "A",
+            "193",
+            "ARG"
+          ],
+          [
+            "A",
+            "191",
+            "LEU"
+          ],
+          [
+            "A",
+            "145",
+            "LEU"
+          ],
+          [
+            "A",
+            "144",
+            "VAL"
+          ],
+          [
+            "A",
+            "143",
+            "VAL"
+          ],
+          [
+            "A",
+            "130",
+            "GLU"
+          ],
+          [
+            "A",
+            "169",
+            "PRO"
+          ],
+          [
+            "A",
+            "168",
+            "GLU"
+          ]
+        ],
+        "1TCD leading route": [
+          [
+            "A",
+            "192",
+            "ARG"
+          ],
+          [
+            "A",
+            "189",
+            "GLU"
+          ],
+          [
+            "A",
+            "188",
+            "HIS"
+          ],
+          [
+            "A",
+            "187",
+            "VAL"
+          ],
+          [
+            "A",
+            "167",
+            "TYR"
+          ],
+          [
+            "A",
+            "168",
+            "GLU"
+          ]
+        ]
+      }
+    }
+  ],
+  "controls": {
+    "alternating_contacts": {
+      "joint_route_support": 0,
+      "marginal_contact_support": 0.5
+    },
+    "incomplete_weighted_route": {
+      "coverage": 0.75,
+      "observed_frames": 2,
+      "support_bounds": [
+        0.5,
+        0.75
+      ],
+      "supporting_frames": 1
+    }
+  },
+  "molsysmt_version": "0.23.0+1045.gbe9aadc06",
+  "profile": "MolI_dev@3.14 source development environment",
+  "provider_git_head": "a8bf1f17a94032216e7dcd9b924b2fdba6892375",
+  "python": "3.14.10",
+  "role": "software_validation",
+  "schema": 1,
+  "tests_passed": 104
+}

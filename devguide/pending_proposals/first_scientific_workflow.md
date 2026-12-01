@@ -1044,6 +1044,73 @@ distinct paths in the union of their first three paths. All eight were eligible
 across all four graphs. Masking original molecule-wide group index `189`
 changed the leading path in the 10 Å graphs and preserved it in the 8 Å graphs.
 
+### Measuring route support in ensembles
+
+Use `compare_ensemble_routes` to measure whether the contacts of existing
+allosteric routes coexist in individual conformations. Supply ordered paths
+on the original reference atom axis, such as `route.atoms` from a communication
+analysis. Each node represents a distinct residue group. Supply each cohort's
+prepared context, native node axis and explicit reference correspondence for
+a different context. All cohorts use the same declared contact definition.
+
+Each `RouteContactFrame` retains its original structure index, undirected
+contact pairs and supplied nonnegative weight. `observed_atoms=None` means
+the full native node axis was observed. Use an explicit subset for partial
+observations or an empty tuple for an unavailable frame. A route contributes
+to observed coverage when all its nodes are available and counts as supported
+when every consecutive contact is present in that frame. Edge marginals and
+per-node coverage show where observations are missing or contacts alternate.
+
+The reported support among observed frames is the supporting weight divided
+by the observed weight. Full-cohort bounds assign the unobserved weight first
+to absent routes and then to supported routes. Bounds describe the effect of
+missing coverage in the declared sample. Relative to a named baseline, the
+direction of change follows the bounds on the difference. Frame assignments
+and weights are inputs. This operation summarizes contact evidence for fixed
+route hypotheses. [Provider responsibilities](../COMPONENT_RESPONSIBILITIES.md)
+
+```python
+from allomt import compare_ensemble_routes
+
+support = compare_ensemble_routes(
+    {"condition A": contacts_a, "condition B": contacts_b},
+    reference=reference_context,
+    routes={"first route": first_route.atoms, "second route": second_route.atoms},
+    baseline="condition A",
+)
+```
+
+The analytic control gives each of two consecutive contacts 50% marginal
+support and gives the complete route 0% support because the contacts alternate.
+It also exercises unequal frame weights, reordered atoms and missing residues.
+[Analytic controls](../../tests/test_ensemble_routes.py)
+
+The [runnable example](../../examples/compare_ensemble_routes.py) reads the
+packaged villin topology from H5MSM and its 20 conformations from DCD using
+MolSysMT. It compares two fixed routes from chain A ASP44 to PHE51 at a 0.8 nm
+Cα cutoff. Each half has ten equally weighted frames and full route coverage.
+The two routes were selected as software controls for opposite changes.
+
+| Villin route | First ten frames | Last ten frames |
+| --- | ---: | ---: |
+| Via A LYS48 | 9 of 10 | 6 of 10 |
+| Via A THR54 | 0 of 10 | 3 of 10 |
+
+For TcTIM, use a report from the [state mechanism replay](#explaining-a-state-selective-site).
+The example reads both leading routes for `POC-16/1` at 8 Å and five modes,
+checks the deposited residue labels under the saved atom correspondence and
+measures their contacts in 1TCD and 1SUX. Both fixed routes had all contacts
+present in both deposited structures under this cutoff.
+
+```bash
+python examples/compare_ensemble_routes.py --case villin --output /path/to/new-villin.json
+python examples/compare_ensemble_routes.py --case tctim \
+  --structures /path/to/pinned-structures --mechanism-report /path/to/state-mechanisms.json \
+  --output /path/to/new-tctim.json
+```
+
+[Ensemble route execution receipt](../validation/ensemble_route_execution.json)
+
 ## MVP workflow and structural evaluation
 
 `analyze_candidate_sites` accepts the prepared receptor, fixed candidate
