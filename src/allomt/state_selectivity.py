@@ -114,13 +114,71 @@ def _check_paired_axes(reference, member, atom_map, required):
             )
 
 
+def _preferred_response(states, preferred_state):
+    if (
+        preferred_state not in states
+        or len(states) < 2
+        or any(not isinstance(label, str) or not label.strip() for label in states)
+    ):
+        raise ValueError("supply a named preferred state and at least one alternative")
+    preferred = states[preferred_state]
+    if preferred.atom_map is not None:
+        raise ValueError("the preferred state uses its original atom indices")
+    return preferred
+
+
+def _paired_states(states, preferred_state, endpoints):
+    preferred = states[preferred_state]
+    available = tuple(
+        dict.fromkeys(config for state in states.values() for config in state.responses)
+    )
+    if any(not isinstance(label, str) or not label.strip() for label in available):
+        raise ValueError("configuration labels must be nonempty strings")
+    common = tuple(
+        config
+        for config in preferred.responses
+        if all(config in state.responses for state in states.values())
+    )
+    missing = {
+        label: tuple(config for config in available if config not in state.responses)
+        for label, state in states.items()
+    }
+
+    maps = {
+        label: {atom: atom for atom in range(len(preferred.receptor.atom_groups))}
+        if label == preferred_state
+        else _state_mapping(preferred.receptor, state)
+        for label, state in states.items()
+    }
+    for label, mapping in maps.items():
+        if endpoints - mapping.keys():
+            raise ValueError(
+                "alternative atom maps must cover the functional and control selections"
+            )
+        for config in common:
+            _check_paired_axes(
+                preferred.responses[config],
+                states[label].responses[config],
+                mapping,
+                endpoints,
+            )
+    return common, missing, maps
+
+
+def _shared_source_atoms(preferred, common):
+    size = len(preferred.receptor.atom_groups)
+    return set.intersection(
+        *(
+            set(_atoms(preferred.responses[config].source_atoms, "PRS sources", size))
+            for config in common
+        )
+    )
+
+
 def _project_site_groups(candidates, states, preferred, common, maps):
     groups = preferred.receptor.atom_groups
-    shared_sources = set.intersection(
-        *(set(preferred.responses[config].source_atoms) for config in common)
-    )
     by_group = {}
-    for atom in sorted(shared_sources):
+    for atom in sorted(_shared_source_atoms(preferred, common)):
         if groups[atom] is not None and all(
             state.receptor.atom_groups[maps[label][atom]] is not None
             for label, state in states.items()
@@ -241,15 +299,7 @@ def prioritize_state_selective_sites(
     the atoms used for scoring. The per-site records keep the original
     preferred selection, mapped alternative atoms and all mapping gaps.
     """
-    if (
-        preferred_state not in states
-        or len(states) < 2
-        or any(not isinstance(label, str) or not label.strip() for label in states)
-    ):
-        raise ValueError("supply a named preferred state and at least one alternative")
-    preferred = states[preferred_state]
-    if preferred.atom_map is not None:
-        raise ValueError("the preferred state uses its original atom indices")
+    preferred = _preferred_response(states, preferred_state)
     if (
         minimum_site_group_coverage is not None
         and not 0 <= minimum_site_group_coverage <= 1
@@ -272,39 +322,7 @@ def prioritize_state_selective_sites(
         )
     endpoints = set(functional).union(*controls.values())
 
-    available = tuple(
-        dict.fromkeys(config for state in states.values() for config in state.responses)
-    )
-    if any(not isinstance(label, str) or not label.strip() for label in available):
-        raise ValueError("configuration labels must be nonempty strings")
-    common = tuple(
-        config
-        for config in preferred.responses
-        if all(config in state.responses for state in states.values())
-    )
-    missing = {
-        label: tuple(config for config in available if config not in state.responses)
-        for label, state in states.items()
-    }
-
-    maps = {
-        label: {atom: atom for atom in range(size)}
-        if label == preferred_state
-        else _state_mapping(preferred.receptor, state)
-        for label, state in states.items()
-    }
-    for label, mapping in maps.items():
-        if endpoints - mapping.keys():
-            raise ValueError(
-                "alternative atom maps must cover the functional and control selections"
-            )
-        for config in common:
-            _check_paired_axes(
-                preferred.responses[config],
-                states[label].responses[config],
-                mapping,
-                endpoints,
-            )
+    common, missing, maps = _paired_states(states, preferred_state, endpoints)
 
     site_gaps = {
         site: {

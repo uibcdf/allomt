@@ -103,6 +103,12 @@ from .spectral_evidence import (
     SpectralSiteScore,
     assess_spectral_site_evidence,
 )
+from .state_residue_controls import (
+    ResidueMatchedStatePriorities,
+    ResidueMatchedStateSite,
+    StateResidueContrast,
+    prioritize_residue_matched_state_sites,
+)
 from .state_selectivity import (
     StateContrastChange,
     StateResponses,
@@ -153,6 +159,8 @@ __all__ = [
     "ResidueMatchedPocket",
     "ResidueMatchedPriorities",
     "ResidueMatchedResponse",
+    "ResidueMatchedStatePriorities",
+    "ResidueMatchedStateSite",
     "RouteEvidence",
     "RoutePerturbation",
     "RouteStep",
@@ -173,6 +181,7 @@ __all__ = [
     "SpectralSiteScore",
     "StateContrastChange",
     "StateResponses",
+    "StateResidueContrast",
     "StateSelectiveSite",
     "StateSitePriorities",
     "StateSiteProjection",
@@ -194,6 +203,7 @@ __all__ = [
     "prioritize_apop_size_adjusted",
     "prioritize_matched_sites",
     "prioritize_residue_matched_sites",
+    "prioritize_residue_matched_state_sites",
     "prioritize_sites",
     "prioritize_state_selective_sites",
     "summarize_recovery_panel",

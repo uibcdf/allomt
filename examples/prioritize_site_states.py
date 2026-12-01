@@ -9,10 +9,12 @@ from pathlib import Path
 
 import elastnetmt as enm
 import molsysmt as msm
+import pyunitwizard as puw
 import topomt
 from evaluate_design_panel import (
     _atom_labels,
     _controls,
+    _distances_for_receivers,
     _get_footprints,
     _load_structure,
 )
@@ -21,6 +23,7 @@ from allomt import (
     ReceptorContext,
     StateResponses,
     analyze_candidate_sites,
+    prioritize_residue_matched_state_sites,
     prioritize_state_selective_sites,
 )
 
@@ -84,6 +87,7 @@ def main(
     case_id="tctim",
     minimum_site_group_coverage=None,
     minimum_functional_group_coverage=1.0,
+    residue_control_tolerance=None,
 ):
     if output.exists():
         raise FileExistsError(output)
@@ -157,17 +161,19 @@ def main(
         footprint_protocol,
     )
     ref_responses, ref_missing = _responses(first, nodes, receivers, protocol)
+    alt_nodes = tuple(atom_map[atom] for atom in nodes)
     alt_responses, alt_missing = _responses(
         second,
-        tuple(atom_map[atom] for atom in nodes),
+        alt_nodes,
         tuple(atom_map[atom] for atom in receivers),
         protocol,
     )
+    states = {
+        reference_id: StateResponses(reference, ref_responses),
+        alternative_id: StateResponses(member, alt_responses, atom_map),
+    }
     result = prioritize_state_selective_sites(
-        {
-            reference_id: StateResponses(reference, ref_responses),
-            alternative_id: StateResponses(member, alt_responses, atom_map),
-        },
+        states,
         preferred_state=reference_id,
         sites=footprint.sites,
         functional_atoms=functional,
@@ -214,9 +220,44 @@ def main(
             "shared_preferred_groups": shared_groups,
             "missing_preferred_groups": missing_groups,
         }
+    if residue_control_tolerance is not None:
+        native = {
+            reference_id: (first, reference, nodes, functional),
+            alternative_id: (
+                second,
+                member,
+                alt_nodes,
+                tuple(atom_map[atom] for atom in functional),
+            ),
+        }
+        geometry = {
+            label: _distances_for_receivers(
+                system,
+                receptor,
+                tuple(sorted(source_atoms)),
+                tuple(sorted(target_atoms)),
+                f"MolSysMT C-alpha distances at pinned {label} frame, isolated boundary",
+            )
+            for label, (system, receptor, source_atoms, target_atoms) in native.items()
+        }
+        matched = prioritize_residue_matched_state_sites(
+            states,
+            preferred_state=reference_id,
+            sites=footprint.sites,
+            functional_atoms=functional,
+            geometry=geometry,
+            distance_tolerance=residue_control_tolerance,
+            get_value=puw.get_value,
+            minimum_site_group_coverage=(
+                1.0
+                if minimum_site_group_coverage is None
+                else minimum_site_group_coverage
+            ),
+        )
+        report["residue_matched_state_priorities"] = asdict(matched)
+    payload = json.dumps(report, indent=2, sort_keys=True, allow_nan=False)
     with output.open("x", encoding="utf-8") as stream:
-        json.dump(report, stream, indent=2, sort_keys=True, allow_nan=False)
-        stream.write("\n")
+        stream.write(payload + "\n")
 
 
 if __name__ == "__main__":
@@ -236,6 +277,10 @@ if __name__ == "__main__":
         default=1.0,
         help="minimum fraction of declared functional groups on the shared C-alpha axis",
     )
+    parser.add_argument(
+        "--residue-control-tolerance",
+        help="add the paired residue baseline with this distance tolerance including units",
+    )
     args = parser.parse_args()
     main(
         args.structures,
@@ -244,4 +289,5 @@ if __name__ == "__main__":
         case_id=args.case,
         minimum_site_group_coverage=args.minimum_site_group_coverage,
         minimum_functional_group_coverage=args.minimum_functional_group_coverage,
+        residue_control_tolerance=args.residue_control_tolerance,
     )

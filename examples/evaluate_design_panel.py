@@ -175,21 +175,24 @@ def _providers(system, receptor, node_selection, nodes, receivers, protocol):
 def _functional_distances(apo, nodes, analysis):
     if analysis.regional is None or not analysis.regional.functional.receiver_atoms:
         return None
-    receivers = analysis.regional.functional.receiver_atoms
-    lengths = msm.structure.get_distances(
+    return _distances_for_receivers(
         apo,
-        selection=nodes,
-        selection_2=receivers,
-        structure_indices=0,
-        pbc=False,
-    )[0]
-    return FunctionalDistances(
         analysis.receptor,
         nodes,
-        receivers,
-        lengths,
+        analysis.regional.functional.receiver_atoms,
         "MolSysMT C-alpha distances at the pinned apo frame; isolated boundary",
     )
+
+
+def _distances_for_receivers(system, receptor, nodes, receivers, provenance):
+    lengths = msm.structure.get_distances(
+        system,
+        selection=nodes,
+        selection_2=receivers,
+        structure_indices=receptor.structure_index,
+        pbc=False,
+    )[0]
+    return FunctionalDistances(receptor, nodes, receivers, lengths, provenance)
 
 
 def _compare_matched(geometry, analysis, communication, panel, matched):

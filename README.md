@@ -42,6 +42,11 @@ model configurations and alternative states. It can compare sites on common
 modeled residues with a caller-specified coverage floor.
 [State-selective site workflow](devguide/pending_proposals/first_scientific_workflow.md#prioritizing-sites-for-a-preferred-receptor-state)
 
+`allomt.prioritize_residue_matched_state_sites` compares the change in a
+candidate's functional response with the changes at the same distance-matched
+control residues across states.
+[Paired control workflow](devguide/pending_proposals/first_scientific_workflow.md#paired-residue-controls-across-states)
+
 `allomt.summarize_recovery_panel` reports structural recovery, rank coverage
 and paired comparisons against a declared baseline.
 [Held-out evaluation](devguide/pending_proposals/first_scientific_workflow.md#held-out-structural-recovery)

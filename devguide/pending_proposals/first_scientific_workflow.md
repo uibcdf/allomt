@@ -563,6 +563,64 @@ glucokinase comparison therefore covers the two mode counts at 12 Å and the
 two settings.
 [Projection execution receipt](../validation/state_projection_execution.json)
 
+### Paired residue controls across states
+
+`prioritize_residue_matched_state_sites` compares the modeled change in
+site-to-function response with the change at comparable control residues.
+Supply `StateResponses`, the exact modeled functional receivers on the
+preferred state, and `FunctionalDistances` to their mapped equivalents in
+each state. The method uses one shared modeled source for each retained
+site group and checks the coverage against all original site groups.
+
+For each site source, retain control residues whose distance to the nearest
+functional receiver is within the declared tolerance in every state. Each
+candidate's control pool excludes its original groups and the functional
+groups. Controls keep the same identity across states and settings. The
+control sets are determined by geometry. Missing or nonfinite PRS for any
+used pair leaves the site visible with its controls and without a rank.
+
+For each configuration and alternative state, calculate the preferred-minus-
+alternative change in mean normalized PRS over the functional receivers.
+Average these changes over the site sources. Subtract the mean of the per-source
+medians of paired control changes. The score is the smallest excess across
+the compared configurations and alternatives. A positive score means that all
+compared excesses were positive. The output records each set of controls, the
+actual receiver and source atoms, every contrast, and geometric coverage gaps.
+The original preferred atom selection remains available for design handoffs.
+
+The state replay can include both the regional contrast and this paired
+residue baseline. Use `--residue-control-tolerance` with a length quantity.
+The example reuses the 0.4 nm tolerance and three-controls minimum of the
+single-state residue comparison. It applies the tolerance in each receptor
+and otherwise uses the same cohort, modeled groups and functional receivers
+as the projected regional replay. [Single-state protocol](../validation/residue_matched_protocol.json)
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 \
+  python examples/prioritize_site_states.py \
+  --structures /path/to/pinned-structures --case gck \
+  --minimum-site-group-coverage 0.8 --minimum-functional-group-coverage 0.8 \
+  --residue-control-tolerance '0.4 nm' \
+  --output /path/to/new-paired-controls.json
+```
+
+| Case | Compared configurations | Ranked footprints | Positive regional minima | Positive paired minima | Positive in both |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| TcTIM | 6 | 23 of 23 | 0 | 4 | 0 |
+| PTP1B | 6 | 17 of 20 | 0 | 2 | 0 |
+| Glucokinase | 2 | 36 of 36 | 32 | 16 | 12 |
+
+The leading paired sites were `POC-16/1` in TcTIM, `POC-13/1` in PTP1B and
+`POC-17/1` in glucokinase. The two baselines ask different mechanical
+questions. The regional contrast measures response to the same site at
+different endpoints. The paired residue contrast holds the endpoint fixed
+and compares perturbations of the site with those of control sources. The
+glucokinase result still uses the 12 shared functional residues and the two
+settings at 12 Å. All three regional reports reproduced their earlier bytes
+after removing the new paired analysis field.
+[Paired-control execution receipt](../validation/state_residue_controls_execution.json) ·
+[Analytic controls](../../tests/test_state_residue_controls.py)
+
 ## Assessing probe-dependent functional modulation
 
 Use `assess_functional_modulation` when a matched assay reports one endpoint in
