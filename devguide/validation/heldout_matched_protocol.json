@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "base_panel_sha256": "be9063eaf5b0cb058e6c61ec6a00865a7729a3b377f21b3cdc5a992f76c641fa",
+  "role": "held_out_evaluation",
+  "distance_tolerance": "0.4 nm",
+  "max_size_ratio": 1.5,
+  "minimum_controls": 3
+}

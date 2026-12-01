@@ -1,0 +1,349 @@
+{
+  "schema": 1,
+  "role": "held_out_evaluation",
+  "manifest_sha256": "be9063eaf5b0cb058e6c61ec6a00865a7729a3b377f21b3cdc5a992f76c641fa",
+  "matched_protocol_sha256": "a0c071c1219b0d8b9d1deb07295f637a857be83ce6a72de6f9ad1c6c5fbcf6d4",
+  "report_sha256": "427f1ea87a836d2f86f604596a113b75f5a1a5380a0901f4a4e5758868d12143",
+  "independent_replay_report_sha256": "427f1ea87a836d2f86f604596a113b75f5a1a5380a0901f4a4e5758868d12143",
+  "diagnostic_replay_report_sha256": "e64e41e806acb14060cf4cf28ad655790d2a1660e4c0bf3c2b82c9cd444d63c4",
+  "provider_environment_receipt": "design_panel_execution.json",
+  "runtime_reported_versions": {
+    "elastnetmt": "0.1.0",
+    "molsysmt": "0+unknown",
+    "networkx": "3.7",
+    "python": "3.14.10",
+    "pyunitwizard": "0.29.5+5.g4b68ca4",
+    "topomt": "1.0.0+70.g303bd33.dirty"
+  },
+  "tests_passed": 60,
+  "top_k": 3,
+  "cases": [
+    {
+      "case": "casp7",
+      "role": "held_out",
+      "candidate_count": 23,
+      "reference_coverage": {
+        "as_deposited": 0.9,
+        "exchanged_subunits": 0.9
+      },
+      "functional_groups_without_ca": [],
+      "best_jaccard": 0.1794871794871795,
+      "pocket_status_counts": {
+        "ranked": 14,
+        "overlaps_functional_region": 2,
+        "insufficient_controls": 7
+      },
+      "matched_pockets": [
+        {
+          "site": "POC-19",
+          "status": "insufficient_controls",
+          "control_count": 0
+        }
+      ],
+      "ranks": {
+        "geometry": 19,
+        "functional_prs": 3,
+        "control_contrast": 14,
+        "distal_functional_prs": 3,
+        "matched_pocket_contrast": null
+      },
+      "outcomes": {
+        "geometry": "rank_miss",
+        "functional_prs": "recovered",
+        "control_contrast": "rank_miss",
+        "distal_functional_prs": "recovered",
+        "matched_pocket_contrast": "unranked"
+      },
+      "unavailable_configurations": {
+        "10 angstrom, 10 modes": {
+          "error": "The AnisotropicNetworkModel network has 7 zero modes; expected 6 rigid modes. Check connectivity and geometric constraints; increase the cutoff or revise the node selection.",
+          "error_type": "DegenerateNetworkError"
+        },
+        "10 angstrom, 5 modes": {
+          "error": "The AnisotropicNetworkModel network has 7 zero modes; expected 6 rigid modes. Check connectivity and geometric constraints; increase the cutoff or revise the node selection.",
+          "error_type": "DegenerateNetworkError"
+        },
+        "8 angstrom, 10 modes": {
+          "error": "The AnisotropicNetworkModel network has 14 zero modes; expected 6 rigid modes. Check connectivity and geometric constraints; increase the cutoff or revise the node selection.",
+          "error_type": "DegenerateNetworkError"
+        },
+        "8 angstrom, 5 modes": {
+          "error": "The AnisotropicNetworkModel network has 14 zero modes; expected 6 rigid modes. Check connectivity and geometric constraints; increase the cutoff or revise the node selection.",
+          "error_type": "DegenerateNetworkError"
+        }
+      }
+    },
+    {
+      "case": "pdk2",
+      "role": "held_out",
+      "candidate_count": 56,
+      "reference_coverage": {
+        "as_deposited": 1.0,
+        "exchanged_subunits": 1.0
+      },
+      "functional_groups_without_ca": [
+        [
+          "A",
+          "315",
+          "LEU"
+        ],
+        [
+          "A",
+          "316",
+          "ALA"
+        ],
+        [
+          "A",
+          "317",
+          "GLY"
+        ],
+        [
+          "A",
+          "318",
+          "PHE"
+        ],
+        [
+          "A-2",
+          "315",
+          "LEU"
+        ],
+        [
+          "A-2",
+          "316",
+          "ALA"
+        ],
+        [
+          "A-2",
+          "317",
+          "GLY"
+        ],
+        [
+          "A-2",
+          "318",
+          "PHE"
+        ]
+      ],
+      "best_jaccard": 0.6666666666666666,
+      "pocket_status_counts": {
+        "insufficient_controls": 5,
+        "ranked": 41,
+        "overlaps_functional_region": 10
+      },
+      "matched_pockets": [
+        {
+          "site": "POC-1",
+          "status": "insufficient_controls",
+          "control_count": 1
+        },
+        {
+          "site": "POC-2",
+          "status": "insufficient_controls",
+          "control_count": 1
+        }
+      ],
+      "ranks": {
+        "geometry": 1,
+        "functional_prs": 51,
+        "control_contrast": 13,
+        "distal_functional_prs": 41,
+        "matched_pocket_contrast": null
+      },
+      "outcomes": {
+        "geometry": "recovered",
+        "functional_prs": "rank_miss",
+        "control_contrast": "rank_miss",
+        "distal_functional_prs": "rank_miss",
+        "matched_pocket_contrast": "unranked"
+      },
+      "unavailable_configurations": {}
+    },
+    {
+      "case": "shp2",
+      "role": "held_out_related_family",
+      "candidate_count": 34,
+      "reference_coverage": {
+        "as_deposited": 1.0
+      },
+      "functional_groups_without_ca": [],
+      "best_jaccard": 0.5555555555555556,
+      "pocket_status_counts": {
+        "insufficient_controls": 12,
+        "ranked": 20,
+        "overlaps_functional_region": 2
+      },
+      "matched_pockets": [
+        {
+          "site": "POC-18",
+          "status": "insufficient_controls",
+          "control_count": 0
+        }
+      ],
+      "ranks": {
+        "geometry": 18,
+        "functional_prs": 26,
+        "control_contrast": 11,
+        "distal_functional_prs": 24,
+        "matched_pocket_contrast": null
+      },
+      "outcomes": {
+        "geometry": "rank_miss",
+        "functional_prs": "rank_miss",
+        "control_contrast": "rank_miss",
+        "distal_functional_prs": "rank_miss",
+        "matched_pocket_contrast": "unranked"
+      },
+      "unavailable_configurations": {}
+    }
+  ],
+  "method_summary": [
+    {
+      "available_ranks": 3,
+      "cases_by_outcome": {
+        "failed": [],
+        "not_detected": [],
+        "rank_miss": [
+          "casp7",
+          "shp2"
+        ],
+        "recovered": [
+          "pdk2"
+        ],
+        "reference_unresolved": [],
+        "unranked": []
+      },
+      "method": "geometry",
+      "recovered": 1,
+      "recovery_among_ranked": 0.3333333333333333,
+      "recovery_fraction": 0.3333333333333333,
+      "resolved_references": 3
+    },
+    {
+      "available_ranks": 3,
+      "cases_by_outcome": {
+        "failed": [],
+        "not_detected": [],
+        "rank_miss": [
+          "pdk2",
+          "shp2"
+        ],
+        "recovered": [
+          "casp7"
+        ],
+        "reference_unresolved": [],
+        "unranked": []
+      },
+      "method": "functional_prs",
+      "recovered": 1,
+      "recovery_among_ranked": 0.3333333333333333,
+      "recovery_fraction": 0.3333333333333333,
+      "resolved_references": 3
+    },
+    {
+      "available_ranks": 3,
+      "cases_by_outcome": {
+        "failed": [],
+        "not_detected": [],
+        "rank_miss": [
+          "casp7",
+          "pdk2",
+          "shp2"
+        ],
+        "recovered": [],
+        "reference_unresolved": [],
+        "unranked": []
+      },
+      "method": "control_contrast",
+      "recovered": 0,
+      "recovery_among_ranked": 0.0,
+      "recovery_fraction": 0.0,
+      "resolved_references": 3
+    },
+    {
+      "available_ranks": 3,
+      "cases_by_outcome": {
+        "failed": [],
+        "not_detected": [],
+        "rank_miss": [
+          "pdk2",
+          "shp2"
+        ],
+        "recovered": [
+          "casp7"
+        ],
+        "reference_unresolved": [],
+        "unranked": []
+      },
+      "method": "distal_functional_prs",
+      "recovered": 1,
+      "recovery_among_ranked": 0.3333333333333333,
+      "recovery_fraction": 0.3333333333333333,
+      "resolved_references": 3
+    },
+    {
+      "available_ranks": 0,
+      "cases_by_outcome": {
+        "failed": [],
+        "not_detected": [],
+        "rank_miss": [],
+        "recovered": [],
+        "reference_unresolved": [],
+        "unranked": [
+          "casp7",
+          "pdk2",
+          "shp2"
+        ]
+      },
+      "method": "matched_pocket_contrast",
+      "recovered": 0,
+      "recovery_among_ranked": null,
+      "recovery_fraction": 0.0,
+      "resolved_references": 3
+    }
+  ],
+  "paired_rank_summary": [
+    {
+      "baseline": "geometry",
+      "better": 1,
+      "method": "functional_prs",
+      "only_baseline_ranked": [],
+      "only_method_ranked": [],
+      "tied": 0,
+      "worse": 2,
+      "jointly_ranked": 3
+    },
+    {
+      "baseline": "geometry",
+      "better": 2,
+      "method": "control_contrast",
+      "only_baseline_ranked": [],
+      "only_method_ranked": [],
+      "tied": 0,
+      "worse": 1,
+      "jointly_ranked": 3
+    },
+    {
+      "baseline": "geometry",
+      "better": 1,
+      "method": "distal_functional_prs",
+      "only_baseline_ranked": [],
+      "only_method_ranked": [],
+      "tied": 0,
+      "worse": 2,
+      "jointly_ranked": 3
+    },
+    {
+      "baseline": "geometry",
+      "better": 0,
+      "method": "matched_pocket_contrast",
+      "only_baseline_ranked": [
+        "casp7",
+        "pdk2",
+        "shp2"
+      ],
+      "only_method_ranked": [],
+      "tied": 0,
+      "worse": 0,
+      "jointly_ranked": 0
+    }
+  ]
+}

@@ -793,9 +793,86 @@ routes across its available models. The best structural overlap for the
 glucokinase reference remained Jaccard 0.105. The original three rankings and
 their underlying reports were reproduced byte for byte after removing the
 added diagnostic fields. The panel was already observed during design of
-this extension and supplies diagnostic evidence. A new panel is needed to
-assess generalization. [Execution receipt](../validation/matched_site_execution.json) ·
+this extension and supplies diagnostic evidence. The held-out evaluation below
+uses distinct targets. [Execution receipt](../validation/matched_site_execution.json) ·
 [Analytic controls](../../tests/test_matched_sites.py)
+
+## Held-out structural recovery
+
+The [held-out manifest](../validation/heldout_design_panel.json) fixes the
+structures, assembly, functional receivers and bound-ligand references for three
+targets that were absent from the diagnostic replay. The [matched-control
+protocol](../validation/heldout_matched_protocol.json) identifies the manifest by
+SHA-256. Both were fixed before inspecting ranks, using the same detector,
+structural recovery criteria, elastic models and matched-control settings as the
+diagnostic replay. SHP2 adds a distinct target in the protein tyrosine
+phosphatase family already represented by PTP1B.
+
+- Caspase-7 uses chains A and B of 1K86 and 1SHJ. The reference uses heavy
+  atoms of the chain A DICA instance (`NXN`) in 1SHJ and tests both subunit
+  correspondences. The functional region is His144 and Cys186 on both subunits.
+  The DICA-bound construct carries the engineered D169A substitution.
+  [1K86](https://www.rcsb.org/structure/1K86) ·
+  [1SHJ](https://www.rcsb.org/structure/1SHJ) ·
+  [Catalytic region](https://pmc.ncbi.nlm.nih.gov/articles/PMC2758006/)
+- PDK2 uses the RCSB assembly 1 mmCIF files for 2BTZ, 2BU7 and 2BU2. The
+  protein chains are A and A-2. One Pfz3 instance (`TF3`, chain B of 2BU7)
+  defines the structural reference. The second correspondence exchanges the
+  two subunits. The functional region uses ATP heavy-atom contacts within
+  4 Å in 2BU2. [2BTZ](https://www.rcsb.org/structure/2BTZ) ·
+  [2BU7](https://www.rcsb.org/structure/2BU7) ·
+  [2BU2](https://www.rcsb.org/structure/2BU2)
+- SHP2 uses chain A of 2SHP and 5EHR with Asp425, Cys459 and Arg465 as
+  functional receivers. 2SHP carries three substitutions and contains
+  detergent in the deposited structure. The workflow selects amino acids
+  only for the receptor and uses chain A SHP099 (`5OD`) contacts from 5EHR as
+  the reference. [2SHP](https://www.rcsb.org/structure/2SHP) ·
+  [5EHR](https://www.rcsb.org/structure/5EHR)
+
+Use the filenames in the manifest with the RCSB download service and verify
+their SHA-256 values. Replay with the providers pinned in the original
+[environment receipt](../validation/design_panel_execution.json).
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 \
+  python examples/evaluate_design_panel.py \
+  --structures /path/to/pinned-structures --output /path/to/new-report.json \
+  --manifest devguide/validation/heldout_design_panel.json \
+  --matched-protocol devguide/validation/heldout_matched_protocol.json --summarize
+```
+
+`summarize_recovery_panel` accepts per-case recovery results and a baseline.
+Its overall top-three fraction includes all evaluable cases with a resolved
+reference, including detection misses and unranked matches. The conditional
+fraction uses cases with an available rank. Failed runs and unresolved
+references are reported explicitly. The paired comparison uses only cases
+with both ranks and names the cases where only one method returned a rank.
+The example uses geometry as the baseline.
+
+| Case | Best Jaccard | Geometry rank | Functional PRS rank | Functional-control contrast rank | Distal PRS rank | Matched-pocket rank |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Caspase-7 | 0.179 | 19 | 3 | 14 | 3 | Unranked (0 controls) |
+| PDK2 | 0.667 | 1 | 51 | 13 | 41 | Unranked (1 control per tied pocket) |
+| SHP2 | 0.556 | 18 | 26 | 11 | 24 | Unranked (0 controls) |
+
+All three references resolved and had a positive pocket overlap. Geometry,
+functional PRS and distal PRS each recovered one of three references in the
+top three. Geometry recovered PDK2 and both PRS variants recovered caspase-7.
+Functional-control contrast ranked all three references outside the top three.
+Matched-pocket contrast assigned ranks to 75 of 113 detected pockets across
+the panel and lacked the three required controls for every best-overlap
+pocket. Its top-three fraction was zero of three overall and undefined among
+ranked references. These observations keep matched contrast available as
+optional evidence for pockets with sufficient controls. The three cases
+provide descriptive evidence about coverage. The structural endpoint uses
+site overlap and carries no functional assay readout.
+
+Four caspase-7 model configurations were unavailable because the 8 Å and
+10 Å networks had excess zero modes. Its best pocket had limited residue
+overlap despite its PRS rank. For PDK2, eight of 36 ATP-contact receiver
+residues lacked Cα coordinates in 2BTZ. The replay preserved these
+coverage limits. [Execution receipt](../validation/heldout_panel_execution.json) ·
+[Panel summary tests](../../tests/test_recovery_panel.py)
 
 ## Provider boundary checks
 

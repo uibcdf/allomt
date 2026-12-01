@@ -37,6 +37,13 @@ from .pose_evaluation import (
     SitePoseEvaluations,
     evaluate_site_poses,
 )
+from .recovery_panel import (
+    PairedRank,
+    PairedRankComparison,
+    PanelMethodRecovery,
+    RecoveryPanelSummary,
+    summarize_recovery_panel,
+)
 from .site_assessment import (
     ReceiverResponse,
     ReceptorContext,
@@ -92,6 +99,9 @@ __all__ = [
     "FunctionalReadout",
     "MatchedPocket",
     "MatchedPocketResponse",
+    "PairedRank",
+    "PairedRankComparison",
+    "PanelMethodRecovery",
     "PerturbationOutcome",
     "PoseEvaluation",
     "RankingRecovery",
@@ -99,6 +109,7 @@ __all__ = [
     "ReceiverMotion",
     "ReceiverResponse",
     "ReceptorContext",
+    "RecoveryPanelSummary",
     "ReferenceMapping",
     "RegionContrast",
     "RouteEvidence",
@@ -130,4 +141,5 @@ __all__ = [
     "generate_site_pharmacophores",
     "prioritize_matched_sites",
     "prioritize_sites",
+    "summarize_recovery_panel",
 ]

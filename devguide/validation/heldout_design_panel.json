@@ -1,0 +1,544 @@
+{
+  "schema": 1,
+  "protocol": {
+    "detector": "fpocket4",
+    "implementation": "native",
+    "reference_contact_angstrom": 4,
+    "cutoffs_angstrom": [
+      8,
+      10,
+      12
+    ],
+    "mode_counts": [
+      5,
+      10
+    ],
+    "max_paths": 3,
+    "min_abs_correlation": 0.2,
+    "top_k": 3,
+    "min_reference_coverage": 0.5,
+    "min_jaccard": 0.0
+  },
+  "cases": [
+    {
+      "id": "casp7",
+      "role": "held_out",
+      "family": "caspase cysteine protease",
+      "apo": {
+        "pdb": "1K86",
+        "sha256": "abc4e508c73f85fe80db0eb88ca8fbfd0d3174785efccc0f6783d1f154773fcf"
+      },
+      "bound": {
+        "pdb": "1SHJ",
+        "sha256": "998e97c27b5d58cd2bcea808af99439b787696dcdb596aacdfc834bbc6f620a2"
+      },
+      "assembly": 1,
+      "chains": [
+        "A",
+        "B"
+      ],
+      "ligand": "NXN",
+      "ligand_chain": "A",
+      "reference_source": "https://www.rcsb.org/structure/1SHJ",
+      "reference_groups": [
+        [
+          "A",
+          "147",
+          "GLU"
+        ],
+        [
+          "A",
+          "159",
+          "ILE"
+        ],
+        [
+          "A",
+          "160",
+          "LYS"
+        ],
+        [
+          "A",
+          "211",
+          "TYR"
+        ],
+        [
+          "A",
+          "213",
+          "ILE"
+        ],
+        [
+          "A",
+          "214",
+          "PRO"
+        ],
+        [
+          "A",
+          "221",
+          "PHE"
+        ],
+        [
+          "A",
+          "223",
+          "TYR"
+        ],
+        [
+          "A",
+          "290",
+          "CYS"
+        ],
+        [
+          "A",
+          "292",
+          "VAL"
+        ]
+      ],
+      "chain_maps": {
+        "as_deposited": {
+          "A": "A",
+          "B": "B"
+        },
+        "exchanged_subunits": {
+          "A": "B",
+          "B": "A"
+        }
+      },
+      "functional_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2758006/",
+      "functional_groups": [
+        [
+          "A",
+          "144",
+          "HIS"
+        ],
+        [
+          "A",
+          "186",
+          "CYS"
+        ],
+        [
+          "B",
+          "144",
+          "HIS"
+        ],
+        [
+          "B",
+          "186",
+          "CYS"
+        ]
+      ]
+    },
+    {
+      "id": "pdk2",
+      "role": "held_out",
+      "family": "pyruvate dehydrogenase kinase",
+      "apo": {
+        "pdb": "2BTZ",
+        "file": "2BTZ-assembly1.cif",
+        "sha256": "baa72c09f82d374681f624a27eb497aeb1c798910619da83f8fe15f59559a169"
+      },
+      "bound": {
+        "pdb": "2BU7",
+        "file": "2BU7-assembly1.cif",
+        "sha256": "e46b3e5c27e7ba8369a485df69b748d93d286f4aba6249d394312df16df3a5fb"
+      },
+      "assembly": 1,
+      "chains": [
+        "A",
+        "A-2"
+      ],
+      "ligand": "TF3",
+      "ligand_chain": "B",
+      "reference_source": "https://www.rcsb.org/structure/2BU7",
+      "reference_groups": [
+        [
+          "A",
+          "122",
+          "MET"
+        ],
+        [
+          "A",
+          "125",
+          "GLY"
+        ],
+        [
+          "A",
+          "126",
+          "VAL"
+        ],
+        [
+          "A",
+          "129",
+          "TYR"
+        ],
+        [
+          "A",
+          "142",
+          "ASN"
+        ],
+        [
+          "A",
+          "143",
+          "ILE"
+        ],
+        [
+          "A",
+          "146",
+          "PHE"
+        ],
+        [
+          "A",
+          "147",
+          "LEU"
+        ],
+        [
+          "A",
+          "374",
+          "TYR"
+        ],
+        [
+          "A",
+          "63",
+          "LEU"
+        ],
+        [
+          "A",
+          "64",
+          "PRO"
+        ],
+        [
+          "A",
+          "66",
+          "ARG"
+        ],
+        [
+          "A",
+          "67",
+          "VAL"
+        ],
+        [
+          "A",
+          "73",
+          "VAL"
+        ]
+      ],
+      "chain_maps": {
+        "as_deposited": {
+          "A": "A",
+          "A-2": "A-2"
+        },
+        "exchanged_subunits": {
+          "A": "A-2",
+          "A-2": "A"
+        }
+      },
+      "functional_source": "ATP heavy-atom contacts at 4 angstrom in 2BU2 assembly 1",
+      "functional_groups": [
+        [
+          "A",
+          "243",
+          "GLU"
+        ],
+        [
+          "A",
+          "247",
+          "ASN"
+        ],
+        [
+          "A",
+          "248",
+          "ALA"
+        ],
+        [
+          "A",
+          "250",
+          "ARG"
+        ],
+        [
+          "A",
+          "251",
+          "ALA"
+        ],
+        [
+          "A",
+          "282",
+          "ASP"
+        ],
+        [
+          "A",
+          "287",
+          "VAL"
+        ],
+        [
+          "A",
+          "295",
+          "LEU"
+        ],
+        [
+          "A",
+          "315",
+          "LEU"
+        ],
+        [
+          "A",
+          "316",
+          "ALA"
+        ],
+        [
+          "A",
+          "317",
+          "GLY"
+        ],
+        [
+          "A",
+          "318",
+          "PHE"
+        ],
+        [
+          "A",
+          "319",
+          "GLY"
+        ],
+        [
+          "A",
+          "320",
+          "TYR"
+        ],
+        [
+          "A",
+          "321",
+          "GLY"
+        ],
+        [
+          "A",
+          "322",
+          "LEU"
+        ],
+        [
+          "A",
+          "323",
+          "PRO"
+        ],
+        [
+          "A",
+          "346",
+          "THR"
+        ],
+        [
+          "A-2",
+          "243",
+          "GLU"
+        ],
+        [
+          "A-2",
+          "247",
+          "ASN"
+        ],
+        [
+          "A-2",
+          "248",
+          "ALA"
+        ],
+        [
+          "A-2",
+          "250",
+          "ARG"
+        ],
+        [
+          "A-2",
+          "251",
+          "ALA"
+        ],
+        [
+          "A-2",
+          "282",
+          "ASP"
+        ],
+        [
+          "A-2",
+          "287",
+          "VAL"
+        ],
+        [
+          "A-2",
+          "295",
+          "LEU"
+        ],
+        [
+          "A-2",
+          "315",
+          "LEU"
+        ],
+        [
+          "A-2",
+          "316",
+          "ALA"
+        ],
+        [
+          "A-2",
+          "317",
+          "GLY"
+        ],
+        [
+          "A-2",
+          "318",
+          "PHE"
+        ],
+        [
+          "A-2",
+          "319",
+          "GLY"
+        ],
+        [
+          "A-2",
+          "320",
+          "TYR"
+        ],
+        [
+          "A-2",
+          "321",
+          "GLY"
+        ],
+        [
+          "A-2",
+          "322",
+          "LEU"
+        ],
+        [
+          "A-2",
+          "323",
+          "PRO"
+        ],
+        [
+          "A-2",
+          "346",
+          "THR"
+        ]
+      ],
+      "functional_ligand": "ATP",
+      "functional_structure": {
+        "pdb": "2BU2",
+        "file": "2BU2-assembly1.cif",
+        "sha256": "b92342cd58169a716919ed01503cf18fd8c6c8bb740692b150ab9175ddca7cad"
+      }
+    },
+    {
+      "id": "shp2",
+      "role": "held_out_related_family",
+      "family": "protein tyrosine phosphatase",
+      "apo": {
+        "pdb": "2SHP",
+        "sha256": "aa5c10db3cf5d19115ee23c6613d5a2baf1d765df8b92254b28af792b2971f54"
+      },
+      "bound": {
+        "pdb": "5EHR",
+        "sha256": "6b9f1f8ef26ae77b9f44fd686dea22f4042b4b0f8a910f64f54951fcea0cd24f"
+      },
+      "assembly": 1,
+      "chains": [
+        "A"
+      ],
+      "ligand": "5OD",
+      "ligand_chain": "A",
+      "reference_source": "https://www.rcsb.org/structure/5EHR",
+      "reference_groups": [
+        [
+          "A",
+          "108",
+          "THR"
+        ],
+        [
+          "A",
+          "110",
+          "GLU"
+        ],
+        [
+          "A",
+          "111",
+          "ARG"
+        ],
+        [
+          "A",
+          "113",
+          "PHE"
+        ],
+        [
+          "A",
+          "114",
+          "HIS"
+        ],
+        [
+          "A",
+          "218",
+          "THR"
+        ],
+        [
+          "A",
+          "219",
+          "THR"
+        ],
+        [
+          "A",
+          "249",
+          "GLU"
+        ],
+        [
+          "A",
+          "250",
+          "GLU"
+        ],
+        [
+          "A",
+          "253",
+          "THR"
+        ],
+        [
+          "A",
+          "254",
+          "LEU"
+        ],
+        [
+          "A",
+          "257",
+          "GLN"
+        ],
+        [
+          "A",
+          "491",
+          "PRO"
+        ],
+        [
+          "A",
+          "492",
+          "LYS"
+        ],
+        [
+          "A",
+          "495",
+          "GLN"
+        ]
+      ],
+      "chain_maps": {
+        "as_deposited": {
+          "A": "A"
+        }
+      },
+      "functional_source": "https://www.rcsb.org/structure/5EHR",
+      "functional_groups": [
+        [
+          "A",
+          "425",
+          "ASP"
+        ],
+        [
+          "A",
+          "459",
+          "CYS"
+        ],
+        [
+          "A",
+          "465",
+          "ARG"
+        ]
+      ]
+    }
+  ]
+}

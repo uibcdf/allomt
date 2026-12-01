@@ -23,6 +23,7 @@ from allomt import (
     analyze_candidate_sites,
     evaluate_site_recovery,
     prioritize_matched_sites,
+    summarize_recovery_panel,
 )
 
 _MANIFEST = (
@@ -31,7 +32,10 @@ _MANIFEST = (
 
 
 def _load_structure(directory, entry):
-    path = directory / f"{entry['pdb']}.pdb"
+    filename = entry.get("file", f"{entry['pdb']}.pdb")
+    if Path(filename).name != filename or Path(filename).suffix not in {".pdb", ".cif"}:
+        raise ValueError("structure input must name a local PDB or mmCIF file")
+    path = directory / filename
     digest = sha256(path.read_bytes()).hexdigest()
     if digest != entry["sha256"]:
         raise ValueError(
@@ -62,12 +66,16 @@ def _atom_labels(system):
     return fields, keys
 
 
-def _reference_groups(system, fields, keys, ligand, chains, cutoff):
+def _reference_groups(system, fields, keys, ligand, chains, cutoff, ligand_chain=None):
     ligands = [
         i
         for i, label in enumerate(keys)
-        if label[2] == ligand and fields["atom_type"][i] != "H"
+        if label[2] == ligand
+        and fields["atom_type"][i] != "H"
+        and (ligand_chain is None or label[0] == ligand_chain)
     ]
+    if not ligands:
+        raise ValueError(f"no heavy atoms found for the declared ligand {ligand}")
     protein = [
         i
         for i, label in enumerate(keys)
@@ -198,7 +206,13 @@ def _run_case(case, protocol, directory, matched_protocol=None):
     cutoff = protocol["reference_contact_angstrom"]
     chains = case["chains"]
     observed = _reference_groups(
-        bound, bound_fields, bound_keys, case["ligand"], chains, cutoff
+        bound,
+        bound_fields,
+        bound_keys,
+        case["ligand"],
+        chains,
+        cutoff,
+        case.get("ligand_chain"),
     )
     frozen_reference = {tuple(group) for group in case["reference_groups"]}
     if observed != frozen_reference:
@@ -207,12 +221,25 @@ def _run_case(case, protocol, directory, matched_protocol=None):
         )
     declared_function = tuple(tuple(group) for group in case["functional_groups"])
     if "functional_ligand" in case:
+        functional_system, functional_fields, functional_keys = (
+            bound,
+            bound_fields,
+            bound_keys,
+        )
+        if "functional_structure" in case:
+            functional_system = _load_structure(directory, case["functional_structure"])
+            functional_fields, functional_keys = _atom_labels(functional_system)
         observed_function = _reference_groups(
-            bound, bound_fields, bound_keys, case["functional_ligand"], chains, cutoff
+            functional_system,
+            functional_fields,
+            functional_keys,
+            case["functional_ligand"],
+            chains,
+            cutoff,
         )
         if observed_function != set(declared_function):
             raise ValueError(
-                "the substrate contact readback differs from the frozen functional region"
+                "the ligand contact readback differs from the frozen functional region"
             )
 
     groups = atom_fields["group_index"]
@@ -316,10 +343,10 @@ def _run_case(case, protocol, directory, matched_protocol=None):
     }
     if matched is not None:
         result["distal_priorities"] = asdict(matched)
-    return result
+    return result, recovery
 
 
-def main(structures, output, manifest_path, matched_path=None):
+def main(structures, output, manifest_path, matched_path=None, *, summarize=False):
     if output.exists():
         raise FileExistsError(output)
     manifest_bytes = manifest_path.read_bytes()
@@ -336,13 +363,20 @@ def main(structures, output, manifest_path, matched_path=None):
                 "the matched-control protocol must identify the pinned panel"
             )
     results = []
+    recoveries = {}
+    case_ids = [case["id"] for case in manifest["cases"]]
+    if not case_ids or len(set(case_ids)) != len(case_ids):
+        raise ValueError("the panel must contain distinct case IDs")
     failed = False
     for case in manifest["cases"]:
         try:
-            result = _run_case(case, manifest["protocol"], structures, matched)
+            result, recovery = _run_case(
+                case, manifest["protocol"], structures, matched
+            )
             encoded = json.dumps(result, allow_nan=False)
             print(f"{case['id']} evaluated", file=sys.stderr)
         except Exception as error:
+            recovery = None
             failed = True
             encoded = json.dumps(
                 {
@@ -353,6 +387,7 @@ def main(structures, output, manifest_path, matched_path=None):
             )
             print(f"{case['id']} failed with {type(error).__name__}", file=sys.stderr)
         results.append({"case": case, **json.loads(encoded)})
+        recoveries[case["id"]] = recovery
     report = {
         "schema": 1,
         "manifest_sha256": manifest_hash,
@@ -371,6 +406,18 @@ def main(structures, output, manifest_path, matched_path=None):
             "sha256": sha256(matched_bytes).hexdigest(),
             "protocol": matched,
         }
+    if summarize:
+        methods = ("geometry", "functional_prs", "control_contrast")
+        if matched is not None:
+            methods += ("distal_functional_prs", "matched_pocket_contrast")
+        report["panel_summary"] = asdict(
+            summarize_recovery_panel(
+                recoveries,
+                methods=methods,
+                baseline="geometry",
+                top_k=manifest["protocol"]["top_k"],
+            )
+        )
     with output.open("x", encoding="utf-8") as stream:
         json.dump(report, stream, indent=2, sort_keys=True, allow_nan=False)
         stream.write("\n")
@@ -383,7 +430,7 @@ if __name__ == "__main__":
         "--structures",
         required=True,
         type=Path,
-        help="directory containing the pinned PDB files",
+        help="directory containing the pinned PDB and mmCIF files",
     )
     parser.add_argument(
         "--output", required=True, type=Path, help="new JSON report path"
@@ -392,9 +439,20 @@ if __name__ == "__main__":
     parser.add_argument(
         "--matched-protocol",
         type=Path,
-        help="optional pinned matched-pocket diagnostic protocol",
+        help="optional pinned matched-pocket protocol",
+    )
+    parser.add_argument(
+        "--summarize",
+        action="store_true",
+        help="include coverage and paired rank summaries",
     )
     args = parser.parse_args()
     raise SystemExit(
-        main(args.structures, args.output, args.manifest, args.matched_protocol)
+        main(
+            args.structures,
+            args.output,
+            args.manifest,
+            args.matched_protocol,
+            summarize=args.summarize,
+        )
     )

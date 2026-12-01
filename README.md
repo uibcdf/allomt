@@ -18,6 +18,10 @@ structural recovery against independently mapped reference sites.
 selections and compares their response against pocket controls of similar
 modeled size and distance. [Matched-control workflow](devguide/pending_proposals/first_scientific_workflow.md#matched-pocket-controls-and-distal-selection)
 
+`allomt.summarize_recovery_panel` reports structural recovery, rank coverage
+and paired comparisons against a declared baseline.
+[Held-out evaluation](devguide/pending_proposals/first_scientific_workflow.md#held-out-structural-recovery)
+
 Use `allomt.assess_sites` to evaluate mapped mechanical responses at a functional
 region for one or more candidate sites. The result retains the original receptor
 selection for pharmacophore modeling. It consumes live or reopened ElastNetMT
