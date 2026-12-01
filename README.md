@@ -15,7 +15,9 @@ responses on a prepared receptor. Use `allomt.prioritize_sites` to rank candidat
 sites by their response at the same functional receivers and track rank changes
 across model configurations. Use `allomt.compare_site_states` to measure
 how the response to perturbing the same site changes at matched functional
-receivers in two receptor states. Use `capture_site_features` and
+receivers in two receptor states. `compare_site_regions` compares the same
+candidate perturbations at a functional region and declared controls across
+settings. Use `capture_site_features` and
 `generate_site_pharmacophores` to carry the selected site into a bounded
 PharmacophoreMT enumeration. `evaluate_site_poses` checks prepared ligand poses
 against those hypotheses in the receptor's declared coordinate frame.
@@ -26,6 +28,7 @@ with an aligned structural change at the functional region.
 [AlloMT #2](https://git.uibcdf.org/MolI/allomt/issues/2) ·
 [Usage and validation](devguide/pending_proposals/first_scientific_workflow.md#using-the-site-assessment) ·
 [Site prioritization](devguide/pending_proposals/first_scientific_workflow.md#prioritizing-sites-for-a-functional-region) ·
+[Candidate comparison workflow](devguide/pending_proposals/first_scientific_workflow.md#comparing-candidate-sites-against-control-regions) ·
 [Receptor-state comparison](devguide/pending_proposals/first_scientific_workflow.md#comparing-allosteric-response-across-receptor-states) ·
 [Pharmacophore handoff](devguide/pending_proposals/first_scientific_workflow.md#generating-pharmacophores-from-an-assessed-site) ·
 [Pose evaluation](devguide/pending_proposals/first_scientific_workflow.md#evaluating-placed-candidate-poses) ·

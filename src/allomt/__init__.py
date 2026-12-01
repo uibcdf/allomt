@@ -35,6 +35,12 @@ from .site_prioritization import (
     SitePriority,
     prioritize_sites,
 )
+from .site_regions import (
+    RegionContrast,
+    SiteRegionComparison,
+    SiteRegionEvidence,
+    compare_site_regions,
+)
 
 __all__ = [
     "CandidatePose",
@@ -48,6 +54,7 @@ __all__ = [
     "ReceiverMotion",
     "ReceiverResponse",
     "ReceptorContext",
+    "RegionContrast",
     "SiteAssessment",
     "SiteFeatureInventory",
     "SiteMotionComparison",
@@ -55,6 +62,8 @@ __all__ = [
     "SitePoseEvaluations",
     "SitePrioritization",
     "SitePriority",
+    "SiteRegionComparison",
+    "SiteRegionEvidence",
     "SiteResponse",
     "SiteScore",
     "SiteStateComparison",
@@ -62,6 +71,7 @@ __all__ = [
     "assess_sites",
     "capture_site_features",
     "compare_site_motion",
+    "compare_site_regions",
     "compare_site_states",
     "evaluate_site_poses",
     "generate_site_pharmacophores",

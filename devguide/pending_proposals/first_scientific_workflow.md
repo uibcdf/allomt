@@ -85,6 +85,10 @@ declared intervention and endpoint. [Component responsibilities](../COMPONENT_RE
 7. Test whether the response to a specified directional perturbation agrees
    with an aligned structural change at mapped functional receivers.
    [Directional motion comparison](#comparing-a-site-perturbation-with-structural-motion)
+8. Compare the same candidate perturbations at the functional region and
+   controls across network settings. Carry a chosen site through a matched
+   model comparison and retain its original selection for the handoff.
+   [Candidate comparison workflow](#comparing-candidate-sites-against-control-regions)
 
 Use the [scientific scope](../SCIENTIFIC_SCOPE.md) and provider contracts for
 units, selections, provenance, uncertainty and unsupported outcomes. Issue #2
@@ -211,6 +215,62 @@ These values accompany the PRS rank as complementary evidence. Use
 `capture_site_features` on the same prepared receptor. Rank ranges describe
 sensitivity to the tested configurations. A prediction of activation or
 inhibition needs evidence for a specific intervention and functional endpoint.
+
+## Comparing candidate sites against control regions
+
+Use `compare_site_regions` when selecting candidate perturbations that elicit
+a stronger mechanical response at a functional region than at declared control
+regions. Supply the same labeled ElastNetMT PRS responses and original site
+selections for all regions. Select controls appropriate to the hypothesis,
+considering the receiver count, spatial relation to the site and structural
+context. The functional and control receiver sets must be disjoint.
+
+```python
+from allomt import compare_site_regions
+
+comparison = compare_site_regions(
+    responses_by_configuration,
+    receptor=receptor,
+    sites=site_selections,
+    functional_atoms=functional_atoms,
+    control_regions={"reference region": control_atoms},
+    site_scores=complementary_evidence,
+)
+```
+
+Each region uses its common modeled receiver set and gives equal weight to
+those receivers. Each contrast is the dimensionless normalized PRS mean at the
+functional region minus the mean at a control in the same configuration.
+`comparison.functional` retains the response-only ranking, and `controls`
+retains each control's assessment. Each site in `comparison.sites` keeps the
+per-configuration responses and contrasts and the original receptor selection.
+When all comparisons have finite coverage and matched sources across settings,
+`contrast_range` records the smallest and largest differences. The list is
+ordered by the smallest difference, largest first, followed by incomplete
+cases. A positive lower bound indicates stronger modeled response than every
+declared control over the tested configurations. Interpret the range as
+sensitivity to those controls and model settings.
+
+The [runnable 1TCD example](../../examples/compare_site_hypotheses.py) reads the
+archived TopoMT atom selections and ElastNetMT responses. For each site it prints
+the response-only rank range and the preferential response range. It checks
+the selected site's full-versus-relaxed response with `compare_site_states`
+and carries the original selection forward for the pharmacophore handoff.
+BindingMT remains the owner of binding calculations. The example uses geometric
+receiver controls to verify software behavior. The [reference study protocol](../research/1tcd_study_plan.md)
+defines the independent structural and functional references for a scientific
+evaluation.
+
+```bash
+python examples/compare_site_hypotheses.py /path/to/report.json --chain A
+```
+
+Both chains were replayed using 18 full-dimer PRS archives, two control regions
+per chain and the same 23 candidate selections. Independent calculations on the
+raw archived normalized matrices verified 504 contrasts, the ordering and the
+visible incomplete coverage. The analytic test also exercises a ranking reversal
+and a candidate with a missing control observation.
+[Regional contrast tests](../../tests/test_site_regions.py)
 
 ## Generating pharmacophores from an assessed site
 
@@ -623,6 +683,8 @@ This comparison supplies a reference assessment for the relevant tools.
   explicit units, and distinct bounded, unresolved and missing outcomes.
 - Compare directional force response to aligned structural motion on exact atom
   matches, with visible observation coverage and recorded force provenance.
+- Check preferential response against explicit controls on matched model
+  settings and preserve the chosen candidate through the follow-up comparison.
 
 Repository receiving remains uibcdf/allomt#1. The
 [admission record](../ADMISSION.md) tracks the completed central admission and

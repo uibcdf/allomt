@@ -11,6 +11,8 @@ around site assessment, a declared functional region and a mapped handoff to
 PharmacophoreMT. `assess_sites` produces mapped mechanical evidence.
 `prioritize_sites` ranks candidates at common functional receivers and reports
 which ranks vary across elastic-network settings.
+`compare_site_regions` tests whether that response is stronger at the declared
+functional region than at control regions across the same configurations.
 `compare_site_states` compares normalized site-to-functional-region PRS for
 matched receptors using ElastNetMT numerical results.
 `assess_functional_modulation` estimates how an intervention changes the
@@ -26,6 +28,7 @@ and provider results for verification.
 [R07 direction](DESIGN_DISCUSSION.md#r07--tools-for-pharmacophore-guided-allosteric-design-2026-11-29) ·
 [R08 ownership](DESIGN_DISCUSSION.md#r08--allosteric-comparisons-and-provider-ownership-2026-11-30) ·
 [First development increment](pending_proposals/first_scientific_workflow.md) ·
+[Implementation milestones](ROADMAP.md#implementation-milestones) ·
 [1TCD reference protocol](research/1tcd_study_plan.md)
 
 ## Design records

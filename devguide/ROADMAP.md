@@ -69,6 +69,32 @@ candidate molecule evaluation, and selectivity across relevant receptor states.
 Use PharmacophoreMT and BindingMT for their modeling and screening operations.
 AlloMT owns the criteria and evidence for allosteric action.
 
+### Implementation milestones
+
+Organize implementation around a complete scientific question with prepared
+inputs, a reusable entry point, a runnable example and informative controls.
+Individual operations remain available for other compositions.
+
+1. **Compare candidate sites.** Evaluate the same pockets against one declared
+   functional region and matched control regions. Show both the PRS ranking
+   and the evidence for preferential response across settings. Carry a chosen
+   site through a paired model comparison and retain its receptor selection
+   for PharmacophoreMT. [Implemented comparison and replay](pending_proposals/first_scientific_workflow.md#comparing-candidate-sites-against-control-regions)
+2. **Explain candidate communication mechanisms.** Use mapped contact or
+   interaction evidence and mechanical response to propose alternative residue
+   routes between the site and functional region. Compare their agreement
+   across compatible models or structures. Report the evidence along each
+   route and design a perturbation that can discriminate between alternatives.
+   Exercise an analytic branched control and a structurally mapped case.
+   [Mechanism questions](DESIGN_QUESTIONS.md#q04--mechanisms-paths-and-resolution)
+3. **Evaluate predictions for design.** Collect independent references with
+   documented positive and negative or unresolved cases. Benchmark candidate
+   recovery and coverage against geometric and mechanical baselines. Relate
+   selected mechanisms to matched functional evidence and test which
+   conclusions depend on the probe or state. Hand off the design selections
+   and consume provider results at their declared endpoints.
+   [Validation objective](PROPOSED_EXTENSIONS.md#p07--calibrated-comparisons-and-a-scientific-validation-workbench)
+
 ## Later integration and delivery
 
 Assess visualization, additional mechanisms/methods, portable results, scientific
