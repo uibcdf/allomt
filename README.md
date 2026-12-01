@@ -25,6 +25,8 @@ Use `assess_functional_modulation` to interpret matched functional readouts
 for a declared probe and intervention, with their uncertainty and units.
 Use `compare_site_motion` to compare a specified directional perturbation
 with an aligned structural change at the functional region.
+Use `compare_communication_routes` to compare alternative contact-supported
+residue routes and test a route-specific perturbation in the model.
 [AlloMT #2](https://git.uibcdf.org/MolI/allomt/issues/2) ·
 [Usage and validation](devguide/pending_proposals/first_scientific_workflow.md#using-the-site-assessment) ·
 [Site prioritization](devguide/pending_proposals/first_scientific_workflow.md#prioritizing-sites-for-a-functional-region) ·
@@ -34,6 +36,7 @@ with an aligned structural change at the functional region.
 [Pose evaluation](devguide/pending_proposals/first_scientific_workflow.md#evaluating-placed-candidate-poses) ·
 [Functional modulation](devguide/pending_proposals/first_scientific_workflow.md#assessing-probe-dependent-functional-modulation) ·
 [Directional motion comparison](devguide/pending_proposals/first_scientific_workflow.md#comparing-a-site-perturbation-with-structural-motion) ·
+[Communication routes](devguide/pending_proposals/first_scientific_workflow.md#comparing-communication-routes-and-perturbations) ·
 [Provider example](examples/site_to_pharmacophore.py)
 
 The design discussion spans several rounds. [The developer guide](devguide/README.md)

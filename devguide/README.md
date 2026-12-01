@@ -19,6 +19,8 @@ matched receptors using ElastNetMT numerical results.
 response to a declared probe using four matched functional readouts.
 `compare_site_motion` compares an ElastNetMT force response with an aligned
 structural change at atom-matched functional receivers.
+`compare_communication_routes` combines mapped contacts and correlations to
+compare residue routes across models and test route-specific node masking.
 `capture_site_features` and `generate_site_pharmacophores` preserve that site
 through feature capture and bounded hypothesis enumeration. `evaluate_site_poses`
 links the ligand pose evaluation to the same site and records the hypothesis

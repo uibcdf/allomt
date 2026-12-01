@@ -1,5 +1,16 @@
 """Prediction and characterization of allosteric mechanisms."""
 
+from .communication import (
+    CommunicationAnalysis,
+    CommunicationConfiguration,
+    CommunicationModel,
+    CommunicationRoute,
+    PerturbationOutcome,
+    RouteEvidence,
+    RoutePerturbation,
+    RouteStep,
+    compare_communication_routes,
+)
 from .functional_modulation import (
     FunctionalAssay,
     FunctionalChange,
@@ -44,17 +55,25 @@ from .site_regions import (
 
 __all__ = [
     "CandidatePose",
+    "CommunicationAnalysis",
+    "CommunicationConfiguration",
+    "CommunicationModel",
+    "CommunicationRoute",
     "ConfigurationPriorities",
     "FunctionalAssay",
     "FunctionalChange",
     "FunctionalModulation",
     "FunctionalReadout",
+    "PerturbationOutcome",
     "PoseEvaluation",
     "ReceiverChange",
     "ReceiverMotion",
     "ReceiverResponse",
     "ReceptorContext",
     "RegionContrast",
+    "RouteEvidence",
+    "RoutePerturbation",
+    "RouteStep",
     "SiteAssessment",
     "SiteFeatureInventory",
     "SiteMotionComparison",
@@ -70,6 +89,7 @@ __all__ = [
     "assess_functional_modulation",
     "assess_sites",
     "capture_site_features",
+    "compare_communication_routes",
     "compare_site_motion",
     "compare_site_regions",
     "compare_site_states",

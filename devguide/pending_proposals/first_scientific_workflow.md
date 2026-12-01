@@ -89,6 +89,10 @@ declared intervention and endpoint. [Component responsibilities](../COMPONENT_RE
    controls across network settings. Carry a chosen site through a matched
    model comparison and retain its original selection for the handoff.
    [Candidate comparison workflow](#comparing-candidate-sites-against-control-regions)
+9. Compare contact-supported residue routes from the chosen site to the
+   functional region on aligned nodes. Test whether masking an interior
+   residue discriminates between supported alternatives.
+   [Communication hypotheses](#comparing-communication-routes-and-perturbations)
 
 Use the [scientific scope](../SCIENTIFIC_SCOPE.md) and provider contracts for
 units, selections, provenance, uncertainty and unsupported outcomes. Issue #2
@@ -526,6 +530,95 @@ Aligned control motions in both directions gave cosines of −1 and +1 with a
 permuted atom map and angstrom inputs under an alternate unit policy.
 [Directional comparison tests](../../tests/test_site_motion.py)
 
+## Comparing communication routes and perturbations
+
+Use `compare_communication_routes` to ask which sequences of contacting
+residues connect a candidate site to a functional region in the supplied
+models. Use MolSysMT `get_contacts` for original atom-index contact pairs
+and ElastNetMT `get_cross_correlations` for normalized correlations, or
+prepare compatible inputs from another provider. Supply one representative
+atom per residue group and record the contact criterion, correlation estimator
+and model settings in the configuration provenance.
+
+```python
+import networkx as nx
+
+from allomt import CommunicationModel, compare_communication_routes
+
+analysis = compare_communication_routes(
+    {
+        "reference model": CommunicationModel(
+            receptor, node_atoms, contact_pairs, correlations, model_provenance
+        ),
+        "comparison model": CommunicationModel(
+            member_receptor,
+            member_nodes,
+            member_contacts,
+            member_correlations,
+            member_provenance,
+            reference_atoms=reference_atoms_in_member_node_order,
+        ),
+    },
+    reference=receptor,
+    site_id=site_id,
+    site_atoms=site_atoms,
+    functional_atoms=functional_atoms,
+    graph_backend=nx,
+    max_paths=5,
+    min_abs_correlation=0.2,
+)
+```
+
+Each correlation matrix follows its model's atom order. For separately
+prepared structures, `reference_atoms` gives the reference counterpart of
+each model node in that same order. All models must cover the same mapped
+reference nodes. Site and functional selections retain original reference
+indices and project by exact atom identity or residue group. Unmapped atoms
+remain visible. The projected regions must be disjoint.
+
+A contact with nonzero absolute correlation at or above the threshold has
+dimensionless cost `-log(abs(correlation))`. Both signs are retained in the
+step evidence. The caller supplies NetworkX for the bounded loopless path
+search. AlloMT retains up to `max_paths` paths per model, using site and
+functional nodes as endpoints only. It evaluates the union of these paths
+across all models. A path can remain supported outside the retained ranks.
+Per-step evidence distinguishes missing contacts, undefined correlations and
+correlations excluded by the threshold. The summary orders routes by support
+count, retained-rank count, then median cost. This use of contact-filtered
+correlations and alternative paths follows dynamical network analysis.
+[Van Wart et al. (2014)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3958135/) ·
+[NetworkX path search](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.simple_paths.shortest_simple_paths.html)
+
+For the first comparable pair with a route-specific interior residue, AlloMT
+masks one exclusive node per available branch and recalculates the leading
+route and cost in configurations where both alternatives were supported.
+Graph masking tests dependence on the chosen contacts and correlations. For a
+follow-up comparison, prepare a perturbation at the nominated group and a
+matched control, keep the same mapped regions, and recompute the contact and
+response inputs. The regional PRS or aligned structural motion can serve as
+a predefined readout for a change in model response. A causal molecular route
+or a signed functional effect requires independent evidence. An empty path
+list records disconnection on the supplied graph, including cases without
+mapped endpoints.
+
+The [branched test](../../tests/test_communication.py) checks two known routes,
+ranking reversal, atom reordering, coverage, and rerouting after reciprocal
+masking. The [runnable 1TCD example](../../examples/compare_communication_routes.py)
+uses the saved pocket selections, MolSysMT contacts and an ElastNetMT ANM
+over two cutoffs and mode windows. It uses separate receiver selections as
+software controls. Provide NetworkX in the caller's development environment
+to run the example and graph tests.
+
+```bash
+python examples/compare_communication_routes.py /path/to/report.json --site POC-16 --chain A
+```
+
+The 1TCD replay used MolSysMT `a8bf1f17a`, ElastNetMT `8361603` and NetworkX
+`3.7`. The 8 and 10 Å contact networks and 5 and 10 mode windows yielded eight
+distinct paths in the union of their first three paths. All eight were eligible
+across all four graphs. Masking original molecule-wide group index `189`
+changed the leading path in the 10 Å graphs and preserved it in the 8 Å graphs.
+
 ## Provider boundary checks
 
 The [executable handoff example](../../examples/site_to_pharmacophore.py) uses
@@ -685,6 +778,8 @@ This comparison supplies a reference assessment for the relevant tools.
   matches, with visible observation coverage and recorded force provenance.
 - Check preferential response against explicit controls on matched model
   settings and preserve the chosen candidate through the follow-up comparison.
+- Compare alternative mapped residue routes across structural or model settings,
+  explain missing route evidence and check route-specific perturbations.
 
 Repository receiving remains uibcdf/allomt#1. The
 [admission record](../ADMISSION.md) tracks the completed central admission and

@@ -85,7 +85,10 @@ Individual operations remain available for other compositions.
    routes between the site and functional region. Compare their agreement
    across compatible models or structures. Report the evidence along each
    route and design a perturbation that can discriminate between alternatives.
-   Exercise an analytic branched control and a structurally mapped case.
+   The first implementation uses contact-supported correlations and tests
+   exclusive interior residues by masking their graph nodes. The checks include
+   an analytic branched control and a mapped 1TCD case.
+   [Implemented route comparison](pending_proposals/first_scientific_workflow.md#comparing-communication-routes-and-perturbations) ·
    [Mechanism questions](DESIGN_QUESTIONS.md#q04--mechanisms-paths-and-resolution)
 3. **Evaluate predictions for design.** Collect independent references with
    documented positive and negative or unresolved cases. Benchmark candidate
