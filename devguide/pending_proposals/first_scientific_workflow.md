@@ -718,6 +718,85 @@ hosted and published-artifact gates
 have their own receiving record. [Execution receipt](../validation/design_panel_execution.json) ·
 [Admission status](../ADMISSION.md)
 
+## Matched pocket controls and distal selection
+
+Use `prioritize_matched_sites` with the design analysis when the intended
+intervention site must be disjoint from the functional region. Any shared atom
+or original residue group excludes a candidate from the distal rankings. The
+full analysis retains these pockets and their original scores. Disjointness
+describes the declared selections on this receptor.
+
+The `distal_functional_prs` ranking uses the same minimum functional-region PRS
+as the MVP, restricted to those disjoint candidates. The `matched_pocket_contrast`
+ranking compares each such pocket to other disjoint detected pockets with
+comparable PRS. A control must share neither an atom nor a group with the
+candidate. Comparability uses the number of modeled source atoms and the mean
+distance from each source to its nearest common functional receiver. The
+default size ratio is 1.5 for larger over smaller. Pass an explicit length
+tolerance and a minimum control count. The same controls are used in every
+configuration. Subtract their median functional PRS from the candidate's mean
+functional PRS in each configuration, then rank by the smallest excess.
+
+The result records distances, source coverage, peer IDs, exclusions and excess
+PRS per configuration. The control pockets have unknown functional status and
+can overlap one another. The excess describes the supplied comparison cohort.
+The leading matched score determines the candidate for communication analysis.
+If matched scores are unavailable, the leading distal PRS candidate provides
+an explicit fallback. Both rankings may be evaluated on the unchanged original
+candidate IDs and frozen reference mappings.
+
+```python
+from pyunitwizard import get_value
+
+from allomt import FunctionalDistances, evaluate_site_recovery, prioritize_matched_sites
+
+matched = prioritize_matched_sites(
+    analysis,
+    geometry=FunctionalDistances(
+        analysis.receptor,
+        modeled_source_atoms,
+        analysis.regional.functional.receiver_atoms,
+        source_to_receiver_lengths,
+        distance_provenance,
+    ),
+    distance_tolerance="0.4 nm",
+    get_value=get_value,
+    communication_models=communication_models,
+    graph_backend=nx,
+)
+outcomes = evaluate_site_recovery(
+    analysis, reference_mappings, additional_rankings=matched.ranks
+)
+```
+
+The [diagnostic protocol](../validation/matched_site_protocol.json) pins the
+original structural panel, a distance tolerance of 0.4 nm and at least three
+controls. Run the same example with that optional protocol for both new rankings.
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 \
+  python examples/evaluate_design_panel.py \
+  --structures /path/to/pinned-pdb-files --output /path/to/new-report.json \
+  --matched-protocol devguide/validation/matched_site_protocol.json
+```
+
+| Case | Original functional PRS rank | Distal PRS rank | Matched contrast rank | Matched pockets with a rank |
+| --- | ---: | ---: | ---: | ---: |
+| TcTIM | 3 | 1 | 1 | 18 of 23 |
+| Glucokinase | 7 | 5 | 1 | 25 of 35 |
+| PTP1B | 11 | 9 | 8 | 15 of 19 |
+
+Eleven pockets overlapped the functional region and eight lacked enough
+controls. The glucokinase selection changed from `POC-28`, which overlapped
+functional endpoints, to `POC-15`, which yielded five ranked communication
+routes across its available models. The best structural overlap for the
+glucokinase reference remained Jaccard 0.105. The original three rankings and
+their underlying reports were reproduced byte for byte after removing the
+added diagnostic fields. The panel was already observed during design of
+this extension and supplies diagnostic evidence. A new panel is needed to
+assess generalization. [Execution receipt](../validation/matched_site_execution.json) ·
+[Analytic controls](../../tests/test_matched_sites.py)
+
 ## Provider boundary checks
 
 The [executable handoff example](../../examples/site_to_pharmacophore.py) uses

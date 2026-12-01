@@ -11,6 +11,8 @@ functional PRS and contrast against controls, then evaluates communication for
 the leading candidate. `evaluate_site_recovery` checks the rankings against
 independently mapped reference sites. The design workflow retains the original
 selection for PharmacophoreMT. `assess_sites` produces mapped mechanical evidence.
+`prioritize_matched_sites` applies an explicit distal selection and compares
+functional response against pockets with similar modeled size and distance.
 `prioritize_sites` ranks candidates at common functional receivers and reports
 which ranks vary across elastic-network settings.
 `compare_site_regions` tests whether that response is stronger at the declared
@@ -34,6 +36,7 @@ and provider results for verification.
 [First development increment](pending_proposals/first_scientific_workflow.md) ·
 [Implementation milestones](ROADMAP.md#implementation-milestones) ·
 [MVP workflow and replay](pending_proposals/first_scientific_workflow.md#mvp-workflow-and-structural-evaluation) ·
+[Matched pocket controls](pending_proposals/first_scientific_workflow.md#matched-pocket-controls-and-distal-selection) ·
 [1TCD reference protocol](research/1tcd_study_plan.md)
 
 ## Design records

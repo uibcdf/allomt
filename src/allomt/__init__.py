@@ -24,6 +24,13 @@ from .functional_modulation import (
     FunctionalReadout,
     assess_functional_modulation,
 )
+from .matched_sites import (
+    DistalSitePriorities,
+    FunctionalDistances,
+    MatchedPocket,
+    MatchedPocketResponse,
+    prioritize_matched_sites,
+)
 from .pose_evaluation import (
     CandidatePose,
     PoseEvaluation,
@@ -77,10 +84,14 @@ __all__ = [
     "ConfigurationPriorities",
     "DesignAnalysis",
     "DesignCandidate",
+    "DistalSitePriorities",
     "FunctionalAssay",
     "FunctionalChange",
+    "FunctionalDistances",
     "FunctionalModulation",
     "FunctionalReadout",
+    "MatchedPocket",
+    "MatchedPocketResponse",
     "PerturbationOutcome",
     "PoseEvaluation",
     "RankingRecovery",
@@ -117,5 +128,6 @@ __all__ = [
     "evaluate_site_poses",
     "evaluate_site_recovery",
     "generate_site_pharmacophores",
+    "prioritize_matched_sites",
     "prioritize_sites",
 ]

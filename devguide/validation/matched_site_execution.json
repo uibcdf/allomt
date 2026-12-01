@@ -1,0 +1,113 @@
+{
+  "alternate_length_policy_check": true,
+  "case_results": [
+    {
+      "best_jaccard": 0.2222222222222222,
+      "candidate_count": 23,
+      "case": "tctim",
+      "communication": "available",
+      "distal_and_matched_recovery": [
+        {
+          "best_rank": 1,
+          "method": "distal_functional_prs",
+          "outcome": "recovered"
+        },
+        {
+          "best_rank": 1,
+          "method": "matched_pocket_contrast",
+          "outcome": "recovered"
+        }
+      ],
+      "original_functional_prs_recovery": {
+        "best_rank": 3,
+        "method": "functional_prs",
+        "outcome": "recovered"
+      },
+      "outcomes": {
+        "insufficient_controls": 2,
+        "overlaps_functional_region": 3,
+        "ranked": 18
+      },
+      "route_count": 4,
+      "selected_site": "POC-5",
+      "selection_method": "matched_pocket_contrast"
+    },
+    {
+      "best_jaccard": 0.10526315789473684,
+      "candidate_count": 35,
+      "case": "gck",
+      "communication": "available",
+      "distal_and_matched_recovery": [
+        {
+          "best_rank": 5,
+          "method": "distal_functional_prs",
+          "outcome": "rank_miss"
+        },
+        {
+          "best_rank": 1,
+          "method": "matched_pocket_contrast",
+          "outcome": "recovered"
+        }
+      ],
+      "original_functional_prs_recovery": {
+        "best_rank": 7,
+        "method": "functional_prs",
+        "outcome": "rank_miss"
+      },
+      "outcomes": {
+        "insufficient_controls": 4,
+        "overlaps_functional_region": 6,
+        "ranked": 25
+      },
+      "route_count": 5,
+      "selected_site": "POC-15",
+      "selection_method": "matched_pocket_contrast"
+    },
+    {
+      "best_jaccard": 0.17647058823529413,
+      "candidate_count": 19,
+      "case": "ptp1b",
+      "communication": "available",
+      "distal_and_matched_recovery": [
+        {
+          "best_rank": 9,
+          "method": "distal_functional_prs",
+          "outcome": "rank_miss"
+        },
+        {
+          "best_rank": 8,
+          "method": "matched_pocket_contrast",
+          "outcome": "rank_miss"
+        }
+      ],
+      "original_functional_prs_recovery": {
+        "best_rank": 11,
+        "method": "functional_prs",
+        "outcome": "rank_miss"
+      },
+      "outcomes": {
+        "insufficient_controls": 2,
+        "overlaps_functional_region": 2,
+        "ranked": 15
+      },
+      "route_count": 10,
+      "selected_site": "POC-11",
+      "selection_method": "matched_pocket_contrast"
+    }
+  ],
+  "isolated_provider_environment_receipt": "design_panel_execution.json",
+  "protocol_sha256": "6bea0feb506e3c961eec0c6b77c46f619e6039e73118e9e4314bc115cd917007",
+  "report_sha256": "e64e41e806acb14060cf4cf28ad655790d2a1660e4c0bf3c2b82c9cd444d63c4",
+  "role": "diagnostic_replay",
+  "runtime_reported_versions": {
+    "elastnetmt": "0.1.0",
+    "molsysmt": "0+unknown",
+    "networkx": "3.7",
+    "python": "3.14.10",
+    "pyunitwizard": "0.29.5+5.g4b68ca4",
+    "topomt": "1.0.0+70.g303bd33.dirty"
+  },
+  "schema": 1,
+  "tests_passed": 57,
+  "unchanged_original_report_sha256": "91011ccbe0b1e27a23accf0c83215d6ab5c15aff16f6e0161ec8b0c036fc438a"
+}

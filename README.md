@@ -14,6 +14,10 @@ routes for the leading contrast. `allomt.evaluate_site_recovery` scores their
 structural recovery against independently mapped reference sites.
 [MVP workflow and replay](devguide/pending_proposals/first_scientific_workflow.md#mvp-workflow-and-structural-evaluation)
 
+`allomt.prioritize_matched_sites` ranks candidates with disjoint functional
+selections and compares their response against pocket controls of similar
+modeled size and distance. [Matched-control workflow](devguide/pending_proposals/first_scientific_workflow.md#matched-pocket-controls-and-distal-selection)
+
 Use `allomt.assess_sites` to evaluate mapped mechanical responses at a functional
 region for one or more candidate sites. The result retains the original receptor
 selection for pharmacophore modeling. It consumes live or reopened ElastNetMT

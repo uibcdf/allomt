@@ -1,6 +1,6 @@
 """Evaluate candidate rankings against independently mapped reference sites."""
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from typing import Literal
 
@@ -103,6 +103,28 @@ def _recovery(method, ranks, matches, eligible, top_k):
     return RankingRecovery(method, "recovered" if rank <= top_k else "rank_miss", rank)
 
 
+def _additional_rankings(analysis, methods):
+    site_ids = {site.site_id for site in analysis.candidates}
+    checked = {}
+    for method, ranks in methods.items():
+        if (
+            not isinstance(method, str)
+            or not method.strip()
+            or method in analysis.ranks
+        ):
+            raise ValueError("additional rankings must use new, nonempty method labels")
+        if ranks.keys() != site_ids:
+            raise ValueError("each additional ranking must use the same candidate IDs")
+        entries = {
+            site: None if rank is None else _index(rank, "additional rank")
+            for site, rank in ranks.items()
+        }
+        if 0 in entries.values():
+            raise ValueError("additional ranked positions must be positive")
+        checked[method] = entries
+    return checked
+
+
 def evaluate_site_recovery(
     analysis: DesignAnalysis,
     references: Iterable[ReferenceMapping],
@@ -110,6 +132,7 @@ def evaluate_site_recovery(
     top_k: int = 3,
     min_reference_coverage: float = 0.5,
     min_jaccard: float = 0.0,
+    additional_rankings: Mapping[str, Mapping[str, int | None]] | None = None,
 ) -> SiteRecovery:
     """Measure localization and rank with one or more equivalent reference mappings.
 
@@ -123,7 +146,9 @@ def evaluate_site_recovery(
     All candidates tied at the largest positive Jaccard at or above the
     threshold are matches for every method. A rank at or above the cutoff in
     priority (``rank <= top_k``) recovers the reference. Tied ranks can include
-    more than ``top_k`` candidates. Unlabeled pockets remain unlabeled.
+    more than ``top_k`` candidates. Unlabeled pockets remain unlabeled. Optional
+    additional methods must report the same candidate IDs, including explicit
+    ``None`` entries for unranked or excluded candidates.
     """
     cutoff = _index(top_k, "top_k")
     if not cutoff:
@@ -160,9 +185,12 @@ def evaluate_site_recovery(
             if row.jaccard == best and best > 0.0 and best >= min_jaccard
         )
     )
+    methods = analysis.ranks
+    if additional_rankings is not None:
+        methods = methods | _additional_rankings(analysis, additional_rankings)
     rankings = tuple(
         _recovery(method, ranks, matches, eligible, cutoff)
-        for method, ranks in analysis.ranks.items()
+        for method, ranks in methods.items()
     )
     return SiteRecovery(
         references,

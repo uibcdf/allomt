@@ -17,10 +17,12 @@ import topomt
 
 from allomt import (
     CommunicationModel,
+    FunctionalDistances,
     ReceptorContext,
     ReferenceMapping,
     analyze_candidate_sites,
     evaluate_site_recovery,
+    prioritize_matched_sites,
 )
 
 _MANIFEST = (
@@ -156,7 +158,39 @@ def _providers(system, receptor, node_selection, nodes, receivers, protocol):
     return responses, communication or None, unavailable
 
 
-def _run_case(case, protocol, directory):
+def _compare_matched(apo, nodes, analysis, communication, panel, matched):
+    geometry = None
+    if analysis.regional is not None and analysis.regional.functional.receiver_atoms:
+        receivers = analysis.regional.functional.receiver_atoms
+        lengths = msm.structure.get_distances(
+            apo,
+            selection=nodes,
+            selection_2=receivers,
+            structure_indices=0,
+            pbc=False,
+        )[0]
+        geometry = FunctionalDistances(
+            analysis.receptor,
+            nodes,
+            receivers,
+            lengths,
+            "MolSysMT C-alpha distances at the pinned apo frame; isolated boundary",
+        )
+    return prioritize_matched_sites(
+        analysis,
+        geometry=geometry,
+        get_value=puw.get_value,
+        distance_tolerance=matched["distance_tolerance"],
+        max_size_ratio=matched["max_size_ratio"],
+        minimum_controls=matched["minimum_controls"],
+        communication_models=communication,
+        graph_backend=nx,
+        max_paths=panel["max_paths"],
+        min_abs_correlation=panel["min_abs_correlation"],
+    )
+
+
+def _run_case(case, protocol, directory, matched_protocol=None):
     apo = _load_structure(directory, case["apo"])
     bound = _load_structure(directory, case["bound"])
     atom_fields, keys = _atom_labels(apo)
@@ -254,14 +288,20 @@ def _run_case(case, protocol, directory):
         max_paths=protocol["max_paths"],
         min_abs_correlation=protocol["min_abs_correlation"],
     )
+    matched = None
+    if matched_protocol is not None:
+        matched = _compare_matched(
+            apo, nodes, analysis, communication, protocol, matched_protocol
+        )
     recovery = evaluate_site_recovery(
         analysis,
         references,
         top_k=protocol["top_k"],
         min_reference_coverage=protocol["min_reference_coverage"],
         min_jaccard=protocol["min_jaccard"],
+        additional_rankings=matched.ranks if matched is not None else None,
     )
-    return {
+    result = {
         "status": "evaluated",
         "functional_assay_evidence": "unavailable",
         "unavailable_configurations": unavailable,
@@ -274,20 +314,32 @@ def _run_case(case, protocol, directory):
         "analysis": asdict(analysis),
         "recovery": asdict(recovery),
     }
+    if matched is not None:
+        result["distal_priorities"] = asdict(matched)
+    return result
 
 
-def main(structures, output, manifest_path):
+def main(structures, output, manifest_path, matched_path=None):
     if output.exists():
         raise FileExistsError(output)
     manifest_bytes = manifest_path.read_bytes()
     manifest = json.loads(manifest_bytes)
     if manifest["schema"] != 1:
         raise ValueError("unsupported design panel schema")
+    matched = None
+    manifest_hash = sha256(manifest_bytes).hexdigest()
+    if matched_path is not None:
+        matched_bytes = matched_path.read_bytes()
+        matched = json.loads(matched_bytes)
+        if matched["schema"] != 1 or matched["base_panel_sha256"] != manifest_hash:
+            raise ValueError(
+                "the matched-control protocol must identify the pinned panel"
+            )
     results = []
     failed = False
     for case in manifest["cases"]:
         try:
-            result = _run_case(case, manifest["protocol"], structures)
+            result = _run_case(case, manifest["protocol"], structures, matched)
             encoded = json.dumps(result, allow_nan=False)
             print(f"{case['id']} evaluated", file=sys.stderr)
         except Exception as error:
@@ -303,7 +355,7 @@ def main(structures, output, manifest_path):
         results.append({"case": case, **json.loads(encoded)})
     report = {
         "schema": 1,
-        "manifest_sha256": sha256(manifest_bytes).hexdigest(),
+        "manifest_sha256": manifest_hash,
         "protocol": manifest["protocol"],
         "runtime": {
             "python": platform.python_version(),
@@ -314,6 +366,11 @@ def main(structures, output, manifest_path):
         },
         "results": results,
     }
+    if matched is not None:
+        report["matched_controls"] = {
+            "sha256": sha256(matched_bytes).hexdigest(),
+            "protocol": matched,
+        }
     with output.open("x", encoding="utf-8") as stream:
         json.dump(report, stream, indent=2, sort_keys=True, allow_nan=False)
         stream.write("\n")
@@ -332,5 +389,12 @@ if __name__ == "__main__":
         "--output", required=True, type=Path, help="new JSON report path"
     )
     parser.add_argument("--manifest", default=_MANIFEST, type=Path)
+    parser.add_argument(
+        "--matched-protocol",
+        type=Path,
+        help="optional pinned matched-pocket diagnostic protocol",
+    )
     args = parser.parse_args()
-    raise SystemExit(main(args.structures, args.output, args.manifest))
+    raise SystemExit(
+        main(args.structures, args.output, args.manifest, args.matched_protocol)
+    )
