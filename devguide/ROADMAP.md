@@ -141,6 +141,73 @@ and inspectable results from versioned inputs in a clean environment. Record
 the executed provider versions and report failures alongside successful cases.
 Keep the individual operations available for other scientific workflows.
 
+### MVP closure work plan
+
+Close [AlloMT #2](https://git.uibcdf.org/MolI/allomt/issues/2) with a
+reproducible design workflow that carries an assessed protein site into a
+PharmacophoreMT hypothesis. The audit at `82d283a` reproduced the chemical
+control and the incomplete-connectivity diagnostic on the deposited 1TCD
+structure. The same audit passed 119 local tests and an isolated Python 3.14
+wheel smoke test. The protein handoff is the first implementation priority.
+[Prior provider evidence](pending_proposals/first_scientific_workflow.md#provider-boundary-checks)
+
+1. **Freeze the replay inputs and controls.** Use 1TCD/1SUX and the mapped
+   BTS contact reference in the existing design manifest. Record the receptor
+   hashes, assembly, chain correspondence, frame and chemical state. Declare
+   the reference site for the handoff control, the ranking criteria for
+   candidate selection, and the intended PharmacophoreMT profile before the
+   scored replay. Use the deposited 1TCD input for the incomplete-connectivity
+   control and a recorded shortlist with no eligible sites for the empty
+   outcome. Retain the current structural panels as regression baselines. The
+   deliverable is a versioned manifest with the expected outcomes of all
+   three controls.
+   [Design manifest](validation/design_panel.json) ·
+   [Existing shortlist criteria](pending_proposals/first_scientific_workflow.md#shortlists-for-state-selective-design)
+
+2. **Prepare and verify the protein handoff.** Use a qualified MolSysMT
+   preparation or a documented prepared receptor from its owner. Record the
+   exact correspondence from the assessed structure to the prepared receptor,
+   including assembly, chemical state and frame. Verify each selected atom
+   before passing it to PharmacophoreMT. Report missing or ambiguous matches
+   and preserve the provider's preparation diagnostics. Run feature capture
+   and bounded hypothesis generation on the mapped reference site. The
+   deliverable is one executed protein handoff with native hypotheses and
+   traceable receptor atoms. Route any missing preparation or modeling
+   capability to its provider with the minimal reproducer.
+   [Component responsibilities](COMPONENT_RESPONSIBILITIES.md)
+
+3. **Compose, replay and document the design workflow.** After the protein
+   handoff passes, expose a documented invocation that runs from the installed
+   AlloMT artifact with pinned provider inputs. Reuse the candidate comparison,
+   state or model sensitivity, communication evidence and provider handoff.
+   Record the selection source, original and prepared atom identities,
+   controls, units, model coverage, rejected candidates, provider versions
+   and hypothesis enumeration outcome. Run the valid reference, incomplete
+   chemistry and empty-shortlist cases in a clean environment. Replay existing
+   held-out cases against the frozen geometry and mechanical baselines and
+   report detection misses, rank misses and unranked references. At the
+   checkpoint, update the first-workflow report and its validation links with
+   the exact installed artifact and executed commands.
+   [Held-out structural evidence](pending_proposals/first_scientific_workflow.md#held-out-structural-recovery)
+
+In parallel, recover hosted validation under
+[AlloMT #1](https://git.uibcdf.org/MolI/allomt/issues/1). The audited Forgejo
+head had a waiting [CI run](https://git.uibcdf.org/MolI/allomt/actions/runs/67)
+and a failed [policy run](https://git.uibcdf.org/MolI/allomt/actions/runs/68).
+Confirm runner availability and the reusable policy workflow with the
+infrastructure owners. Declare NetworkX in the applicable test environment,
+verify that the graph tests execute, and add a smoke check that imports and
+exercises the installed artifact outside the checkout. Record the exact-head
+hosted evidence in the admission record.
+[Member receiving](ADMISSION.md#remaining-member-receiving-route)
+
+After this checkpoint, select an independent case with matched functional
+measurements. Freeze the construct, probe, intervention, endpoint, conditions
+and expected comparison before replay. Compare the measured effect with the
+site and mechanism evidence using the existing functional readout tools. Add
+mutation comparisons when matched variant observations are available.
+[Functional evidence contract](pending_proposals/first_scientific_workflow.md#assessing-probe-dependent-functional-modulation)
+
 ## Later integration and delivery
 
 Assess visualization, additional mechanisms/methods, portable results, scientific

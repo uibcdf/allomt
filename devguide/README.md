@@ -5,6 +5,10 @@ GitHub issue mappings and recovery status.
 
 ## Development checkpoint
 
+The [MVP closure work plan](ROADMAP.md#mvp-closure-work-plan) starts with the
+protein-to-pharmacophore handoff on a mapped 1TCD/1SUX site. It covers the
+replay controls, installed workflow and parallel recovery of hosted validation.
+
 AlloMT #2 delivers an integrated design workflow and a structural evaluation
 panel. `analyze_candidate_sites` compares the same pockets by native geometry,
 functional PRS and contrast against controls, then evaluates communication for
