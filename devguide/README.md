@@ -5,9 +5,11 @@ GitHub issue mappings and recovery status.
 
 ## Development checkpoint
 
-The [MVP closure work plan](ROADMAP.md#mvp-closure-work-plan) starts with the
-protein-to-pharmacophore handoff on a mapped 1TCD/1SUX site. It covers the
-replay controls, installed workflow and parallel recovery of hosted validation.
+The 1TCD/1SUX reference handoff has produced four native hypotheses with the
+installed AlloMT wheel. The next MVP step is to reuse that preparation for the
+recorded ranked and empty shortlist controls.
+[MVP closure work plan](ROADMAP.md#mvp-closure-work-plan) ·
+[Prepared protein evidence](pending_proposals/first_scientific_workflow.md#prepared-1tcd-protein-handoff)
 
 AlloMT #2 delivers an integrated design workflow and a structural evaluation
 panel. `analyze_candidate_sites` compares the same pockets by native geometry,

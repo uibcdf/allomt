@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "case": "1TCD assembly 1 with the mapped 1SUX BTS reference",
+  "replay": {
+    "example": "examples/replay_tctim_handoff.py",
+    "example_sha256": "6653bea912e04812bd7a797f260f24dd6921ca069cc0d8382422f9025d11d7cf",
+    "manifest": "devguide/validation/design_panel.json",
+    "manifest_sha256": "2a8f87e0c452b36d04b29302c172d9bad6de34101a198b2ca02b6cfcb4faab32",
+    "invocation": "python <checkout>/examples/replay_tctim_handoff.py --structures <pinned-structures> --output <new-directory>",
+    "working_directory": "outside the AlloMT checkout",
+    "exit_code": 0
+  },
+  "environment": {
+    "python": "3.14.10",
+    "platform": "Linux x86_64",
+    "dependencies": "Development environment site packages and the provider sources below",
+    "numpy": "2.5.5",
+    "pyunitwizard_metadata": "0.29.5+5.g4b68ca4",
+    "allomt": {
+      "installed_from": "allomt-0.1.0+45.g31edbac-py3-none-any.whl",
+      "wheel_sha256": "199dee7ed5b4079c6d45b51acdd696ac14a5fd23eb4fd671e2d4163ad8a4ec38",
+      "source_commit": "31edbaca8a218b7530aa4292394c264fb319667d",
+      "import_verified": "virtual environment site-packages"
+    },
+    "provider_sources": {
+      "molsysmt": "a8bf1f17a94032216e7dcd9b924b2fdba6892375",
+      "elastnetmt": "c920dea3aa1b0ab5ad135d175cc3b24a43d988e0",
+      "pharmacophoremt": "1d109be5a7eefeeee619f553e274bf6ef574df62"
+    },
+    "elastnetmt_import": "clean Git export of the provider commit"
+  },
+  "inputs": {
+    "apo": {
+      "pdb": "1TCD",
+      "sha256": "6a67597ad4d07d36fad72c7059a80b2297dc1218291b06261cae1f072e3c204d"
+    },
+    "bound": {
+      "pdb": "1SUX",
+      "sha256": "2c9eb1c4eb24d65d8f50c9d2a975847a66f1d6c11ca7ed184eaf73623ab85a30"
+    },
+    "chain_map": "as_deposited"
+  },
+  "prepared": {
+    "file": "1TCD-prepared.h5msm",
+    "sha256": "3ab4b5ed304876d0b0afa4659d879e6c12350ffdba761f71e43701f2b53316bf",
+    "chemistry": {
+      "histidine_state": "HIE",
+      "n_terminal_state": "ammonium",
+      "c_terminal_state": "carboxylate"
+    },
+    "atom_count": 3818,
+    "connectivity_completeness": "complete",
+    "observed_chain_ranges": {
+      "A": [
+        "4",
+        "251"
+      ],
+      "B": [
+        "3",
+        "251"
+      ]
+    },
+    "coordinate_and_atom_order_check": "identical to the deposited protein selection, including after H5MSM readback",
+    "verified_template_scope": "both observed chains with stored hydrogen counts"
+  },
+  "receptor": {
+    "assembly": "1TCD assembly 1, chains A+B",
+    "frame": 0,
+    "chemical_state": "reference"
+  },
+  "site": {
+    "id": "mapped BTS contacts",
+    "residues": [
+      [
+        "A",
+        "71",
+        "ARG"
+      ],
+      [
+        "A",
+        "75",
+        "PHE"
+      ],
+      [
+        "B",
+        "102",
+        "TYR"
+      ]
+    ],
+    "atom_count": 34
+  },
+  "mechanical": {
+    "model": "GNM",
+    "configuration": {
+      "selection": "atom_name == \"CA\"",
+      "cutoff": "10 angstrom",
+      "engine": "vectorized",
+      "pbc": false
+    },
+    "mode_count": "all",
+    "node_count": 497,
+    "site_nodes": [
+      511,
+      537,
+      2668
+    ],
+    "receiver_nodes": [
+      78,
+      701,
+      1253,
+      1990,
+      2613,
+      3165
+    ],
+    "finite_normalized_pairs": 18
+  },
+  "pharmacophores": {
+    "profile": {
+      "receptor_profile": "donor_aromatic_faces",
+      "donor_distances": [
+        "2.8 angstrom"
+      ],
+      "aromatic_distances": [
+        "3.5 angstrom"
+      ],
+      "radius": "1 angstrom",
+      "max_hypotheses": 8
+    },
+    "features": [
+      {
+        "kind": "aromatic ring",
+        "atom_indices": [
+          541,
+          542,
+          543,
+          544,
+          545,
+          546
+        ]
+      },
+      {
+        "kind": "aromatic ring",
+        "atom_indices": [
+          2672,
+          2673,
+          2674,
+          2675,
+          2676,
+          2677
+        ]
+      }
+    ],
+    "complete": true,
+    "enumeration": {
+      "total_possible": 4,
+      "visited": 4,
+      "returned": 4,
+      "remaining": 0,
+      "max_hypotheses": 8,
+      "complete": true,
+      "order": "inventory feature; distance; aromatic +1/-1 face; rightmost feature fastest"
+    },
+    "model_files_with_verified_native_readback": [
+      {
+        "file": "bts-hypothesis-1.json",
+        "sha256": "9b2ad7189808d023de3a60e08021bcdf2313f6166b1ff81d9bb73d1cc89f65a2",
+        "interaction_count": 2
+      },
+      {
+        "file": "bts-hypothesis-2.json",
+        "sha256": "48ad4567ceb6d584a7eb9523d71b2f3719a59945d6f66419155c4bac02c08503",
+        "interaction_count": 2
+      },
+      {
+        "file": "bts-hypothesis-3.json",
+        "sha256": "e3700233598e1d2151805891839c0ac08b1313389a45769b64067bbffda6a630",
+        "interaction_count": 2
+      },
+      {
+        "file": "bts-hypothesis-4.json",
+        "sha256": "b4f39791f784390f5cb3d27507ac79bbd2c7909dc8ae5e587fe777faac000cc5",
+        "interaction_count": 2
+      }
+    ]
+  },
+  "deposited_control": {
+    "exception": "StructuralInconsistencyError",
+    "reason": "Chemical graph analysis requires connectivity declared complete"
+  },
+  "handoff_report_sha256": "b20eabfbd986fabb435cae5e50ff496c81c12aa54f85f398b503a1205574a1c7"
+}

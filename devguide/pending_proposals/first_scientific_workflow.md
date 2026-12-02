@@ -332,6 +332,48 @@ across the returned native objects. Chemical-preparation errors propagate from
 the provider. Use the source development environment described below to replay
 the example.
 
+## Prepared 1TCD protein handoff
+
+The 1SUX BTS contacts within 4 Å reproduce the three reference residues in
+the design manifest. The `as_deposited` chain map transfers A Arg71, A Phe75
+and B Tyr102 to the 1TCD dimer. The replay uses their 34 observed atoms and
+the six declared functional Cα atoms. [Design manifest](../validation/design_panel.json)
+
+MolSysMT applies one explicit peptide chemical template to each observed
+chain and merges the prepared chains in their original coordinates. The
+observed segments are A Lys4–Lys251 and B Ser3–Lys251. The deposited structure
+marks A Ser3 as missing. The template for each observed segment declares HIE for
+histidines, ammonium at its N terminus and carboxylate at its C terminus.
+These are chemical choices for this replay. Template application matches the
+existing covalent graph and supplies its complete chemical state. The reopened
+H5MSM retains all 3,818 deposited protein atoms in the same order and their
+exact coordinates. The preparation uses stored hydrogen counts.
+
+The full-mode Cα GNM at 10 Å supplies 497 modeled nodes. AlloMT projects
+the three site residues to three sources and reports PRS and DCI for each of
+the six functional atoms. PharmacophoreMT recognizes the complete Phe75 and
+Tyr102 rings. The aromatic-only request through `donor_aromatic_faces`
+enumerates four hypotheses under a budget of eight. Each hypothesis contains
+two aromatic interaction sites. All four reopen through the provider's native
+JSON loader with their receptor atom indices and source-feature references
+intact. The unprepared protein selection from the deposited PDB exercises
+the same AlloMT handoff and retains MolSysMT's incomplete-connectivity
+diagnostic. [Execution receipt](../validation/tctim_protein_handoff_execution.json)
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 \
+  python examples/replay_tctim_handoff.py \
+  --structures /path/to/pinned-structures --output /path/to/new-replay
+```
+
+Use `1TCD.pdb` and `1SUX.pdb` matching the design manifest. The example checks
+their hashes, writes the prepared receptor and the native models, and saves
+the site mapping, mechanical evidence, enumeration and diagnostic in
+`handoff.json`. The recorded run used an installed AlloMT wheel outside the
+checkout with the recorded provider sources in a Python 3.14 development
+dependency environment. The output demonstrates the handoff of the declared
+BTS site. [Replay example](../../examples/replay_tctim_handoff.py)
+
 ## Evaluating placed candidate poses
 
 Supply a finite collection of prepared `CandidatePose` inputs in the original

@@ -149,30 +149,18 @@ controls, the workflow compares candidate allosteric sites, reports their
 mechanical and communication evidence, and carries an assessed site into
 PharmacophoreMT. The audit at `82d283a` reproduced the chemical control and
 the incomplete-connectivity diagnostic on deposited 1TCD. It also passed 119
-local tests and an isolated Python 3.14 wheel smoke test. A successful
-protein handoff is the first outstanding proof.
+local tests and an isolated Python 3.14 wheel smoke test. The prepared protein
+handoff has since been reproduced with the installed AlloMT wheel.
 [Prior provider evidence](pending_proposals/first_scientific_workflow.md#provider-boundary-checks)
 
-1. **Verify the prepared protein route first.** Use the 1TCD dimer and the BTS
-   contact site mapped from 1SUX in the existing manifest. Declare the chain
-   correspondence for the control. Try a supported MolSysMT preparation or a
-   documented prepared receptor. Check connectivity and the chemistry required
-   by the intended PharmacophoreMT profile. Map the deposited selections by
-   chain, residue and atom identity. Record any
-   added atoms and include whole feature groups where the profile requires
-   them, such as an aromatic ring or a donor–hydrogen pair. Keep the original
-   pocket or reference selection and the prepared selection traceable. Use the
-   same prepared receptor, selection, frame and chemical state for the site
-   assessment and feature capture. Confirm coordinate correspondence before
-   reusing a saved mechanical model. Recompute mechanical evidence through
-   ElastNetMT when the preparation changes the modeled geometry. Record the
-   preparation, mapping and one executed handoff with a native hypothesis.
-   When a required provider capability is missing, retain a minimal reproducer
-   and link the owner record. A documented prepared protein can exercise the
-   integration while the 1TCD handoff remains pending.
-   [Design manifest](validation/design_panel.json) ·
-   [Handoff contract](pending_proposals/first_scientific_workflow.md#generating-pharmacophores-from-an-assessed-site) ·
-   [Component responsibilities](COMPONENT_RESPONSIBILITIES.md)
+1. **Prepared protein handoff verified.** The template-prepared 1TCD dimer
+   preserves the deposited atom identities and coordinates. The mapped 1SUX
+   BTS site produced four native hypotheses that reopened with their receptor
+   atom identities. The deposited input reproduced the incomplete-connectivity
+   diagnostic. Carry the same atom and coordinate checks into candidate replay,
+   and use ElastNetMT to recompute the mechanical evidence when preparation
+   changes the modeled geometry.
+   [Prepared receptor and replay](pending_proposals/first_scientific_workflow.md#prepared-1tcd-protein-handoff)
 
 2. **Fix the replay declaration before scoring.** Reference the existing
    manifests and baseline results. Record input and prepared receptor hashes,
