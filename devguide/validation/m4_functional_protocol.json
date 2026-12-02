@@ -1,0 +1,99 @@
+{
+  "case_id": "human_m4_iperoxo_ly2033298",
+  "role": "independent software validation with published functional measurements",
+  "publication": {
+    "doi": "https://doi.org/10.7554/eLife.83477",
+    "credit": "Vuckovic, Wang, Pham et al., eLife 12:e83477 (2023). Selected mean, SEM and experiment counts transcribed from the original source workbooks.",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "probe": "iperoxo at 1 nM",
+  "intervention": "LY2033298 at 1 µM",
+  "neutral_margin": 0.0,
+  "dose_selection": "Use the same recorded iperoxo and LY2033298 levels in the primary assay and the normalization control. Buffer rows denote no iperoxo.",
+  "uncertainty": "Keep the published mean, SEM and experiment count for each condition. Leave bounds empty because the source does not report jointly enclosing bounds for the four arm means.",
+  "assays": {
+    "wt_trupath": {
+      "target": "human wild-type CHRM4",
+      "endpoint": "TruPath Gαi1 activation from normalized BRET area under the curve",
+      "conditions": "HEK293A cells transiently expressing human M4 and the Gαi1 TruPath sensor. The publication records a 30 minute post-addition trace. The source table gives the summarized endpoint.",
+      "unit": "% of iperoxo maximum",
+      "figure": "https://cdn.elifesciences.org/articles/83477/elife-83477-fig1-figsupp1-v1.jpg",
+      "workbook": "https://cdn.elifesciences.org/articles/83477/elife-83477-fig1-figsupp1-data1-v1.xlsx",
+      "workbook_sha256": "d1c1277952534f697e4835cc5529192470c25ab6a52a58d9e971838e6c4646b1",
+      "sheet": "Figure 1 – figure supplement 1B",
+      "arms": {
+        "basal": {"cells": ["C4", "D4", "E4"], "mean": -12.2575323602185, "sem": 3.75290298556317, "n": 4},
+        "probe_only": {"cells": ["C8", "D8", "E8"], "mean": 49.5880420127648, "sem": 3.05509203454357, "n": 4},
+        "intervention_only": {"cells": ["L4", "M4", "N4"], "mean": 46.9448096232523, "sem": 5.79759293424478, "n": 4},
+        "combined": {"cells": ["L8", "M8", "N8"], "mean": 93.7052143646891, "sem": 2.24623343955573, "n": 4}
+      }
+    },
+    "wt_perk": {
+      "target": "human wild-type CHRM4",
+      "endpoint": "pERK1/2 response",
+      "conditions": "Flp-In CHO cells stably expressing human M4. Five minute stimulation at 37 °C.",
+      "unit": "% of 10% FBS response",
+      "figure": "https://cdn.elifesciences.org/articles/83477/elife-83477-fig1-figsupp2-v1.jpg",
+      "workbook": "https://cdn.elifesciences.org/articles/83477/elife-83477-fig1-figsupp2-data1-v1.xlsx",
+      "workbook_sha256": "e4458468a02877f5eae8165df9b6d1ddc8497f759231795fc7edcb11917cfdbf",
+      "sheet": "Figure 1 – figure supplement 2A",
+      "arms": {
+        "basal": {"cells": ["C16", "D16", "E16"], "mean": 0.0, "sem": 0.0, "n": 8},
+        "probe_only": {"cells": ["C20", "D20", "E20"], "mean": 85.3409864945874, "sem": 2.32603666643, "n": 8},
+        "intervention_only": {"cells": ["R16", "S16", "T16"], "mean": 76.1435974124166, "sem": 3.73046151537996, "n": 8},
+        "combined": {"cells": ["R20", "S20", "T20"], "mean": 91.8519294552007, "sem": 3.48482441198693, "n": 8}
+      }
+    },
+    "t433r_perk": {
+      "target": "human CHRM4 T433R",
+      "endpoint": "pERK1/2 response",
+      "conditions": "Flp-In CHO cells stably expressing human M4. Five minute stimulation at 37 °C.",
+      "unit": "% of iperoxo maximum",
+      "figure": "https://cdn.elifesciences.org/articles/83477/elife-83477-fig7-figsupp2-v1.jpg",
+      "workbook": "https://cdn.elifesciences.org/articles/83477/elife-83477-fig7-figsupp2-data1-v1.xlsx",
+      "workbook_sha256": "3bdc0883fc4a5a806fdc0d2ff2ca3ce393f637bf3c3c36aab16934d4bf86d92d",
+      "sheet": "Figure 7 – figure supplement 2A",
+      "arms": {
+        "basal": {"cells": ["C57", "D57", "E57"], "mean": 1.20080143599477, "sem": 0.559594398675796, "n": 5},
+        "probe_only": {"cells": ["C53", "D53", "E53"], "mean": 69.4044549291149, "sem": 8.54197311495957, "n": 5},
+        "intervention_only": {"cells": ["L57", "M57", "N57"], "mean": 47.1704842882847, "sem": 14.3848593976251, "n": 5},
+        "combined": {"cells": ["L53", "M53", "N53"], "mean": 73.3310984733104, "sem": 9.6889008496991, "n": 5}
+      }
+    }
+  },
+  "variant_control": {
+    "reference": "wt_perk",
+    "variant": "t433r_perk",
+    "residue": {"chain_id": "A", "residue_id": "433", "residue_name": "THR"},
+    "replacement": "ARG",
+    "expected": "reject because the published normalizations are incompatible"
+  },
+  "structures": {
+    "reference": {
+      "pdb": "7TRK",
+      "file": "7TRK.cif",
+      "url": "https://files.rcsb.org/download/7TRK.cif",
+      "sha256": "4c81ac3d6ad51a5cd29b0eb94e8933a53dc9f1ac64a7a2585eca545918b41321"
+    },
+    "member": {
+      "pdb": "7TRP",
+      "file": "7TRP.cif",
+      "url": "https://files.rcsb.org/download/7TRP.cif",
+      "sha256": "9173a5cee83d6af65836dcb99dcaba9edb884d218cc75f1adda20c5c7b5b65a1"
+    },
+    "construct": "Engineered human M4–Gi1–scFv16 complexes with the intracellular loop deletion 242–387 and N-terminal glycosylation site substitutions described in the article.",
+    "receptor_chain": "A",
+    "g_alpha_i1_chain": "E",
+    "site_id": "m4-extracellular-ly2033298-site",
+    "ligand": {"name": "IUE", "chain": "F", "group_id": "701"},
+    "heavy_contact_cutoff_angstrom": 4,
+    "gnm_cutoffs_angstrom": [8, 10],
+    "max_paths": 3,
+    "min_abs_correlation": 0.2
+  },
+  "expected_comparisons": {
+    "wt_trupath": "Recover the effect of iperoxo with and without LY2033298 after subtracting the corresponding baseline in each arm. Keep direction unresolved with point estimates alone.",
+    "missing_intervention_only": "Retain the probe-only effect and withhold the full modulation contrast.",
+    "structural": "Use the deposited LY2033298 footprint from 7TRP and the M4 to Gαi1 interface from 7TRK. Match receptor C-alpha atoms by label chain, author residue ID and residue name. Compare the GNM response and graph routes on shared atoms with both cutoffs. Preserve missing site or receiver residues and keep the models on their own scale."
+  }
+}

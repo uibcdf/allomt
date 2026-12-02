@@ -978,9 +978,71 @@ unavailable.
 The TcTIM and glucokinase replays exercise the structural trace through the
 `mutation_hypotheses` field added by `--explain-site`. It labels the modeled
 site residues and tested intermediates in the deposited numbering scheme.
-Assay comparisons in this increment use the analytic controls.
+The analytic controls cover the matched comparison and exact double mutant.
 [Analytic controls](../../tests/test_functional_mutation.py) ·
 [Execution receipt](../validation/functional_mutation_execution.json)
+
+### Independent M4 functional replay
+
+Replay the human wild-type M4 TruPath Gαi1 assay at 1 nM iperoxo and 1 µM
+LY2033298. The fixed inputs come from Figure 1 supplement 1B of Vuckovic, Wang,
+Pham et al. The protocol records the normalization, cell system, source workbook
+hash, sheet and cells, and the published means, SEMs and experiment counts.
+The margin is zero for this software check. [Publication](https://doi.org/10.7554/eLife.83477) ·
+[Protocol](../validation/m4_functional_protocol.json)
+
+| Condition | Mean (% of iperoxo maximum) | SEM | Experiments |
+| --- | ---: | ---: | ---: |
+| Buffer | −12.26 | 3.75 | 4 |
+| Iperoxo | 49.59 | 3.06 | 4 |
+| LY2033298 | 46.94 | 5.80 | 4 |
+| Both | 93.71 | 2.25 | 4 |
+
+The signed iperoxo effect was +61.85 percentage points above buffer and +46.76
+above the modulator-only baseline. AlloMT returned a contrast of −15.09 points
+and direction `unresolved` because the published means and SEMs supply no joint
+bounds. The contrast describes the change in incremental response at the
+declared doses. The paper's fitted cooperativity describes the concentration
+series. Removing the modulator-only arm preserved the +61.85 point probe effect
+and returned `missing_conditions` for modulation.
+[Assay source data](https://cdn.elifesciences.org/articles/83477/elife-83477-fig1-figsupp1-data1-v1.xlsx)
+
+In the pERK1/2 control at the same doses, the wild-type panel uses percent of
+the 10% FBS response and the T433R panel uses percent of the iperoxo maximum.
+`compare_mutation_modulation` rejected the difference in scale. The protocol
+retains both cell mappings and the T433R identity so the comparison can be
+revisited when measurements share a normalization.
+[Wild-type pERK panel](https://cdn.elifesciences.org/articles/83477/elife-83477-fig1-figsupp2-v1.jpg) ·
+[Variant pERK panel](https://cdn.elifesciences.org/articles/83477/elife-83477-fig7-figsupp2-v1.jpg)
+
+The same allosteric site ID connects the assay and the structural evidence.
+MolSysMT provides nine receptor residues within 4 Å of deposited LY2033298
+in 7TRP and 17 receptor residues within 4 Å of Gαi1 in 7TRK. All 26 residues
+mapped to Cα atoms shared across the two structures. Both GNM settings used
+the same 267 receptor Cα atoms. The receiver-mean normalized PRS for 7TRK and
+7TRP was 0.01515 and 0.01417 at 8 Å, and 0.00985 and 0.00930 at 10 Å.
+The graphs retained different leading routes at 8 Å and zero routes in either
+structure at 10 Å under the same minimum absolute correlation of 0.2. The
+coordinates come from engineered complexes and the models use an isolated
+receptor boundary. PRS values and graph routes describe model behavior on those
+coordinates, while the assay measures signaling in wild-type human M4 cells.
+[Iperoxo-bound 7TRK](https://www.rcsb.org/structure/7TRK) ·
+[Co-bound 7TRP](https://www.rcsb.org/structure/7TRP)
+
+Run the replay from the [isolated installed MVP profile](#isolated-installed-mvp-replay).
+Download the two mmCIF files from the protocol into `structures/`. The script
+checks their SHA-256 hashes before parsing and uses the transcribed assay values
+locally. The output records separate functional and structural evidence with
+the protocol and example hashes, coverage, excluded route steps and runtime
+import origins. The recorded execution used the existing AlloMT wheel from
+`ff02c94` and the example from this checkout.
+
+```bash
+python /path/to/allomt/examples/replay_m4_functional.py structures m4_evidence.json
+```
+
+[Replay script](../../examples/replay_m4_functional.py) ·
+[Execution receipt](../validation/m4_functional_execution.json)
 
 ## Comparing a site perturbation with structural motion
 

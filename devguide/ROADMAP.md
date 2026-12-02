@@ -185,6 +185,15 @@ handoff has since been reproduced with the installed AlloMT wheel.
    commands and actual runtime import origins for AlloMT #2.
    [Installed replay](pending_proposals/first_scientific_workflow.md#isolated-installed-mvp-replay)
 
+4. **Independent functional replay verified.** The M4 replay uses four
+   published TruPath measurements at fixed iperoxo and LY2033298 levels. It
+   reproduces the signed point contrast and retains unresolved direction and
+   the missing-arm diagnostic. The same site ID connects the assay to paired
+   structural and communication evidence from 7TRK and 7TRP. The published
+   wild-type and T433R pERK data exercise rejection of incompatible
+   normalization.
+   [M4 functional replay](pending_proposals/first_scientific_workflow.md#independent-m4-functional-replay)
+
 The installed workflow exercises the following acceptance cases.
 
 | Replay | Acceptance evidence |
@@ -207,11 +216,11 @@ for the published commit in the admission record. The installed MVP replay
 and the hosted gates each retain their executed evidence.
 [Member receiving](ADMISSION.md#remaining-member-receiving-route)
 
-After the MVP replay, select an independent case with matched functional
-measurements. Freeze the construct, probe, intervention, endpoint, conditions
-and expected comparison before replay. Compare the measured effect with the
-site and mechanism evidence using the existing functional readout tools. Add
-mutation comparisons when matched variant observations are available.
+For a directional functional comparison, use jointly enclosing bounds and a
+margin relevant to the declared endpoint. For a measured effect of a
+substitution, use a wild-type and variant assay with matching conditions and
+common normalization. Retain endpoint, probe and intervention levels with
+each replay and report any incomplete evidence alongside supported effects.
 [Functional evidence contract](pending_proposals/first_scientific_workflow.md#assessing-probe-dependent-functional-modulation)
 
 ## Later integration and delivery

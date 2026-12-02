@@ -8,9 +8,12 @@ GitHub issue mappings and recovery status.
 The installed MVP replay reproduced the 1TCD/1SUX handoff controls and the
 three held-out cases in a fresh Linux x86-64 Conda prefix with Python 3.14.10.
 The receipt identifies the wheel set and the exact dependency closure. The
-next scientific check uses independently matched functional measurements.
+independent M4 replay reproduced a fixed-dose functional contrast alongside
+mapped site and communication evidence. It preserved unresolved direction and
+rejected a variant comparison on incompatible scales.
 [MVP closure work plan](ROADMAP.md#mvp-closure-work-plan) ·
-[Isolated replay evidence](pending_proposals/first_scientific_workflow.md#isolated-installed-mvp-replay)
+[Isolated replay evidence](pending_proposals/first_scientific_workflow.md#isolated-installed-mvp-replay) ·
+[M4 functional replay](pending_proposals/first_scientific_workflow.md#independent-m4-functional-replay)
 
 AlloMT #2 delivers an integrated design workflow and a structural evaluation
 panel. `analyze_candidate_sites` compares the same pockets by native geometry,

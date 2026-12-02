@@ -1,0 +1,881 @@
+{
+  "case_id": "human_m4_iperoxo_ly2033298",
+  "role": "independent software validation with published functional measurements",
+  "publication": {
+    "doi": "https://doi.org/10.7554/eLife.83477",
+    "credit": "Vuckovic, Wang, Pham et al., eLife 12:e83477 (2023). Selected mean, SEM and experiment counts transcribed from the original source workbooks.",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "protocol_sha256": "074e8f31f61f6a21b3f958c91aa6358b4ae91fa3d095941ea884833e1b040bb9",
+  "example_sha256": "bb921d95f2e8a2f15e9d9d6be7fbf21d973cbdc261f9e0ddd998f43f19847194",
+  "python": "3.14.10",
+  "runtime": {
+    "allomt": {
+      "version": "0.1.0+47.gff02c94",
+      "origin": "/tmp/allomt-mvp-replay.xOygcm/isolated-env/lib/python3.14/site-packages/allomt/__init__.py"
+    },
+    "elastnetmt": {
+      "version": "0.2.0",
+      "origin": "/tmp/allomt-mvp-replay.xOygcm/isolated-env/lib/python3.14/site-packages/elastnetmt/__init__.py"
+    },
+    "molsysmt": {
+      "version": "0.23.0+1094.g4326f837d",
+      "origin": "/tmp/allomt-mvp-replay.xOygcm/isolated-env/lib/python3.14/site-packages/molsysmt/__init__.py"
+    },
+    "networkx": {
+      "version": "3.7",
+      "origin": "/tmp/allomt-mvp-replay.xOygcm/isolated-env/lib/python3.14/site-packages/networkx/__init__.py"
+    }
+  },
+  "functional": {
+    "assay": {
+      "target": "human wild-type CHRM4",
+      "endpoint": "TruPath G\u03b1i1 activation from normalized BRET area under the curve",
+      "probe": "iperoxo at 1 nM",
+      "intervention": "LY2033298 at 1 \u00b5M",
+      "conditions": "HEK293A cells transiently expressing human M4 and the G\u03b1i1 TruPath sensor. The publication records a 30 minute post-addition trace. The source table gives the summarized endpoint.",
+      "unit": "% of iperoxo maximum",
+      "site_id": "m4-extracellular-ly2033298-site"
+    },
+    "basal": {
+      "value": -12.2575323602185,
+      "unit": "% of iperoxo maximum",
+      "provenance": "https://cdn.elifesciences.org/articles/83477/elife-83477-fig1-figsupp1-data1-v1.xlsx | Figure 1 \u2013 figure supplement 1B | C4 (mean)",
+      "bounds": null
+    },
+    "probe_only": {
+      "value": 49.5880420127648,
+      "unit": "% of iperoxo maximum",
+      "provenance": "https://cdn.elifesciences.org/articles/83477/elife-83477-fig1-figsupp1-data1-v1.xlsx | Figure 1 \u2013 figure supplement 1B | C8 (mean)",
+      "bounds": null
+    },
+    "intervention_only": {
+      "value": 46.9448096232523,
+      "unit": "% of iperoxo maximum",
+      "provenance": "https://cdn.elifesciences.org/articles/83477/elife-83477-fig1-figsupp1-data1-v1.xlsx | Figure 1 \u2013 figure supplement 1B | L4 (mean)",
+      "bounds": null
+    },
+    "combined": {
+      "value": 93.7052143646891,
+      "unit": "% of iperoxo maximum",
+      "provenance": "https://cdn.elifesciences.org/articles/83477/elife-83477-fig1-figsupp1-data1-v1.xlsx | Figure 1 \u2013 figure supplement 1B | L8 (mean)",
+      "bounds": null
+    },
+    "intervention_effect": {
+      "value": 59.202341983470795,
+      "unit": "% of iperoxo maximum",
+      "bounds": null
+    },
+    "probe_effect": {
+      "value": 61.8455743729833,
+      "unit": "% of iperoxo maximum",
+      "bounds": null
+    },
+    "probe_effect_with_intervention": {
+      "value": 46.7604047414368,
+      "unit": "% of iperoxo maximum",
+      "bounds": null
+    },
+    "modulation": {
+      "value": -15.0851696315465,
+      "unit": "% of iperoxo maximum",
+      "bounds": null
+    },
+    "neutral_margin": 0.0,
+    "direction": "unresolved"
+  },
+  "missing_intervention_only_control": {
+    "direction": "missing_conditions",
+    "modulation": null,
+    "probe_effect": {
+      "value": 61.8455743729833,
+      "unit": "% of iperoxo maximum",
+      "bounds": null
+    }
+  },
+  "variant_normalization_control": {
+    "reference_unit": "% of 10% FBS response",
+    "variant_unit": "% of iperoxo maximum",
+    "substitution": {
+      "residue": {
+        "chain_id": "A",
+        "residue_id": "433",
+        "residue_name": "THR"
+      },
+      "replacement": "ARG"
+    },
+    "status": "incompatible_normalization",
+    "diagnostic": "variants require the same endpoint, probe, intervention, conditions, unit and site"
+  },
+  "mechanical_evidence": {
+    "site_id": "m4-extracellular-ly2033298-site",
+    "reference": "7TRK",
+    "member": "7TRP",
+    "shared_ca_count": 267,
+    "site_residues": [
+      [
+        "A",
+        "89",
+        "TYR"
+      ],
+      [
+        "A",
+        "92",
+        "TYR"
+      ],
+      [
+        "A",
+        "93",
+        "ILE"
+      ],
+      [
+        "A",
+        "186",
+        "PHE"
+      ],
+      [
+        "A",
+        "190",
+        "LEU"
+      ],
+      [
+        "A",
+        "423",
+        "ASN"
+      ],
+      [
+        "A",
+        "432",
+        "ASP"
+      ],
+      [
+        "A",
+        "435",
+        "TRP"
+      ],
+      [
+        "A",
+        "439",
+        "TYR"
+      ]
+    ],
+    "unmapped_site_residues": [],
+    "receiver_residues": [
+      [
+        "A",
+        "67",
+        "ASN"
+      ],
+      [
+        "A",
+        "130",
+        "ARG"
+      ],
+      [
+        "A",
+        "133",
+        "CYS"
+      ],
+      [
+        "A",
+        "134",
+        "VAL"
+      ],
+      [
+        "A",
+        "137",
+        "PRO"
+      ],
+      [
+        "A",
+        "138",
+        "LEU"
+      ],
+      [
+        "A",
+        "142",
+        "ALA"
+      ],
+      [
+        "A",
+        "218",
+        "ILE"
+      ],
+      [
+        "A",
+        "222",
+        "SER"
+      ],
+      [
+        "A",
+        "224",
+        "SER"
+      ],
+      [
+        "A",
+        "226",
+        "VAL"
+      ],
+      [
+        "A",
+        "394",
+        "ARG"
+      ],
+      [
+        "A",
+        "397",
+        "LYS"
+      ],
+      [
+        "A",
+        "398",
+        "VAL"
+      ],
+      [
+        "A",
+        "401",
+        "THR"
+      ],
+      [
+        "A",
+        "402",
+        "ILE"
+      ],
+      [
+        "A",
+        "456",
+        "CYS"
+      ]
+    ],
+    "unmapped_receiver_residues": [],
+    "gnm": {
+      "8 angstrom": {
+        "positive_modes": 266,
+        "receiver_mean_normalized_prs": {
+          "7TRK": 0.015148593805482502,
+          "7TRP": 0.01416836223824766
+        },
+        "member_minus_reference_normalized_prs": [
+          {
+            "residue": [
+              "A",
+              "67",
+              "ASN"
+            ],
+            "value": 0.00020361928109162875
+          },
+          {
+            "residue": [
+              "A",
+              "130",
+              "ARG"
+            ],
+            "value": -0.0005261012639364178
+          },
+          {
+            "residue": [
+              "A",
+              "133",
+              "CYS"
+            ],
+            "value": -0.0005257829748291612
+          },
+          {
+            "residue": [
+              "A",
+              "134",
+              "VAL"
+            ],
+            "value": -0.0006472370712158338
+          },
+          {
+            "residue": [
+              "A",
+              "137",
+              "PRO"
+            ],
+            "value": -0.0004905602581590136
+          },
+          {
+            "residue": [
+              "A",
+              "138",
+              "LEU"
+            ],
+            "value": -0.0004313051200246317
+          },
+          {
+            "residue": [
+              "A",
+              "142",
+              "ALA"
+            ],
+            "value": -0.0004647190935017361
+          },
+          {
+            "residue": [
+              "A",
+              "218",
+              "ILE"
+            ],
+            "value": -0.0007102819822627864
+          },
+          {
+            "residue": [
+              "A",
+              "222",
+              "SER"
+            ],
+            "value": -0.0012019233820130333
+          },
+          {
+            "residue": [
+              "A",
+              "224",
+              "SER"
+            ],
+            "value": -0.003402833142814322
+          },
+          {
+            "residue": [
+              "A",
+              "226",
+              "VAL"
+            ],
+            "value": -0.0035200699079242733
+          },
+          {
+            "residue": [
+              "A",
+              "394",
+              "ARG"
+            ],
+            "value": -0.001236457433881041
+          },
+          {
+            "residue": [
+              "A",
+              "397",
+              "LYS"
+            ],
+            "value": -0.0010056013670056369
+          },
+          {
+            "residue": [
+              "A",
+              "398",
+              "VAL"
+            ],
+            "value": -0.0009604166591515098
+          },
+          {
+            "residue": [
+              "A",
+              "401",
+              "THR"
+            ],
+            "value": -0.0005998444486471495
+          },
+          {
+            "residue": [
+              "A",
+              "402",
+              "ILE"
+            ],
+            "value": -0.0005909717566192003
+          },
+          {
+            "residue": [
+              "A",
+              "456",
+              "CYS"
+            ],
+            "value": -0.0005534500620982354
+          }
+        ]
+      },
+      "10 angstrom": {
+        "positive_modes": 266,
+        "receiver_mean_normalized_prs": {
+          "7TRK": 0.009849744298915336,
+          "7TRP": 0.009297178737614048
+        },
+        "member_minus_reference_normalized_prs": [
+          {
+            "residue": [
+              "A",
+              "67",
+              "ASN"
+            ],
+            "value": -0.0007197169635406528
+          },
+          {
+            "residue": [
+              "A",
+              "130",
+              "ARG"
+            ],
+            "value": -0.0007527706338259131
+          },
+          {
+            "residue": [
+              "A",
+              "133",
+              "CYS"
+            ],
+            "value": -0.0003463321366463722
+          },
+          {
+            "residue": [
+              "A",
+              "134",
+              "VAL"
+            ],
+            "value": -0.00037657638832568757
+          },
+          {
+            "residue": [
+              "A",
+              "137",
+              "PRO"
+            ],
+            "value": -0.00026537300353886246
+          },
+          {
+            "residue": [
+              "A",
+              "138",
+              "LEU"
+            ],
+            "value": -0.0002921695623959141
+          },
+          {
+            "residue": [
+              "A",
+              "142",
+              "ALA"
+            ],
+            "value": -0.0004833057319627684
+          },
+          {
+            "residue": [
+              "A",
+              "218",
+              "ILE"
+            ],
+            "value": -0.0006307496590691831
+          },
+          {
+            "residue": [
+              "A",
+              "222",
+              "SER"
+            ],
+            "value": -0.001036095142131008
+          },
+          {
+            "residue": [
+              "A",
+              "224",
+              "SER"
+            ],
+            "value": -0.0008457808781955356
+          },
+          {
+            "residue": [
+              "A",
+              "226",
+              "VAL"
+            ],
+            "value": -0.0012060202009971177
+          },
+          {
+            "residue": [
+              "A",
+              "394",
+              "ARG"
+            ],
+            "value": -0.000628567909227771
+          },
+          {
+            "residue": [
+              "A",
+              "397",
+              "LYS"
+            ],
+            "value": -0.00015257778024589848
+          },
+          {
+            "residue": [
+              "A",
+              "398",
+              "VAL"
+            ],
+            "value": -0.0007790272286961733
+          },
+          {
+            "residue": [
+              "A",
+              "401",
+              "THR"
+            ],
+            "value": -0.0005225688147524267
+          },
+          {
+            "residue": [
+              "A",
+              "402",
+              "ILE"
+            ],
+            "value": -0.00035343671361395525
+          },
+          {
+            "residue": [
+              "A",
+              "456",
+              "CYS"
+            ],
+            "value": -2.5457949566439074e-06
+          }
+        ]
+      }
+    },
+    "communication": {
+      "retained_paths": {
+        "7TRK, 8 angstrom": 3,
+        "7TRP, 8 angstrom": 3,
+        "7TRK, 10 angstrom": 0,
+        "7TRP, 10 angstrom": 0
+      },
+      "leading_routes": [
+        {
+          "residues": [
+            [
+              "A",
+              "439",
+              "TYR"
+            ],
+            [
+              "A",
+              "441",
+              "LEU"
+            ],
+            [
+              "A",
+              "412",
+              "THR"
+            ],
+            [
+              "A",
+              "408",
+              "ALA"
+            ],
+            [
+              "A",
+              "404",
+              "ALA"
+            ],
+            [
+              "A",
+              "401",
+              "THR"
+            ]
+          ],
+          "evidence": {
+            "7TRK, 8 angstrom": {
+              "rank": null,
+              "cost": 5.250199855533468,
+              "excluded_steps": []
+            },
+            "7TRP, 8 angstrom": {
+              "rank": 1,
+              "cost": 4.9036497358286075,
+              "excluded_steps": []
+            },
+            "7TRK, 10 angstrom": {
+              "rank": null,
+              "cost": null,
+              "excluded_steps": [
+                {
+                  "residues": [
+                    [
+                      "A",
+                      "439",
+                      "TYR"
+                    ],
+                    [
+                      "A",
+                      "441",
+                      "LEU"
+                    ]
+                  ],
+                  "reason": "below_threshold"
+                },
+                {
+                  "residues": [
+                    [
+                      "A",
+                      "441",
+                      "LEU"
+                    ],
+                    [
+                      "A",
+                      "412",
+                      "THR"
+                    ]
+                  ],
+                  "reason": "below_threshold"
+                },
+                {
+                  "residues": [
+                    [
+                      "A",
+                      "412",
+                      "THR"
+                    ],
+                    [
+                      "A",
+                      "408",
+                      "ALA"
+                    ]
+                  ],
+                  "reason": "below_threshold"
+                },
+                {
+                  "residues": [
+                    [
+                      "A",
+                      "408",
+                      "ALA"
+                    ],
+                    [
+                      "A",
+                      "404",
+                      "ALA"
+                    ]
+                  ],
+                  "reason": "below_threshold"
+                }
+              ]
+            },
+            "7TRP, 10 angstrom": {
+              "rank": null,
+              "cost": null,
+              "excluded_steps": [
+                {
+                  "residues": [
+                    [
+                      "A",
+                      "441",
+                      "LEU"
+                    ],
+                    [
+                      "A",
+                      "412",
+                      "THR"
+                    ]
+                  ],
+                  "reason": "below_threshold"
+                },
+                {
+                  "residues": [
+                    [
+                      "A",
+                      "412",
+                      "THR"
+                    ],
+                    [
+                      "A",
+                      "408",
+                      "ALA"
+                    ]
+                  ],
+                  "reason": "below_threshold"
+                },
+                {
+                  "residues": [
+                    [
+                      "A",
+                      "408",
+                      "ALA"
+                    ],
+                    [
+                      "A",
+                      "404",
+                      "ALA"
+                    ]
+                  ],
+                  "reason": "below_threshold"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "residues": [
+            [
+              "A",
+              "435",
+              "TRP"
+            ],
+            [
+              "A",
+              "438",
+              "GLY"
+            ],
+            [
+              "A",
+              "412",
+              "THR"
+            ],
+            [
+              "A",
+              "408",
+              "ALA"
+            ],
+            [
+              "A",
+              "404",
+              "ALA"
+            ],
+            [
+              "A",
+              "402",
+              "ILE"
+            ]
+          ],
+          "evidence": {
+            "7TRK, 8 angstrom": {
+              "rank": 1,
+              "cost": 5.166114297040339,
+              "excluded_steps": []
+            },
+            "7TRP, 8 angstrom": {
+              "rank": null,
+              "cost": null,
+              "excluded_steps": [
+                {
+                  "residues": [
+                    [
+                      "A",
+                      "438",
+                      "GLY"
+                    ],
+                    [
+                      "A",
+                      "412",
+                      "THR"
+                    ]
+                  ],
+                  "reason": "missing_contact"
+                }
+              ]
+            },
+            "7TRK, 10 angstrom": {
+              "rank": null,
+              "cost": null,
+              "excluded_steps": [
+                {
+                  "residues": [
+                    [
+                      "A",
+                      "438",
+                      "GLY"
+                    ],
+                    [
+                      "A",
+                      "412",
+                      "THR"
+                    ]
+                  ],
+                  "reason": "below_threshold"
+                },
+                {
+                  "residues": [
+                    [
+                      "A",
+                      "412",
+                      "THR"
+                    ],
+                    [
+                      "A",
+                      "408",
+                      "ALA"
+                    ]
+                  ],
+                  "reason": "below_threshold"
+                },
+                {
+                  "residues": [
+                    [
+                      "A",
+                      "408",
+                      "ALA"
+                    ],
+                    [
+                      "A",
+                      "404",
+                      "ALA"
+                    ]
+                  ],
+                  "reason": "below_threshold"
+                }
+              ]
+            },
+            "7TRP, 10 angstrom": {
+              "rank": null,
+              "cost": null,
+              "excluded_steps": [
+                {
+                  "residues": [
+                    [
+                      "A",
+                      "438",
+                      "GLY"
+                    ],
+                    [
+                      "A",
+                      "412",
+                      "THR"
+                    ]
+                  ],
+                  "reason": "below_threshold"
+                },
+                {
+                  "residues": [
+                    [
+                      "A",
+                      "412",
+                      "THR"
+                    ],
+                    [
+                      "A",
+                      "408",
+                      "ALA"
+                    ]
+                  ],
+                  "reason": "below_threshold"
+                },
+                {
+                  "residues": [
+                    [
+                      "A",
+                      "408",
+                      "ALA"
+                    ],
+                    [
+                      "A",
+                      "404",
+                      "ALA"
+                    ]
+                  ],
+                  "reason": "below_threshold"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}
