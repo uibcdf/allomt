@@ -7,6 +7,7 @@ dependencies:
   - setuptools >=77.0.3
   - versioningit
   - wheel
+  - networkx
   - pytest >=8
   - pytest-receptor ==1.1.0
   - ruff ==0.16.5

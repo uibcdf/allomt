@@ -228,6 +228,15 @@ handoff has since been reproduced with the installed AlloMT wheel.
    installed package reproduced NTSR1 and the earlier M4 context replay.
    [Paired experiment replay](pending_proposals/first_scientific_workflow.md#assessing-paired-functional-effects-by-experiment)
 
+9. **Candidate site, pose and functional evidence connected.** The M4 replay
+   preserves the deposited LY2033298 identity and coordinate frame through
+   receptor preparation, site assessment and the PharmacophoreMT handoff. It
+   evaluates the deposited pose using all 64 aromatic hypotheses and retains
+   the native non-matches. The same candidate and site carry the measured
+   functional decision with its simultaneous intervals. The prepared 1TCD/1SUX
+   BTS handoff remains the positive generation control.
+   [M4 design handoff](pending_proposals/first_scientific_workflow.md#replaying-an-m4-site-deposited-pose-and-functional-decision)
+
 The installed workflow exercises the following acceptance cases.
 
 | Replay | Acceptance evidence |
@@ -237,17 +246,14 @@ The installed workflow exercises the following acceptance cases.
 | Deposited 1TCD and invalid correspondence | The workflow retains the incomplete-chemistry diagnostic on the deposited receptor and stops a missing or ambiguous atom mapping before calling PharmacophoreMT. |
 | Empty shortlist | The report records why eligibility failed or evidence was unavailable. A selected site with an empty or partial enumeration retains the provider's own outcome. |
 | Existing held-out panel | Geometry and mechanical baselines replay with the frozen reference and coverage rules. Report detection misses, rank misses, unranked and unresolved cases. Interpret the recovery results within the structural panel's scope. |
+| Deposited M4 ligand | Preserve candidate, site and atom identities through native hypothesis generation, fixed-frame pose evaluation and the functional decision. Retain unmatched poses, incomplete enumeration and unresolved assay criteria when present. |
 
 In parallel, recover hosted validation under
-[AlloMT #1](https://git.uibcdf.org/MolI/allomt/issues/1). The audited Forgejo
-head had a waiting [CI run](https://git.uibcdf.org/MolI/allomt/actions/runs/67)
-and a failed [policy run](https://git.uibcdf.org/MolI/allomt/actions/runs/68).
-Confirm runner availability and the reusable policy workflow with the
-infrastructure owners. Declare NetworkX in the applicable test environment,
-verify that the graph tests execute, and add a smoke check that imports and
-exercises the installed artifact outside the checkout. Record hosted results
-for the published commit in the admission record. The installed MVP replay
-and the hosted gates each retain their executed evidence.
+[AlloMT #1](https://git.uibcdf.org/MolI/allomt/issues/1). The test extra
+and Conda fixtures now declare NetworkX. Both test jobs exercise an actual
+communication route through the installed package before running pytest.
+The admission record tracks the remaining Forgejo runner and reusable
+workflow receiving work.
 [Member receiving](ADMISSION.md#remaining-member-receiving-route)
 
 For a directional functional comparison, use jointly enclosing bounds and a

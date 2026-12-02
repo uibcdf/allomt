@@ -36,6 +36,7 @@ require-match = true
 
 [project.optional-dependencies]
 test = [
+  "networkx",
   "pytest>=8",
   "pytest-receptor==1.1.0",
   "ruff==0.16.5",

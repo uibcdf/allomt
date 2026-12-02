@@ -1,0 +1,34 @@
+{
+  "case_id": "human_m4_ly2033298_design_handoff",
+  "role": "software replay using the observed LY2033298 placement and published functional observations",
+  "functional_protocol_sha256": "6ef89ff70209f00d9b95ce536848eaa94d4dd96594c3f4d7eba0a55bdd18430a",
+  "candidate_id": "LY2033298",
+  "ligand_template": {
+    "file": "IUE.cif",
+    "url": "https://files.rcsb.org/ligands/view/IUE.cif",
+    "sha256": "94511d7fcfb67b3d95e862dd8d4223e8fddeac7525e6bf38163ef76664079dcd"
+  },
+  "receptor_segments": [
+    {"first_group_id": "33", "last_group_id": "226", "disulfide": ["105", "185"]},
+    {"first_group_id": "392", "last_group_id": "464", "disulfide": ["426", "429"]}
+  ],
+  "receptor_chemistry": {
+    "histidine_state": "HIE",
+    "n_terminal_state": "ammonium",
+    "c_terminal_state": "carboxylate"
+  },
+  "mechanical_cutoff_angstrom": 10,
+  "feature_families": ["aromatic ring"],
+  "hypothesis_profile": {
+    "receptor_profile": "donor_aromatic_faces",
+    "donor_distances": ["2.8 angstrom"],
+    "aromatic_distances": ["3.5 angstrom"],
+    "radius": "1 angstrom",
+    "max_hypotheses": 64
+  },
+  "pose_evaluation": {
+    "point_tolerance": "1 angstrom",
+    "direction_tolerance": "30 degrees",
+    "min_fit_value": 0.0
+  }
+}

@@ -1302,6 +1302,60 @@ M4 context replay.
 [Replay script](../../examples/replay_ntsr1_paired_functional.py) ·
 [Installed paired replay receipt](../validation/ntsr1_paired_functional_execution.json)
 
+### Replaying an M4 site, deposited pose and functional decision
+
+The replay follows `LY2033298` and `m4-extracellular-ly2033298-site` from the
+deposited 7TRP placement to a functional decision. The structural input is the
+engineered M4 complex. The functional input comes from the published wild-type
+M4, iperoxo and Gαi1 TruPath assay. The recipe reuses the two-candidate
+functional protocol and its simultaneous 95% interval family.
+[M4 study](https://doi.org/10.7554/eLife.83477) ·
+[7TRP structure](https://www.rcsb.org/structure/7TRP) ·
+[IUE component](https://www.rcsb.org/ligand/IUE)
+
+The structural recipe maps the 7TRP IUE heavy-atom contacts and the 7TRK
+Gαi1 interface at 4 Å. The receptor preparation preserves two observed M4
+segments and the two deposited disulfides. MolSysMT uses PDBFixer for missing
+heavy-atom coordinates, completes the segment termini and assigns the declared
+peptide template states. The segment termini are modeled preparation choices.
+The ligand atom names map exhaustively to the pinned CCD chemistry. The
+recipe checks the identities and coordinates of the observed receptor and
+ligand atoms after H5MSM readback. Only observed site atoms enter the feature
+selection. The GNM uses the shared Cα positions and a 10 Å cutoff.
+[Input and preparation protocol](../validation/m4_design_handoff_protocol.json)
+
+Use the installed AlloMT package with MolSysMT, ElastNetMT, PharmacophoreMT,
+PyUnitWizard and the example dependencies, including OpenMM, PDBFixer, RDKit,
+TopoMT and SciPy. Place the pinned `7TRK.cif`, `7TRP.cif` and `IUE.cif` in the
+same directory as the [pinned BTS control inputs](../validation/design_panel.json)
+`1TCD.pdb` and `1SUX.pdb`. Run from outside the AlloMT checkout and choose a new
+output directory.
+
+```bash
+python /path/to/allomt/examples/replay_m4_design_handoff.py \
+  --structures /path/to/inputs --output /path/to/m4-handoff
+```
+
+`handoff.json` includes the source and site mappings, PRS and DCI, native
+hypothesis and pose identities, matching criteria, and the functional
+decision. The prepared structures and native hypotheses are written beside
+it. The ligand evaluation uses the reopened hypotheses in the deposited
+coordinate frame. The `bts-control/` output retains the mapped 1TCD site
+handoff, including four reopened hypotheses and the incomplete-connectivity
+diagnostic on the deposited 1TCD input.
+
+The observed M4 footprint covers nine residues and maps to 17 Gαi1 interface
+receivers through a 267-node receptor model. PharmacophoreMT recognizes six
+aromatic receptor features. The declared profile makes each projected feature
+essential and requires a one-to-one assignment. The ligand carries two
+recognized aromatic rings, and the deposited pose returns `not_matched`
+throughout the 64-hypothesis enumeration. That result describes this
+aromatic-only profile. The four measured functional criteria remain
+`unresolved` at 1 nM iperoxo and 100 or 1,000 nM LY2033298, so the workflow
+abstains under the declared functional objective.
+
+[Replay script](../../examples/replay_m4_design_handoff.py)
+
 ### Comparing assayed variants and their double mutant
 
 Wrap each `assess_functional_modulation` result in a `FunctionalVariant`.

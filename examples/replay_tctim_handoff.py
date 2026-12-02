@@ -2,7 +2,7 @@
 
 import argparse
 import json
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from functools import partial
 from hashlib import sha256
 from pathlib import Path
@@ -289,11 +289,11 @@ def _site_record(site, model_evidence, deposited_atoms, keys):
     }
 
 
-def _export_hypotheses(inventory, output, prefix):
+def _export_hypotheses(inventory, output, prefix, *, profile=_PROFILE):
     result = generate_site_pharmacophores(
-        inventory, generate=partial(from_receptor_features, **_PROFILE)
+        inventory, generate=partial(from_receptor_features, **profile)
     )
-    models = []
+    models, readbacks = [], []
     for index, model in enumerate(result.models, start=1):
         path = output / f"{prefix}-hypothesis-{index}.json"
         to_json(model, str(path))
@@ -303,6 +303,7 @@ def _export_hypotheses(inventory, output, prefix):
             raise ValueError(
                 "the native hypothesis lost receptor provenance on readback"
             )
+        readbacks.append(readback)
         models.append(
             {
                 "file": path.name,
@@ -310,8 +311,8 @@ def _export_hypotheses(inventory, output, prefix):
                 "interactions": interactions,
             }
         )
-    return {
-        "profile": _PROFILE,
+    return replace(result, models=tuple(readbacks)), {
+        "profile": profile,
         "features": [
             {"kind": feature["kind"], "atom_indices": feature["atom_indices"]}
             for feature in inventory.inventory["features"]
@@ -395,7 +396,7 @@ def replay(structures, output, *, shortlist_report=None):
         )
     ):
         raise ValueError("the reference site assessment lacks full mechanical coverage")
-    hypotheses = _export_hypotheses(inventory, output, "bts")
+    _, hypotheses = _export_hypotheses(inventory, output, "bts")
     if not hypotheses["models"]:
         raise ValueError("the prepared reference site must yield a native hypothesis")
 
@@ -433,7 +434,7 @@ def replay(structures, output, *, shortlist_report=None):
                         selected_inventory.site, model_evidence, deposited_atoms, keys
                     )
                 )
-                outcome["pharmacophores"] = _export_hypotheses(
+                _, outcome["pharmacophores"] = _export_hypotheses(
                     selected_inventory, output, label
                 )
         report["shortlists"] = shortlists
