@@ -5,11 +5,11 @@ as a reference system. Use its inputs and the saved provider results to
 validate reusable AlloMT tools for candidate sites, communication between
 regions and functional interpretation. R07 defines the current development
 priority for pharmacophore-guided design in the first workflow record.
-[First development increment](../pending_proposals/first_scientific_workflow.md) ·
+[First development increment](../archive/first_scientific_workflow.md) ·
 [Design issue](https://git.uibcdf.org/MolI/allomt/issues/3),
 [First implementation issue](https://git.uibcdf.org/MolI/allomt/issues/2),
 [R04 design discussion](../DESIGN_DISCUSSION.md#r04--tool-catalogue-and-exploratory-comparison-2026-11-23),
-[Pilot observations](../pending_proposals/first_scientific_workflow.md#pilot-observations-2026-11-23).
+[Pilot observations](../archive/first_scientific_workflow.md#pilot-observations-2026-11-23).
 
 ## Study status
 
@@ -54,7 +54,7 @@ scoring and response APIs. Later geometry studies can use the sampling APIs.
 
 These comparisons are available as reference exercises when validating the
 relevant tools. The current implementation sequence is maintained in AlloMT #2.
-[Development sequence](../pending_proposals/first_scientific_workflow.md#how)
+[Development sequence](../archive/first_scientific_workflow.md#how)
 
 An MVP feasibility check recomputed native `fpocket4` scores on the pinned
 1TCD fixture. TopoMT returned 23 finite scores. Each archived pocket matched
@@ -95,7 +95,7 @@ the catalytic regions.
    contacts in the exploratory setup. Any numerical comparison with that pilot
    needs matched boundary conditions, node sets, cutoffs and mode windows.
    [Provider boundary audit](https://git.uibcdf.org/MolI/elastnetmt/src/commit/1416d4e2be3f66666b3a66066eafeace170dfc5d/devguide/modernization_plan.md#scientific-baseline) ·
-   [Exploratory settings](../pending_proposals/first_scientific_workflow.md#pilot-observations-2026-11-23)
+   [Exploratory settings](../archive/first_scientific_workflow.md#pilot-observations-2026-11-23)
 3. **Compare rankings for the same dimer pockets.** Retain the native fpocket
    `score` as the detector baseline during replay, alongside the memberships
    and hydrophobicity. Compare it with ESSA pocket means and APOP mechanical,
@@ -155,7 +155,7 @@ the catalytic regions.
   versions and settings when comparing with those observations. The B-factor
   comparison uses the dimer crystal as its reference. A site-recovery comparison
   requires an independently mapped site reference.
-  [Pilot results and provenance](../pending_proposals/first_scientific_workflow.md#pilot-observations-2026-11-23).
+  [Pilot results and provenance](../archive/first_scientific_workflow.md#pilot-observations-2026-11-23).
 
 ## Mechanistic hypotheses
 
@@ -262,5 +262,5 @@ select candidate routes for each question.
    dependencies and cost. Relate these observations to the tool's contract.
    Evaluate generalization on additional cases with independent evidence before
    making performance claims beyond 1TCD.
-   [First scientific workflow](../pending_proposals/first_scientific_workflow.md),
+   [First scientific workflow](../archive/first_scientific_workflow.md),
    [Open design questions](../DESIGN_QUESTIONS.md).

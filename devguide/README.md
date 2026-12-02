@@ -20,8 +20,8 @@ The paired NTSR1 replay retains independent experiment effects and explains
 the supported mini-Gq reduction, the unresolved mini-Go criterion and the
 missing arm for net modulation.
 [MVP closure work plan](ROADMAP.md#mvp-closure-work-plan) ·
-[Isolated replay evidence](pending_proposals/first_scientific_workflow.md#isolated-installed-mvp-replay) ·
-[M4 functional replay](pending_proposals/first_scientific_workflow.md#independent-m4-functional-replay)
+[Isolated replay evidence](archive/first_scientific_workflow.md#isolated-installed-mvp-replay) ·
+[M4 functional replay](archive/first_scientific_workflow.md#independent-m4-functional-replay)
 
 The M4 design handoff reproduces a deposited ligand's mapped site, fixed-frame
 pose evaluation and functional decision. The technical MVP review traces all
@@ -31,7 +31,7 @@ uncertainty of the coupling and the status of reciprocal closure.
 [M4 design handoff](validation/m4_design_handoff_execution.json) ·
 [Equilibrium coupling](thermodynamic_coupling.md)
 
-AlloMT #2 delivers an integrated design workflow and a structural evaluation
+AlloMT #2 delivered an integrated design workflow and a structural evaluation
 panel. `analyze_candidate_sites` compares the same pockets by native geometry,
 functional PRS and contrast against controls, then evaluates communication for
 the leading candidate. `evaluate_site_recovery` checks the rankings against
@@ -67,10 +67,10 @@ BindingMT owns binding modeling and affinity. 1TCD supplies reference inputs
 and provider results for verification.
 [R07 direction](DESIGN_DISCUSSION.md#r07--tools-for-pharmacophore-guided-allosteric-design-2026-11-29) ·
 [R08 ownership](DESIGN_DISCUSSION.md#r08--allosteric-comparisons-and-provider-ownership-2026-11-30) ·
-[First development increment](pending_proposals/first_scientific_workflow.md) ·
+[First development increment](archive/first_scientific_workflow.md) ·
 [Implementation milestones](ROADMAP.md#implementation-milestones) ·
-[MVP workflow and replay](pending_proposals/first_scientific_workflow.md#mvp-workflow-and-structural-evaluation) ·
-[Matched pocket controls](pending_proposals/first_scientific_workflow.md#matched-pocket-controls-and-distal-selection) ·
+[MVP workflow and replay](archive/first_scientific_workflow.md#mvp-workflow-and-structural-evaluation) ·
+[Matched pocket controls](archive/first_scientific_workflow.md#matched-pocket-controls-and-distal-selection) ·
 [1TCD reference protocol](research/1tcd_study_plan.md)
 
 ## Design records
@@ -105,7 +105,7 @@ Update the relevant documents together as the design evolves.
 [AlloMT #3](https://git.uibcdf.org/MolI/allomt/issues/3)
 
 AlloMT #1 tracks the repository foundation and MolSysSuite #202 records central
-admission. AlloMT #2 tracks the selection of the first scientific increment.
+admission. The first scientific increment closed under AlloMT #2.
 [AlloMT #1](https://git.uibcdf.org/MolI/allomt/issues/1) ·
 [MolSysSuite #202](https://github.com/uibcdf/molsyssuite/issues/202) ·
 [AlloMT #2](https://git.uibcdf.org/MolI/allomt/issues/2)

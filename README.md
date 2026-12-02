@@ -12,64 +12,64 @@ Use `allomt.analyze_candidate_sites` to compare geometric and mechanical
 rankings, retain the original candidate selections and assess communication
 routes for the leading contrast. `allomt.evaluate_site_recovery` scores their
 structural recovery against independently mapped reference sites.
-[MVP workflow and replay](devguide/pending_proposals/first_scientific_workflow.md#mvp-workflow-and-structural-evaluation)
+[MVP workflow and replay](devguide/archive/first_scientific_workflow.md#mvp-workflow-and-structural-evaluation)
 
 `allomt.prioritize_matched_sites` ranks candidates with disjoint functional
 selections and compares their response against pocket controls of similar
-modeled size and distance. [Matched-control workflow](devguide/pending_proposals/first_scientific_workflow.md#matched-pocket-controls-and-distal-selection)
+modeled size and distance. [Matched-control workflow](devguide/archive/first_scientific_workflow.md#matched-pocket-controls-and-distal-selection)
 
 `allomt.prioritize_residue_matched_sites` compares each candidate with
 distance-matched control residues from the same receptor.
-[Residue-matched baseline](devguide/pending_proposals/first_scientific_workflow.md#residue-matched-mechanical-baseline)
-· [Independent evaluation](devguide/pending_proposals/first_scientific_workflow.md#independent-evaluation-of-residue-matched-ranking)
+[Residue-matched baseline](devguide/archive/first_scientific_workflow.md#residue-matched-mechanical-baseline)
+· [Independent evaluation](devguide/archive/first_scientific_workflow.md#independent-evaluation-of-residue-matched-ranking)
 
 `allomt.extract_distal_footprints` derives contact-connected selections from
 detected pockets and retains their parent pocket identities.
-[Distal footprint workflow](devguide/pending_proposals/first_scientific_workflow.md#distal-footprints-from-detected-pockets)
+[Distal footprint workflow](devguide/archive/first_scientific_workflow.md#distal-footprints-from-detected-pockets)
 
 `allomt.assess_spectral_site_evidence` maps ESSA and mechanical APOP scans
 to site selections. `allomt.combine_site_ranks` compares ranks on their
 shared candidate cohort.
-[Spectral evidence workflow](devguide/pending_proposals/first_scientific_workflow.md#spectral-evidence-for-prioritizing-distal-footprints)
+[Spectral evidence workflow](devguide/archive/first_scientific_workflow.md#spectral-evidence-for-prioritizing-distal-footprints)
 
 `allomt.prioritize_apop_size_adjusted` compares mechanical APOP shifts per
 internal node pair and relative to similarly sized sites.
-[APOP size comparisons](devguide/pending_proposals/first_scientific_workflow.md#size-comparisons-for-mechanical-apop)
+[APOP size comparisons](devguide/archive/first_scientific_workflow.md#size-comparisons-for-mechanical-apop)
 
 `allomt.prioritize_state_selective_sites` ranks mapped candidates by their
 functional-versus-control response in a preferred state across matched
 model configurations and alternative states. It can compare sites on common
 modeled residues with a caller-specified coverage floor.
-[State-selective site workflow](devguide/pending_proposals/first_scientific_workflow.md#prioritizing-sites-for-a-preferred-receptor-state)
+[State-selective site workflow](devguide/archive/first_scientific_workflow.md#prioritizing-sites-for-a-preferred-receptor-state)
 
 `allomt.prioritize_residue_matched_state_sites` compares the change in a
 candidate's functional response with the changes at the same distance-matched
 control residues across states.
-[Paired control workflow](devguide/pending_proposals/first_scientific_workflow.md#paired-residue-controls-across-states)
+[Paired control workflow](devguide/archive/first_scientific_workflow.md#paired-residue-controls-across-states)
 
 `allomt.prioritize_state_design_sites` builds separate site shortlists under
 explicit score and PRS configuration requirements. Each shortlist keeps the
 original preferred-receptor selections for downstream assessment.
-[State design objectives](devguide/pending_proposals/first_scientific_workflow.md#shortlists-for-state-selective-design)
+[State design objectives](devguide/archive/first_scientific_workflow.md#shortlists-for-state-selective-design)
 
 `allomt.explain_state_design_site` measures a site's sensitivity to individual
 modeled residues and tests the same communication-node masks across states.
-[State mechanism workflow](devguide/pending_proposals/first_scientific_workflow.md#explaining-a-state-selective-site)
+[State mechanism workflow](devguide/archive/first_scientific_workflow.md#explaining-a-state-selective-site)
 
 `allomt.compare_ensemble_routes` measures how often all contacts of a fixed
 route coexist in declared frame cohorts and carries incomplete coverage into
 comparisons between conditions. Optional route families report coexistence
 and support retained after masking individual intermediates.
-[Ensemble route workflow](devguide/pending_proposals/first_scientific_workflow.md#measuring-route-support-in-ensembles)
+[Ensemble route workflow](devguide/archive/first_scientific_workflow.md#measuring-route-support-in-ensembles)
 
 `allomt.compare_ensemble_site_availability` joins a site observation and an
 allosteric route family on the original frame axis, with coverage and optional
 intermediate masks.
-[Joint site and route evidence](devguide/pending_proposals/first_scientific_workflow.md#joining-site-availability-with-route-support)
+[Joint site and route evidence](devguide/archive/first_scientific_workflow.md#joining-site-availability-with-route-support)
 
 `allomt.summarize_recovery_panel` reports structural recovery, rank coverage
 and paired comparisons against a declared baseline.
-[Held-out evaluation](devguide/pending_proposals/first_scientific_workflow.md#held-out-structural-recovery)
+[Held-out evaluation](devguide/archive/first_scientific_workflow.md#held-out-structural-recovery)
 
 Use `allomt.assess_sites` to evaluate mapped mechanical responses at a functional
 region for one or more candidate sites. The result retains the original receptor
@@ -88,41 +88,41 @@ Use `assess_functional_modulation` to interpret matched functional readouts
 for a declared probe and intervention, with their uncertainty and units.
 Use `assess_functional_dose_profile` for measured concentration pairs with
 shared controls and explicit coverage.
-[Functional dose profiles](devguide/pending_proposals/first_scientific_workflow.md#assessing-a-measured-concentration-series)
+[Functional dose profiles](devguide/archive/first_scientific_workflow.md#assessing-a-measured-concentration-series)
 
 Use `select_functional_candidates` to apply a declared modulation and
 intervention-only objective to measured profiles and check the contributing
 evidence for each decision.
-[Functional candidate selection](devguide/pending_proposals/first_scientific_workflow.md#selecting-candidates-against-a-functional-objective)
+[Functional candidate selection](devguide/archive/first_scientific_workflow.md#selecting-candidates-against-a-functional-objective)
 
 Use `select_functional_candidates_across_contexts` to require functional
 effects in several assays and evaluate modulation differences where the
 response scale is shared.
-[Functional selectivity](devguide/pending_proposals/first_scientific_workflow.md#selecting-candidates-across-functional-contexts)
+[Functional selectivity](devguide/archive/first_scientific_workflow.md#selecting-candidates-across-functional-contexts)
 
 Use `assess_paired_functional_dose_profile` to compute contrasts within
 independent experiments and retain the contributing blocks and controls.
-[Paired functional effects](devguide/pending_proposals/first_scientific_workflow.md#assessing-paired-functional-effects-by-experiment)
+[Paired functional effects](devguide/archive/first_scientific_workflow.md#assessing-paired-functional-effects-by-experiment)
 
 Use `compare_mutation_modulation` and `assess_mutation_epistasis` to compare
 assayed sequence variants, retain basal and probe changes, and link observed
 substitutions to a site mechanism.
-[Mutation workflow](devguide/pending_proposals/first_scientific_workflow.md#comparing-assayed-variants-and-their-double-mutant)
+[Mutation workflow](devguide/archive/first_scientific_workflow.md#comparing-assayed-variants-and-their-double-mutant)
 
 Use `compare_site_motion` to compare a specified directional perturbation
 with an aligned structural change at the functional region.
 Use `compare_communication_routes` to compare alternative contact-supported
 residue routes and test a route-specific perturbation in the model.
 [AlloMT #2](https://git.uibcdf.org/MolI/allomt/issues/2) ·
-[Usage and validation](devguide/pending_proposals/first_scientific_workflow.md#using-the-site-assessment) ·
-[Site prioritization](devguide/pending_proposals/first_scientific_workflow.md#prioritizing-sites-for-a-functional-region) ·
-[Candidate comparison workflow](devguide/pending_proposals/first_scientific_workflow.md#comparing-candidate-sites-against-control-regions) ·
-[Receptor-state comparison](devguide/pending_proposals/first_scientific_workflow.md#comparing-allosteric-response-across-receptor-states) ·
-[Pharmacophore handoff](devguide/pending_proposals/first_scientific_workflow.md#generating-pharmacophores-from-an-assessed-site) ·
-[Pose evaluation](devguide/pending_proposals/first_scientific_workflow.md#evaluating-placed-candidate-poses) ·
-[Functional modulation](devguide/pending_proposals/first_scientific_workflow.md#assessing-probe-dependent-functional-modulation) ·
-[Directional motion comparison](devguide/pending_proposals/first_scientific_workflow.md#comparing-a-site-perturbation-with-structural-motion) ·
-[Communication routes](devguide/pending_proposals/first_scientific_workflow.md#comparing-communication-routes-and-perturbations) ·
+[Usage and validation](devguide/archive/first_scientific_workflow.md#using-the-site-assessment) ·
+[Site prioritization](devguide/archive/first_scientific_workflow.md#prioritizing-sites-for-a-functional-region) ·
+[Candidate comparison workflow](devguide/archive/first_scientific_workflow.md#comparing-candidate-sites-against-control-regions) ·
+[Receptor-state comparison](devguide/archive/first_scientific_workflow.md#comparing-allosteric-response-across-receptor-states) ·
+[Pharmacophore handoff](devguide/archive/first_scientific_workflow.md#generating-pharmacophores-from-an-assessed-site) ·
+[Pose evaluation](devguide/archive/first_scientific_workflow.md#evaluating-placed-candidate-poses) ·
+[Functional modulation](devguide/archive/first_scientific_workflow.md#assessing-probe-dependent-functional-modulation) ·
+[Directional motion comparison](devguide/archive/first_scientific_workflow.md#comparing-a-site-perturbation-with-structural-motion) ·
+[Communication routes](devguide/archive/first_scientific_workflow.md#comparing-communication-routes-and-perturbations) ·
 [Provider example](examples/site_to_pharmacophore.py)
 
 The design discussion spans several rounds. [The developer guide](devguide/README.md)

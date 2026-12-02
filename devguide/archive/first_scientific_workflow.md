@@ -1,12 +1,12 @@
 ---
-summary: Define reusable allosteric site assessment for pharmacophore-guided design.
+summary: Deliver reusable allosteric site assessment for pharmacophore-guided design.
 issue: uibcdf/allomt#2
-status: active
+status: resolved
 opened: 2026-11-15
-closed:
+closed: 2026-12-02
 verification: reproduced
 area: [scientific-design]
-guard:
+guard: tests/test_design_workflow.py
 normative:
 blocked_by: []
 supersedes: []
@@ -14,13 +14,35 @@ supersedes: []
 
 # First scientific workflow
 
-AlloMT #2 tracks the first reusable tools for investigating candidate allosteric
+AlloMT #2 delivered the first reusable tools for investigating candidate allosteric
 sites during molecular design. R07 places the tool contract and provider
 handoffs first. The 1TCD material supplies reference cases for development and
 validation. AlloMT's broader objectives and the design discussion remain under
 AlloMT #3. [AlloMT #2](https://git.uibcdf.org/MolI/allomt/issues/2) ·
 [R07 direction](../DESIGN_DISCUSSION.md#r07--tools-for-pharmacophore-guided-allosteric-design-2026-11-29) ·
 [Accepted objectives](../OBJECTIVES.md)
+
+## Technical closeout
+
+The bounded workflow and its provider boundaries are accepted for the documented
+MVP cases. The installed replay verified the mapped BTS control, the selected
+TcTIM site, the deposited chemistry and correspondence errors, the empty
+shortlist, and the three held-out structural cases. The installed M4 replay
+retained the candidate and site through receptor preparation, native hypothesis
+generation, pose evaluation and the functional decision. It returned 64
+unmatched evaluations and an unresolved decision with the assay intervals.
+[Acceptance cases](../ROADMAP.md#mvp-closure-work-plan) ·
+[Installed MVP receipt](../validation/mvp_isolated_execution.json) ·
+[Ranked handoff receipt](../validation/tctim_ranked_handoff_execution.json) ·
+[Installed M4 handoff receipt](../validation/m4_design_handoff_execution.json)
+
+The exact closure review reran 176 source tests at `ef06360`. The design
+workflow, site assessment and pose evaluation have durable regression tests.
+Hosted compatibility and member policy execution remain tracked by AlloMT #1.
+[Integrated workflow tests](../../tests/test_design_workflow.py) ·
+[Site assessment tests](../../tests/test_site_assessment.py) ·
+[Pose evaluation tests](../../tests/test_pose_evaluation.py) ·
+[Member receiving](../ADMISSION.md#remaining-member-receiving-route)
 
 ## Provider handoff and first-workflow planning
 

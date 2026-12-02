@@ -88,18 +88,18 @@ further inputs are needed for the negotiated objectives.
    Use `perturbation_response` for mapped source-to-receiver responses and DCI
    when the source baseline is declared. The DCI source axis defines the
    comparison population. A pocket-restricted scan and an all-node scan can
-   therefore support different comparisons. [First result contract](pending_proposals/first_scientific_workflow.md#first-result-contract)
+   therefore support different comparisons. [First result contract](archive/first_scientific_workflow.md#first-result-contract)
 2. Support candidate discovery using TopoMT pockets. On a common pocket set,
    retain the pocket score, ESSA mode shifts, ESSA2 fluctuation changes,
    APOP-style terms and functional-region response with their definitions and
    coverage. Use the same mapped receptor atoms for the pharmacophore handoff
-   where chemical preparation permits. [Matched site rankings](pending_proposals/first_scientific_workflow.md#prioritizing-sites-for-a-functional-region)
+   where chemical preparation permits. [Matched site rankings](archive/first_scientific_workflow.md#prioritizing-sites-for-a-functional-region)
 3. Offer paired comparisons across states, variants and assemblies. Match
    source and receiver identities, align structures for directional comparisons,
    and retain the model settings and missing positions. Raw responses require
    compatible force and spring conventions. Standardized pocket scores and ranks
    describe their declared comparison sets. Use 1TCD as one verification case.
-   [Paired normalized PRS implementation](pending_proposals/first_scientific_workflow.md#comparing-allosteric-response-across-receptor-states) ·
+   [Paired normalized PRS implementation](archive/first_scientific_workflow.md#comparing-allosteric-response-across-receptor-states) ·
    [1TCD reference protocol](research/1tcd_study_plan.md)
 
 Use GNM for a low-cost scalar comparison and ANM when the question needs

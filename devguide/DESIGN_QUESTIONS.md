@@ -43,9 +43,9 @@ controls. Paired experiment analysis also resolves the conditional effect
 of adding the intervention at a fixed probe when the corresponding arms
 are matched. The four-arm net contrast retains its own coverage and bounds.
 Endpoint and assay selection and predictive dose-response models remain open.
-[Functional comparison contract](pending_proposals/first_scientific_workflow.md#assessing-probe-dependent-functional-modulation) ·
-[Measured concentration profiles](pending_proposals/first_scientific_workflow.md#assessing-a-measured-concentration-series) ·
-[Paired experiment effects](pending_proposals/first_scientific_workflow.md#assessing-paired-functional-effects-by-experiment)
+[Functional comparison contract](archive/first_scientific_workflow.md#assessing-probe-dependent-functional-modulation) ·
+[Measured concentration profiles](archive/first_scientific_workflow.md#assessing-a-measured-concentration-series) ·
+[Paired experiment effects](archive/first_scientific_workflow.md#assessing-paired-functional-effects-by-experiment)
 
 As scientific motivation, a primary study of LY2033298 at muscarinic receptors
 reported different modulation signs depending on the orthosteric probe and
@@ -87,8 +87,8 @@ atom matches for a specified perturbation. A contact-supported route comparison
 also tests alternative residue sequences across compatible models and reports
 the effects of masking a route-specific node. The choice of evidence estimator,
 structural anchors, physical perturbation and validation endpoint remains open.
-[Directional motion comparison](pending_proposals/first_scientific_workflow.md#comparing-a-site-perturbation-with-structural-motion) ·
-[Communication route comparison](pending_proposals/first_scientific_workflow.md#comparing-communication-routes-and-perturbations)
+[Directional motion comparison](archive/first_scientific_workflow.md#comparing-a-site-perturbation-with-structural-motion) ·
+[Communication route comparison](archive/first_scientific_workflow.md#comparing-communication-routes-and-perturbations)
 
 ## Q05 — Accuracy, cost and rapid screening
 
@@ -154,7 +154,7 @@ can actually be evaluated by the available providers (P03, P05, P09, P10)?
 R07 prioritizes the transfer of a mapped, prepared receptor site to
 PharmacophoreMT. Which functional-region response and chemical-state evidence
 should accompany a candidate site or molecule in the first design tool?
-[First result contract](pending_proposals/first_scientific_workflow.md#first-result-contract)
+[First result contract](archive/first_scientific_workflow.md#first-result-contract)
 
 The functional selection operation evaluates measured candidates against a
 declared objective at exact doses on a common assay scale. Its M4 replay
@@ -163,8 +163,8 @@ objectives can require effects in distinct assays on their respective
 scales. A quantitative modulation difference requires a common calibration
 and matched intervention concentration. Evidence for conformational
 selectivity remains a separate validation question.
-[Functional selection](pending_proposals/first_scientific_workflow.md#selecting-candidates-against-a-functional-objective) ·
-[Functional selectivity](pending_proposals/first_scientific_workflow.md#selecting-candidates-across-functional-contexts)
+[Functional selection](archive/first_scientific_workflow.md#selecting-candidates-against-a-functional-objective) ·
+[Functional selectivity](archive/first_scientific_workflow.md#selecting-candidates-across-functional-contexts)
 
 ## Q09 — Assembly modulation and mutation design
 
@@ -201,7 +201,7 @@ across methods and their data requirements.
 
 R06 recorded the provider handoff and a 1TCD comparison protocol. R07 uses
 this material to validate reusable tools for site assessment and pharmacophore
-handoff. [First development increment](pending_proposals/first_scientific_workflow.md)
+handoff. [First development increment](archive/first_scientific_workflow.md)
 
 ## Q11 — Evidence, uncertainty and native-method evaluation
 

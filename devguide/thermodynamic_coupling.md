@@ -105,7 +105,7 @@ arithmetic is conservative where the occupied and vacant estimates share a
 baseline. The inference applies to the fitted binding equilibrium in the
 reported context. The companion M4 readout has its own functional assay and
 uncertainty.
-[M4 functional decision](pending_proposals/first_scientific_workflow.md#replaying-an-m4-site-deposited-pose-and-functional-decision)
+[M4 functional decision](archive/first_scientific_workflow.md#replaying-an-m4-site-deposited-pose-and-functional-decision)
 
 With AlloMT, SciPy and PyUnitWizard available, run the following command using
 the versioned parameter summaries.

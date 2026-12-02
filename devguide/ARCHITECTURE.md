@@ -10,7 +10,7 @@ first. R03 accepts scientific breadth and provider coordination; the software
 architecture remains provisional. No source-module tree,
 domain class hierarchy, public API, backend or scientific result schema is
 selected by this document. The first public operation assesses mapped candidate
-sites from an ElastNetMT response. [Implementation contract](pending_proposals/first_scientific_workflow.md#using-the-site-assessment)
+sites from an ElastNetMT response. [Implementation contract](archive/first_scientific_workflow.md#using-the-site-assessment)
 
 ## Product journey to explore
 

@@ -199,7 +199,7 @@ results to decide implementation order. He suggested PDB 1TCD, evaluated as a
 dimer or monomer, as an initial system for comparing the tools and checking
 which scientific questions their results can answer.
 
-The [first-increment record](pending_proposals/first_scientific_workflow.md#1tcd-tool-pilot)
+The [first-increment record](archive/first_scientific_workflow.md#1tcd-tool-pilot)
 holds the pilot crosswalk and observations. The pilot uses biological assembly
 A+B and the extracted chains as sensitivity controls. The candidate tools,
 comparison criteria and implementation priorities remain under discussion.
@@ -235,7 +235,7 @@ the saved responses and scoring archives with the public readers.
 
 **G09.** 1TCD study planning resumes after the provider delivery. The first
 workflow record is active for design under AlloMT #2.
-[First workflow record](pending_proposals/first_scientific_workflow.md)
+[First workflow record](archive/first_scientific_workflow.md)
 
 The proposed next comparison uses 1TCD as the apo input and the experimentally
 located BTS site in 1SUX as the independent localization reference. Compare the
@@ -250,14 +250,14 @@ allostery studies in the design of molecules with pharmacophoric potential.
 **G10.** The development deliverable is reusable software. 1TCD supplies a
 reference system for examples and validation. This changes the priority set in
 R06, which proposed beginning with a target-specific ranking and response study.
-[First development increment](pending_proposals/first_scientific_workflow.md)
+[First development increment](archive/first_scientific_workflow.md)
 
 The proposed first tool traces a candidate site's mechanical relationship to a
 caller-specified functional region and retains its prepared receptor selection
 for pharmacophore construction. Tests use positive and unsupported inputs to
 verify maps and caller-visible outcomes. The initial provider probe checked
 mechanical evidence on a saved 1TCD case and feature generation on a prepared
-analytic control. [Provider boundary checks](pending_proposals/first_scientific_workflow.md#provider-boundary-checks)
+analytic control. [Provider boundary checks](archive/first_scientific_workflow.md#provider-boundary-checks)
 
 ## R08 — Allosteric comparisons and provider ownership, 2026-11-30
 
@@ -270,7 +270,7 @@ and interprets evidence from the providers.
 The implementation increment compares responses to perturbing a matched site
 in two receptor states. It uses the same functional region to test whether the
 modeled response changes across those states.
-[State comparison contract](pending_proposals/first_scientific_workflow.md#comparing-allosteric-response-across-receptor-states)
+[State comparison contract](archive/first_scientific_workflow.md#comparing-allosteric-response-across-receptor-states)
 
 ## Continuing the discussion
 

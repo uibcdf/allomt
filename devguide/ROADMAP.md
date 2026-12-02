@@ -3,7 +3,7 @@
 Start with reusable site evaluation for pharmacophore-guided allosteric
 design. Use the ElastNetMT handoff and small prepared controls to exercise
 the first molecular correspondence and interpretation contracts.
-[First development increment](pending_proposals/first_scientific_workflow.md) ·
+[First development increment](archive/first_scientific_workflow.md) ·
 [1TCD reference protocol](research/1tcd_study_plan.md)
 
 N01–N13 and P01–P10 describe the agreed scientific scope, which remains open to
@@ -62,7 +62,7 @@ inputs. Keep backend acquisition, attribution and installed receiving scoped
 to the actual operation. Use verification cases with documented identities
 and compare their results against the operation's contract.
 [AlloMT #2](https://git.uibcdf.org/MolI/allomt/issues/2) ·
-[First result contract](pending_proposals/first_scientific_workflow.md#first-result-contract)
+[First result contract](archive/first_scientific_workflow.md#first-result-contract)
 
 Build on the mapped site to support complementary pharmacophore hypotheses,
 candidate molecule evaluation, and selectivity across relevant receptor states.
@@ -79,7 +79,7 @@ Individual operations remain available for other compositions.
    functional region and matched control regions. Show both the PRS ranking
    and the evidence for preferential response across settings. Carry a chosen
    site through a paired model comparison and retain its receptor selection
-   for PharmacophoreMT. [Implemented comparison and replay](pending_proposals/first_scientific_workflow.md#comparing-candidate-sites-against-control-regions)
+   for PharmacophoreMT. [Implemented comparison and replay](archive/first_scientific_workflow.md#comparing-candidate-sites-against-control-regions)
 2. **Explain candidate communication mechanisms.** Use mapped contact or
    interaction evidence and mechanical response to propose alternative residue
    routes between the site and functional region. Compare their agreement
@@ -88,7 +88,7 @@ Individual operations remain available for other compositions.
    The first implementation uses contact-supported correlations and tests
    exclusive interior residues by masking their graph nodes. The checks include
    an analytic branched control and a mapped 1TCD case.
-   [Implemented route comparison](pending_proposals/first_scientific_workflow.md#comparing-communication-routes-and-perturbations) ·
+   [Implemented route comparison](archive/first_scientific_workflow.md#comparing-communication-routes-and-perturbations) ·
    [Mechanism questions](DESIGN_QUESTIONS.md#q04--mechanisms-paths-and-resolution)
 3. **Evaluate predictions for design.** Collect independent references with
    documented positive and negative or unresolved cases. Benchmark candidate
@@ -102,13 +102,13 @@ Individual operations remain available for other compositions.
 
 The source workflow and first structural panel are implemented. The recorded
 results define which recovery and communication outcomes were observed.
-[MVP replay and evidence](pending_proposals/first_scientific_workflow.md#mvp-workflow-and-structural-evaluation)
+[MVP replay and evidence](archive/first_scientific_workflow.md#mvp-workflow-and-structural-evaluation)
 
 The first diagnostic extension applies disjoint functional selections and
 matched pocket controls to the same fixed candidates. Its output preserves
 the original scores, maps, coverage and independent reference locations.
 Generalization of this new ranking requires a separate panel.
-[Matched-control evidence](pending_proposals/first_scientific_workflow.md#matched-pocket-controls-and-distal-selection)
+[Matched-control evidence](archive/first_scientific_workflow.md#matched-pocket-controls-and-distal-selection)
 
 Deliver the evaluation increment under AlloMT #2 as one usable workflow for
 an allosteric design question. Starting with prepared receptors, declared
@@ -143,15 +143,15 @@ Keep the individual operations available for other scientific workflows.
 
 ### MVP closure work plan
 
-Close [AlloMT #2](https://git.uibcdf.org/MolI/allomt/issues/2) with a
-reproducible design workflow. Given a receptor, a functional region and matched
-controls, the workflow compares candidate allosteric sites, reports their
+AlloMT #2 delivered a reproducible design workflow. Given a receptor, a
+functional region and matched controls, the workflow compares candidate
+allosteric sites, reports their
 mechanical and communication evidence, and carries an assessed site into
 PharmacophoreMT. The audit at `82d283a` reproduced the chemical control and
 the incomplete-connectivity diagnostic on deposited 1TCD. It also passed 119
 local tests and an isolated Python 3.14 wheel smoke test. The prepared protein
 handoff has since been reproduced with the installed AlloMT wheel.
-[Prior provider evidence](pending_proposals/first_scientific_workflow.md#provider-boundary-checks)
+[Prior provider evidence](archive/first_scientific_workflow.md#provider-boundary-checks)
 
 1. **Prepared protein handoff verified.** The template-prepared 1TCD dimer
    preserves the deposited atom identities and coordinates. The mapped 1SUX
@@ -160,7 +160,7 @@ handoff has since been reproduced with the installed AlloMT wheel.
    diagnostic. Carry the same atom and coordinate checks into candidate replay,
    and use ElastNetMT to recompute the mechanical evidence when preparation
    changes the modeled geometry.
-   [Prepared receptor and replay](pending_proposals/first_scientific_workflow.md#prepared-1tcd-protein-handoff)
+   [Prepared receptor and replay](archive/first_scientific_workflow.md#prepared-1tcd-protein-handoff)
 
 2. **Ranked and empty shortlist replay verified.** The TcTIM replay uses the
    pinned 1TCD/1SUX inputs, recorded atom maps, shortlist criteria and aromatic
@@ -170,9 +170,9 @@ handoff has since been reproduced with the installed AlloMT wheel.
    rejection decisions and abstains. Missing and repeated selected indices
    stop the handoff with their respective mapping diagnostics. Keep the
    held-out reference mappings and recovery criteria fixed through replay.
-   [Installed ranked replay](pending_proposals/first_scientific_workflow.md#ranked-and-empty-shortlist-handoffs) ·
-   [Existing shortlist criteria](pending_proposals/first_scientific_workflow.md#shortlists-for-state-selective-design) ·
-   [Held-out structural evidence](pending_proposals/first_scientific_workflow.md#held-out-structural-recovery)
+   [Installed ranked replay](archive/first_scientific_workflow.md#ranked-and-empty-shortlist-handoffs) ·
+   [Existing shortlist criteria](archive/first_scientific_workflow.md#shortlists-for-state-selective-design) ·
+   [Held-out structural evidence](archive/first_scientific_workflow.md#held-out-structural-recovery)
 
 3. **Isolated installed workflow verified.** The TcTIM and held-out recipes
    ran outside the checkout in a new Linux x86-64 Conda prefix with Python
@@ -183,7 +183,7 @@ handoff has since been reproduced with the installed AlloMT wheel.
    the selection, abstention, native hypothesis readback and invalid-input
    controls. The lock and receipt capture the dependency closure, artifacts,
    commands and actual runtime import origins for AlloMT #2.
-   [Installed replay](pending_proposals/first_scientific_workflow.md#isolated-installed-mvp-replay)
+   [Installed replay](archive/first_scientific_workflow.md#isolated-installed-mvp-replay)
 
 4. **Independent functional replay verified.** The M4 replay uses four
    published TruPath measurements at fixed iperoxo and LY2033298 levels. It
@@ -192,7 +192,7 @@ handoff has since been reproduced with the installed AlloMT wheel.
    structural and communication evidence from 7TRK and 7TRP. The published
    wild-type and T433R pERK data exercise rejection of incompatible
    normalization.
-   [M4 functional replay](pending_proposals/first_scientific_workflow.md#independent-m4-functional-replay)
+   [M4 functional replay](archive/first_scientific_workflow.md#independent-m4-functional-replay)
 
 5. **Measured dose profile verified.** Evaluate exact concentration pairs
    on a common assay scale with their shared controls. The M4 series reproduces
@@ -200,7 +200,7 @@ handoff has since been reproduced with the installed AlloMT wheel.
    published summaries and isolates the impact of a missing control. An
    analytic test checks composition with a matched mutation comparison. The
    installed wheel reproduced both M4 replays.
-   [Concentration series](pending_proposals/first_scientific_workflow.md#assessing-a-measured-concentration-series)
+   [Concentration series](archive/first_scientific_workflow.md#assessing-a-measured-concentration-series)
 
 6. **Functional candidate selection verified.** Assess the modulation and
    intervention-only response at explicit doses with shared assay and
@@ -209,7 +209,7 @@ handoff has since been reproduced with the installed AlloMT wheel.
    site and route evidence. The analytic cases establish when selection,
    failure and unresolved evidence are reported. The installed replay
    verifies both compound reports and the abstention on the declared goal.
-   [Functional selection](pending_proposals/first_scientific_workflow.md#selecting-candidates-against-a-functional-objective)
+   [Functional selection](archive/first_scientific_workflow.md#selecting-candidates-against-a-functional-objective)
 
 7. **Functional selectivity across contexts verified.** Apply context
    objectives to the same candidate and retain any missing assay, dose or
@@ -218,7 +218,7 @@ handoff has since been reproduced with the installed AlloMT wheel.
    acetylcholine, and the analytic control checks a quantitative preference
    on a shared scale. The installed replay reproduced the multi-context
    report and the prior single-context selection.
-   [Functional selectivity](pending_proposals/first_scientific_workflow.md#selecting-candidates-across-functional-contexts)
+   [Functional selectivity](archive/first_scientific_workflow.md#selecting-candidates-across-functional-contexts)
 
 8. **Paired functional evidence verified.** Average technical readings
    within their independent experiment and form each contrast on its
@@ -226,7 +226,7 @@ handoff has since been reproduced with the installed AlloMT wheel.
    and connects the effect at fixed probe to context objectives. The
    four-arm control verifies the distinct net-modulation contrast. The
    installed package reproduced NTSR1 and the earlier M4 context replay.
-   [Paired experiment replay](pending_proposals/first_scientific_workflow.md#assessing-paired-functional-effects-by-experiment)
+   [Paired experiment replay](archive/first_scientific_workflow.md#assessing-paired-functional-effects-by-experiment)
 
 9. **Candidate site, pose and functional evidence connected.** The M4 replay
    preserves the deposited LY2033298 identity and coordinate frame through
@@ -235,7 +235,7 @@ handoff has since been reproduced with the installed AlloMT wheel.
    the native non-matches. The same candidate and site carry the measured
    functional decision with its simultaneous intervals. The prepared 1TCD/1SUX
    BTS handoff remains the positive generation control.
-   [M4 design handoff](pending_proposals/first_scientific_workflow.md#replaying-an-m4-site-deposited-pose-and-functional-decision)
+   [M4 design handoff](archive/first_scientific_workflow.md#replaying-an-m4-site-deposited-pose-and-functional-decision)
 
 The installed workflow exercises the following acceptance cases.
 
@@ -248,11 +248,12 @@ The installed workflow exercises the following acceptance cases.
 | Existing held-out panel | Geometry and mechanical baselines replay with the frozen reference and coverage rules. Report detection misses, rank misses, unranked and unresolved cases. Interpret the recovery results within the structural panel's scope. |
 | Deposited M4 ligand | Preserve candidate, site and atom identities through native hypothesis generation, fixed-frame pose evaluation and the functional decision. Retain unmatched poses, incomplete enumeration and unresolved assay criteria when present. |
 
-The technical closeout review at `ee905c7` verified the evidence for the six
-acceptance cases and reran all 161 source tests. The review retains the
+The technical closeout review verified the evidence for the six acceptance
+cases and reran all 176 source tests at `ef06360`. The review retains the
 incomplete 1TCD chemistry, unmatched M4 pose and unresolved M4 functional
-decision as expected software outcomes. AlloMT #2 holds the issue lifecycle.
-[Installed MVP replay](pending_proposals/first_scientific_workflow.md#isolated-installed-mvp-replay) ·
+decision as expected software outcomes. The first increment is archived as resolved.
+[Technical closeout](archive/first_scientific_workflow.md#technical-closeout) ·
+[Installed MVP replay](archive/first_scientific_workflow.md#isolated-installed-mvp-replay) ·
 [Ranked handoff receipt](validation/tctim_ranked_handoff_execution.json) ·
 [M4 handoff receipt](validation/m4_design_handoff_execution.json) ·
 [AlloMT #2](https://git.uibcdf.org/MolI/allomt/issues/2)
@@ -270,7 +271,7 @@ margin relevant to the declared endpoint. For a measured effect of a
 substitution, use a wild-type and variant assay with matching conditions and
 common normalization. Retain endpoint, probe and intervention levels with
 each replay and report any incomplete evidence alongside supported effects.
-[Functional evidence contract](pending_proposals/first_scientific_workflow.md#assessing-probe-dependent-functional-modulation)
+[Functional evidence contract](archive/first_scientific_workflow.md#assessing-probe-dependent-functional-modulation)
 
 ### P03 equilibrium coupling
 

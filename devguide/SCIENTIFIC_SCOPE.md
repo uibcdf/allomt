@@ -46,10 +46,11 @@ remaining explicitly provisional.
 The current confirmed process is broad needs exploration, several discussion
 rounds and maintained documents that improve with the discussion. The accepted
 objectives are summarized in [OBJECTIVES.md](OBJECTIVES.md) and allocated in
-[COMPONENT_RESPONSIBILITIES.md](COMPONENT_RESPONSIBILITIES.md). A later bounded
-implementation under [AlloMT #2](https://github.com/uibcdf/allomt/issues/2) must
-not gate or restrict objective discovery. The broader negotiation
-is tracked in [AlloMT #3](https://github.com/uibcdf/allomt/issues/3).
+[COMPONENT_RESPONSIBILITIES.md](COMPONENT_RESPONSIBILITIES.md). AlloMT #2 delivered
+the bounded first scientific increment. Broader objective discovery continues
+under AlloMT #3.
+[First scientific workflow](archive/first_scientific_workflow.md) ·
+[AlloMT #3](https://git.uibcdf.org/MolI/allomt/issues/3)
 
 ## Applicable scientific and ecosystem obligations
 
@@ -102,4 +103,4 @@ Repository/source receiving remains under
 The first public operation assesses modeled site-to-functional-region response
 and preserves the receptor selection for downstream pharmacophore modeling.
 It retains the input evidence and its mechanical interpretation.
-[First increment](pending_proposals/first_scientific_workflow.md#using-the-site-assessment)
+[First increment](archive/first_scientific_workflow.md#using-the-site-assessment)
