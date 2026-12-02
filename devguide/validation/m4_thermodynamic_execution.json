@@ -1,0 +1,109 @@
+{
+  "case_id": "human_m4_ly2033298_equilibrium_coupling",
+  "execution_date": "2026-12-02",
+  "source_commit": "35499f1f40a08b9092143aea9af33c07c0dc8e34",
+  "command": "python /path/to/allomt/examples/replay_m4_thermodynamic_coupling.py /path/to/new-report.json",
+  "protocol_sha256": "6deefd5c5150bd7f21c59bf64d8e815d5e81128562559dfa1de4480ae83529c1",
+  "example_sha256": "99022623a0469460df16870311e1a2b333b568f3411a5d27489e514a1c982971",
+  "source": {
+    "doi": "https://doi.org/10.7554/eLife.83477",
+    "pdf": "https://cdn.elifesciences.org/articles/83477/elife-83477-v1.pdf",
+    "pdf_sha256": "484c7268dd275754f00b2441c7fb2366f3e8460d3ccd55cf62769c0757362ecc",
+    "location": "Table 1, Human WT M4 with LY298, [3H]-NMS interaction binding assay; Materials and methods; Appendix 1",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "credit": "Vuckovic, Wang, Pham et al. eLife 12:e83477 (2023). Selected parameter means, SEM and N transcribed from Table 1."
+  },
+  "installed_report_sha256": "bea0bf38b2dbca1bd44358b0592f8276c96370699caeb46cfd3555619c7e3e68",
+  "environment": {
+    "platform": "Linux x86-64",
+    "python": "3.14.10",
+    "wheel": "allomt-0.1.0+60.g35499f1-py3-none-any.whl",
+    "wheel_sha256": "ef086a4bcd2f512009572726e0b4cf2da106db59b9d0493093afa846752faac0",
+    "import_origin": "Temporary replay virtual environment site-packages/allomt",
+    "support_profile": "SciPy and PyUnitWizard inherited from MolI_dev@3.14",
+    "runtime_versions": {
+      "allomt": "0.1.0+60.g35499f1",
+      "pyunitwizard": "0.29.5+5.g4b68ca4",
+      "scipy": "1.18.1"
+    },
+    "pip_check": "passed"
+  },
+  "context": {
+    "target": "human wild-type CHRM4",
+    "conditions": "Equilibrium competition binding using [3H]-NMS in Flp-In CHO cells stably expressing human M4. Conditional affinities refer to the allosteric ternary complex fit. The binding incubation was at room temperature.",
+    "temperature": {
+      "value": 298.15,
+      "unit": "K",
+      "bounds": null
+    },
+    "standard_state": "1 mol/L concentration standard for the fitted affinities"
+  },
+  "temperature_reference": {
+    "value": 25.0,
+    "unit": "degC",
+    "provenance": "Illustrative reference temperature for expressing the fitted affinity ratios as energies. The source reports room temperature without a numeric value."
+  },
+  "uncertainty": {
+    "family_confidence": 0.95,
+    "method": "Two-sided Bonferroni-adjusted Student t intervals on the four fitted parameter means used in this replay.",
+    "assumptions": "Approximate normal experiment-level parameter estimates. Each N is the source independent experiment count. No independence between fitted parameters is required for the joint enclosure. Reports use the rounded summaries in the article.",
+    "propagation": "Transform both input intervals to conditional dissociation constant bounds, then propagate their enclosing rectangle. The shared baseline in the occupied affinity makes the resulting energy interval conservative.",
+    "parameter_count": 4
+  },
+  "probes": {
+    "acetylcholine": {
+      "alpha": {
+        "value": 389.04514499428046,
+        "unit": "dimensionless",
+        "bounds": [
+          112.41003752909982,
+          1346.4644988170103
+        ]
+      },
+      "coupling_free_energy": {
+        "value": -14.78374461156632,
+        "unit": "kJ/mol",
+        "bounds": [
+          -21.554749850319176,
+          -8.012739372813462
+        ]
+      },
+      "affinity": "stronger_binding",
+      "closure": "missing_path"
+    },
+    "iperoxo": {
+      "alpha": {
+        "value": 72.44359600749902,
+        "unit": "dimensionless",
+        "bounds": [
+          20.931728491472718,
+          250.72342232203698
+        ]
+      },
+      "coupling_free_energy": {
+        "value": -10.616897674715572,
+        "unit": "kJ/mol",
+        "bounds": [
+          -17.38790291346844,
+          -3.845892435962722
+        ]
+      },
+      "affinity": "stronger_binding",
+      "closure": "missing_path"
+    }
+  },
+  "verification": {
+    "source_pdf_hash_matches": true,
+    "independent_formula_and_bounds_agree": true,
+    "byte_identical_replay_under_millikelvin_and_kcal_per_mol_standard_units": true,
+    "core_import_without_scipy_pyunitwizard_or_bindingmt": true,
+    "installed_communication_smoke": "passed",
+    "installed_test_environment": {
+      "profile": "Fresh Python 3.14 virtual environment with pytest 9.2.0, PytestReceptor 1.1.0 and NetworkX 3.7",
+      "outside_checkout_with_pytest_pythonpath_disabled": true,
+      "tests_passed": 176,
+      "tests_skipped": 0,
+      "pip_check": "passed"
+    }
+  }
+}

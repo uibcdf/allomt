@@ -113,3 +113,9 @@ the versioned parameter summaries.
 ```bash
 python /path/to/allomt/examples/replay_m4_thermodynamic_coupling.py /path/to/new-report.json
 ```
+
+The installed wheel reproduced both energies and intervals on Linux with
+Python 3.14. The report was byte-identical under a session policy using
+millikelvin and kcal/mol. The receipt preserves the tested wheel, publication
+and report digests, along with the 176-test installed run.
+[Installed replay evidence](validation/m4_thermodynamic_execution.json)
