@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "case": "1TCD/1SUX ranked protein handoff",
+  "inputs": {
+    "structures": [
+      {
+        "pdb": "1TCD",
+        "sha256": "6a67597ad4d07d36fad72c7059a80b2297dc1218291b06261cae1f072e3c204d"
+      },
+      {
+        "pdb": "1SUX",
+        "sha256": "2c9eb1c4eb24d65d8f50c9d2a975847a66f1d6c11ca7ed184eaf73623ab85a30"
+      }
+    ],
+    "design_manifest_sha256": "2a8f87e0c452b36d04b29302c172d9bad6de34101a198b2ca02b6cfcb4faab32",
+    "prior_mechanism_report_sha256": "1fe1d25d89c345546effcbc0c3f8d16eaa0f8b64f8b57cf2abf6751b47415124",
+    "ranking_report_sha256": "14bd122baafc5d9f510b05bd71bdf558f475fbb44ea5aa5ca18f3f817798bde1"
+  },
+  "execution": {
+    "recipe_sha256": {
+      "examples/prioritize_site_states.py": "c74d084da239eea7c82c97023a5d80c15b996508019c5ca488afe53a95458eef",
+      "examples/replay_tctim_handoff.py": "6b1e241c7a31fa06f540e62b4b797133a899e622fffcd366e6780279fbc3fbad"
+    },
+    "ranking_arguments": "--case tctim --minimum-site-group-coverage 0.8 --residue-control-tolerance \"0.4 nm\" --design-shortlists --explain-site POC-16/1",
+    "replay_arguments": "--shortlist-report <ranking-report> --structures <pinned-structures> --output <new-directory>",
+    "working_directory": "outside the AlloMT checkout",
+    "ranking_exit_code": 0,
+    "replay_exit_code": 0,
+    "ranking_elapsed_seconds": 99.27,
+    "replay_elapsed_seconds": 21.29
+  },
+  "environment": {
+    "python": "3.14.10",
+    "platform": "Linux x86_64",
+    "allomt_wheel": "allomt-0.1.0+46.gf08abbc-py3-none-any.whl",
+    "allomt_wheel_sha256": "934bce9552fef70f824377be9b5bc3fdbc9708d62c15d25f7b1aeae48f6b2c5b",
+    "allomt_source_commit": "f08abbc3a81f09a5f204fdd0f258e7e6cfda498d",
+    "dependencies": "Development site packages with provider sources and a local ElastNetMT native extension",
+    "provider_sources": {
+      "elastnetmt": "435161fb37fdc69cb7682f60e7ceb8a10f7d3c40",
+      "molsysmt": "4326f837d9d8d6cbd3643fc4a4e4b933e571b8d3",
+      "pharmacophoremt": "1d109be5a7eefeeee619f553e274bf6ef574df62",
+      "topomt": "7318f27c4fe201014cec32387bd0f74d0ef9a30f"
+    },
+    "elastnetmt_native_extension_sha256": "4fe5ba7719da0d0e22586df6ccbaccb1c0fe969572c573cb1be5be09239e6d51",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pyunitwizard_metadata": "0.29.5+5.g4b68ca4"
+  },
+  "prepared_receptor_sha256": "b61451055866ab83e9592eb5ac99a320625d0a71865995b8ae1594ba7c700803",
+  "shortlist_decisions_match_prior_replay": true,
+  "positive_residue_selectivity": {
+    "objective": {
+      "order_by": "residue_selectivity",
+      "require_above": {
+        "residue_selectivity": 0.0
+      },
+      "required_configurations": []
+    },
+    "ranked_site_ids": [
+      "POC-16/1",
+      "POC-9/1",
+      "POC-3/1",
+      "POC-2/1"
+    ],
+    "selected_site_id": "POC-16/1",
+    "scores": {
+      "preferred_regional_contrast": -1.2058763056907749,
+      "regional_selectivity": -0.05612610845638066,
+      "residue_selectivity": 0.010569531960655541
+    },
+    "deposited_atom_indices_preserved": [
+      0,
+      1,
+      5,
+      15,
+      1441,
+      1442,
+      1443,
+      1444,
+      1445,
+      1545,
+      1547,
+      1718,
+      1733,
+      1749
+    ],
+    "site_node_count": 7,
+    "functional_receiver_count": 6,
+    "communication_configuration_count": 12,
+    "provider_profile": {
+      "receptor_profile": "donor_aromatic_faces",
+      "donor_distances": [
+        "2.8 angstrom"
+      ],
+      "aromatic_distances": [
+        "3.5 angstrom"
+      ],
+      "radius": "1 angstrom",
+      "max_hypotheses": 8
+    },
+    "provider_status": "no_supported_features",
+    "enumeration": {
+      "total_possible": 0,
+      "visited": 0,
+      "returned": 0,
+      "remaining": 0,
+      "max_hypotheses": 8,
+      "complete": true,
+      "order": "inventory feature; distance; aromatic +1/-1 face; rightmost feature fastest"
+    }
+  },
+  "positive_by_both_comparisons": {
+    "objective": {
+      "order_by": "residue_selectivity",
+      "require_above": {
+        "regional_selectivity": 0.0,
+        "residue_selectivity": 0.0
+      },
+      "required_configurations": []
+    },
+    "status": "no_eligible_site",
+    "candidate_decisions": {
+      "below_or_at_bound": 23
+    },
+    "poc_16_1_thresholds_missed": [
+      "regional_selectivity"
+    ]
+  },
+  "reference_hypotheses_reopened": 4,
+  "deposited_control": "StructuralInconsistencyError",
+  "rejected_shortlist_inputs": {
+    "missing_correspondence": {
+      "substituted_index": 999999,
+      "diagnostic": "deposited atom 999999 has no prepared protein correspondence"
+    },
+    "repeated_index": {
+      "substituted_index": 1,
+      "diagnostic": "deposited atom indices must be distinct integers"
+    },
+    "contradictory_abstention": {
+      "diagnostic": "inconsistent ranked selections for positive_residue_selectivity"
+    }
+  },
+  "handoff_report_sha256": "193a4c8a5008a4b0e3ba6b7dcc876f041837d12bced122c2b3feec3ad1cbbd37"
+}

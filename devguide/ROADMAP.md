@@ -162,18 +162,16 @@ handoff has since been reproduced with the installed AlloMT wheel.
    changes the modeled geometry.
    [Prepared receptor and replay](pending_proposals/first_scientific_workflow.md#prepared-1tcd-protein-handoff)
 
-2. **Fix the replay declaration before scoring.** Reference the existing
-   manifests and baseline results. Record input and prepared receptor hashes,
-   assembly, correspondence, frame, chemical state, provider revisions and
-   preparation settings after the first check. Declare the reference selection,
-   the ranked selection rule and its eligibility criteria, the mechanical
-   settings, and the supported feature families, hypothesis profile and budget.
-   Start from the recorded TcTIM shortlist controls. The residue-selectivity
-   objective led with `POC-16/1`, and the joint regional and residue objective
-   returned an empty shortlist. Keep the held-out reference mappings and
-   recovery criteria fixed through replay.
+2. **Ranked and empty shortlist replay verified.** The TcTIM replay uses the
+   pinned 1TCD/1SUX inputs, recorded atom maps, shortlist criteria and aromatic
+   handoff profile. It recomputes the state comparison and preserves
+   `POC-16/1` as the selected footprint. The provider reports no supported
+   aromatic features on those atoms. The joint objective records all 23
+   rejection decisions and abstains. Missing and repeated selected indices
+   stop the handoff with their respective mapping diagnostics. Keep the
+   held-out reference mappings and recovery criteria fixed through replay.
+   [Installed ranked replay](pending_proposals/first_scientific_workflow.md#ranked-and-empty-shortlist-handoffs) ·
    [Existing shortlist criteria](pending_proposals/first_scientific_workflow.md#shortlists-for-state-selective-design) ·
-   [Shortlist execution receipt](validation/state_design_shortlists_execution.json) ·
    [Held-out structural evidence](pending_proposals/first_scientific_workflow.md#held-out-structural-recovery)
 
 3. **Deliver and verify the installed workflow.** Provide a documented
@@ -183,9 +181,11 @@ handoff has since been reproduced with the installed AlloMT wheel.
    selection rule, original and prepared atom identities, controls, units,
    coverage, candidate exclusions, provider diagnostics and enumeration
    outcome. Reopen the native hypothesis with PharmacophoreMT and verify its
-   site and atom provenance against the AlloMT result. Link the executed
-   cases, artifact, inputs, dependency versions and commands from the
-   first-workflow report for AlloMT #2.
+   site and atom provenance against the AlloMT result. The 1TCD outcomes have
+   been reproduced with an AlloMT wheel and development-environment providers.
+   Replay the existing held-out panel and record the dependency closure for
+   the installed workflow. Link the executed cases, artifact, inputs, versions
+   and commands from the first-workflow report for AlloMT #2.
    [First result contract](pending_proposals/first_scientific_workflow.md#first-result-contract)
 
 Close the milestone with these observed outcomes from the installed workflow.

@@ -374,6 +374,49 @@ checkout with the recorded provider sources in a Python 3.14 development
 dependency environment. The output demonstrates the handoff of the declared
 BTS site. [Replay example](../../examples/replay_tctim_handoff.py)
 
+### Ranked and empty shortlist handoffs
+
+Use the TcTIM state-design replay to supply the ranked selections and their
+qualification decisions. The handoff checks the structure and manifest digests,
+the functional selection and the selected footprint before preparing the
+receptor. It maps every selected deposited atom to the prepared protein,
+checks the complete atom and coordinate correspondence, and uses the same
+prepared assessment for the BTS and ranked sites. The `shortlists` block in
+`handoff.json` retains both objectives, model configurations, controls,
+candidate decisions and the exact site selection. If the supplied ranking
+report includes a mechanism, its original site and communication axes are
+retained with the deposited atom indices.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1
+python /path/to/allomt/examples/prioritize_site_states.py \
+  --structures /path/to/pinned-structures --case tctim \
+  --minimum-site-group-coverage 0.8 --residue-control-tolerance '0.4 nm' \
+  --design-shortlists --explain-site POC-16/1 --output /work/tctim-shortlists.json && \
+python /path/to/allomt/examples/replay_tctim_handoff.py \
+  --structures /path/to/pinned-structures --shortlist-report /work/tctim-shortlists.json \
+  --output /work/tctim-handoff
+```
+
+The residue-selectivity objective reproduced the previous four eligible sites
+and chose `POC-16/1` first. The handoff retained its 14 atoms, seven modeled
+sources, six receivers and 12 state/configuration communication annotations
+from the ranking report. PharmacophoreMT returned `no_supported_features` with
+zero hypotheses under the declared aromatic profile. This result records the
+feature coverage of the chosen footprint. The joint regional-and-residue
+objective recorded `no_eligible_site`; all 23 candidates had a score at or
+below a declared bound. The report retains those bounds and the failed
+criteria for each candidate, including the regional selectivity criterion for
+`POC-16/1`. This objective performs no feature capture. The BTS reference
+still yields four native hypotheses with traceable atom identities.
+
+The missing-index and repeated-index controls in the selected footprint both
+stop before any native models are written. An empty shortlist that retains
+eligible decisions also fails input validation. The receipt records the
+ranking input and wheel hashes, executed settings and observed outcomes.
+[Ranked handoff receipt](../validation/tctim_ranked_handoff_execution.json) ·
+[State mechanism receipt](../validation/state_mechanism_execution.json)
+
 ## Evaluating placed candidate poses
 
 Supply a finite collection of prepared `CandidatePose` inputs in the original

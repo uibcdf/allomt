@@ -5,11 +5,11 @@ GitHub issue mappings and recovery status.
 
 ## Development checkpoint
 
-The 1TCD/1SUX reference handoff has produced four native hypotheses with the
-installed AlloMT wheel. The next MVP step is to reuse that preparation for the
-recorded ranked and empty shortlist controls.
+The installed AlloMT wheel has reproduced the reference, ranked and empty
+1TCD/1SUX handoffs. The next MVP checks are the held-out panel replay and the
+dependency closure of the installed workflow.
 [MVP closure work plan](ROADMAP.md#mvp-closure-work-plan) ·
-[Prepared protein evidence](pending_proposals/first_scientific_workflow.md#prepared-1tcd-protein-handoff)
+[1TCD replay evidence](pending_proposals/first_scientific_workflow.md#ranked-and-empty-shortlist-handoffs)
 
 AlloMT #2 delivers an integrated design workflow and a structural evaluation
 panel. `analyze_candidate_sites` compares the same pockets by native geometry,
