@@ -1,0 +1,594 @@
+{
+  "execution": {
+    "profile": "Linux x86-64 replay venv with the provider stack inherited from the isolated installed MVP profile",
+    "base_receipt": "mvp_isolated_execution.json",
+    "wheel_source_commit": "e6f47d9dac06c7e8104b1b1e2fc1d2c4ae226701",
+    "wheel": "allomt-0.1.0+52.ge6f47d9-py3-none-any.whl",
+    "wheel_sha256": "4b8f5d0347ba1b5ff79a18667a35ed061626daec91411784210686be77ec1d98",
+    "environment_metadata": "pip check passed",
+    "full_report_sha256": "dc00190e1abb9fa2f1f3d64876e8c041e52db3e98b3bd3c319f45248fc79ee11",
+    "verified_controls": {
+      "byte_identical_replay": true,
+      "source_workbook_means_sems_and_counts": 12,
+      "independently_checked_criteria": 8,
+      "analytic_statuses": {
+        "select": "meets",
+        "fail": "fails",
+        "uncertain": "unresolved"
+      },
+      "core_import_without_scipy": true,
+      "previous_dose_replay_reproduced": true,
+      "previous_ly2033298_structure_reproduced": true,
+      "modified_structure_rejected_before_output": true
+    }
+  },
+  "case_id": "human_m4_selection_by_functional_objective",
+  "role": "software validation using two published interventions and their structural evidence",
+  "source": {
+    "doi": "https://doi.org/10.7554/eLife.83477",
+    "credit": "Vuckovic, Wang, Pham et al., eLife 12:e83477 (2023). Selected mean, SEM and independent experiment counts transcribed from the source workbook.",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "workbook": "https://cdn.elifesciences.org/articles/83477/elife-83477-fig1-figsupp1-data1-v1.xlsx",
+    "workbook_sha256": "d1c1277952534f697e4835cc5529192470c25ab6a52a58d9e971838e6c4646b1",
+    "sheet": "Figure 1 \u2013 figure supplement 1B"
+  },
+  "protocol_sha256": "6ef89ff70209f00d9b95ce536848eaa94d4dd96594c3f4d7eba0a55bdd18430a",
+  "example_sha256": "d8ddc6b111c42e9f40983f0f7957bdba73f13c43f170b50c06d55ea8c9dedeab",
+  "objective": {
+    "target": "human wild-type CHRM4",
+    "endpoint": "TruPath G\u03b1i1 activation from normalized BRET area under the curve",
+    "probe": "iperoxo",
+    "conditions": "HEK293A cells transiently expressing human M4 and the G\u03b1i1 TruPath sensor. The publication records a 30 minute post-addition trace. Each intervention keeps its own published controls on the declared relative response scale.",
+    "unit": "% of iperoxo maximum",
+    "concentration_unit": "nM",
+    "criteria": [
+      {
+        "effect": "modulation",
+        "probe_concentration": 1.0,
+        "intervention_concentration": 100.0,
+        "minimum": 5.0,
+        "maximum": null
+      },
+      {
+        "effect": "intervention_effect",
+        "probe_concentration": 1.0,
+        "intervention_concentration": 100.0,
+        "minimum": null,
+        "maximum": 10.0
+      },
+      {
+        "effect": "modulation",
+        "probe_concentration": 1.0,
+        "intervention_concentration": 1000.0,
+        "minimum": 5.0,
+        "maximum": null
+      },
+      {
+        "effect": "intervention_effect",
+        "probe_concentration": 1.0,
+        "intervention_concentration": 1000.0,
+        "minimum": null,
+        "maximum": 10.0
+      }
+    ]
+  },
+  "objective_scope": "Software check at the two prespecified modulator levels. The inclusive thresholds of +5 points for modulation and +10 points for the upper limit on modulator-only activation are illustrative.",
+  "uncertainty": {
+    "method": "two-sided Bonferroni-adjusted Student t intervals on cell means",
+    "family_confidence": 0.95,
+    "allocation": "Divide alpha equally between the two intervention tables and then equally among the unique cell means within each table.",
+    "assumptions": "The marginal intervals use SEM and independent experiment count and assume approximately normal experiment-level responses. Joint coverage allows dependence between cells and tables."
+  },
+  "selected": [],
+  "python": "3.14.10",
+  "runtime": {
+    "allomt": {
+      "version": "0.1.0+47.gff02c94",
+      "origin": "/tmp/allomt-candidate-selection.qz0YC8/replay-env/lib/python3.14/site-packages/allomt/__init__.py"
+    },
+    "elastnetmt": {
+      "version": "0.2.0",
+      "origin": "/tmp/allomt-mvp-replay.xOygcm/isolated-env/lib/python3.14/site-packages/elastnetmt/__init__.py"
+    },
+    "molsysmt": {
+      "version": "0.23.0+1094.g4326f837d",
+      "origin": "/tmp/allomt-mvp-replay.xOygcm/isolated-env/lib/python3.14/site-packages/molsysmt/__init__.py"
+    },
+    "networkx": {
+      "version": "3.7",
+      "origin": "/tmp/allomt-mvp-replay.xOygcm/isolated-env/lib/python3.14/site-packages/networkx/__init__.py"
+    },
+    "scipy": {
+      "version": "1.18.1",
+      "origin": "/tmp/allomt-mvp-replay.xOygcm/isolated-env/lib/python3.14/site-packages/scipy/__init__.py"
+    }
+  },
+  "candidates": {
+    "LY2033298": {
+      "status": "unresolved",
+      "criteria": [
+        {
+          "criterion": {
+            "effect": "modulation",
+            "probe_concentration": 1.0,
+            "intervention_concentration": 100.0,
+            "minimum": 5.0,
+            "maximum": null
+          },
+          "status": "unresolved",
+          "reason": "overlaps_required_range",
+          "change": {
+            "value": 6.849084593344422,
+            "unit": "% of iperoxo maximum",
+            "bounds": [
+              -81.31729650657192,
+              95.01546569326078
+            ]
+          },
+          "missing_conditions": []
+        },
+        {
+          "criterion": {
+            "effect": "intervention_effect",
+            "probe_concentration": 1.0,
+            "intervention_concentration": 100.0,
+            "minimum": null,
+            "maximum": 10.0
+          },
+          "status": "unresolved",
+          "reason": "overlaps_required_range",
+          "change": {
+            "value": 19.96043460029788,
+            "unit": "% of iperoxo maximum",
+            "bounds": [
+              -37.41830737243311,
+              77.33917657302888
+            ]
+          },
+          "missing_conditions": []
+        },
+        {
+          "criterion": {
+            "effect": "modulation",
+            "probe_concentration": 1.0,
+            "intervention_concentration": 1000.0,
+            "minimum": 5.0,
+            "maximum": null
+          },
+          "status": "unresolved",
+          "reason": "overlaps_required_range",
+          "change": {
+            "value": -15.0851696315465,
+            "unit": "% of iperoxo maximum",
+            "bounds": [
+              -133.0049294519854,
+              102.83459018889238
+            ]
+          },
+          "missing_conditions": []
+        },
+        {
+          "criterion": {
+            "effect": "intervention_effect",
+            "probe_concentration": 1.0,
+            "intervention_concentration": 1000.0,
+            "minimum": null,
+            "maximum": 10.0
+          },
+          "status": "unresolved",
+          "reason": "overlaps_required_range",
+          "change": {
+            "value": 59.202341983470795,
+            "unit": "% of iperoxo maximum",
+            "bounds": [
+              -16.626215010342733,
+              135.03089897728432
+            ]
+          },
+          "missing_conditions": []
+        }
+      ],
+      "site_id": "m4-extracellular-ly2033298-site",
+      "structure_evidence": {
+        "reference": "7TRK",
+        "member": "7TRP",
+        "shared_ca_count": 267,
+        "site_residues": [
+          [
+            "A",
+            "89",
+            "TYR"
+          ],
+          [
+            "A",
+            "92",
+            "TYR"
+          ],
+          [
+            "A",
+            "93",
+            "ILE"
+          ],
+          [
+            "A",
+            "186",
+            "PHE"
+          ],
+          [
+            "A",
+            "190",
+            "LEU"
+          ],
+          [
+            "A",
+            "423",
+            "ASN"
+          ],
+          [
+            "A",
+            "432",
+            "ASP"
+          ],
+          [
+            "A",
+            "435",
+            "TRP"
+          ],
+          [
+            "A",
+            "439",
+            "TYR"
+          ]
+        ],
+        "receiver_residues": [
+          [
+            "A",
+            "67",
+            "ASN"
+          ],
+          [
+            "A",
+            "130",
+            "ARG"
+          ],
+          [
+            "A",
+            "133",
+            "CYS"
+          ],
+          [
+            "A",
+            "134",
+            "VAL"
+          ],
+          [
+            "A",
+            "137",
+            "PRO"
+          ],
+          [
+            "A",
+            "138",
+            "LEU"
+          ],
+          [
+            "A",
+            "142",
+            "ALA"
+          ],
+          [
+            "A",
+            "218",
+            "ILE"
+          ],
+          [
+            "A",
+            "222",
+            "SER"
+          ],
+          [
+            "A",
+            "224",
+            "SER"
+          ],
+          [
+            "A",
+            "226",
+            "VAL"
+          ],
+          [
+            "A",
+            "394",
+            "ARG"
+          ],
+          [
+            "A",
+            "397",
+            "LYS"
+          ],
+          [
+            "A",
+            "398",
+            "VAL"
+          ],
+          [
+            "A",
+            "401",
+            "THR"
+          ],
+          [
+            "A",
+            "402",
+            "ILE"
+          ],
+          [
+            "A",
+            "456",
+            "CYS"
+          ]
+        ],
+        "unmapped_site_residues": [],
+        "unmapped_receiver_residues": [],
+        "retained_routes": {
+          "7TRK, 8 angstrom": 3,
+          "7TRP, 8 angstrom": 3,
+          "7TRK, 10 angstrom": 0,
+          "7TRP, 10 angstrom": 0
+        }
+      }
+    },
+    "VU0467154": {
+      "status": "unresolved",
+      "criteria": [
+        {
+          "criterion": {
+            "effect": "modulation",
+            "probe_concentration": 1.0,
+            "intervention_concentration": 100.0,
+            "minimum": 5.0,
+            "maximum": null
+          },
+          "status": "unresolved",
+          "reason": "overlaps_required_range",
+          "change": {
+            "value": -2.8155525293778965,
+            "unit": "% of iperoxo maximum",
+            "bounds": [
+              -114.14004660572758,
+              108.50894154697178
+            ]
+          },
+          "missing_conditions": []
+        },
+        {
+          "criterion": {
+            "effect": "intervention_effect",
+            "probe_concentration": 1.0,
+            "intervention_concentration": 100.0,
+            "minimum": null,
+            "maximum": 10.0
+          },
+          "status": "unresolved",
+          "reason": "overlaps_required_range",
+          "change": {
+            "value": 6.038312191704803,
+            "unit": "% of iperoxo maximum",
+            "bounds": [
+              -31.0104143720581,
+              43.08703875546771
+            ]
+          },
+          "missing_conditions": []
+        },
+        {
+          "criterion": {
+            "effect": "modulation",
+            "probe_concentration": 1.0,
+            "intervention_concentration": 1000.0,
+            "minimum": 5.0,
+            "maximum": null
+          },
+          "status": "unresolved",
+          "reason": "overlaps_required_range",
+          "change": {
+            "value": -5.4204069468476135,
+            "unit": "% of iperoxo maximum",
+            "bounds": [
+              -128.91793105889124,
+              118.077117165196
+            ]
+          },
+          "missing_conditions": []
+        },
+        {
+          "criterion": {
+            "effect": "intervention_effect",
+            "probe_concentration": 1.0,
+            "intervention_concentration": 1000.0,
+            "minimum": null,
+            "maximum": 10.0
+          },
+          "status": "unresolved",
+          "reason": "overlaps_required_range",
+          "change": {
+            "value": 14.741491985579122,
+            "unit": "% of iperoxo maximum",
+            "bounds": [
+              -30.03815759576184,
+              59.52114156692008
+            ]
+          },
+          "missing_conditions": []
+        }
+      ],
+      "site_id": "m4-extracellular-vu0467154-site",
+      "structure_evidence": {
+        "reference": "7TRK",
+        "member": "7TRQ",
+        "shared_ca_count": 271,
+        "site_residues": [
+          [
+            "A",
+            "89",
+            "TYR"
+          ],
+          [
+            "A",
+            "92",
+            "TYR"
+          ],
+          [
+            "A",
+            "93",
+            "ILE"
+          ],
+          [
+            "A",
+            "96",
+            "GLY"
+          ],
+          [
+            "A",
+            "184",
+            "GLN"
+          ],
+          [
+            "A",
+            "186",
+            "PHE"
+          ],
+          [
+            "A",
+            "190",
+            "LEU"
+          ],
+          [
+            "A",
+            "423",
+            "ASN"
+          ],
+          [
+            "A",
+            "432",
+            "ASP"
+          ],
+          [
+            "A",
+            "433",
+            "THR"
+          ],
+          [
+            "A",
+            "435",
+            "TRP"
+          ],
+          [
+            "A",
+            "436",
+            "SER"
+          ],
+          [
+            "A",
+            "439",
+            "TYR"
+          ]
+        ],
+        "receiver_residues": [
+          [
+            "A",
+            "67",
+            "ASN"
+          ],
+          [
+            "A",
+            "130",
+            "ARG"
+          ],
+          [
+            "A",
+            "133",
+            "CYS"
+          ],
+          [
+            "A",
+            "134",
+            "VAL"
+          ],
+          [
+            "A",
+            "137",
+            "PRO"
+          ],
+          [
+            "A",
+            "138",
+            "LEU"
+          ],
+          [
+            "A",
+            "142",
+            "ALA"
+          ],
+          [
+            "A",
+            "218",
+            "ILE"
+          ],
+          [
+            "A",
+            "222",
+            "SER"
+          ],
+          [
+            "A",
+            "224",
+            "SER"
+          ],
+          [
+            "A",
+            "226",
+            "VAL"
+          ],
+          [
+            "A",
+            "394",
+            "ARG"
+          ],
+          [
+            "A",
+            "397",
+            "LYS"
+          ],
+          [
+            "A",
+            "398",
+            "VAL"
+          ],
+          [
+            "A",
+            "401",
+            "THR"
+          ],
+          [
+            "A",
+            "402",
+            "ILE"
+          ],
+          [
+            "A",
+            "456",
+            "CYS"
+          ]
+        ],
+        "unmapped_site_residues": [],
+        "unmapped_receiver_residues": [],
+        "retained_routes": {
+          "7TRK, 8 angstrom": 3,
+          "7TRQ, 8 angstrom": 3,
+          "7TRK, 10 angstrom": 0,
+          "7TRQ, 10 angstrom": 0
+        }
+      }
+    }
+  }
+}

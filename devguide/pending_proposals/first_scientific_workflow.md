@@ -1076,10 +1076,10 @@ LY2033298 or VU0467154. At both concentrations, the illustrative objective
 requires modulation of at least +5 points and modulator-only activation of
 at most +10 points on the normalized endpoint. The source supplies separate
 controls for each intervention. The protocol records 12 observed means and
-their SEMs and experiment counts. The example allocates the nominal 95%
-simultaneous coverage by Bonferroni across the two tables and then across
-the means in each table. The marginal Student t intervals assume
-approximately normal experiment-level observations.
+their SEMs and experiment counts. The example targets nominal 95%
+simultaneous coverage by allocating the five-percent error across the two
+tables and then across the means in each table. The marginal Student t intervals
+assume approximately normal experiment-level observations.
 [Study](https://doi.org/10.7554/eLife.83477) ·
 [Candidate protocol](../validation/m4_functional_design_protocol.json) ·
 [Bonferroni method](https://www.itl.nist.gov/div898/handbook/prc/section4/prc473.htm)
@@ -1110,7 +1110,13 @@ generates both decisions with their assay and route evidence in one report.
 python /path/to/allomt/examples/replay_m4_functional_design.py structures m4_candidates.json
 ```
 
-[Replay script](../../examples/replay_m4_functional_design.py)
+The wheel built from `e6f47d9` reproduced this report byte for byte in two
+installed runs. The receipt identifies the protocol and records the criterion
+values, structural mapping and the rejection of a modified mmCIF. The same
+installation verified all three analytic outcomes and reproduced the earlier
+measured dose profile.
+[Replay script](../../examples/replay_m4_functional_design.py) ·
+[Installed selection receipt](../validation/m4_functional_design_execution.json)
 
 ### Comparing assayed variants and their double mutant
 

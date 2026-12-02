@@ -202,12 +202,13 @@ handoff has since been reproduced with the installed AlloMT wheel.
    installed wheel reproduced both M4 replays.
    [Concentration series](pending_proposals/first_scientific_workflow.md#assessing-a-measured-concentration-series)
 
-6. **Functional candidate selection implemented.** Assess the modulation and
+6. **Functional candidate selection verified.** Assess the modulation and
    intervention-only response at explicit doses with shared assay and
    normalization definitions. The M4 replay evaluates LY2033298 and
    VU0467154 under one objective and carries each candidate's structure,
    site and route evidence. The analytic cases establish when selection,
-   failure and unresolved evidence are reported.
+   failure and unresolved evidence are reported. The installed replay
+   verifies both compound reports and the abstention on the declared goal.
    [Functional selection](pending_proposals/first_scientific_workflow.md#selecting-candidates-against-a-functional-objective)
 
 The installed workflow exercises the following acceptance cases.
