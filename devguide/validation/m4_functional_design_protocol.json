@@ -1,0 +1,87 @@
+{
+  "case_id": "human_m4_selection_by_functional_objective",
+  "role": "software validation using two published interventions and their structural evidence",
+  "source": {
+    "doi": "https://doi.org/10.7554/eLife.83477",
+    "credit": "Vuckovic, Wang, Pham et al., eLife 12:e83477 (2023). Selected mean, SEM and independent experiment counts transcribed from the source workbook.",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "workbook": "https://cdn.elifesciences.org/articles/83477/elife-83477-fig1-figsupp1-data1-v1.xlsx",
+    "workbook_sha256": "d1c1277952534f697e4835cc5529192470c25ab6a52a58d9e971838e6c4646b1",
+    "sheet": "Figure 1 – figure supplement 1B"
+  },
+  "objective": {
+    "target": "human wild-type CHRM4",
+    "endpoint": "TruPath Gαi1 activation from normalized BRET area under the curve",
+    "probe": "iperoxo",
+    "conditions": "HEK293A cells transiently expressing human M4 and the Gαi1 TruPath sensor. The publication records a 30 minute post-addition trace. Each intervention keeps its own published controls on the declared relative response scale.",
+    "unit": "% of iperoxo maximum",
+    "concentration_unit": "nM",
+    "criteria": [
+      {"effect": "modulation", "probe_concentration": 1, "intervention_concentration": 100, "minimum": 5},
+      {"effect": "intervention_effect", "probe_concentration": 1, "intervention_concentration": 100, "maximum": 10},
+      {"effect": "modulation", "probe_concentration": 1, "intervention_concentration": 1000, "minimum": 5},
+      {"effect": "intervention_effect", "probe_concentration": 1, "intervention_concentration": 1000, "maximum": 10}
+    ]
+  },
+  "objective_scope": "Software check at the two prespecified modulator levels. The inclusive thresholds of +5 points for modulation and +10 points for the upper limit on modulator-only activation are illustrative.",
+  "profile_neutral_margin": 5.0,
+  "uncertainty": {
+    "method": "two-sided Bonferroni-adjusted Student t intervals on cell means",
+    "family_confidence": 0.95,
+    "allocation": "Divide alpha equally between the two intervention tables and then equally among the unique cell means within each table.",
+    "assumptions": "The marginal intervals use SEM and independent experiment count and assume approximately normal experiment-level responses. Joint coverage allows dependence between cells and tables."
+  },
+  "structures": {
+    "reference": {
+      "pdb": "7TRK",
+      "file": "7TRK.cif",
+      "url": "https://files.rcsb.org/download/7TRK.cif",
+      "sha256": "4c81ac3d6ad51a5cd29b0eb94e8933a53dc9f1ac64a7a2585eca545918b41321"
+    },
+    "construct": "Engineered human M4–Gi1–scFv16 complexes with the intracellular loop deletion 242–387 and N-terminal glycosylation site substitutions described in the article.",
+    "receptor_chain": "A",
+    "g_alpha_i1_chain": "E",
+    "heavy_contact_cutoff_angstrom": 4,
+    "gnm_cutoffs_angstrom": [8, 10],
+    "max_paths": 3,
+    "min_abs_correlation": 0.2
+  },
+  "candidates": {
+    "LY2033298": {
+      "site_id": "m4-extracellular-ly2033298-site",
+      "member": {
+        "pdb": "7TRP",
+        "file": "7TRP.cif",
+        "url": "https://files.rcsb.org/download/7TRP.cif",
+        "sha256": "9173a5cee83d6af65836dcb99dcaba9edb884d218cc75f1adda20c5c7b5b65a1"
+      },
+      "ligand": {"name": "IUE", "chain": "F", "group_id": "701"},
+      "observations": [
+        {"dose_pair": [0, 0], "cells": ["C4", "D4", "E4"], "mean": -12.2575323602185, "sem": 3.75290298556317, "n": 4},
+        {"dose_pair": [0, 100], "cells": ["F4", "G4", "H4"], "mean": 7.70290224007938, "sem": 3.47386569920804, "n": 4},
+        {"dose_pair": [0, 1000], "cells": ["L4", "M4", "N4"], "mean": 46.9448096232523, "sem": 5.79759293424478, "n": 4},
+        {"dose_pair": [1, 0], "cells": ["C8", "D8", "E8"], "mean": 49.5880420127648, "sem": 3.05509203454357, "n": 4},
+        {"dose_pair": [1, 100], "cells": ["F8", "G8", "H8"], "mean": 76.3975612064071, "sem": 0.822566113279188, "n": 4},
+        {"dose_pair": [1, 1000], "cells": ["L8", "M8", "N8"], "mean": 93.7052143646891, "sem": 2.24623343955573, "n": 4}
+      ]
+    },
+    "VU0467154": {
+      "site_id": "m4-extracellular-vu0467154-site",
+      "member": {
+        "pdb": "7TRQ",
+        "file": "7TRQ.cif",
+        "url": "https://files.rcsb.org/download/7TRQ.cif",
+        "sha256": "152c26f3d55c19e327c5b5b8a5d9a91f5f40d0eab04f713df3bafb4a795459a2"
+      },
+      "ligand": {"name": "IUI", "chain": "G", "group_id": "602"},
+      "observations": [
+        {"dose_pair": [0, 0], "cells": ["C31", "D31", "E31"], "mean": -18.4388568796199, "sem": 2.72470484853317, "n": 4},
+        {"dose_pair": [0, 100], "cells": ["F31", "G31", "H31"], "mean": -12.4005446879151, "sem": 1.94152811051108, "n": 4},
+        {"dose_pair": [0, 1000], "cells": ["L31", "M31", "N31"], "mean": -3.69736489404078, "sem": 2.91522656479859, "n": 4},
+        {"dose_pair": [1, 0], "cells": ["C35", "D35", "E35"], "mean": 42.9793591627841, "sem": 5.08585090961463, "n": 4},
+        {"dose_pair": [1, 100], "cells": ["F35", "G35", "H35"], "mean": 46.202118825111, "sem": 4.26907344464201, "n": 4},
+        {"dose_pair": [1, 1000], "cells": ["L35", "M35", "N35"], "mean": 52.3004442015156, "sem": 4.82855033084106, "n": 4}
+      ]
+    }
+  }
+}

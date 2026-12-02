@@ -153,6 +153,12 @@ PharmacophoreMT. Which functional-region response and chemical-state evidence
 should accompany a candidate site or molecule in the first design tool?
 [First result contract](pending_proposals/first_scientific_workflow.md#first-result-contract)
 
+The functional selection operation evaluates measured candidates against a
+declared objective at exact doses on a common assay scale. Its M4 replay
+links the decisions with each candidate's structural site. Objectives that
+compare conformations or distinct endpoints remain open.
+[Functional selection](pending_proposals/first_scientific_workflow.md#selecting-candidates-against-a-functional-objective)
+
 ## Q09 — Assembly modulation and mutation design
 
 Related needs: N08, N12, N13.

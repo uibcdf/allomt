@@ -50,6 +50,14 @@ from .ensemble_site_availability import (
     SiteRouteSupport,
     compare_ensemble_site_availability,
 )
+from .functional_design import (
+    FunctionalCandidateDecision,
+    FunctionalCandidateSelection,
+    FunctionalCriterionDecision,
+    FunctionalDesignCriterion,
+    FunctionalDesignObjective,
+    select_functional_candidates,
+)
 from .functional_dose_profile import (
     FunctionalDoseComparison,
     FunctionalDoseProfile,
@@ -195,7 +203,12 @@ __all__ = [
     "EnsembleRouteSupport",
     "EnsembleSiteRouteComparison",
     "FunctionalAssay",
+    "FunctionalCandidateDecision",
+    "FunctionalCandidateSelection",
     "FunctionalChange",
+    "FunctionalCriterionDecision",
+    "FunctionalDesignCriterion",
+    "FunctionalDesignObjective",
     "FunctionalDistances",
     "FunctionalDoseComparison",
     "FunctionalDoseProfile",
@@ -306,5 +319,6 @@ __all__ = [
     "prioritize_sites",
     "prioritize_state_design_sites",
     "prioritize_state_selective_sites",
+    "select_functional_candidates",
     "summarize_recovery_panel",
 ]

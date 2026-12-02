@@ -22,6 +22,14 @@ def _concentration(value, role):
     return concentration
 
 
+def _assay_at_dose(assay, probe, intervention, concentration_unit):
+    return replace(
+        assay,
+        probe=f"{assay.probe} at {probe} {concentration_unit}",
+        intervention=f"{assay.intervention} at {intervention} {concentration_unit}",
+    )
+
+
 @dataclass(frozen=True)
 class FunctionalDoseReadout:
     """One assay readout at concentrations in the declared profile unit."""
@@ -114,13 +122,8 @@ def assess_functional_dose_profile(
 
     comparisons = []
     for probe, intervention in requested:
-        fixed_assay = replace(
-            assay,
-            probe=f"{assay.probe} at {probe} {concentration_unit}",
-            intervention=f"{assay.intervention} at {intervention} {concentration_unit}",
-        )
         result = assess_functional_modulation(
-            fixed_assay,
+            _assay_at_dose(assay, probe, intervention, concentration_unit),
             basal=by_dose.get((0, 0)),
             probe_only=by_dose.get((probe, 0)),
             intervention_only=by_dose.get((0, intervention)),

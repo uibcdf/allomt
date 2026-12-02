@@ -90,6 +90,11 @@ Use `assess_functional_dose_profile` for measured concentration pairs with
 shared controls and explicit coverage.
 [Functional dose profiles](devguide/pending_proposals/first_scientific_workflow.md#assessing-a-measured-concentration-series)
 
+Use `select_functional_candidates` to apply a declared modulation and
+intervention-only objective to measured profiles and check the contributing
+evidence for each decision.
+[Functional candidate selection](devguide/pending_proposals/first_scientific_workflow.md#selecting-candidates-against-a-functional-objective)
+
 Use `compare_mutation_modulation` and `assess_mutation_epistasis` to compare
 assayed sequence variants, retain basal and probe changes, and link observed
 substitutions to a site mechanism.

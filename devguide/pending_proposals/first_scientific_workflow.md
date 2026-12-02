@@ -1017,6 +1017,101 @@ M4 assay, normalization control and structural results.
 [Replay script](../../examples/replay_m4_dose_profile.py) ·
 [Installed replay receipt](../validation/m4_functional_dose_execution.json)
 
+### Selecting candidates against a functional objective
+
+`select_functional_candidates` evaluates several measured dose profiles under
+one declared objective. The objective identifies the target, probe, endpoint,
+assay conditions including the normalization, and both units. Each criterion
+specifies an inclusive minimum, maximum or range at an exact concentration
+pair. A modulation criterion uses the four observations. An
+`intervention_effect` criterion uses the basal and intervention-only
+observations and remains available when the combined observation is missing.
+
+```python
+from allomt import (
+    FunctionalDesignCriterion,
+    FunctionalDesignObjective,
+    select_functional_candidates,
+)
+
+objective = FunctionalDesignObjective(
+    target=profile_a.assay.target,
+    endpoint=profile_a.assay.endpoint,
+    probe=profile_a.assay.probe,
+    conditions=profile_a.assay.conditions,
+    unit=profile_a.assay.unit,
+    concentration_unit="nM",
+    criteria=(
+        FunctionalDesignCriterion("modulation", 1, 100, minimum=5),
+        FunctionalDesignCriterion("intervention_effect", 1, 100, maximum=10),
+    ),
+)
+selection = select_functional_candidates(
+    {"candidate A": profile_a, "candidate B": profile_b},
+    objective=objective,
+)
+```
+
+An interval wholly within the required range meets the criterion. An interval
+disjoint from that range fails it. A partially overlapping interval, missing
+pair, missing observation or absent bound leaves the criterion unresolved
+with its reason. All criteria must meet their ranges to select the candidate.
+A definite failure of any criterion fails the objective. The result retains
+each criterion even when the overall outcome is established. Use jointly
+enclosing bounds for simultaneous inference across the evaluated criteria
+and candidates.
+
+Each decision carries the candidate assay and site ID. The criterion result
+retains the contributing dose comparison and its observations, with units
+and provenance. Use that site identity to link mechanical evidence and
+prepared receptor selections for PharmacophoreMT and BindingMT operations.
+Analytic tests cover all three outcomes, incompatible assay input, equality
+at a threshold and a missing combined observation with a supported direct
+effect. [Selection tests](../../tests/test_functional_design.py)
+
+#### M4 candidate selection replay
+
+Use the published human M4 TruPath assay at 1 nM iperoxo and 0.1 and 1 µM
+LY2033298 or VU0467154. At both concentrations, the illustrative objective
+requires modulation of at least +5 points and modulator-only activation of
+at most +10 points on the normalized endpoint. The source supplies separate
+controls for each intervention. The protocol records 12 observed means and
+their SEMs and experiment counts. The example allocates the nominal 95%
+simultaneous coverage by Bonferroni across the two tables and then across
+the means in each table. The marginal Student t intervals assume
+approximately normal experiment-level observations.
+[Study](https://doi.org/10.7554/eLife.83477) ·
+[Candidate protocol](../validation/m4_functional_design_protocol.json) ·
+[Bonferroni method](https://www.itl.nist.gov/div898/handbook/prc/section4/prc473.htm)
+
+| Intervention | Dose (µM) | Modulation and interval | Modulator-only activation and interval |
+| --- | ---: | ---: | ---: |
+| LY2033298 | 0.1 | +6.85 [−81.32, 95.02] | +19.96 [−37.42, 77.34] |
+| LY2033298 | 1 | −15.09 [−133.00, 102.83] | +59.20 [−16.63, 135.03] |
+| VU0467154 | 0.1 | −2.82 [−114.14, 108.51] | +6.04 [−31.01, 43.09] |
+| VU0467154 | 1 | −5.42 [−128.92, 118.08] | +14.74 [−30.04, 59.52] |
+
+The table gives percentage points of the iperoxo maximum. Each interval
+crosses the corresponding illustrative threshold. Both candidates remain
+unresolved and the selection is empty. The report also links each decision
+to the modulator footprint in its own co-bound structure. Pairwise analysis
+with 7TRK used 267 shared Cα atoms for 7TRP and 271 for 7TRQ. Both pairs
+retained communication routes at 8 Å and zero routes at 10 Å under the
+declared correlation threshold. [7TRK](https://www.rcsb.org/structure/7TRK) ·
+[7TRP](https://www.rcsb.org/structure/7TRP) ·
+[7TRQ](https://www.rcsb.org/structure/7TRQ)
+
+Use the [isolated installed profile](#isolated-installed-mvp-replay) with
+SciPy, MolSysMT, ElastNetMT and NetworkX. Place the three mmCIF files named in
+the protocol in `structures/`. The command checks the structure hashes and
+generates both decisions with their assay and route evidence in one report.
+
+```bash
+python /path/to/allomt/examples/replay_m4_functional_design.py structures m4_candidates.json
+```
+
+[Replay script](../../examples/replay_m4_functional_design.py)
+
 ### Comparing assayed variants and their double mutant
 
 Wrap each `assess_functional_modulation` result in a `FunctionalVariant`.
