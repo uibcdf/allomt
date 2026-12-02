@@ -10,7 +10,9 @@ three held-out cases in a fresh Linux x86-64 Conda prefix with Python 3.14.10.
 The receipt identifies the wheel set and the exact dependency closure. The
 independent M4 replay reproduced a fixed-dose functional contrast alongside
 mapped site and communication evidence. It preserved unresolved direction and
-rejected a variant comparison on incompatible scales.
+rejected a variant comparison on incompatible scales. The measured dose
+profile extends that assay check to nine explicit concentration pairs with
+shared controls and simultaneous uncertainty.
 [MVP closure work plan](ROADMAP.md#mvp-closure-work-plan) ·
 [Isolated replay evidence](pending_proposals/first_scientific_workflow.md#isolated-installed-mvp-replay) ·
 [M4 functional replay](pending_proposals/first_scientific_workflow.md#independent-m4-functional-replay)
@@ -31,6 +33,8 @@ functional region than at control regions across the same configurations.
 matched receptors using ElastNetMT numerical results.
 `assess_functional_modulation` estimates how an intervention changes the
 response to a declared probe using four matched functional readouts.
+`assess_functional_dose_profile` applies that comparison across measured
+concentration pairs with their shared observations.
 `compare_site_motion` compares an ElastNetMT force response with an aligned
 structural change at atom-matched functional receivers.
 `compare_communication_routes` combines mapped contacts and correlations to

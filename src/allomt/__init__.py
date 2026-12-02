@@ -50,6 +50,12 @@ from .ensemble_site_availability import (
     SiteRouteSupport,
     compare_ensemble_site_availability,
 )
+from .functional_dose_profile import (
+    FunctionalDoseComparison,
+    FunctionalDoseProfile,
+    FunctionalDoseReadout,
+    assess_functional_dose_profile,
+)
 from .functional_modulation import (
     FunctionalAssay,
     FunctionalChange,
@@ -191,6 +197,9 @@ __all__ = [
     "FunctionalAssay",
     "FunctionalChange",
     "FunctionalDistances",
+    "FunctionalDoseComparison",
+    "FunctionalDoseProfile",
+    "FunctionalDoseReadout",
     "FunctionalModulation",
     "FunctionalReadout",
     "FunctionalVariant",
@@ -270,6 +279,7 @@ __all__ = [
     "SubstitutionEvidence",
     "SiteStateComparison",
     "analyze_candidate_sites",
+    "assess_functional_dose_profile",
     "assess_functional_modulation",
     "assess_mutation_epistasis",
     "assess_sites",

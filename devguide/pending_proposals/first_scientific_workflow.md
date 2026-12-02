@@ -916,6 +916,102 @@ The analytic controls also checked explicit rate-unit intake under an alternate
 PyUnitWizard session policy.
 [Analytic controls](../../tests/test_functional_modulation.py)
 
+### Assessing a measured concentration series
+
+`assess_functional_dose_profile` applies the four-condition comparison to
+specified probe and intervention concentration pairs in one assay. Each
+`FunctionalDoseReadout` holds a readout or a summary for one measured pair.
+Record ligand identities in the assay along with the shared conditions and
+normalization. Declare one concentration unit for both axes. At acquisition,
+use PyUnitWizard to extract physical quantities in that unit and use the
+recorded concentration values as the keys. Zero marks the absence of a ligand.
+
+```python
+from allomt import (
+    FunctionalAssay,
+    FunctionalDoseReadout,
+    FunctionalReadout,
+    assess_functional_dose_profile,
+)
+
+assay = FunctionalAssay(
+    "reference construct",
+    "normalized signaling response",
+    "probe",
+    "modulator",
+    "one assay with a shared calibrator",
+    "% of calibrator",
+    "candidate site",
+)
+observations = [
+    FunctionalDoseReadout(
+        probe, intervention, FunctionalReadout(value, assay.unit, record)
+    )
+    for probe, intervention, value, record in (
+        (0, 0, 1, "buffer"),
+        (1, 0, 4, "probe"),
+        (0, 100, 11, "modulator"),
+        (1, 100, 17, "combination"),
+    )
+]
+profile = assess_functional_dose_profile(
+    assay,
+    observations=observations,
+    dose_pairs=[(1, 100), (1, 1000)],
+    concentration_unit="nM",
+    neutral_margin=0.5,
+)
+```
+
+The first comparison returns a +3 point contrast with unresolved direction.
+The second retains the probe-only effect and identifies `intervention_only`
+and `combined` as missing. Duplicate observations and inconsistent endpoint
+units are rejected. Each result retains its original readouts and declares
+the exact fixed concentrations on its assay. This lets the same result be
+used in a mutation comparison at matched concentrations and a shared
+normalization across constructs.
+[Profile and mutation composition tests](../../tests/test_functional_dose_profile.py)
+
+#### Published M4 concentration series
+
+The versioned protocol uses the TruPath measurements at 0.1, 1 and 10 nM
+iperoxo and 0.1, 1 and 10 µM LY2033298. It fixes the four-condition
+comparisons and the 16 source means, counting the shared controls once. The
+recipe uses SciPy to create a nominal 95% simultaneous interval family by
+applying Bonferroni to two-sided Student t intervals for the means. Marginal
+intervals assume approximately normal experiment-level responses and use the
+published SEM and independent experiment count. The Bonferroni step allows
+dependence between cells. AlloMT propagates the resulting joint bounds to the
+contrasts and applies the declared five-point margin for this software
+check. [Study](https://doi.org/10.7554/eLife.83477) ·
+[Protocol](../validation/m4_functional_dose_protocol.json) ·
+[Bonferroni method](https://www.itl.nist.gov/div898/handbook/prc/section4/prc473.htm) ·
+[SciPy t distribution](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.t.html)
+
+| Iperoxo (nM) | 0.1 µM LY2033298 | 1 µM LY2033298 | 10 µM LY2033298 |
+| ---: | ---: | ---: | ---: |
+| 0.1 | +7.97 | −6.42 | −20.70 |
+| 1 | +6.85 | −15.09 | −43.09 |
+| 10 | −7.15 | −43.52 | −76.29 |
+
+The table gives point contrasts in percentage points of the iperoxo maximum.
+All nine comparisons had unresolved direction with the chosen bounds and
+margin. The 1 nM and 1 µM pair reproduced the independent fixed-dose result.
+Removing the 1 µM modulator-only observation withheld only the three
+contrasts at that concentration and retained their probe-only effects.
+The mutation comparison on a shared scale is covered by an analytic test.
+The published pERK1/2 variant comparison still requires common normalization.
+
+With SciPy available, replay the versioned measurements outside the
+checkout. The command reads the transcribed summaries and writes a new JSON
+report with the bounds, the missing-control outcomes and runtime origins.
+
+```bash
+python /path/to/allomt/examples/replay_m4_dose_profile.py m4_doses.json
+```
+
+[Replay script](../../examples/replay_m4_dose_profile.py)
+
 ### Comparing assayed variants and their double mutant
 
 Wrap each `assess_functional_modulation` result in a `FunctionalVariant`.

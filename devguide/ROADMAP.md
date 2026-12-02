@@ -194,6 +194,13 @@ handoff has since been reproduced with the installed AlloMT wheel.
    normalization.
    [M4 functional replay](pending_proposals/first_scientific_workflow.md#independent-m4-functional-replay)
 
+5. **Measured dose profile implemented.** Evaluate exact concentration pairs
+   on a common assay scale with their shared controls. The M4 series reproduces
+   the fixed-dose point contrast, carries simultaneous intervals from the
+   published summaries and isolates the impact of a missing control. An
+   analytic test checks composition with a matched mutation comparison.
+   [Concentration series](pending_proposals/first_scientific_workflow.md#assessing-a-measured-concentration-series)
+
 The installed workflow exercises the following acceptance cases.
 
 | Replay | Acceptance evidence |

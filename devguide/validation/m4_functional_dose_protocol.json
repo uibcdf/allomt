@@ -1,0 +1,56 @@
+{
+  "case_id": "human_m4_iperoxo_ly2033298_dose_profile",
+  "role": "software validation using a declared subset of the published TruPath series",
+  "source": {
+    "doi": "https://doi.org/10.7554/eLife.83477",
+    "credit": "Vuckovic, Wang, Pham et al., eLife 12:e83477 (2023). Selected mean, SEM and independent experiment counts transcribed from the source workbook.",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "workbook": "https://cdn.elifesciences.org/articles/83477/elife-83477-fig1-figsupp1-data1-v1.xlsx",
+    "workbook_sha256": "d1c1277952534f697e4835cc5529192470c25ab6a52a58d9e971838e6c4646b1",
+    "sheet": "Figure 1 – figure supplement 1B"
+  },
+  "assay": {
+    "target": "human wild-type CHRM4",
+    "endpoint": "TruPath Gαi1 activation from normalized BRET area under the curve",
+    "probe": "iperoxo",
+    "intervention": "LY2033298",
+    "conditions": "HEK293A cells transiently expressing human M4 and the Gαi1 TruPath sensor. The publication records a 30 minute post-addition trace. The source table gives the summarized endpoint.",
+    "unit": "% of iperoxo maximum",
+    "site_id": "m4-extracellular-ly2033298-site"
+  },
+  "concentration_unit": "nM",
+  "probe_concentrations": [0.1, 1, 10],
+  "intervention_concentrations": [100, 1000, 10000],
+  "dose_selection": "Use the recorded adjacent tenfold levels around the 1 nM iperoxo and 1 µM LY2033298 reference pair, plus all required zero-dose controls.",
+  "neutral_margin": 5.0,
+  "margin_scope": "Illustrative tolerance in percentage points of the normalized endpoint for software validation.",
+  "uncertainty": {
+    "method": "two-sided Bonferroni-adjusted Student t intervals on cell means",
+    "family_confidence": 0.95,
+    "assumptions": "The published SEM and N refer to independent experiments within each cell. The marginal t intervals assume approximately normal experiment-level responses. Bonferroni coverage across cell means allows dependence between cells."
+  },
+  "removed_control": [0, 1000],
+  "observations": [
+    {"dose_pair": [0, 0], "cells": ["C4", "D4", "E4"], "mean": -12.2575323602185, "sem": 3.75290298556317, "n": 4},
+    {"dose_pair": [0, 100], "cells": ["F4", "G4", "H4"], "mean": 7.70290224007938, "sem": 3.47386569920804, "n": 4},
+    {"dose_pair": [0, 1000], "cells": ["L4", "M4", "N4"], "mean": 46.9448096232523, "sem": 5.79759293424478, "n": 4},
+    {"dose_pair": [0, 10000], "cells": ["R4", "S4", "T4"], "mean": 80.2385308702867, "sem": 3.1361470413645, "n": 4},
+    {"dose_pair": [0.1, 0], "cells": ["C7", "D7", "E7"], "mean": 24.2117507231497, "sem": 3.55492232969446, "n": 4},
+    {"dose_pair": [0.1, 100], "cells": ["F7", "G7", "H7"], "mean": 52.1385105439622, "sem": 2.90471057743003, "n": 4},
+    {"dose_pair": [0.1, 1000], "cells": ["L7", "M7", "N7"], "mean": 76.9925458870813, "sem": 2.6215908352752, "n": 4},
+    {"dose_pair": [0.1, 10000], "cells": ["R7", "S7", "T7"], "mean": 96.0028425843396, "sem": 1.14496295067294, "n": 4},
+    {"dose_pair": [1, 0], "cells": ["C8", "D8", "E8"], "mean": 49.5880420127648, "sem": 3.05509203454357, "n": 4},
+    {"dose_pair": [1, 100], "cells": ["F8", "G8", "H8"], "mean": 76.3975612064071, "sem": 0.822566113279188, "n": 4},
+    {"dose_pair": [1, 1000], "cells": ["L8", "M8", "N8"], "mean": 93.7052143646891, "sem": 2.24623343955573, "n": 4},
+    {"dose_pair": [1, 10000], "cells": ["R8", "S8", "T8"], "mean": 98.9934069222386, "sem": 3.76809406379004, "n": 4},
+    {"dose_pair": [10, 0], "cells": ["C9", "D9", "E9"], "mean": 85.6349115645045, "sem": 0.66074738458372, "n": 4},
+    {"dose_pair": [10, 100], "cells": ["F9", "G9", "H9"], "mean": 98.4495151380837, "sem": 2.44652060816958, "n": 4},
+    {"dose_pair": [10, 1000], "cells": ["L9", "M9", "N9"], "mean": 101.319341407137, "sem": 1.85886890442131, "n": 4},
+    {"dose_pair": [10, 10000], "cells": ["R9", "S9", "T9"], "mean": 101.838546525663, "sem": 1.50985045004387, "n": 4}
+  ],
+  "expected_comparisons": {
+    "fixed_dose": "Reproduce the original point contrast at 1 nM iperoxo and 1 µM LY2033298.",
+    "missing_control": "Removing the modulator-only observation at 1 µM affects only pairs with that modulator concentration and retains their probe-only effects.",
+    "bounded_profile": "Propagate the joint cell intervals through the four-arm contrasts and compare each interval with the declared margin."
+  }
+}
