@@ -86,6 +86,10 @@ PharmacophoreMT enumeration. `evaluate_site_poses` checks prepared ligand poses
 against those hypotheses in the receptor's declared coordinate frame.
 Use `assess_functional_modulation` to interpret matched functional readouts
 for a declared probe and intervention, with their uncertainty and units.
+Use `assess_functional_dose_profile` for measured concentration pairs with
+shared controls and explicit coverage.
+[Functional dose profiles](devguide/pending_proposals/first_scientific_workflow.md#assessing-a-measured-concentration-series)
+
 Use `compare_mutation_modulation` and `assess_mutation_epistasis` to compare
 assayed sequence variants, retain basal and probe changes, and link observed
 substitutions to a site mechanism.

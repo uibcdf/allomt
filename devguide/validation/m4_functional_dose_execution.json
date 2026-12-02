@@ -1,0 +1,342 @@
+{
+  "execution": {
+    "profile": "Linux x86-64 replay venv with the SciPy stack inherited from the isolated installed MVP profile",
+    "base_receipt": "mvp_isolated_execution.json",
+    "wheel_source_commit": "dadaa9c3aea2bd38fd84bf8d505f841f21cb3d64",
+    "wheel": "allomt-0.1.0+50.gdadaa9c-py3-none-any.whl",
+    "wheel_sha256": "730e1b928fa52f6d2c805d0d43b2e88ca3504adadaad0da9afe6431950264a0e",
+    "environment_metadata": "pip check passed",
+    "checked_outside_source": true,
+    "verified_controls": {
+      "source_workbook_cells": 16,
+      "independently_checked_point_contrasts_and_bounds": 9,
+      "affected_pairs_after_removing_one_control": 3,
+      "byte_identical_replay": true,
+      "fixed_dose_and_legacy_structure_replay_reproduced": true,
+      "core_import_without_scipy": true
+    }
+  },
+  "case_id": "human_m4_iperoxo_ly2033298_dose_profile",
+  "role": "software validation using a declared subset of the published TruPath series",
+  "protocol_sha256": "092dcdf767d923260122407b07f3668ec0d83d34e2c65625ba7d6a5d172fbc80",
+  "example_sha256": "f0c152314d4a812624510bb1627739d77d744ec9e386f76c0c57cd927110c08b",
+  "source": {
+    "doi": "https://doi.org/10.7554/eLife.83477",
+    "credit": "Vuckovic, Wang, Pham et al., eLife 12:e83477 (2023). Selected mean, SEM and independent experiment counts transcribed from the source workbook.",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "workbook": "https://cdn.elifesciences.org/articles/83477/elife-83477-fig1-figsupp1-data1-v1.xlsx",
+    "workbook_sha256": "d1c1277952534f697e4835cc5529192470c25ab6a52a58d9e971838e6c4646b1",
+    "sheet": "Figure 1 \u2013 figure supplement 1B"
+  },
+  "assay": {
+    "target": "human wild-type CHRM4",
+    "endpoint": "TruPath G\u03b1i1 activation from normalized BRET area under the curve",
+    "probe": "iperoxo",
+    "intervention": "LY2033298",
+    "conditions": "HEK293A cells transiently expressing human M4 and the G\u03b1i1 TruPath sensor. The publication records a 30 minute post-addition trace. The source table gives the summarized endpoint.",
+    "unit": "% of iperoxo maximum",
+    "site_id": "m4-extracellular-ly2033298-site"
+  },
+  "concentration_unit": "nM",
+  "neutral_margin": 5.0,
+  "uncertainty": {
+    "method": "two-sided Bonferroni-adjusted Student t intervals on cell means",
+    "family_confidence": 0.95,
+    "assumptions": "The published SEM and N refer to independent experiments within each cell. The marginal t intervals assume approximately normal experiment-level responses. Bonferroni coverage across cell means allows dependence between cells.",
+    "observed_cell_count": 16
+  },
+  "comparisons": [
+    {
+      "dose_pair": [
+        0.1,
+        100.0
+      ],
+      "modulation": {
+        "value": 7.966325220514619,
+        "unit": "% of iperoxo maximum",
+        "bounds": [
+          -112.0310195101729,
+          127.96366995120212
+        ]
+      },
+      "probe_effect": {
+        "value": 36.4692830833682,
+        "unit": "% of iperoxo maximum",
+        "bounds": [
+          -27.603046498563437,
+          100.54161266529982
+        ]
+      },
+      "direction": "unresolved",
+      "missing_conditions": []
+    },
+    {
+      "dose_pair": [
+        0.1,
+        1000.0
+      ],
+      "modulation": {
+        "value": -6.421546819539188,
+        "unit": "% of iperoxo maximum",
+        "bounds": [
+          -144.31018891858474,
+          131.46709527950637
+        ]
+      },
+      "probe_effect": {
+        "value": 36.4692830833682,
+        "unit": "% of iperoxo maximum",
+        "bounds": [
+          -27.603046498563437,
+          100.54161266529982
+        ]
+      },
+      "direction": "unresolved",
+      "missing_conditions": []
+    },
+    {
+      "dose_pair": [
+        0.1,
+        10000.0
+      ],
+      "modulation": {
+        "value": -20.704971369315288,
+        "unit": "% of iperoxo maximum",
+        "bounds": [
+          -122.31250171933662,
+          80.90255898070606
+        ]
+      },
+      "probe_effect": {
+        "value": 36.4692830833682,
+        "unit": "% of iperoxo maximum",
+        "bounds": [
+          -27.603046498563437,
+          100.54161266529982
+        ]
+      },
+      "direction": "unresolved",
+      "missing_conditions": []
+    },
+    {
+      "dose_pair": [
+        1.0,
+        100.0
+      ],
+      "modulation": {
+        "value": 6.849084593344422,
+        "unit": "% of iperoxo maximum",
+        "bounds": [
+          -90.51045331883446,
+          104.20862250552332
+        ]
+      },
+      "probe_effect": {
+        "value": 61.8455743729833,
+        "unit": "% of iperoxo maximum",
+        "bounds": [
+          2.15557332579073,
+          121.53557542017587
+        ]
+      },
+      "direction": "unresolved",
+      "missing_conditions": []
+    },
+    {
+      "dose_pair": [
+        1.0,
+        1000.0
+      ],
+      "modulation": {
+        "value": -15.0851696315465,
+        "unit": "% of iperoxo maximum",
+        "bounds": [
+          -145.30048734797185,
+          115.13014808487887
+        ]
+      },
+      "probe_effect": {
+        "value": 61.8455743729833,
+        "unit": "% of iperoxo maximum",
+        "bounds": [
+          2.15557332579073,
+          121.53557542017587
+        ]
+      },
+      "direction": "unresolved",
+      "missing_conditions": []
+    },
+    {
+      "dose_pair": [
+        1.0,
+        10000.0
+      ],
+      "modulation": {
+        "value": -43.09069832103139,
+        "unit": "% of iperoxo maximum",
+        "bounds": [
+          -163.31455075612982,
+          77.13315411406704
+        ]
+      },
+      "probe_effect": {
+        "value": 61.8455743729833,
+        "unit": "% of iperoxo maximum",
+        "bounds": [
+          2.15557332579073,
+          121.53557542017587
+        ]
+      },
+      "direction": "unresolved",
+      "missing_conditions": []
+    },
+    {
+      "dose_pair": [
+        10.0,
+        100.0
+      ],
+      "modulation": {
+        "value": -7.145831026718696,
+        "unit": "% of iperoxo maximum",
+        "bounds": [
+          -97.75087087786315,
+          83.45920882442579
+        ]
+      },
+      "probe_effect": {
+        "value": 97.89244392472301,
+        "unit": "% of iperoxo maximum",
+        "bounds": [
+          59.19517777838567,
+          136.58971007106032
+        ]
+      },
+      "direction": "unresolved",
+      "missing_conditions": []
+    },
+    {
+      "dose_pair": [
+        10.0,
+        1000.0
+      ],
+      "modulation": {
+        "value": -43.517912140838305,
+        "unit": "% of iperoxo maximum",
+        "bounds": [
+          -149.34422491808863,
+          62.308400636412046
+        ]
+      },
+      "probe_effect": {
+        "value": 97.89244392472301,
+        "unit": "% of iperoxo maximum",
+        "bounds": [
+          59.19517777838567,
+          136.58971007106032
+        ]
+      },
+      "direction": "unresolved",
+      "missing_conditions": []
+    },
+    {
+      "dose_pair": [
+        10.0,
+        10000.0
+      ],
+      "modulation": {
+        "value": -76.2924282693467,
+        "unit": "% of iperoxo maximum",
+        "bounds": [
+          -155.7240948240838,
+          3.1392382853904195
+        ]
+      },
+      "probe_effect": {
+        "value": 97.89244392472301,
+        "unit": "% of iperoxo maximum",
+        "bounds": [
+          59.19517777838567,
+          136.58971007106032
+        ]
+      },
+      "direction": "unresolved",
+      "missing_conditions": []
+    }
+  ],
+  "missing_control": {
+    "removed_dose_pair": [
+      0,
+      1000
+    ],
+    "affected": [
+      {
+        "dose_pair": [
+          0.1,
+          1000.0
+        ],
+        "modulation": null,
+        "probe_effect": {
+          "value": 36.4692830833682,
+          "unit": "% of iperoxo maximum",
+          "bounds": [
+            -27.603046498563437,
+            100.54161266529982
+          ]
+        },
+        "direction": "missing_conditions",
+        "missing_conditions": [
+          "intervention_only"
+        ]
+      },
+      {
+        "dose_pair": [
+          1.0,
+          1000.0
+        ],
+        "modulation": null,
+        "probe_effect": {
+          "value": 61.8455743729833,
+          "unit": "% of iperoxo maximum",
+          "bounds": [
+            2.15557332579073,
+            121.53557542017587
+          ]
+        },
+        "direction": "missing_conditions",
+        "missing_conditions": [
+          "intervention_only"
+        ]
+      },
+      {
+        "dose_pair": [
+          10.0,
+          1000.0
+        ],
+        "modulation": null,
+        "probe_effect": {
+          "value": 97.89244392472301,
+          "unit": "% of iperoxo maximum",
+          "bounds": [
+            59.19517777838567,
+            136.58971007106032
+          ]
+        },
+        "direction": "missing_conditions",
+        "missing_conditions": [
+          "intervention_only"
+        ]
+      }
+    ]
+  },
+  "python": "3.14.10",
+  "runtime": {
+    "allomt": {
+      "version": "0.1.0+50.gdadaa9c",
+      "origin": "/tmp/allomt-dose-profile.xAQArh/replay-env/lib/python3.14/site-packages/allomt/__init__.py"
+    },
+    "scipy": {
+      "version": "1.18.1",
+      "origin": "/tmp/allomt-mvp-replay.xOygcm/isolated-env/lib/python3.14/site-packages/scipy/__init__.py"
+    }
+  }
+}

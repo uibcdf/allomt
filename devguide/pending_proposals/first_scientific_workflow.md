@@ -1010,7 +1010,12 @@ report with the bounds, the missing-control outcomes and runtime origins.
 python /path/to/allomt/examples/replay_m4_dose_profile.py m4_doses.json
 ```
 
-[Replay script](../../examples/replay_m4_dose_profile.py)
+The receipt records the wheel built from `dadaa9c`, installed in a replay
+environment that inherited SciPy from the isolated MVP profile. Two installed
+runs produced identical reports. The same wheel also reproduced the original
+M4 assay, normalization control and structural results.
+[Replay script](../../examples/replay_m4_dose_profile.py) ·
+[Installed replay receipt](../validation/m4_functional_dose_execution.json)
 
 ### Comparing assayed variants and their double mutant
 
