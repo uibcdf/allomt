@@ -1295,7 +1295,12 @@ to generate the experimental and analytic reports together.
 python /path/to/allomt/examples/replay_ntsr1_paired_functional.py ntsr1_paired.json
 ```
 
-[Replay script](../../examples/replay_ntsr1_paired_functional.py)
+The wheel from `ca7867d` reproduced the report byte for byte in two installed
+runs. The receipt records verification against the source workbook,
+within-experiment effects and bounds, the four-arm control and the earlier
+M4 context replay.
+[Replay script](../../examples/replay_ntsr1_paired_functional.py) ·
+[Installed paired replay receipt](../validation/ntsr1_paired_functional_execution.json)
 
 ### Comparing assayed variants and their double mutant
 

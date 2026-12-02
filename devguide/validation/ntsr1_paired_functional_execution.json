@@ -1,0 +1,192 @@
+{
+  "execution": {
+    "profile": "Linux x86-64 replay venv with SciPy inherited from the isolated installed MVP profile",
+    "base_receipt": "mvp_isolated_execution.json",
+    "wheel_source_commit": "ca7867d1cde1844f637ad98dd8848328a5b9d5ec",
+    "wheel": "allomt-0.1.0+56.gca7867d-py3-none-any.whl",
+    "wheel_sha256": "2ecf198bf570fdf1d42992ed269fd7b5ae52fe9ca8473b7c16a05b694e91beb8",
+    "environment_metadata": "pip check passed",
+    "full_report_sha256": "b2b1e3fc7ba00d7ca1785abf0f5810e821dd91c52f0d2a57ac16db795d14c4c3",
+    "verified_controls": {
+      "byte_identical_replay": true,
+      "source_workbook_technical_readings": 63,
+      "independently_checked_contexts": 2,
+      "core_import_without_scipy": true,
+      "single_experiment_has_no_inferred_bounds": true,
+      "separate_blocks_do_not_complete_a_contrast": true,
+      "four_arm_control_reproduced": true,
+      "previous_m4_context_replay_reproduced": true
+    }
+  },
+  "case_id": "human_ntsr1_paired_minig_recruitment",
+  "role": "software validation using independent experiment labels from a published three-arm assay",
+  "source": {
+    "publication": "https://doi.org/10.1038/s41586-025-09643-2",
+    "dataset": "https://doi.org/10.7910/DVN/J10DSJ",
+    "workbook": "https://dataverse.harvard.edu/api/access/datafile/11998934",
+    "workbook_sha256": "fa426ad628339094e29eeddef250498d21b38399d18512a1685640ff8561aef1",
+    "credit": "Slosky and colleagues, Designing allosteric modulators to change GPCR G protein subtype selectivity. Harvard Dataverse version 1, Figure 3.xlsx.",
+    "dataset_license": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "protocol_sha256": "fddf471820740b4f813b2ad026934c920ff8e0941f92d85f383a1cf2b40b8cb9",
+  "example_sha256": "eabec4dafc7f56ebaa1e3ed4f7800fca7da9193a9c84840aee62312a6436b0e7",
+  "objective_scope": "At the declared dose pair, require a decrease of at least 20 points in mini-Gq recruitment on adding SBI-553 and a change within \u00b120 points in mini-Go. The ranges are illustrative software criteria.",
+  "uncertainty": {
+    "method": "two-sided Student t intervals on independent experiment differences",
+    "family_confidence": 0.95,
+    "effect": "intervention_at_fixed_probe",
+    "allocation": "Bonferroni across the two mini-G contexts",
+    "assumptions": "The source experiment labels identify independent blocks within a context. The block-level normalized effects are approximately normal. Technical repeats are averaged before estimating intervals."
+  },
+  "selected": [],
+  "four_arm_control": {
+    "net_modulation": {
+      "change": {
+        "value": 6.0,
+        "unit": "signal units",
+        "bounds": [
+          6.0,
+          6.0
+        ]
+      },
+      "experiment_values": {
+        "A": 6.0,
+        "B": 6.0,
+        "C": 6.0
+      },
+      "excluded_experiments": {},
+      "missing_conditions": []
+    },
+    "effect_at_fixed_probe": {
+      "change": {
+        "value": 9.0,
+        "unit": "signal units",
+        "bounds": [
+          9.0,
+          9.0
+        ]
+      },
+      "experiment_values": {
+        "A": 9.0,
+        "B": 9.0,
+        "C": 9.0
+      },
+      "excluded_experiments": {},
+      "missing_conditions": []
+    },
+    "modulation_direction": "increased"
+  },
+  "python": "3.14.10",
+  "runtime": {
+    "allomt": {
+      "version": "0.1.0+56.gca7867d",
+      "origin": "/tmp/allomt-paired-assays.8f9rph/replay-env/lib/python3.14/site-packages/allomt/__init__.py"
+    },
+    "scipy": {
+      "version": "1.18.1",
+      "origin": "/tmp/allomt-mvp-replay.xOygcm/isolated-env/lib/python3.14/site-packages/scipy/__init__.py"
+    }
+  },
+  "candidate": {
+    "id": "SBI-553",
+    "status": "unresolved",
+    "contexts": {
+      "mini-Gq": {
+        "status": "meets",
+        "reason": "within_required_range",
+        "criterion": {
+          "effect": "intervention_at_fixed_probe",
+          "probe_concentration": 100.0,
+          "intervention_concentration": 1000.0,
+          "minimum": null,
+          "maximum": -20.0
+        },
+        "effect_at_fixed_probe": {
+          "change": {
+            "value": -89.20188554631066,
+            "unit": "% of within-experiment NT-only recruitment",
+            "bounds": [
+              -91.97790865785832,
+              -86.425862434763
+            ]
+          },
+          "experiment_values": {
+            "3/14/24": -88.38237774381359,
+            "3/7/24": -89.30067680261247,
+            "3/1/24": -89.92260209250593
+          },
+          "excluded_experiments": {},
+          "missing_conditions": []
+        },
+        "net_modulation": {
+          "change": null,
+          "experiment_values": {},
+          "excluded_experiments": {
+            "3/14/24": [
+              "intervention_only"
+            ],
+            "3/7/24": [
+              "intervention_only"
+            ],
+            "3/1/24": [
+              "intervention_only"
+            ]
+          },
+          "missing_conditions": [
+            "intervention_only"
+          ]
+        }
+      },
+      "mini-Go": {
+        "status": "unresolved",
+        "reason": "overlaps_required_range",
+        "criterion": {
+          "effect": "intervention_at_fixed_probe",
+          "probe_concentration": 100.0,
+          "intervention_concentration": 1000.0,
+          "minimum": -20.0,
+          "maximum": 20.0
+        },
+        "effect_at_fixed_probe": {
+          "change": {
+            "value": -21.245628350133416,
+            "unit": "% of within-experiment NT-only recruitment",
+            "bounds": [
+              -55.74399218048405,
+              13.252735480217218
+            ]
+          },
+          "experiment_values": {
+            "4/11/24": -33.40440416411147,
+            "4/5/24": -26.826603697725957,
+            "3/29/24 #2": 3.1549833345607254,
+            "4/19/24": -27.90648887325696
+          },
+          "excluded_experiments": {},
+          "missing_conditions": []
+        },
+        "net_modulation": {
+          "change": null,
+          "experiment_values": {},
+          "excluded_experiments": {
+            "4/11/24": [
+              "intervention_only"
+            ],
+            "4/5/24": [
+              "intervention_only"
+            ],
+            "3/29/24 #2": [
+              "intervention_only"
+            ],
+            "4/19/24": [
+              "intervention_only"
+            ]
+          },
+          "missing_conditions": [
+            "intervention_only"
+          ]
+        }
+      }
+    }
+  }
+}

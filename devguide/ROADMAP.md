@@ -220,11 +220,12 @@ handoff has since been reproduced with the installed AlloMT wheel.
    report and the prior single-context selection.
    [Functional selectivity](pending_proposals/first_scientific_workflow.md#selecting-candidates-across-functional-contexts)
 
-8. **Paired functional evidence implemented.** Average technical readings
+8. **Paired functional evidence verified.** Average technical readings
    within their independent experiment and form each contrast on its
    matched arms. The NTSR1 replay uses source blocks for mini-Gq and mini-Go
    and connects the effect at fixed probe to context objectives. The
-   four-arm control verifies the distinct net-modulation contrast.
+   four-arm control verifies the distinct net-modulation contrast. The
+   installed package reproduced NTSR1 and the earlier M4 context replay.
    [Paired experiment replay](pending_proposals/first_scientific_workflow.md#assessing-paired-functional-effects-by-experiment)
 
 The installed workflow exercises the following acceptance cases.
