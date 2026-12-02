@@ -1207,7 +1207,12 @@ workbook or repeating the structural calculations.
 python /path/to/allomt/examples/replay_m4_functional_selectivity.py m4_selectivity.json
 ```
 
-[Replay script](../../examples/replay_m4_functional_selectivity.py)
+The wheel from `1ec27a0` reproduced the report byte for byte in two installed
+runs. The receipt records the 24 checked means, the 12 verified criteria,
+the shared-calibration controls and rejection of a modified linked receipt.
+The same wheel reproduced the prior single-context candidate decisions.
+[Replay script](../../examples/replay_m4_functional_selectivity.py) ·
+[Installed selectivity receipt](../validation/m4_functional_selectivity_execution.json)
 
 ### Comparing assayed variants and their double mutant
 

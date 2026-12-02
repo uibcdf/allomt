@@ -211,12 +211,13 @@ handoff has since been reproduced with the installed AlloMT wheel.
    verifies both compound reports and the abstention on the declared goal.
    [Functional selection](pending_proposals/first_scientific_workflow.md#selecting-candidates-against-a-functional-objective)
 
-7. **Functional selectivity across contexts implemented.** Apply context
+7. **Functional selectivity across contexts verified.** Apply context
    objectives to the same candidate and retain any missing assay, dose or
    uncertainty. A common calibration enables a signed difference of
    modulations. The M4 replay uses independent requirements for iperoxo and
    acetylcholine, and the analytic control checks a quantitative preference
-   on a shared scale.
+   on a shared scale. The installed replay reproduced the multi-context
+   report and the prior single-context selection.
    [Functional selectivity](pending_proposals/first_scientific_workflow.md#selecting-candidates-across-functional-contexts)
 
 The installed workflow exercises the following acceptance cases.

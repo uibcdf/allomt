@@ -1,0 +1,440 @@
+{
+  "execution": {
+    "profile": "Linux x86-64 replay venv with the provider stack inherited from the isolated installed MVP profile",
+    "base_receipt": "mvp_isolated_execution.json",
+    "wheel_source_commit": "1ec27a00ae99775b2edb1b535212fdc9e19720c3",
+    "wheel": "allomt-0.1.0+54.g1ec27a0-py3-none-any.whl",
+    "wheel_sha256": "b7bf2f8d469a30d5a941d2472905bc2cbca837f633d645a22edb4ac4b9c4fce5",
+    "environment_metadata": "pip check passed",
+    "full_report_sha256": "f00676ff2d511e59309f44262f78a6d75ac626cf143297adc39cff80b270bdb9",
+    "verified_controls": {
+      "byte_identical_replay": true,
+      "source_workbook_means_sems_and_counts": 24,
+      "independently_checked_criteria": 12,
+      "common_calibration_analytic_cases": {
+        "select": {
+          "status": "meets",
+          "difference": 11.0,
+          "bounds": [
+            10.0,
+            12.0
+          ]
+        },
+        "reject": {
+          "status": "fails",
+          "difference": 5.0,
+          "bounds": [
+            4.0,
+            6.0
+          ]
+        },
+        "overlap": {
+          "status": "unresolved",
+          "difference": 8.0,
+          "bounds": [
+            7.0,
+            9.0
+          ]
+        }
+      },
+      "core_import_without_scipy": true,
+      "prior_candidate_selection_replay_reproduced": true,
+      "modified_structural_receipt_rejected_before_output": true
+    }
+  },
+  "case_id": "human_m4_measured_probe_selectivity",
+  "role": "software validation using published probe-dependent functional measurements",
+  "source": {
+    "doi": "https://doi.org/10.7554/eLife.83477",
+    "credit": "Vuckovic, Wang, Pham et al., eLife 12:e83477 (2023). Selected mean, SEM and independent experiment counts transcribed from the source workbook.",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "workbook": "https://cdn.elifesciences.org/articles/83477/elife-83477-fig1-figsupp1-data1-v1.xlsx",
+    "workbook_sha256": "d1c1277952534f697e4835cc5529192470c25ab6a52a58d9e971838e6c4646b1",
+    "sheet": "Figure 1 \u2013 figure supplement 1B"
+  },
+  "protocol_sha256": "ca55f71a7e0e4e0f9206027c0a40bf818569c65f6e64274ea205d612749cdc5b",
+  "example_sha256": "25b5cc1e3b4669c062b96eafa616aef59ae1fa15e1e79a73fb2c95fe3a60aa58",
+  "iperoxo_protocol": {
+    "file": "m4_functional_design_protocol.json",
+    "sha256": "6ef89ff70209f00d9b95ce536848eaa94d4dd96594c3f4d7eba0a55bdd18430a"
+  },
+  "iperoxo_structure_receipt": {
+    "file": "m4_functional_design_execution.json",
+    "sha256": "9b78b43c3aebc86cf114609bc512df3f80b0e4400689517cf8e97f5901c56761"
+  },
+  "objective_scope": "At the two prespecified modulator levels, retain the prior illustration at 1 nM iperoxo and use a separate modulation tolerance of 5 percentage points at 100 nM acetylcholine on its own scale.",
+  "uncertainty": {
+    "method": "two-sided Bonferroni-adjusted Student t intervals on cell means",
+    "family_confidence": 0.95,
+    "allocation": "Divide alpha equally between probe contexts, then between candidate tables and then among the unique means in each table.",
+    "assumptions": "The marginal intervals use SEM and independent experiment count and assume approximately normal experiment-level responses. Joint coverage allows dependence between cells, tables and contexts."
+  },
+  "contexts": {
+    "iperoxo": {
+      "objective": {
+        "target": "human wild-type CHRM4",
+        "endpoint": "TruPath G\u03b1i1 activation from normalized BRET area under the curve",
+        "probe": "iperoxo",
+        "conditions": "HEK293A cells transiently expressing human M4 and the G\u03b1i1 TruPath sensor. The publication records a 30 minute post-addition trace. Each intervention keeps its own published controls on the declared relative response scale.",
+        "unit": "% of iperoxo maximum",
+        "concentration_unit": "nM",
+        "criteria": [
+          {
+            "effect": "modulation",
+            "probe_concentration": 1.0,
+            "intervention_concentration": 100.0,
+            "minimum": 5.0,
+            "maximum": null
+          },
+          {
+            "effect": "intervention_effect",
+            "probe_concentration": 1.0,
+            "intervention_concentration": 100.0,
+            "minimum": null,
+            "maximum": 10.0
+          },
+          {
+            "effect": "modulation",
+            "probe_concentration": 1.0,
+            "intervention_concentration": 1000.0,
+            "minimum": 5.0,
+            "maximum": null
+          },
+          {
+            "effect": "intervention_effect",
+            "probe_concentration": 1.0,
+            "intervention_concentration": 1000.0,
+            "minimum": null,
+            "maximum": 10.0
+          }
+        ]
+      },
+      "normalization_id": "TruPath relative to the iperoxo maximum"
+    },
+    "acetylcholine": {
+      "objective": {
+        "target": "human wild-type CHRM4",
+        "endpoint": "TruPath G\u03b1i1 activation from normalized BRET area under the curve",
+        "probe": "acetylcholine",
+        "conditions": "HEK293A cells transiently expressing human M4 and the G\u03b1i1 TruPath sensor. The publication records a 30 minute post-addition trace. Each intervention keeps its own published controls on the declared relative response scale.",
+        "unit": "% of acetylcholine maximum",
+        "concentration_unit": "nM",
+        "criteria": [
+          {
+            "effect": "modulation",
+            "probe_concentration": 100.0,
+            "intervention_concentration": 100.0,
+            "minimum": -5.0,
+            "maximum": 5.0
+          },
+          {
+            "effect": "modulation",
+            "probe_concentration": 100.0,
+            "intervention_concentration": 1000.0,
+            "minimum": -5.0,
+            "maximum": 5.0
+          }
+        ]
+      },
+      "normalization_id": "TruPath relative to the acetylcholine maximum"
+    }
+  },
+  "selected": [],
+  "contrast_control": {
+    "status": "incompatible_normalization",
+    "diagnostic": "a cross-context contrast requires a common calibrated response scale"
+  },
+  "python": "3.14.10",
+  "runtime": {
+    "allomt": {
+      "version": "0.1.0+54.g1ec27a0",
+      "origin": "/tmp/allomt-functional-selectivity.px2FAQ/replay-env/lib/python3.14/site-packages/allomt/__init__.py"
+    },
+    "scipy": {
+      "version": "1.18.1",
+      "origin": "/tmp/allomt-mvp-replay.xOygcm/isolated-env/lib/python3.14/site-packages/scipy/__init__.py"
+    }
+  },
+  "candidates": {
+    "LY2033298": {
+      "status": "unresolved",
+      "contexts": {
+        "iperoxo": {
+          "status": "unresolved",
+          "criteria": [
+            {
+              "criterion": {
+                "effect": "modulation",
+                "probe_concentration": 1.0,
+                "intervention_concentration": 100.0,
+                "minimum": 5.0,
+                "maximum": null
+              },
+              "status": "unresolved",
+              "reason": "overlaps_required_range",
+              "change": {
+                "value": 6.849084593344422,
+                "unit": "% of iperoxo maximum",
+                "bounds": [
+                  -105.00909528865671,
+                  118.70726447534555
+                ]
+              },
+              "missing_conditions": []
+            },
+            {
+              "criterion": {
+                "effect": "intervention_effect",
+                "probe_concentration": 1.0,
+                "intervention_concentration": 100.0,
+                "minimum": null,
+                "maximum": 10.0
+              },
+              "status": "unresolved",
+              "reason": "overlaps_required_range",
+              "change": {
+                "value": 19.96043460029788,
+                "unit": "% of iperoxo maximum",
+                "bounds": [
+                  -52.836946452634564,
+                  92.75781565323032
+                ]
+              },
+              "missing_conditions": []
+            },
+            {
+              "criterion": {
+                "effect": "modulation",
+                "probe_concentration": 1.0,
+                "intervention_concentration": 1000.0,
+                "minimum": 5.0,
+                "maximum": null
+              },
+              "status": "unresolved",
+              "reason": "overlaps_required_range",
+              "change": {
+                "value": -15.0851696315465,
+                "unit": "% of iperoxo maximum",
+                "bounds": [
+                  -164.6919646602418,
+                  134.52162539714882
+                ]
+              },
+              "missing_conditions": []
+            },
+            {
+              "criterion": {
+                "effect": "intervention_effect",
+                "probe_concentration": 1.0,
+                "intervention_concentration": 1000.0,
+                "minimum": null,
+                "maximum": 10.0
+              },
+              "status": "unresolved",
+              "reason": "overlaps_required_range",
+              "change": {
+                "value": 59.202341983470795,
+                "unit": "% of iperoxo maximum",
+                "bounds": [
+                  -37.002631642407295,
+                  155.40731560934887
+                ]
+              },
+              "missing_conditions": []
+            }
+          ]
+        },
+        "acetylcholine": {
+          "status": "unresolved",
+          "criteria": [
+            {
+              "criterion": {
+                "effect": "modulation",
+                "probe_concentration": 100.0,
+                "intervention_concentration": 100.0,
+                "minimum": -5.0,
+                "maximum": 5.0
+              },
+              "status": "unresolved",
+              "reason": "overlaps_required_range",
+              "change": {
+                "value": -15.350368158208703,
+                "unit": "% of acetylcholine maximum",
+                "bounds": [
+                  -284.6118805979729,
+                  253.9111442815555
+                ]
+              },
+              "missing_conditions": []
+            },
+            {
+              "criterion": {
+                "effect": "modulation",
+                "probe_concentration": 100.0,
+                "intervention_concentration": 1000.0,
+                "minimum": -5.0,
+                "maximum": 5.0
+              },
+              "status": "unresolved",
+              "reason": "overlaps_required_range",
+              "change": {
+                "value": -32.5094677368437,
+                "unit": "% of acetylcholine maximum",
+                "bounds": [
+                  -228.2174211069658,
+                  163.1984856332784
+                ]
+              },
+              "missing_conditions": []
+            }
+          ]
+        }
+      },
+      "iperoxo_structural_evidence": {
+        "site_id": "m4-extracellular-ly2033298-site",
+        "reference": "7TRK",
+        "member": "7TRP"
+      }
+    },
+    "VU0467154": {
+      "status": "unresolved",
+      "contexts": {
+        "iperoxo": {
+          "status": "unresolved",
+          "criteria": [
+            {
+              "criterion": {
+                "effect": "modulation",
+                "probe_concentration": 1.0,
+                "intervention_concentration": 100.0,
+                "minimum": 5.0,
+                "maximum": null
+              },
+              "status": "unresolved",
+              "reason": "overlaps_required_range",
+              "change": {
+                "value": -2.8155525293778965,
+                "unit": "% of iperoxo maximum",
+                "bounds": [
+                  -144.05482228632732,
+                  138.4237172275715
+                ]
+              },
+              "missing_conditions": []
+            },
+            {
+              "criterion": {
+                "effect": "intervention_effect",
+                "probe_concentration": 1.0,
+                "intervention_concentration": 100.0,
+                "minimum": null,
+                "maximum": 10.0
+              },
+              "status": "unresolved",
+              "reason": "overlaps_required_range",
+              "change": {
+                "value": 6.038312191704803,
+                "unit": "% of iperoxo maximum",
+                "bounds": [
+                  -40.96603423453631,
+                  53.04265861794592
+                ]
+              },
+              "missing_conditions": []
+            },
+            {
+              "criterion": {
+                "effect": "modulation",
+                "probe_concentration": 1.0,
+                "intervention_concentration": 1000.0,
+                "minimum": 5.0,
+                "maximum": null
+              },
+              "status": "unresolved",
+              "reason": "overlaps_required_range",
+              "change": {
+                "value": -5.4204069468476135,
+                "unit": "% of iperoxo maximum",
+                "bounds": [
+                  -162.10380593371897,
+                  151.26299204002373
+                ]
+              },
+              "missing_conditions": []
+            },
+            {
+              "criterion": {
+                "effect": "intervention_effect",
+                "probe_concentration": 1.0,
+                "intervention_concentration": 1000.0,
+                "minimum": null,
+                "maximum": 10.0
+              },
+              "status": "unresolved",
+              "reason": "overlaps_required_range",
+              "change": {
+                "value": 14.741491985579122,
+                "unit": "% of iperoxo maximum",
+                "bounds": [
+                  -42.07120731582576,
+                  71.55419128698401
+                ]
+              },
+              "missing_conditions": []
+            }
+          ]
+        },
+        "acetylcholine": {
+          "status": "unresolved",
+          "criteria": [
+            {
+              "criterion": {
+                "effect": "modulation",
+                "probe_concentration": 100.0,
+                "intervention_concentration": 100.0,
+                "minimum": -5.0,
+                "maximum": 5.0
+              },
+              "status": "unresolved",
+              "reason": "overlaps_required_range",
+              "change": {
+                "value": -6.957336390472321,
+                "unit": "% of acetylcholine maximum",
+                "bounds": [
+                  -95.96685351229746,
+                  82.05218073135282
+                ]
+              },
+              "missing_conditions": []
+            },
+            {
+              "criterion": {
+                "effect": "modulation",
+                "probe_concentration": 100.0,
+                "intervention_concentration": 1000.0,
+                "minimum": -5.0,
+                "maximum": 5.0
+              },
+              "status": "unresolved",
+              "reason": "overlaps_required_range",
+              "change": {
+                "value": 2.0302242909558004,
+                "unit": "% of acetylcholine maximum",
+                "bounds": [
+                  -130.32397731328618,
+                  134.3844258951978
+                ]
+              },
+              "missing_conditions": []
+            }
+          ]
+        }
+      },
+      "iperoxo_structural_evidence": {
+        "site_id": "m4-extracellular-vu0467154-site",
+        "reference": "7TRK",
+        "member": "7TRQ"
+      }
+    }
+  }
+}
