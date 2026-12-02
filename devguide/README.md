@@ -23,6 +23,14 @@ missing arm for net modulation.
 [Isolated replay evidence](pending_proposals/first_scientific_workflow.md#isolated-installed-mvp-replay) ·
 [M4 functional replay](pending_proposals/first_scientific_workflow.md#independent-m4-functional-replay)
 
+The M4 design handoff reproduces a deposited ligand's mapped site, fixed-frame
+pose evaluation and functional decision. The technical MVP review traces all
+six acceptance cases to installed evidence. The first P03 operation composes
+conditional equilibrium binding observations and records the strength and
+uncertainty of the coupling and the status of reciprocal closure.
+[M4 design handoff](validation/m4_design_handoff_execution.json) ·
+[Equilibrium coupling](thermodynamic_coupling.md)
+
 AlloMT #2 delivers an integrated design workflow and a structural evaluation
 panel. `analyze_candidate_sites` compares the same pockets by native geometry,
 functional PRS and contrast against controls, then evaluates communication for

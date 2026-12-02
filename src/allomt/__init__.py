@@ -196,11 +196,20 @@ from .state_selectivity import (
     StateSiteProjection,
     prioritize_state_selective_sites,
 )
+from .thermodynamic_coupling import (
+    BindingCycleContext,
+    ConditionalBinding,
+    CouplingPath,
+    ThermodynamicCoupling,
+    ThermodynamicQuantity,
+    assess_thermodynamic_coupling,
+)
 
 __all__ = [
     "ActiveRoutePattern",
     "ApopSizeAdjustment",
     "ApopSizePriorities",
+    "BindingCycleContext",
     "CandidateCommunication",
     "CandidateOverlap",
     "CandidatePose",
@@ -209,7 +218,9 @@ __all__ = [
     "CommunicationModel",
     "CommunicationRoute",
     "ConfigurationPriorities",
+    "ConditionalBinding",
     "ContactSupport",
+    "CouplingPath",
     "DesignAnalysis",
     "DesignCandidate",
     "DistalFootprints",
@@ -313,6 +324,8 @@ __all__ = [
     "StateSiteMechanism",
     "StateSiteProjection",
     "SubstitutionEvidence",
+    "ThermodynamicCoupling",
+    "ThermodynamicQuantity",
     "SiteStateComparison",
     "analyze_candidate_sites",
     "assess_functional_dose_profile",
@@ -322,6 +335,7 @@ __all__ = [
     "assess_mutation_epistasis",
     "assess_sites",
     "assess_spectral_site_evidence",
+    "assess_thermodynamic_coupling",
     "capture_site_features",
     "combine_site_ranks",
     "compare_communication_routes",

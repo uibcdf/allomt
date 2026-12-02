@@ -1,0 +1,37 @@
+{
+  "case_id": "human_m4_ly2033298_equilibrium_coupling",
+  "role": "software validation using conditional binding affinities reconstructed from a published equilibrium fit",
+  "source": {
+    "doi": "https://doi.org/10.7554/eLife.83477",
+    "pdf": "https://cdn.elifesciences.org/articles/83477/elife-83477-v1.pdf",
+    "pdf_sha256": "484c7268dd275754f00b2441c7fb2366f3e8460d3ccd55cf62769c0757362ecc",
+    "location": "Table 1, Human WT M4 with LY298, [3H]-NMS interaction binding assay; Materials and methods; Appendix 1",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "credit": "Vuckovic, Wang, Pham et al. eLife 12:e83477 (2023). Selected parameter means, SEM and N transcribed from Table 1."
+  },
+  "target": "human wild-type CHRM4",
+  "modulator": "LY2033298",
+  "conditions": "Equilibrium competition binding using [3H]-NMS in Flp-In CHO cells stably expressing human M4. Conditional affinities refer to the allosteric ternary complex fit. The binding incubation was at room temperature.",
+  "standard_state": "1 mol/L concentration standard for the fitted affinities",
+  "temperature": {
+    "value": 25.0,
+    "unit": "degC",
+    "provenance": "Illustrative reference temperature for expressing the fitted affinity ratios as energies. The source reports room temperature without a numeric value."
+  },
+  "uncertainty": {
+    "family_confidence": 0.95,
+    "method": "Two-sided Bonferroni-adjusted Student t intervals on the four fitted parameter means used in this replay.",
+    "assumptions": "Approximate normal experiment-level parameter estimates. Each N is the source independent experiment count. No independence between fitted parameters is required for the joint enclosure. Reports use the rounded summaries in the article.",
+    "propagation": "Transform both input intervals to conditional dissociation constant bounds, then propagate their enclosing rectangle. The shared baseline in the occupied affinity makes the resulting energy interval conservative."
+  },
+  "probes": {
+    "acetylcholine": {
+      "pKi": {"mean": 4.50, "sem": 0.06, "n": 4},
+      "log10_alpha": {"mean": 2.59, "sem": 0.10, "n": 4}
+    },
+    "iperoxo": {
+      "pKi": {"mean": 8.30, "sem": 0.06, "n": 4},
+      "log10_alpha": {"mean": 1.86, "sem": 0.10, "n": 4}
+    }
+  }
+}

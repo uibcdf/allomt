@@ -248,6 +248,15 @@ The installed workflow exercises the following acceptance cases.
 | Existing held-out panel | Geometry and mechanical baselines replay with the frozen reference and coverage rules. Report detection misses, rank misses, unranked and unresolved cases. Interpret the recovery results within the structural panel's scope. |
 | Deposited M4 ligand | Preserve candidate, site and atom identities through native hypothesis generation, fixed-frame pose evaluation and the functional decision. Retain unmatched poses, incomplete enumeration and unresolved assay criteria when present. |
 
+The technical closeout review at `ee905c7` verified the evidence for the six
+acceptance cases and reran all 161 source tests. The review retains the
+incomplete 1TCD chemistry, unmatched M4 pose and unresolved M4 functional
+decision as expected software outcomes. AlloMT #2 holds the issue lifecycle.
+[Installed MVP replay](pending_proposals/first_scientific_workflow.md#isolated-installed-mvp-replay) ·
+[Ranked handoff receipt](validation/tctim_ranked_handoff_execution.json) ·
+[M4 handoff receipt](validation/m4_design_handoff_execution.json) ·
+[AlloMT #2](https://git.uibcdf.org/MolI/allomt/issues/2)
+
 In parallel, recover hosted validation under
 [AlloMT #1](https://git.uibcdf.org/MolI/allomt/issues/1). The test extra
 and Conda fixtures now declare NetworkX. Both test jobs exercise an actual
@@ -262,6 +271,15 @@ substitution, use a wild-type and variant assay with matching conditions and
 common normalization. Retain endpoint, probe and intervention levels with
 each replay and report any incomplete evidence alongside supported effects.
 [Functional evidence contract](pending_proposals/first_scientific_workflow.md#assessing-probe-dependent-functional-modulation)
+
+### P03 equilibrium coupling
+
+Compose conditional equilibrium affinities or standard binding free energies
+on one declared target and thermodynamic convention. Preserve both
+ligand-binding paths, interval decisions, missing observations and cycle
+closure. The first replay uses the published M4 binding fit and exercises
+reciprocity and inconsistency with analytic controls.
+[P03 operation and replay](thermodynamic_coupling.md)
 
 ## Later integration and delivery
 

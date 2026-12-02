@@ -70,6 +70,12 @@ subset is superseded. A later implementation increment does not restrict global
 objectives. Software architecture, APIs, backends and priorities remain open;
 acceptance of method families does not waive the permissive licensing criterion.
 
+The first commissioned P03 increment compares equilibrium binding under two
+partner-site occupancies. It records coupling free energy, uncertainty and
+reciprocal closure for compatible binding estimates. The other P03 objectives
+cover broader state, population and kinetic questions.
+[Equilibrium coupling contract and replay](../thermodynamic_coupling.md)
+
 ## What was refuted
 
 No scientific method or architecture was evaluated and rejected in R01. The
