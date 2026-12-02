@@ -115,3 +115,29 @@ with UI/form receiving owned by AlloMT #4. Coverage applicability is reassessed
 with the first scientific implementation; no percentage or predictor is claimed.
 Keep those distinct scopes under AlloMT #1/#2/#4 without treating this admission
 integration as a scientific, installed/public or whole-workspace qualification.
+
+### Forgejo checks on 2026-12-02
+
+The test extra and both Conda fixtures declare NetworkX for the graph tests.
+The routine and matrix jobs run the communication workflow from the installed
+package in the runner's temporary directory. On Linux x86-64 with Python
+3.14.10, a fresh virtual environment passed the installed wheel check with
+NetworkX 3.7 and passed all 161 tests with PytestReceptor 1.1.0 in CI mode.
+[Installed check](../devtools/smoke_installed.py)
+
+Forgejo accepted commit `ec8fbc972e561e41250de8ffe39aa4941732111e`. CI
+reported `waiting`, and its quality and test jobs were pending. The repository
+and MolI organization runner lists were empty at inspection. The instance
+runner inventory and hosted Python matrix remain unverified.
+[CI run 89](https://git.uibcdf.org/MolI/allomt/actions/runs/89)
+
+The policy run reported failure with zero elapsed time and no recorded start.
+The generated caller names `uibcdf/molsyssuite`. That path returned HTTP 404
+on the Forgejo instance. The private `MolI/MolSysSuite` repository carries
+`policy-v1.6.0` at the recorded central commit and contains the workflow file.
+Forgejo 15 requires a public target for cross-repository reusable workflow calls.
+The hosted gate depends on confirming runner availability and a supported
+policy distribution route under AlloMT #1 and the central policy owners.
+[Policy run 90](https://git.uibcdf.org/MolI/allomt/actions/runs/90) ·
+[Forgejo 15 reusable workflow contract](https://forgejo.org/docs/v15.0/user/actions/reference/#jobsjob_iduses) ·
+[AlloMT #1](https://git.uibcdf.org/MolI/allomt/issues/1)

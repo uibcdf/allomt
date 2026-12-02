@@ -1326,10 +1326,10 @@ selection. The GNM uses the shared Cα positions and a 10 Å cutoff.
 
 Use the installed AlloMT package with MolSysMT, ElastNetMT, PharmacophoreMT,
 PyUnitWizard and the example dependencies, including OpenMM, PDBFixer, RDKit,
-TopoMT and SciPy. Place the pinned `7TRK.cif`, `7TRP.cif` and `IUE.cif` in the
-same directory as the [pinned BTS control inputs](../validation/design_panel.json)
-`1TCD.pdb` and `1SUX.pdb`. Run from outside the AlloMT checkout and choose a new
-output directory.
+TopoMT, NetworkX and SciPy. Place the pinned `7TRK.cif`, `7TRP.cif` and `IUE.cif`
+in the same directory as the pinned `1TCD.pdb` and `1SUX.pdb` control inputs.
+Run from outside the AlloMT checkout and choose a new output directory.
+[BTS input manifest](../validation/design_panel.json)
 
 ```bash
 python /path/to/allomt/examples/replay_m4_design_handoff.py \
@@ -1354,7 +1354,12 @@ aromatic-only profile. The four measured functional criteria remain
 `unresolved` at 1 nM iperoxo and 100 or 1,000 nM LY2033298, so the workflow
 abstains under the declared functional objective.
 
-[Replay script](../../examples/replay_m4_design_handoff.py)
+Two runs with the installed AlloMT and provider wheels reproduced the native
+hypotheses, pose evaluations and functional decision. The H5MSM artifact
+hashes were specific to each run. The execution record contains the installed
+versions, input hashes, and results of the BTS and changed-CCD controls.
+[Replay script](../../examples/replay_m4_design_handoff.py) ·
+[Installed handoff receipt](../validation/m4_design_handoff_execution.json)
 
 ### Comparing assayed variants and their double mutant
 

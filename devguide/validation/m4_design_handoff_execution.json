@@ -1,0 +1,129 @@
+{
+  "case_id": "human_m4_ly2033298_design_handoff",
+  "execution_date": "2026-12-02",
+  "command": "python /path/to/allomt/examples/replay_m4_design_handoff.py --structures /path/to/inputs --output /path/to/new-directory",
+  "source_commit": "ec8fbc972e561e41250de8ffe39aa4941732111e",
+  "protocol_sha256": "bffd8992cdb26dc9c004dfc6b774bb138719a9d2e3ee40a5d24d527db1e4b0f7",
+  "example_sha256": "8694e6f9ec08e84b2ac14d7b86f9df7c47bdae95991a01d99311a1f730d1ff4b",
+  "functional_protocol_sha256": "6ef89ff70209f00d9b95ce536848eaa94d4dd96594c3f4d7eba0a55bdd18430a",
+  "input_sha256": {
+    "7TRK.cif": "4c81ac3d6ad51a5cd29b0eb94e8933a53dc9f1ac64a7a2585eca545918b41321",
+    "7TRP.cif": "9173a5cee83d6af65836dcb99dcaba9edb884d218cc75f1adda20c5c7b5b65a1",
+    "IUE.cif": "94511d7fcfb67b3d95e862dd8d4223e8fddeac7525e6bf38163ef76664079dcd",
+    "1TCD.pdb": "6a67597ad4d07d36fad72c7059a80b2297dc1218291b06261cae1f072e3c204d",
+    "1SUX.pdb": "2c9eb1c4eb24d65d8f50c9d2a975847a66f1d6c11ca7ed184eaf73623ab85a30"
+  },
+  "environment": {
+    "platform": "Linux x86_64",
+    "python": "3.14.10",
+    "profile": "Temporary virtual environment with four locally built wheels and support packages inherited from MolI_dev@3.14. The replay ran outside its source checkout.",
+    "pip_check": "passed",
+    "wheels": {
+      "allomt": {
+        "source_commit": "ec8fbc972e561e41250de8ffe39aa4941732111e",
+        "file": "allomt-0.1.0+58.gec8fbc9-py3-none-any.whl",
+        "sha256": "6066848f5729f5903724bc7e3a69f523394b23a0fd78a7ffff05e05ff5a5edff",
+        "import_origin": "science venv site-packages/allomt"
+      },
+      "elastnetmt": {
+        "source_commit": "435161fb37fdc69cb7682f60e7ceb8a10f7d3c40",
+        "file": "elastnetmt-0.2.0-cp311-abi3-linux_x86_64.whl",
+        "sha256": "d30229e77576c33c571751648bca80597025e888aae450a01c0f7041a1fd2157",
+        "import_origin": "science venv site-packages/elastnetmt"
+      },
+      "molsysmt": {
+        "source_commit": "8093037139c789b7a4e07645831ebd25ac36d4bf",
+        "file": "molsysmt-1+unknown-cp311-abi3-linux_x86_64.whl",
+        "sha256": "cd748ea47c3a73a84bcb330d6ef4ce0f0584c055e68b44d530ff69886ae11460",
+        "import_origin": "science venv site-packages/molsysmt"
+      },
+      "pharmacophoremt": {
+        "source_commit": "37d50d4e84e5d94daef65298e7dbf07de3732214",
+        "file": "pharmacophoremt-1+unknown-py3-none-any.whl",
+        "sha256": "23467d835cda1297f1911b9ae77ffda03381471972817cd8513dc819f90404f9",
+        "import_origin": "science venv site-packages/pharmacophoremt"
+      }
+    },
+    "inherited_versions": {
+      "pyunitwizard": "0.29.5+5.g4b68ca4",
+      "topomt": "0.5.0+590.g8567b85.dirty",
+      "openmm": "8.6.1",
+      "pdbfixer": "1.12.0",
+      "rdkit": "2026.9.2",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "argdigest": "0.17.1+10.g39e10ff",
+      "depdigest": "0.15.2+7.g60179c1",
+      "smonitor": "0.23.0+7.g0319f65"
+    }
+  },
+  "structural_evidence": {
+    "candidate_id": "LY2033298",
+    "site_id": "m4-extracellular-ly2033298-site",
+    "pose_id": "7TRP:0:F:701:IUE",
+    "observed_receptor_atoms": 2079,
+    "generated_receptor_atoms": 33,
+    "observed_ligand_atoms": 20,
+    "atom_identities_and_coordinates_preserved_on_readback": true,
+    "gnm_nodes": 267,
+    "gnm_modes": 266,
+    "site_residues": 9,
+    "functional_receivers": 17,
+    "receptor_aromatic_features": 6,
+    "ligand_aromatic_rings": 2,
+    "hypothesis_enumeration": {
+      "total_possible": 64,
+      "visited": 64,
+      "returned": 64,
+      "remaining": 0,
+      "max_hypotheses": 64,
+      "complete": true,
+      "order": "inventory feature; distance; aromatic +1/-1 face; rightmost feature fastest"
+    },
+    "pose_status_counts": {
+      "not_matched": 64
+    },
+    "max_fit_value": 0.0
+  },
+  "functional_evidence": {
+    "status": "unresolved",
+    "selected": [],
+    "family_confidence": 0.95,
+    "criterion_statuses": [
+      "unresolved",
+      "unresolved",
+      "unresolved",
+      "unresolved"
+    ],
+    "criteria_equal_to_prior_functional_replay": true
+  },
+  "controls": {
+    "bts_reference_hypotheses": 4,
+    "deposited_1tcd_diagnostic": "Structural inconsistency detected: Chemical graph analysis requires connectivity declared complete.. Check the reported reason for incompatible geometry, dimensions or index correspondence. When comparing or merging systems, also verify the selected atoms, groups and structures. Docs: https://www.uibcdf.org/MolSysMT",
+    "changed_ccd_bytes_rejected_before_preparation": true
+  },
+  "repetition": {
+    "installed_report_sha256": "91b8aafba5c9a9616b3bdcef6535d4587d935384c81ec4647c798d418282bd6f",
+    "repeated_report_sha256": "f910a338150e15eb6ad33158186287a0f22d23c4fa6f2b3aa8f094f0ef87fcf9",
+    "observed_report_difference": "H5MSM artifact digests and the BTS report digest that references one of these artifacts",
+    "model_and_pose_results_identical": true,
+    "functional_results_identical": true
+  },
+  "first_run_artifacts": {
+    "prepared_receptor_sha256": "42ff96fab1e8ddd71462737a0c31bc0c3a3c084c66af8b843b973507afc787ce",
+    "prepared_ligand_sha256": "7c8327c474d43e6fcde433f4e5c484269d20188d867d7397243526b6629a3048",
+    "bts_report_sha256": "1f7abaff286d070afb18ce62075d4541a1619041fa2b6fbfdb570dda160b631d"
+  },
+  "installed_test_lane": {
+    "profile": "Separate fresh virtual environment using the same AlloMT wheel and PyPI test tooling",
+    "networkx": "3.7",
+    "pytest": "9.2.0",
+    "pytest_receptor": "1.1.0",
+    "smoke": "passed from outside checkout using python -I",
+    "pip_check": "passed",
+    "receptor_ci_tests": 161,
+    "tests_skipped": 0,
+    "installed_suite": "passed from outside checkout with pytest pythonpath override disabled"
+  }
+}
