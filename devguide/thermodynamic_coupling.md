@@ -155,3 +155,11 @@ inputs and complete cycle result to a new JSON file.
 ```bash
 python /path/to/allomt/examples/replay_aurora_a_thermodynamic_coupling.py /path/to/new-report.json
 ```
+
+The installed wheel reproduced both paths and the residual on Linux with
+Python 3.14. An independent calculation agreed with the reported values and
+bounds. The replay produced identical bytes under a session policy using
+millikelvin and kcal/mol. Omitting the occupied TPX2 measurement preserved
+the ADP path and returned `missing_path` for closure. The receipt records
+the tested wheel, source and report digests and the 176-test installed run.
+[Installed replay evidence](validation/aurora_a_thermodynamic_execution.json)

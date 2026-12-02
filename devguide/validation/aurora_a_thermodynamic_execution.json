@@ -1,0 +1,173 @@
+{
+  "case_id": "human_aurora_a_adp_tpx2_equilibrium_coupling",
+  "execution_date": "2026-12-02",
+  "source_commit": "236b59438391d4ef0802a3f5d98563caf931e787",
+  "command": "python /path/to/allomt/examples/replay_aurora_a_thermodynamic_coupling.py /path/to/new-report.json",
+  "protocol_sha256": "fc73df49ef88a82e0e057dd6229dfe2e83f21b6e3c74a88d6e3e359571563f4a",
+  "example_sha256": "61ed0b2f01f4a673becbedc5fab0451a63b1c96df669cb39f70bc8d7cfc903d7",
+  "source": {
+    "doi": "https://doi.org/10.7554/eLife.32766",
+    "pdf": "https://cdn.elifesciences.org/articles/32766/elife-32766-v2.pdf",
+    "pdf_sha256": "4955104a24e07f26dee9e79e23f75945907e96fc3a8ead423ca404aceebdcba7",
+    "figure_doi": "https://doi.org/10.7554/eLife.32766.006",
+    "figure": "https://cdn.elifesciences.org/articles/32766/elife-32766-fig2-v2.jpg",
+    "figure_sha256": "c2e8968cad6ad068343128bfdb5e2d100e79075ce22bf2327b9a536c9f40f92d",
+    "location": "Figure 2c and Materials and methods, Steady-state FRET",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "credit": "Ruff, Muretta, Thompson et al. eLife 7:e32766 (2018). The four affinity summaries were digitized from Figure 2c."
+  },
+  "installed_report_sha256": "27cd896b99ff1e59c58493bf8072ffadfd2d190e7afca8c3d8783dbbe41010fd",
+  "environment": {
+    "platform": "Linux x86-64",
+    "python": "3.14.10",
+    "wheel": "allomt-0.1.0+63.g236b594-py3-none-any.whl",
+    "wheel_sha256": "f81598ae0b0195f0c1bd4f9271e2aa6fa9a4989e005578d1a42fb1ed9f88dea6",
+    "import_origin": "Temporary replay virtual environment site-packages/allomt",
+    "support_profile": "PyUnitWizard inherited from MolI_dev@3.14",
+    "runtime_versions": {
+      "allomt": "0.1.0+63.g236b594",
+      "pyunitwizard": "0.29.5+5.g4b68ca4"
+    },
+    "pip_check": "passed"
+  },
+  "context": {
+    "target": "Unphosphorylated human Aurora A kinase domain, donor- and acceptor-labeled FRET construct",
+    "conditions": "Steady-state FRET ligand titrations with the other site vacant or the partner ligand pre-bound. Figure 2c shows separate fitted dissociation constants for ADP and the TPX2 peptide in each occupancy condition.",
+    "temperature": {
+      "value": 295.15,
+      "unit": "K",
+      "bounds": null
+    },
+    "standard_state": "1 mol/L concentration standard for the affinity ratios"
+  },
+  "temperature_reference": {
+    "value": 22.0,
+    "unit": "degC",
+    "provenance": "Steady-state FRET assay temperature reported in Materials and methods."
+  },
+  "digitization": {
+    "series": "UNPHOS (red)",
+    "replicates": 3,
+    "reported_spread": "Mean plus or minus one standard deviation",
+    "calibration": "Coordinates are pixel row centers measured from the top of the 2481 by 1086 source image. Each panel uses two reference ticks in the form [pixel row, Kd] to calibrate its base-10 logarithmic axis. The bar top represents the mean. Whisker rows are ordered from top to bottom.",
+    "whisker_reading_allowance_pixels": 1.0,
+    "propagation": "Widen the plotted whiskers by one pixel at each end and propagate their enclosing rectangle. The resulting bounds describe sensitivity to the plotted spread and reading allowance."
+  },
+  "digitized_affinities": [
+    {
+      "panel": "Figure 2c upper left",
+      "ligand": "ADP",
+      "occupied_by": null,
+      "digitized_kd": {
+        "value": 16.166249290565922,
+        "unit": "micromolar",
+        "bounds": [
+          11.82626706368718,
+          20.79125929579768
+        ]
+      }
+    },
+    {
+      "panel": "Figure 2c upper right",
+      "ligand": "ADP",
+      "occupied_by": "TPX2(1-43)",
+      "digitized_kd": {
+        "value": 5.140003978483406,
+        "unit": "micromolar",
+        "bounds": [
+          4.4446803344065975,
+          5.944103717495467
+        ]
+      }
+    },
+    {
+      "panel": "Figure 2c lower left",
+      "ligand": "TPX2(1-43)",
+      "occupied_by": null,
+      "digitized_kd": {
+        "value": 1960.232982646279,
+        "unit": "nanomolar",
+        "bounds": [
+          1502.8757502606059,
+          2381.8975457029214
+        ]
+      }
+    },
+    {
+      "panel": "Figure 2c lower right",
+      "ligand": "TPX2(1-43)",
+      "occupied_by": "ADP",
+      "digitized_kd": {
+        "value": 398.1071705534973,
+        "unit": "nanomolar",
+        "bounds": [
+          182.61584682702608,
+          630.957344480193
+        ]
+      }
+    }
+  ],
+  "cycle": {
+    "probe_path": {
+      "ligand": "ADP",
+      "partner": "TPX2(1-43)",
+      "coupling_free_energy": {
+        "value": -2.81198512306183,
+        "unit": "kJ/mol",
+        "bounds": [
+          -3.7861129136646974,
+          -1.6881732204194162
+        ]
+      },
+      "affinity": "stronger_binding"
+    },
+    "modulator_path": {
+      "ligand": "TPX2(1-43)",
+      "partner": "ADP",
+      "coupling_free_energy": {
+        "value": -3.9119366973411767,
+        "unit": "kJ/mol",
+        "bounds": [
+          -6.302564679049673,
+          -2.1298322018857556
+        ]
+      },
+      "affinity": "stronger_binding"
+    },
+    "cycle_residual": {
+      "value": 1.0999515742793466,
+      "unit": "kJ/mol",
+      "bounds": [
+        -1.6562807117789418,
+        4.614391458630257
+      ]
+    },
+    "closure": "unresolved",
+    "neutral_margin": {
+      "value": 0.0,
+      "unit": "kJ/mol",
+      "bounds": null
+    },
+    "closure_tolerance": {
+      "value": 0.0,
+      "unit": "kJ/mol",
+      "bounds": null
+    }
+  },
+  "verification": {
+    "source_pdf_and_figure_hashes_match": true,
+    "independent_decimal_calculation_of_affinities_energies_bounds_and_residual_agrees": true,
+    "byte_identical_replay_under_millikelvin_and_kcal_per_mol_standard_units": true,
+    "omitting_the_tpx2_estimate_with_bound_adp_preserves_the_adp_path": true,
+    "closure_with_omitted_reciprocal_measurement": "missing_path",
+    "core_import_without_scipy_pyunitwizard_or_bindingmt": true,
+    "installed_communication_smoke": "passed",
+    "installed_test_environment": {
+      "profile": "Isolated Python 3.14 virtual environment with pytest 9.2.0, PytestReceptor 1.1.0 and NetworkX 3.7",
+      "outside_checkout_with_pytest_pythonpath_disabled": true,
+      "tests_passed": 176,
+      "tests_skipped": 0,
+      "pip_check": "passed"
+    }
+  }
+}
