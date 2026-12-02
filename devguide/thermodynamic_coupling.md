@@ -119,3 +119,39 @@ Python 3.14. The report was byte-identical under a session policy using
 millikelvin and kcal/mol. The receipt preserves the tested wheel, publication
 and report digests, along with the 176-test installed run.
 [Installed replay evidence](validation/m4_thermodynamic_execution.json)
+
+## Published Aurora A example with both paths
+
+Figure 2c of Ruff, Muretta, Thompson et al. reports equilibrium dissociation
+constants from steady-state FRET titrations of ADP and a TPX2 peptide, each
+with the other site vacant or its ligand pre-bound. The replay uses the four
+unphosphorylated measurements for the same fluorescent human Aurora A kinase
+domain at the reported 22 °C (295.15 K). Each path uses its own pair of fitted
+affinities.
+[Primary source and methods](https://cdn.elifesciences.org/articles/32766/elife-32766-v2.pdf) ·
+[Figure 2](https://doi.org/10.7554/eLife.32766.006)
+
+The versioned protocol gives the published image digest and the pixel rows used
+to read the means and the error bar caps. The source reports three replicates
+and one standard deviation around each mean. The replay widens each plotted
+interval by one pixel at either end. The intervals below describe sensitivity
+to the plotted spread and reading allowance, without a confidence level.
+[Pinned replay protocol](validation/aurora_a_thermodynamic_protocol.json)
+
+| Binding path | Vacant partner site, Kd | Occupied partner site, Kd | Coupling, kJ/mol | Sensitivity range, kJ/mol |
+| --- | ---: | ---: | ---: | ---: |
+| ADP with and without TPX2 | 16.2 µM | 5.14 µM | −2.81 | [−3.79, −1.69] |
+| TPX2 with and without ADP | 1,960 nM | 398 nM | −3.91 | [−6.30, −2.13] |
+
+Both paths favor stronger binding across their supplied intervals. The cycle
+residual is approximately +1.10 kJ/mol (ADP path minus TPX2 path). Its
+sensitivity range spans zero, from −1.66 to +4.61 kJ/mol. AlloMT reports
+closure as `unresolved` at its default zero tolerance.
+
+Run the example with AlloMT and PyUnitWizard installed. It reads the versioned
+pixel coordinates locally and writes the digitized affinities, canonical
+inputs and complete cycle result to a new JSON file.
+
+```bash
+python /path/to/allomt/examples/replay_aurora_a_thermodynamic_coupling.py /path/to/new-report.json
+```

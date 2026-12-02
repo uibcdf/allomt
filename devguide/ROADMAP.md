@@ -278,9 +278,11 @@ each replay and report any incomplete evidence alongside supported effects.
 Compose conditional equilibrium affinities or standard binding free energies
 on one declared target and thermodynamic convention. Preserve both
 ligand-binding paths, interval decisions, missing observations and cycle
-closure. The first replay uses the published M4 binding fit and exercises
-reciprocity and inconsistency with analytic controls.
-[P03 operation and replay](thermodynamic_coupling.md)
+closure. The M4 replay uses a published binding fit for one path per probe.
+The Aurora A replay uses published titrations in both directions and reports
+the residual against statistical spread and figure-reading precision.
+Analytic controls cover exact closure, inconsistency and missing inputs.
+[P03 operation and replays](thermodynamic_coupling.md)
 
 ## Later integration and delivery
 

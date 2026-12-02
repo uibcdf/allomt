@@ -72,9 +72,11 @@ acceptance of method families does not waive the permissive licensing criterion.
 
 The first commissioned P03 increment compares equilibrium binding under two
 partner-site occupancies. It records coupling free energy, uncertainty and
-reciprocal closure for compatible binding estimates. The other P03 objectives
-cover broader state, population and kinetic questions.
-[Equilibrium coupling contract and replay](../thermodynamic_coupling.md)
+reciprocal closure for compatible binding estimates. The published M4 data
+exercise one path per probe, and the published Aurora A data exercise both
+paths with four separately estimated affinities. The other P03 objectives cover
+broader state, population and kinetic questions.
+[Equilibrium coupling contract and replays](../thermodynamic_coupling.md)
 
 ## What was refuted
 
@@ -84,9 +86,11 @@ earlier seed scope and examples do not constrain the newly stated needs.
 ## Scope and exclusions
 
 This issue owns the ongoing design conversation and its documents. The first
-bounded scientific workflow remains uibcdf/allomt#2; repository/member receiving
-remains uibcdf/allomt#1. Provider changes retain their owning issues. Capturing a
-need does not implement it or commission an experiment, model download or release.
+bounded scientific workflow was accepted under uibcdf/allomt#2. Repository and
+member receiving remains under uibcdf/allomt#1. Provider changes retain their
+owning issues. Capturing a need keeps it available for later implementation
+decisions.
+[First workflow closeout](../archive/first_scientific_workflow.md#technical-closeout)
 
 ## Acceptance criteria
 

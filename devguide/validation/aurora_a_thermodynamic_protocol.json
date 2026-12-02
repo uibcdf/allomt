@@ -1,0 +1,71 @@
+{
+  "case_id": "human_aurora_a_adp_tpx2_equilibrium_coupling",
+  "role": "software validation with separate equilibrium binding estimates in both directions of one cycle",
+  "source": {
+    "doi": "https://doi.org/10.7554/eLife.32766",
+    "pdf": "https://cdn.elifesciences.org/articles/32766/elife-32766-v2.pdf",
+    "pdf_sha256": "4955104a24e07f26dee9e79e23f75945907e96fc3a8ead423ca404aceebdcba7",
+    "figure_doi": "https://doi.org/10.7554/eLife.32766.006",
+    "figure": "https://cdn.elifesciences.org/articles/32766/elife-32766-fig2-v2.jpg",
+    "figure_sha256": "c2e8968cad6ad068343128bfdb5e2d100e79075ce22bf2327b9a536c9f40f92d",
+    "location": "Figure 2c and Materials and methods, Steady-state FRET",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "credit": "Ruff, Muretta, Thompson et al. eLife 7:e32766 (2018). The four affinity summaries were digitized from Figure 2c."
+  },
+  "target": "Unphosphorylated human Aurora A kinase domain, donor- and acceptor-labeled FRET construct",
+  "probe": "ADP",
+  "modulator": "TPX2(1-43)",
+  "conditions": "Steady-state FRET ligand titrations with the other site vacant or the partner ligand pre-bound. Figure 2c shows separate fitted dissociation constants for ADP and the TPX2 peptide in each occupancy condition.",
+  "standard_state": "1 mol/L concentration standard for the affinity ratios",
+  "temperature": {
+    "value": 22.0,
+    "unit": "degC",
+    "provenance": "Steady-state FRET assay temperature reported in Materials and methods."
+  },
+  "digitization": {
+    "series": "UNPHOS (red)",
+    "replicates": 3,
+    "reported_spread": "Mean plus or minus one standard deviation",
+    "calibration": "Coordinates are pixel row centers measured from the top of the 2481 by 1086 source image. Each panel uses two reference ticks in the form [pixel row, Kd] to calibrate its base-10 logarithmic axis. The bar top represents the mean. Whisker rows are ordered from top to bottom.",
+    "whisker_reading_allowance_pixels": 1.0,
+    "propagation": "Widen the plotted whiskers by one pixel at each end and propagate their enclosing rectangle. The resulting bounds describe sensitivity to the plotted spread and reading allowance."
+  },
+  "affinities": [
+    {
+      "panel": "Figure 2c upper left",
+      "ligand": "ADP",
+      "occupied_by": null,
+      "unit": "micromolar",
+      "axis_ticks": [[366.5, 1.0], [215.5, 10.0]],
+      "bar_y": 184.0,
+      "whisker_y": [168.5, 203.5]
+    },
+    {
+      "panel": "Figure 2c upper right",
+      "ligand": "ADP",
+      "occupied_by": "TPX2(1-43)",
+      "unit": "micromolar",
+      "axis_ticks": [[366.0, 1.0], [215.5, 10.0]],
+      "bar_y": 259.0,
+      "whisker_y": [250.5, 267.5]
+    },
+    {
+      "panel": "Figure 2c lower left",
+      "ligand": "TPX2(1-43)",
+      "occupied_by": null,
+      "unit": "nanomolar",
+      "axis_ticks": [[829.5, 10.0], [569.5, 1000.0]],
+      "bar_y": 531.5,
+      "whisker_y": [521.5, 545.5]
+    },
+    {
+      "panel": "Figure 2c lower right",
+      "ligand": "TPX2(1-43)",
+      "occupied_by": "ADP",
+      "unit": "nanomolar",
+      "axis_ticks": [[829.5, 10.0], [569.5, 1000.0]],
+      "bar_y": 621.5,
+      "whisker_y": [596.5, 664.5]
+    }
+  ]
+}
