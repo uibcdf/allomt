@@ -100,6 +100,10 @@ effects in several assays and evaluate modulation differences where the
 response scale is shared.
 [Functional selectivity](devguide/pending_proposals/first_scientific_workflow.md#selecting-candidates-across-functional-contexts)
 
+Use `assess_paired_functional_dose_profile` to compute contrasts within
+independent experiments and retain the contributing blocks and controls.
+[Paired functional effects](devguide/pending_proposals/first_scientific_workflow.md#assessing-paired-functional-effects-by-experiment)
+
 Use `compare_mutation_modulation` and `assess_mutation_epistasis` to compare
 assayed sequence variants, retain basal and probe changes, and link observed
 substitutions to a site mechanism.

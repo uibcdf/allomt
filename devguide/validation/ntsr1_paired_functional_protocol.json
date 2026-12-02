@@ -1,0 +1,211 @@
+{
+  "case_id": "human_ntsr1_paired_minig_recruitment",
+  "role": "software validation using independent experiment labels from a published three-arm assay",
+  "source": {
+    "publication": "https://doi.org/10.1038/s41586-025-09643-2",
+    "dataset": "https://doi.org/10.7910/DVN/J10DSJ",
+    "workbook": "https://dataverse.harvard.edu/api/access/datafile/11998934",
+    "workbook_sha256": "fa426ad628339094e29eeddef250498d21b38399d18512a1685640ff8561aef1",
+    "credit": "Slosky and colleagues, Designing allosteric modulators to change GPCR G protein subtype selectivity. Harvard Dataverse version 1, Figure 3.xlsx.",
+    "dataset_license": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "assay": {
+    "target": "human NTSR1",
+    "probe": "neurotensin",
+    "intervention": "SBI-553",
+    "conditions": "Published Figure 3A recruitment readout in HEK293T cells. Vehicle and NT-only means from the same experiment set that experiment's baseline and response reference.",
+    "unit": "% of within-experiment NT-only recruitment"
+  },
+  "dose_pair": [
+    100,
+    1000
+  ],
+  "concentration_unit": "nM",
+  "neutral_margin": 20,
+  "objective_scope": "At the declared dose pair, require a decrease of at least 20 points in mini-Gq recruitment on adding SBI-553 and a change within ±20 points in mini-Go. The ranges are illustrative software criteria.",
+  "normalization": "For each experiment, subtract its vehicle mean from each technical reading, then divide by its signed NT-only minus vehicle mean and multiply by 100. Preserve the source observations for audit. A zero reference cannot be normalized.",
+  "experiment_scope": "Use every experiment label in the three named source arms at the specified 1 µM plot coordinate. The workbook uses different rows for the vehicle arms and the combination. Technical readings from one label contribute one mean per arm and one paired contrast per effect. Each mini-G context keeps its own blocks.",
+  "uncertainty": {
+    "method": "two-sided Student t intervals on independent experiment differences",
+    "family_confidence": 0.95,
+    "effect": "intervention_at_fixed_probe",
+    "allocation": "Bonferroni across the two mini-G contexts",
+    "assumptions": "The source experiment labels identify independent blocks within a context. The block-level normalized effects are approximately normal. Technical repeats are averaged before estimating intervals."
+  },
+  "contexts": {
+    "mini-Gq": {
+      "sheet": "Figure 3A Gq",
+      "arm_axis_cells": {
+        "basal": "A16",
+        "probe_only": "A16",
+        "combined": "A6"
+      },
+      "arm_columns": {
+        "basal": [
+          "B",
+          "J"
+        ],
+        "probe_only": [
+          "K",
+          "S"
+        ],
+        "combined": [
+          "T",
+          "AB"
+        ]
+      },
+      "thresholds": {
+        "maximum": -20
+      },
+      "experiments": {
+        "3/14/24": {
+          "basal": [
+            ["B16", 0.0005555843281],
+            ["C16", 0.001208992539],
+            ["D16", 0.003317206151]
+          ],
+          "probe_only": [
+            ["K16", 0.1209763731],
+            ["L16", 0.1292942381],
+            ["M16", 0.1072243506]
+          ],
+          "combined": [
+            ["T6", 0.01676539395],
+            ["U6", 0.01450527723],
+            ["V6", 0.01475314373]
+          ]
+        },
+        "3/7/24": {
+          "basal": [
+            ["E16", 0.003202422536],
+            ["F16", 0.00412675862],
+            ["G16", 0.006682852154]
+          ],
+          "probe_only": [
+            ["N16", 0.1419285588],
+            ["O16", 0.1360628874],
+            ["P16", 0.1368003684]
+          ],
+          "combined": [
+            ["W6", 0.01697721887],
+            ["X6", 0.02129264848],
+            ["Y6", 0.01862289007]
+          ]
+        },
+        "3/1/24": {
+          "basal": [
+            ["H16", 0.009523127057],
+            ["I16", 0.008000100768],
+            ["J16", 0.002571116114]
+          ],
+          "probe_only": [
+            ["Q16", 0.1229967959],
+            ["R16", 0.130138388],
+            ["S16", 0.1419664623]
+          ],
+          "combined": [
+            ["Z6", 0.02154147357],
+            ["AA6", 0.01823194474],
+            ["AB6", 0.01811190366]
+          ]
+        }
+      }
+    },
+    "mini-Go": {
+      "sheet": "Figure 3A Go",
+      "arm_axis_cells": {
+        "basal": "A14",
+        "probe_only": "A14",
+        "combined": "A4"
+      },
+      "arm_columns": {
+        "basal": [
+          "B",
+          "M"
+        ],
+        "probe_only": [
+          "N",
+          "Y"
+        ],
+        "combined": [
+          "Z",
+          "AK"
+        ]
+      },
+      "thresholds": {
+        "minimum": -20,
+        "maximum": 20
+      },
+      "experiments": {
+        "4/11/24": {
+          "basal": [
+            ["B14", 0.006979741657],
+            ["C14", 0.01599035634],
+            ["D14", -0.00145887239]
+          ],
+          "probe_only": [
+            ["N14", 0.03407550359],
+            ["O14", 0.03270755691],
+            ["P14", 0.02622657748]
+          ],
+          "combined": [
+            ["Z4", 0.01958476241],
+            ["AA4", 0.02804749235],
+            ["AB4", 0.02149376458]
+          ]
+        },
+        "4/5/24": {
+          "basal": [
+            ["E14", -0.003045027806],
+            ["F14", 0.00532941992],
+            ["G14", 0.003664680314]
+          ],
+          "probe_only": [
+            ["Q14", 0.02853496034],
+            ["R14", 0.02738777543],
+            ["S14", 0.01970637473]
+          ],
+          "combined": [
+            ["AC4", 0.01811065894],
+            ["AD4", 0.01549913848],
+            ["AE4", 0.02332652541]
+          ]
+        },
+        "3/29/24 #2": {
+          "basal": [
+            ["H14", 0.002783240528],
+            ["I14", 0.006381964642],
+            ["J14", 0.002108122595]
+          ],
+          "probe_only": [
+            ["T14", 0.02059158959],
+            ["U14", 0.01750072658],
+            ["V14", 0.01547275163]
+          ],
+          "combined": [
+            ["AF4", 0.0229024698],
+            ["AG4", 0.01585129167],
+            ["AH4", 0.01614560368]
+          ]
+        },
+        "4/19/24": {
+          "basal": [
+            ["K14", 0.009632168999],
+            ["L14", 0.0001802107703],
+            ["M14", 0.01073819338]
+          ],
+          "probe_only": [
+            ["W14", 0.03459216643],
+            ["X14", 0.02949467997],
+            ["Y14", 0.02410027012]
+          ],
+          "combined": [
+            ["AI4", 0.02203960867],
+            ["AJ4", 0.02639970082],
+            ["AK4", 0.02087282258]
+          ]
+        }
+      }
+    }
+  }
+}

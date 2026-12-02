@@ -63,6 +63,7 @@ from .functional_dose_profile import (
     FunctionalDoseProfile,
     FunctionalDoseReadout,
     assess_functional_dose_profile,
+    assess_paired_functional_dose_profile,
 )
 from .functional_modulation import (
     FunctionalAssay,
@@ -83,6 +84,12 @@ from .functional_mutation import (
     assess_mutation_epistasis,
     compare_mutation_modulation,
     map_mutation_hypothesis,
+)
+from .functional_replicates import (
+    FunctionalExperiment,
+    PairedFunctionalEffect,
+    PairedFunctionalModulation,
+    assess_paired_functional_modulation,
 )
 from .functional_selectivity import (
     FunctionalContext,
@@ -222,6 +229,7 @@ __all__ = [
     "FunctionalDoseComparison",
     "FunctionalDoseProfile",
     "FunctionalDoseReadout",
+    "FunctionalExperiment",
     "FunctionalModulation",
     "FunctionalReadout",
     "FunctionalSelectivityContrastDecision",
@@ -237,6 +245,8 @@ __all__ = [
     "MutationModulationComparison",
     "PairedRank",
     "PairedRankComparison",
+    "PairedFunctionalEffect",
+    "PairedFunctionalModulation",
     "PanelMethodRecovery",
     "PerturbationOutcome",
     "PocketFootprints",
@@ -307,6 +317,8 @@ __all__ = [
     "analyze_candidate_sites",
     "assess_functional_dose_profile",
     "assess_functional_modulation",
+    "assess_paired_functional_dose_profile",
+    "assess_paired_functional_modulation",
     "assess_mutation_epistasis",
     "assess_sites",
     "assess_spectral_site_evidence",

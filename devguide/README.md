@@ -16,6 +16,9 @@ shared controls and simultaneous uncertainty. Functional selection compares
 two measured M4 interventions against declared criteria and links each
 decision to its site and mechanical evidence. The two-probe replay applies
 requirements in both iperoxo and acetylcholine assays on their own scales.
+The paired NTSR1 replay retains independent experiment effects and explains
+the supported mini-Gq reduction, the unresolved mini-Go criterion and the
+missing arm for net modulation.
 [MVP closure work plan](ROADMAP.md#mvp-closure-work-plan) ·
 [Isolated replay evidence](pending_proposals/first_scientific_workflow.md#isolated-installed-mvp-replay) ·
 [M4 functional replay](pending_proposals/first_scientific_workflow.md#independent-m4-functional-replay)
@@ -42,6 +45,8 @@ concentration pairs with their shared observations.
 required functional ranges at exact concentrations.
 `select_functional_candidates_across_contexts` adds joint acceptance of
 context objectives and optional contrasts on a common calibrated scale.
+`assess_paired_functional_dose_profile` supplies per-experiment contrasts
+for those objectives, with matched-arm and uncertainty evidence.
 `compare_site_motion` compares an ElastNetMT force response with an aligned
 structural change at atom-matched functional receivers.
 `compare_communication_routes` combines mapped contacts and correlations to

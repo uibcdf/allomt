@@ -1214,6 +1214,89 @@ The same wheel reproduced the prior single-context candidate decisions.
 [Replay script](../../examples/replay_m4_functional_selectivity.py) ·
 [Installed selectivity receipt](../validation/m4_functional_selectivity_execution.json)
 
+### Assessing paired functional effects by experiment
+
+Use `assess_paired_functional_modulation` with `FunctionalExperiment`
+records for one fixed-dose assay, or
+`assess_paired_functional_dose_profile` with dose readouts grouped by
+independent experiment ID. The same assay unit applies to all readings.
+Multiple point readings within an arm are technical replicates. AlloMT
+averages them before forming each contrast. Each contributing experiment
+then has equal weight regardless of its number of technical readings.
+
+```python
+from allomt import FunctionalDesignCriterion, assess_paired_functional_dose_profile
+
+profile = assess_paired_functional_dose_profile(
+    assay,
+    experiments=readings_by_experiment,
+    dose_pairs=((100, 1000),),
+    concentration_unit="nM",
+    neutral_margin=20,
+    estimate_bounds=experiment_interval,
+)
+reduction = FunctionalDesignCriterion(
+    "intervention_at_fixed_probe", 100, 1000, maximum=-20
+)
+```
+
+The `intervention_at_fixed_probe` effect uses combined minus probe-only
+within each experiment. The net `modulation` contrast further subtracts
+intervention-only minus basal and requires all four arms. The paired
+profile can supply either effect to functional selection. Every effect
+reports its contributing experiment values and the missing arms of excluded
+experiments. An arm absent throughout is distinguished from arms observed
+in different experiments with no usable pairing.
+
+The supplied interval estimator receives the effect name and the ordered
+values from contributing independent experiments. It is called when at
+least two experiments contribute and may return an enclosing interval or
+`None`. The caller determines the uncertainty method and the joint
+coverage needed across criteria and contexts. Tests cover unequal numbers
+of technical readings, incomplete arms, distinct dose pairs and arms with
+no matching experiment.
+[Paired effect tests](../../tests/test_functional_replicates.py)
+
+#### Independent NTSR1 mini-G replay
+
+The replay uses the human NTSR1 Figure 3A recruitment data at 100 nM
+neurotensin and 1 µM SBI-553. Use the annotated dose coordinate on each
+arm's own row. The workbook places vehicle controls on rows 16 and 14 for
+mini-Gq and mini-Go while the combinations appear on rows 6 and 4. The
+protocol preserves the 63 selected source cells and groups them by their
+experiment labels. Each block uses its vehicle mean as zero and its own
+vehicle-to-neurotensin response as 100. [Publication](https://doi.org/10.1038/s41586-025-09643-2) ·
+[Deposited workbook](https://doi.org/10.7910/DVN/J10DSJ) ·
+[Replay protocol](../validation/ntsr1_paired_functional_protocol.json)
+
+The illustrative objective requires a reduction of at least 20 percentage
+points in mini-Gq and a change within ±20 points in mini-Go. The intervals
+are computed on the independent block effects using Student t with a
+Bonferroni allocation over the two criteria. The nominal 95% joint
+coverage assumes approximately normal block-level effects.
+
+| Context | Source experiment blocks | Effect at fixed neurotensin and interval (points) | Criterion |
+| --- | ---: | ---: | --- |
+| mini-Gq | 3 | −89.20 [−91.98, −86.43] | Meets reduction requirement |
+| mini-Go | 4 | −21.25 [−55.74, 13.25] | Unresolved |
+
+The mini-Gq reduction meets its requirement. The mini-Go interval crosses
+the tolerance boundary, leaving the joint decision unresolved. Both mini-G
+contexts lack paired modulator-only measurements, so their net-modulation
+effects remain unavailable. A four-arm analytic control retains a +9
+unit change at fixed probe and a +6 unit net contrast after subtracting
+the intervention-only effect. It reproduces both effects despite different
+baselines across the three blocks.
+
+With SciPy available, the following command uses the transcribed protocol
+to generate the experimental and analytic reports together.
+
+```bash
+python /path/to/allomt/examples/replay_ntsr1_paired_functional.py ntsr1_paired.json
+```
+
+[Replay script](../../examples/replay_ntsr1_paired_functional.py)
+
 ### Comparing assayed variants and their double mutant
 
 Wrap each `assess_functional_modulation` result in a `FunctionalVariant`.

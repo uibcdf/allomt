@@ -39,10 +39,13 @@ The first implemented functional comparison uses four matched conditions at
 fixed probe and intervention levels. It reports a contrast on the declared
 endpoint scale with an explicit margin and uncertainty. A measured dose
 profile applies that contrast at declared concentration pairs with shared
-controls. Endpoint and assay selection and predictive dose-response models
-remain open.
+controls. Paired experiment analysis also resolves the conditional effect
+of adding the intervention at a fixed probe when the corresponding arms
+are matched. The four-arm net contrast retains its own coverage and bounds.
+Endpoint and assay selection and predictive dose-response models remain open.
 [Functional comparison contract](pending_proposals/first_scientific_workflow.md#assessing-probe-dependent-functional-modulation) ·
-[Measured concentration profiles](pending_proposals/first_scientific_workflow.md#assessing-a-measured-concentration-series)
+[Measured concentration profiles](pending_proposals/first_scientific_workflow.md#assessing-a-measured-concentration-series) ·
+[Paired experiment effects](pending_proposals/first_scientific_workflow.md#assessing-paired-functional-effects-by-experiment)
 
 As scientific motivation, a primary study of LY2033298 at muscarinic receptors
 reported different modulation signs depending on the orthosteric probe and

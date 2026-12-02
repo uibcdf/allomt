@@ -6,18 +6,23 @@ from math import inf
 from typing import Literal
 
 from .functional_dose_profile import (
-    _CONDITIONS,
     FunctionalDoseComparison,
     FunctionalDoseProfile,
     _assay_at_dose,
     _concentration,
 )
-from .functional_modulation import FunctionalAssay, FunctionalChange, _finite, _text
+from .functional_modulation import (
+    _EFFECT_CONDITIONS,
+    FunctionalAssay,
+    FunctionalChange,
+    _finite,
+    _text,
+)
+from .functional_replicates import PairedFunctionalModulation
 
-_EFFECT_CONDITIONS = {
-    "modulation": _CONDITIONS,
-    "intervention_effect": ("basal", "intervention_only"),
-}
+_DesignEffect = Literal[
+    "modulation", "intervention_effect", "intervention_at_fixed_probe"
+]
 _ASSAY_FIELDS = ("target", "endpoint", "probe", "conditions", "unit")
 _Status = Literal["meets", "fails", "unresolved"]
 _Reason = Literal[
@@ -26,6 +31,7 @@ _Reason = Literal[
     "overlaps_required_range",
     "missing_dose_pair",
     "missing_conditions",
+    "missing_paired_experiments",
     "missing_bounds",
 ]
 
@@ -53,15 +59,19 @@ def _selection_status(statuses):
 class FunctionalDesignCriterion:
     """An inclusive range for one effect at an exact pair of concentrations."""
 
-    effect: Literal["modulation", "intervention_effect"]
+    effect: _DesignEffect
     probe_concentration: float
     intervention_concentration: float
     minimum: float | None = None
     maximum: float | None = None
 
     def __post_init__(self):
-        if self.effect not in tuple(_EFFECT_CONDITIONS):
-            raise ValueError("effect must be modulation or intervention_effect")
+        if self.effect not in (
+            "modulation",
+            "intervention_effect",
+            "intervention_at_fixed_probe",
+        ):
+            raise ValueError("unsupported functional design effect")
         probe = _concentration(self.probe_concentration, "probe")
         intervention = _concentration(self.intervention_concentration, "intervention")
         if probe == 0 or intervention == 0:
@@ -187,12 +197,18 @@ def _threshold_decision(criterion, change):
 
 def _observed_effect(point, effect, unit):
     result = point.result
-    missing = tuple(
-        name for name in _EFFECT_CONDITIONS[effect] if getattr(result, name) is None
-    )
-    if missing:
-        return None, missing
-    change = getattr(result, effect)
+    if isinstance(result, PairedFunctionalModulation):
+        evidence = result.effects[effect]
+        change = evidence.change
+        if change is None:
+            return None, evidence.missing_conditions
+    else:
+        missing = tuple(
+            name for name in _EFFECT_CONDITIONS[effect] if getattr(result, name) is None
+        )
+        if missing:
+            return None, missing
+        change = getattr(result, effect)
     if change is None or change.unit != unit:
         raise ValueError(
             "a complete comparison must report the effect on the declared assay unit"
@@ -204,11 +220,12 @@ def _evaluate_criterion(criterion, point, unit):
     if point is None:
         return FunctionalCriterionDecision(criterion, "unresolved", "missing_dose_pair")
     change, missing = _observed_effect(point, criterion.effect, unit)
-    if missing:
+    if change is None:
+        reason = "missing_conditions" if missing else "missing_paired_experiments"
         return FunctionalCriterionDecision(
             criterion,
             "unresolved",
-            "missing_conditions",
+            reason,
             comparison=point,
             missing_conditions=missing,
         )
@@ -238,12 +255,13 @@ def select_functional_candidates(
 ) -> FunctionalCandidateSelection:
     """Evaluate candidate dose profiles against one functional objective.
 
-    Supply outputs of `assess_functional_dose_profile` on the objective's
+    Supply measured or paired functional dose profiles on the objective's
     target, endpoint, probe, assay conditions and exact units. Include the
     shared normalization in the assay declaration. Candidate interventions
     and mapped sites may differ. Each criterion uses its exact dose pair.
     The intervention-only effect requires the basal and intervention-only
-    observations. The modulation contrast requires all four observations.
+    observations. The effect at fixed probe uses the probe-only and combined
+    observations. The net modulation contrast requires all four observations.
 
     A complete interval inside the inclusive range meets a criterion. A
     disjoint interval fails it. Missing data, absent bounds and partial

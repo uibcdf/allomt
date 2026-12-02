@@ -5,6 +5,15 @@ from math import isfinite
 from numbers import Real
 from typing import Literal
 
+_CONDITIONS = ("basal", "probe_only", "intervention_only", "combined")
+_EFFECT_CONDITIONS = {
+    "probe_effect": ("basal", "probe_only"),
+    "intervention_effect": ("basal", "intervention_only"),
+    "intervention_at_fixed_probe": ("probe_only", "combined"),
+    "probe_effect_with_intervention": ("intervention_only", "combined"),
+    "modulation": _CONDITIONS,
+}
+
 
 def _text(value, name):
     if not isinstance(value, str) or not value.strip():
@@ -15,6 +24,22 @@ def _finite(value, name):
     if isinstance(value, bool) or not isinstance(value, Real) or not isfinite(value):
         raise ValueError(f"{name} must be a finite number")
     return float(value)
+
+
+def _neutral_margin(value):
+    margin = _finite(value, "neutral margin")
+    if margin < 0:
+        raise ValueError("neutral margin must be nonnegative")
+    return margin
+
+
+def _enclosing_bounds(value, bounds, label):
+    if bounds is None:
+        return None
+    lower, upper = (_finite(bound, f"{label} bound") for bound in bounds)
+    if not lower <= value <= upper:
+        raise ValueError(f"{label} bounds must enclose the value")
+    return lower, upper
 
 
 @dataclass(frozen=True)
@@ -57,11 +82,9 @@ class FunctionalReadout:
         _text(self.provenance, "readout provenance")
         value = _finite(self.value, "readout value")
         object.__setattr__(self, "value", value)
-        if self.bounds is not None:
-            lower, upper = (_finite(bound, "readout bound") for bound in self.bounds)
-            if not lower <= value <= upper:
-                raise ValueError("readout bounds must enclose the value")
-            object.__setattr__(self, "bounds", (lower, upper))
+        object.__setattr__(
+            self, "bounds", _enclosing_bounds(value, self.bounds, "readout")
+        )
 
 
 @dataclass(frozen=True)
@@ -90,6 +113,11 @@ class FunctionalModulation:
     direction: Literal[
         "increased", "decreased", "within_margin", "unresolved", "missing_conditions"
     ]
+
+    @property
+    def intervention_at_fixed_probe(self) -> FunctionalChange | None:
+        """Change on adding the intervention while the probe is present."""
+        return _difference(self.combined, self.probe_only)
 
 
 def _difference(after, before):
@@ -147,9 +175,7 @@ def assess_functional_modulation(
     The entire resulting range determines the direction; a point estimate alone
     leaves it unresolved. Use ``None`` for an unavailable condition.
     """
-    margin = _finite(neutral_margin, "neutral margin")
-    if margin < 0:
-        raise ValueError("neutral margin must be nonnegative")
+    margin = _neutral_margin(neutral_margin)
     for readout in (basal, probe_only, intervention_only, combined):
         if readout is not None and readout.unit != assay.unit:
             raise ValueError("all readouts must use the declared assay unit")

@@ -176,12 +176,21 @@ def _contrast_decision(criterion, pairs_by_context, unit):
         return FunctionalSelectivityContrastDecision(
             criterion, "unresolved", reason, preferred, comparison
         )
-    preferred_effect, _ = _observed_effect(preferred, "modulation", unit)
-    comparison_effect, _ = _observed_effect(comparison, "modulation", unit)
+    preferred_effect, preferred_missing = _observed_effect(
+        preferred, "modulation", unit
+    )
+    comparison_effect, comparison_missing = _observed_effect(
+        comparison, "modulation", unit
+    )
     change = _difference(preferred_effect, comparison_effect)
     if change is None:
+        reason = (
+            "missing_conditions"
+            if preferred_missing or comparison_missing
+            else "missing_paired_experiments"
+        )
         return FunctionalSelectivityContrastDecision(
-            criterion, "unresolved", "missing_conditions", preferred, comparison
+            criterion, "unresolved", reason, preferred, comparison
         )
     status, reason = _threshold_decision(criterion, change)
     return FunctionalSelectivityContrastDecision(
