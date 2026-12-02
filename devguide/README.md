@@ -14,7 +14,8 @@ rejected a variant comparison on incompatible scales. The measured dose
 profile extends that assay check to nine explicit concentration pairs with
 shared controls and simultaneous uncertainty. Functional selection compares
 two measured M4 interventions against declared criteria and links each
-decision to its site and mechanical evidence.
+decision to its site and mechanical evidence. The two-probe replay applies
+requirements in both iperoxo and acetylcholine assays on their own scales.
 [MVP closure work plan](ROADMAP.md#mvp-closure-work-plan) ·
 [Isolated replay evidence](pending_proposals/first_scientific_workflow.md#isolated-installed-mvp-replay) ·
 [M4 functional replay](pending_proposals/first_scientific_workflow.md#independent-m4-functional-replay)
@@ -39,6 +40,8 @@ response to a declared probe using four matched functional readouts.
 concentration pairs with their shared observations.
 `select_functional_candidates` evaluates those dose profiles against
 required functional ranges at exact concentrations.
+`select_functional_candidates_across_contexts` adds joint acceptance of
+context objectives and optional contrasts on a common calibrated scale.
 `compare_site_motion` compares an ElastNetMT force response with an aligned
 structural change at atom-matched functional receivers.
 `compare_communication_routes` combines mapped contacts and correlations to

@@ -155,9 +155,13 @@ should accompany a candidate site or molecule in the first design tool?
 
 The functional selection operation evaluates measured candidates against a
 declared objective at exact doses on a common assay scale. Its M4 replay
-links the decisions with each candidate's structural site. Objectives that
-compare conformations or distinct endpoints remain open.
-[Functional selection](pending_proposals/first_scientific_workflow.md#selecting-candidates-against-a-functional-objective)
+links the decisions with each candidate's structural site. Context
+objectives can require effects in distinct assays on their respective
+scales. A quantitative modulation difference requires a common calibration
+and matched intervention concentration. Evidence for conformational
+selectivity remains a separate validation question.
+[Functional selection](pending_proposals/first_scientific_workflow.md#selecting-candidates-against-a-functional-objective) ·
+[Functional selectivity](pending_proposals/first_scientific_workflow.md#selecting-candidates-across-functional-contexts)
 
 ## Q09 — Assembly modulation and mutation design
 

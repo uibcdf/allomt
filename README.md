@@ -95,6 +95,11 @@ intervention-only objective to measured profiles and check the contributing
 evidence for each decision.
 [Functional candidate selection](devguide/pending_proposals/first_scientific_workflow.md#selecting-candidates-against-a-functional-objective)
 
+Use `select_functional_candidates_across_contexts` to require functional
+effects in several assays and evaluate modulation differences where the
+response scale is shared.
+[Functional selectivity](devguide/pending_proposals/first_scientific_workflow.md#selecting-candidates-across-functional-contexts)
+
 Use `compare_mutation_modulation` and `assess_mutation_epistasis` to compare
 assayed sequence variants, retain basal and probe changes, and link observed
 substitutions to a site mechanism.

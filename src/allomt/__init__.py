@@ -84,6 +84,14 @@ from .functional_mutation import (
     compare_mutation_modulation,
     map_mutation_hypothesis,
 )
+from .functional_selectivity import (
+    FunctionalContext,
+    FunctionalSelectivityContrastDecision,
+    FunctionalSelectivityCriterion,
+    FunctionalSelectivityDecision,
+    FunctionalSelectivitySelection,
+    select_functional_candidates_across_contexts,
+)
 from .matched_sites import (
     DistalSitePriorities,
     FunctionalDistances,
@@ -206,6 +214,7 @@ __all__ = [
     "FunctionalCandidateDecision",
     "FunctionalCandidateSelection",
     "FunctionalChange",
+    "FunctionalContext",
     "FunctionalCriterionDecision",
     "FunctionalDesignCriterion",
     "FunctionalDesignObjective",
@@ -215,6 +224,10 @@ __all__ = [
     "FunctionalDoseReadout",
     "FunctionalModulation",
     "FunctionalReadout",
+    "FunctionalSelectivityContrastDecision",
+    "FunctionalSelectivityCriterion",
+    "FunctionalSelectivityDecision",
+    "FunctionalSelectivitySelection",
     "FunctionalVariant",
     "MatchedPocket",
     "MatchedPocketResponse",
@@ -320,5 +333,6 @@ __all__ = [
     "prioritize_state_design_sites",
     "prioritize_state_selective_sites",
     "select_functional_candidates",
+    "select_functional_candidates_across_contexts",
     "summarize_recovery_panel",
 ]

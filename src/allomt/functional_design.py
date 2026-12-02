@@ -30,6 +30,25 @@ _Reason = Literal[
 ]
 
 
+def _criterion_range(minimum, maximum):
+    if minimum is None and maximum is None:
+        raise ValueError("declare at least one criterion threshold")
+    lower = None if minimum is None else _finite(minimum, "criterion minimum")
+    upper = None if maximum is None else _finite(maximum, "criterion maximum")
+    if lower is not None and upper is not None and lower > upper:
+        raise ValueError("criterion minimum must be at most its maximum")
+    return lower, upper
+
+
+def _selection_status(statuses):
+    statuses = set(statuses)
+    if "fails" in statuses:
+        return "fails"
+    if "unresolved" in statuses:
+        return "unresolved"
+    return "meets"
+
+
 @dataclass(frozen=True)
 class FunctionalDesignCriterion:
     """An inclusive range for one effect at an exact pair of concentrations."""
@@ -49,18 +68,9 @@ class FunctionalDesignCriterion:
             raise ValueError("criteria require two positive concentrations")
         object.__setattr__(self, "probe_concentration", probe)
         object.__setattr__(self, "intervention_concentration", intervention)
-        if self.minimum is None and self.maximum is None:
-            raise ValueError("declare at least one criterion threshold")
-        for name in ("minimum", "maximum"):
-            value = getattr(self, name)
-            if value is not None:
-                object.__setattr__(self, name, _finite(value, f"criterion {name}"))
-        if (
-            self.minimum is not None
-            and self.maximum is not None
-            and self.minimum > self.maximum
-        ):
-            raise ValueError("criterion minimum must be at most its maximum")
+        minimum, maximum = _criterion_range(self.minimum, self.maximum)
+        object.__setattr__(self, "minimum", minimum)
+        object.__setattr__(self, "maximum", maximum)
 
 
 @dataclass(frozen=True)
@@ -175,15 +185,25 @@ def _threshold_decision(criterion, change):
     return "unresolved", "overlaps_required_range"
 
 
+def _observed_effect(point, effect, unit):
+    result = point.result
+    missing = tuple(
+        name for name in _EFFECT_CONDITIONS[effect] if getattr(result, name) is None
+    )
+    if missing:
+        return None, missing
+    change = getattr(result, effect)
+    if change is None or change.unit != unit:
+        raise ValueError(
+            "a complete comparison must report the effect on the declared assay unit"
+        )
+    return change, ()
+
+
 def _evaluate_criterion(criterion, point, unit):
     if point is None:
         return FunctionalCriterionDecision(criterion, "unresolved", "missing_dose_pair")
-    result = point.result
-    missing = tuple(
-        name
-        for name in _EFFECT_CONDITIONS[criterion.effect]
-        if getattr(result, name) is None
-    )
+    change, missing = _observed_effect(point, criterion.effect, unit)
     if missing:
         return FunctionalCriterionDecision(
             criterion,
@@ -192,13 +212,23 @@ def _evaluate_criterion(criterion, point, unit):
             comparison=point,
             missing_conditions=missing,
         )
-    change = getattr(result, criterion.effect)
-    if change is None or change.unit != unit:
-        raise ValueError(
-            "a complete comparison must report the effect on the declared assay unit"
-        )
     status, reason = _threshold_decision(criterion, change)
     return FunctionalCriterionDecision(criterion, status, reason, point, change)
+
+
+def _candidate_decision(candidate_id, assay, objective, comparisons):
+    criteria = tuple(
+        _evaluate_criterion(
+            criterion,
+            comparisons.get(
+                (criterion.probe_concentration, criterion.intervention_concentration)
+            ),
+            objective.unit,
+        )
+        for criterion in objective.criteria
+    )
+    status = _selection_status(row.status for row in criteria)
+    return FunctionalCandidateDecision(candidate_id, assay, status, criteria)
 
 
 def select_functional_candidates(
@@ -227,27 +257,7 @@ def select_functional_candidates(
     for candidate_id, profile in profiles.items():
         _text(candidate_id, "candidate ID")
         comparisons = _dose_comparisons(candidate_id, profile, objective)
-        criteria = tuple(
-            _evaluate_criterion(
-                criterion,
-                comparisons.get(
-                    (
-                        criterion.probe_concentration,
-                        criterion.intervention_concentration,
-                    )
-                ),
-                objective.unit,
-            )
-            for criterion in objective.criteria
-        )
-        statuses = {row.status for row in criteria}
-        if "fails" in statuses:
-            status = "fails"
-        elif "unresolved" in statuses:
-            status = "unresolved"
-        else:
-            status = "meets"
         decisions.append(
-            FunctionalCandidateDecision(candidate_id, profile.assay, status, criteria)
+            _candidate_decision(candidate_id, profile.assay, objective, comparisons)
         )
     return FunctionalCandidateSelection(objective, tuple(decisions))

@@ -1118,6 +1118,97 @@ measured dose profile.
 [Replay script](../../examples/replay_m4_functional_design.py) ·
 [Installed selection receipt](../validation/m4_functional_design_execution.json)
 
+### Selecting candidates across functional contexts
+
+`select_functional_candidates_across_contexts` receives a candidate's dose
+profiles by named context. A `FunctionalContext` wraps that context's
+functional objective. The same candidate uses the same intervention identity
+throughout. The assay conditions, dose pairs, endpoint and unit follow each
+context's objective. With only context requirements, different assay scales
+are supported. For example, require increased modulation in a preferred
+condition and a small absolute effect in the comparison condition.
+
+An optional `FunctionalSelectivityCriterion` constrains preferred modulation
+minus comparison modulation. Declare each probe concentration and a shared
+intervention concentration. Both objectives must use the same concentration
+unit, endpoint and response unit. Supply the same `normalization_id` in both
+contexts only when their measurement scale has a common calibration. The
+signed difference and its interval come from the two matched contrasts.
+Interval subtraction is conservative with joint bounds, including when
+observations are shared.
+
+```python
+from allomt import (
+    FunctionalContext,
+    FunctionalSelectivityCriterion,
+    select_functional_candidates_across_contexts,
+)
+
+selection = select_functional_candidates_across_contexts(
+    {
+        "candidate A": {
+            "preferred": measured_preferred_profile,
+            "comparison": measured_comparison_profile,
+        }
+    },
+    contexts={
+        "preferred": FunctionalContext(preferred_objective, "shared calibration"),
+        "comparison": FunctionalContext(comparison_objective, "shared calibration"),
+    },
+    selectivity_criteria=(
+        FunctionalSelectivityCriterion(
+            "preferred", "comparison", 1, 10, 100, minimum=8
+        ),
+    ),
+)
+```
+
+All required context criteria and quantitative contrasts must meet their
+ranges before a candidate is selected. A definite failure still applies if
+another context is missing. Unknown context labels and inconsistent
+intervention identities are rejected. The report retains each context
+decision and both contributing dose comparisons for a requested contrast.
+Analytic tests show selection, failure from poor selectivity despite meeting
+both context objectives, and unresolved comparisons because of a missing
+context, dose pair, readout or bound.
+[Functional selectivity tests](../../tests/test_functional_selectivity.py)
+
+#### M4 probe selectivity replay
+
+Keep the published 1 nM iperoxo assay and its previous criteria at 0.1 and
+1 µM modulator. For 100 nM acetylcholine, require a modulation interval
+within ±5 points of its own endpoint scale at the same modulator levels.
+These thresholds are illustrative. The two probe tables are normalized
+to their respective agonist maxima. Apply the criteria within each scale
+and reject a request to subtract the two modulations. The two-context
+protocol pins the prior iperoxo inputs and sites and adds the acetylcholine
+means, SEMs and experiment counts from the same study. The example targets
+nominal 95% simultaneous coverage by allocating the five-percent error
+across the two probes, then the candidate tables, then the means in each
+table. [Study](https://doi.org/10.7554/eLife.83477) ·
+[Selectivity protocol](../validation/m4_functional_selectivity_protocol.json)
+
+| Intervention | Dose (µM) | Acetylcholine modulation and interval |
+| --- | ---: | ---: |
+| LY2033298 | 0.1 | −15.35 [−284.61, 253.91] |
+| LY2033298 | 1 | −32.51 [−228.22, 163.20] |
+| VU0467154 | 0.1 | −6.96 [−95.97, 82.05] |
+| VU0467154 | 1 | +2.03 [−130.32, 134.38] |
+
+Values are percentage points of the acetylcholine maximum. The two
+candidate decisions were unresolved with the declared bounds, including
+all 12 criteria across the two probes. The report links the existing
+structural evidence to the iperoxo context using the pinned receipt.
+The stored protocol lets the replay run in the
+[installed profile](#isolated-installed-mvp-replay) without acquiring the
+workbook or repeating the structural calculations.
+
+```bash
+python /path/to/allomt/examples/replay_m4_functional_selectivity.py m4_selectivity.json
+```
+
+[Replay script](../../examples/replay_m4_functional_selectivity.py)
+
 ### Comparing assayed variants and their double mutant
 
 Wrap each `assess_functional_modulation` result in a `FunctionalVariant`.

@@ -1,0 +1,57 @@
+{
+  "case_id": "human_m4_measured_probe_selectivity",
+  "role": "software validation using published probe-dependent functional measurements",
+  "iperoxo_protocol": {
+    "file": "m4_functional_design_protocol.json",
+    "sha256": "6ef89ff70209f00d9b95ce536848eaa94d4dd96594c3f4d7eba0a55bdd18430a"
+  },
+  "iperoxo_structure_receipt": {
+    "file": "m4_functional_design_execution.json",
+    "sha256": "9b78b43c3aebc86cf114609bc512df3f80b0e4400689517cf8e97f5901c56761"
+  },
+  "normalization_ids": {
+    "iperoxo": "TruPath relative to the iperoxo maximum",
+    "acetylcholine": "TruPath relative to the acetylcholine maximum"
+  },
+  "acetylcholine_objective": {
+    "probe": "acetylcholine",
+    "unit": "% of acetylcholine maximum",
+    "criteria": [
+      {"effect": "modulation", "probe_concentration": 100, "intervention_concentration": 100, "minimum": -5, "maximum": 5},
+      {"effect": "modulation", "probe_concentration": 100, "intervention_concentration": 1000, "minimum": -5, "maximum": 5}
+    ]
+  },
+  "objective_scope": "At the two prespecified modulator levels, retain the prior illustration at 1 nM iperoxo and use a separate modulation tolerance of 5 percentage points at 100 nM acetylcholine on its own scale.",
+  "uncertainty": {
+    "method": "two-sided Bonferroni-adjusted Student t intervals on cell means",
+    "family_confidence": 0.95,
+    "allocation": "Divide alpha equally between probe contexts, then between candidate tables and then among the unique means in each table.",
+    "assumptions": "The marginal intervals use SEM and independent experiment count and assume approximately normal experiment-level responses. Joint coverage allows dependence between cells, tables and contexts."
+  },
+  "incompatible_contrast_control": {
+    "preferred_context": "iperoxo",
+    "comparison_context": "acetylcholine",
+    "preferred_probe_concentration": 1,
+    "comparison_probe_concentration": 100,
+    "intervention_concentration": 1000,
+    "minimum": 0
+  },
+  "acetylcholine_observations": {
+    "LY2033298": [
+      {"dose_pair": [0, 0], "cells": ["C17", "D17", "E17"], "mean": -9.8335308938595, "sem": 5.76692995073483, "n": 4},
+      {"dose_pair": [0, 100], "cells": ["F17", "G17", "H17"], "mean": 34.1204282587696, "sem": 8.74131169784241, "n": 4},
+      {"dose_pair": [0, 1000], "cells": ["L17", "M17", "N17"], "mean": 65.6066370098616, "sem": 6.2558627631408, "n": 4},
+      {"dose_pair": [100, 0], "cells": ["C23", "D23", "E23"], "mean": 53.291540114709, "sem": 4.9068091762283, "n": 4},
+      {"dose_pair": [100, 100], "cells": ["F23", "G23", "H23"], "mean": 81.8951311091294, "sem": 7.31517817476417, "n": 4},
+      {"dose_pair": [100, 1000], "cells": ["L23", "M23", "N23"], "mean": 96.2222402815864, "sem": 2.49879083940196, "n": 4}
+    ],
+    "VU0467154": [
+      {"dose_pair": [0, 0], "cells": ["C43", "D43", "E43"], "mean": 0.0, "sem": 0.0, "n": 4},
+      {"dose_pair": [0, 100], "cells": ["F43", "G43", "H43"], "mean": 9.53542850672103, "sem": 1.85831256966394, "n": 4},
+      {"dose_pair": [0, 1000], "cells": ["L43", "M43", "N43"], "mean": 17.0124569177647, "sem": 7.88249866919726, "n": 4},
+      {"dose_pair": [100, 0], "cells": ["C49", "D49", "E49"], "mean": 53.3648367663983, "sem": 2.97120457693281, "n": 4},
+      {"dose_pair": [100, 100], "cells": ["F49", "G49", "H49"], "mean": 55.942928882647, "sem": 4.0066687391962, "n": 4},
+      {"dose_pair": [100, 1000], "cells": ["L49", "M49", "N49"], "mean": 72.4075179751188, "sem": 2.28541227721473, "n": 4}
+    ]
+  }
+}
