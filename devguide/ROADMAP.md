@@ -174,21 +174,18 @@ handoff has since been reproduced with the installed AlloMT wheel.
    [Existing shortlist criteria](pending_proposals/first_scientific_workflow.md#shortlists-for-state-selective-design) ·
    [Held-out structural evidence](pending_proposals/first_scientific_workflow.md#held-out-structural-recovery)
 
-3. **Deliver and verify the installed workflow.** Provide a documented
-   invocation from a clean environment outside the checkout using the
-   installed AlloMT artifact. Reuse candidate comparison, state or model
-   sensitivity, communication analysis and the provider handoff. Save the
-   selection rule, original and prepared atom identities, controls, units,
-   coverage, candidate exclusions, provider diagnostics and enumeration
-   outcome. Reopen the native hypothesis with PharmacophoreMT and verify its
-   site and atom provenance against the AlloMT result. The 1TCD outcomes have
-   been reproduced with an AlloMT wheel and development-environment providers.
-   Replay the existing held-out panel and record the dependency closure for
-   the installed workflow. Link the executed cases, artifact, inputs, versions
-   and commands from the first-workflow report for AlloMT #2.
-   [First result contract](pending_proposals/first_scientific_workflow.md#first-result-contract)
+3. **Isolated installed workflow verified.** The TcTIM and held-out recipes
+   ran outside the checkout in a new Linux x86-64 Conda prefix with Python
+   3.14.10, the AlloMT wheel and wheels for the pinned providers. The executed
+   profile includes OpenMM for the PDB bond inference used in the workflow.
+   All three held-out cases reproduced the frozen ranks, reference coverage,
+   missing functional atoms and unavailable configurations. TcTIM reproduced
+   the selection, abstention, native hypothesis readback and invalid-input
+   controls. The lock and receipt capture the dependency closure, artifacts,
+   commands and actual runtime import origins for AlloMT #2.
+   [Installed replay](pending_proposals/first_scientific_workflow.md#isolated-installed-mvp-replay)
 
-Close the milestone with these observed outcomes from the installed workflow.
+The installed workflow exercises the following acceptance cases.
 
 | Replay | Acceptance evidence |
 | --- | --- |

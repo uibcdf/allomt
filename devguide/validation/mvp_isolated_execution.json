@@ -1,0 +1,364 @@
+{
+  "environment": {
+    "build_tools": {
+      "cargo": "1.100.0",
+      "cargo_jobs": 1,
+      "linker": "system cc",
+      "rustc": "1.100.0"
+    },
+    "conda_base_package_count": 274,
+    "conda_install": "mamba 2.10.0 in offline mode with checksum-verified cached artifacts",
+    "conda_lock_sha256": "c436cc09489ad8fdd91ed3e5d7a913e11a3c0ee74e89562b2ae2d545dd61a041",
+    "fresh_conda_prefix": true,
+    "metadata_check": "No broken requirements found.",
+    "native_builds": {
+      "elastnetmt": {
+        "cargo_lock_sha256": "58d325d6d4d3088d777be22dc7b0deb63332268818bd37143d4e8025fc6ccf0e",
+        "extension_sha256": "cd8c2e9d4a7d4a2c803829fcb140a13807969655cb3cf851ab164aa377eda820"
+      },
+      "molsysmt": {
+        "cargo_lock_sha256": "9dcd71e4171834ca0471bbd0640842085eeef9c37103eb5d7a6342f03d1ed3cc",
+        "extension_sha256": "ad0b331da725f94451103c84df81ca86070f2bb9174db7d736f1ad217cc12473"
+      }
+    },
+    "observed_runtime_origins": {
+      "handoff": {
+        "native_libraries_from_os": [
+          "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+          "/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "/usr/lib/x86_64-linux-gnu/libcuda.so.580.178.04",
+          "/usr/lib/x86_64-linux-gnu/libdl.so.2",
+          "/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "/usr/lib/x86_64-linux-gnu/libnvidia-opencl.so.580.178.04",
+          "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+          "/usr/lib/x86_64-linux-gnu/librt.so.1",
+          "/usr/lib/x86_64-linux-gnu/libutil.so.1"
+        ],
+        "native_libraries_in_prefix": 306,
+        "python_modules": {
+          "allomt": "lib/python3.14/site-packages/allomt/__init__.py",
+          "elastnetmt": "lib/python3.14/site-packages/elastnetmt/__init__.py",
+          "elastnetmt._rust": "lib/python3.14/site-packages/elastnetmt/_rust.abi3.so",
+          "molsysmt": "lib/python3.14/site-packages/molsysmt/__init__.py",
+          "molsysmt._rust": "lib/python3.14/site-packages/molsysmt/_rust.abi3.so",
+          "networkx": "lib/python3.14/site-packages/networkx/__init__.py",
+          "numpy": "lib/python3.14/site-packages/numpy/__init__.py",
+          "pharmacophoremt": "lib/python3.14/site-packages/pharmacophoremt/__init__.py",
+          "rdkit": "lib/python3.14/site-packages/rdkit/__init__.py",
+          "scipy": "lib/python3.14/site-packages/scipy/__init__.py"
+        },
+        "script": "replay_tctim_handoff.py"
+      },
+      "heldout": {
+        "native_libraries_from_os": [
+          "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+          "/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "/usr/lib/x86_64-linux-gnu/libcuda.so.580.178.04",
+          "/usr/lib/x86_64-linux-gnu/libdl.so.2",
+          "/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "/usr/lib/x86_64-linux-gnu/libnvidia-opencl.so.580.178.04",
+          "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+          "/usr/lib/x86_64-linux-gnu/librt.so.1",
+          "/usr/lib/x86_64-linux-gnu/libutil.so.1"
+        ],
+        "native_libraries_in_prefix": 221,
+        "python_modules": {
+          "allomt": "lib/python3.14/site-packages/allomt/__init__.py",
+          "elastnetmt": "lib/python3.14/site-packages/elastnetmt/__init__.py",
+          "elastnetmt._rust": "lib/python3.14/site-packages/elastnetmt/_rust.abi3.so",
+          "molsysmt": "lib/python3.14/site-packages/molsysmt/__init__.py",
+          "molsysmt._rust": "lib/python3.14/site-packages/molsysmt/_rust.abi3.so",
+          "networkx": "lib/python3.14/site-packages/networkx/__init__.py",
+          "numpy": "lib/python3.14/site-packages/numpy/__init__.py",
+          "scipy": "lib/python3.14/site-packages/scipy/__init__.py",
+          "topomt": "lib/python3.14/site-packages/topomt/__init__.py"
+        },
+        "script": "evaluate_design_panel.py"
+      },
+      "ranking": {
+        "native_libraries_from_os": [
+          "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+          "/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "/usr/lib/x86_64-linux-gnu/libcuda.so.580.178.04",
+          "/usr/lib/x86_64-linux-gnu/libdl.so.2",
+          "/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "/usr/lib/x86_64-linux-gnu/libnvidia-opencl.so.580.178.04",
+          "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+          "/usr/lib/x86_64-linux-gnu/librt.so.1",
+          "/usr/lib/x86_64-linux-gnu/libutil.so.1"
+        ],
+        "native_libraries_in_prefix": 220,
+        "python_modules": {
+          "allomt": "lib/python3.14/site-packages/allomt/__init__.py",
+          "elastnetmt": "lib/python3.14/site-packages/elastnetmt/__init__.py",
+          "elastnetmt._rust": "lib/python3.14/site-packages/elastnetmt/_rust.abi3.so",
+          "molsysmt": "lib/python3.14/site-packages/molsysmt/__init__.py",
+          "molsysmt._rust": "lib/python3.14/site-packages/molsysmt/_rust.abi3.so",
+          "networkx": "lib/python3.14/site-packages/networkx/__init__.py",
+          "numpy": "lib/python3.14/site-packages/numpy/__init__.py",
+          "scipy": "lib/python3.14/site-packages/scipy/__init__.py",
+          "topomt": "lib/python3.14/site-packages/topomt/__init__.py"
+        },
+        "script": "prioritize_site_states.py"
+      }
+    },
+    "optional_execution_dependency": {
+      "name": "OpenMM",
+      "use": "MolSysMT legacy PDB bond inference",
+      "version": "8.6.1"
+    },
+    "scope_of_origin_check": "Imported Python modules came from the new prefix and the example scripts. Loaded shared libraries came from the new prefix or the OS.",
+    "wheels": {
+      "ackredit": {
+        "sha256": "785d19324d257a49cf3600211007044fc8fc4404e32ff7275d79186ad80ec399",
+        "source_commit": "a95a95beece69748e1d5c5d936a7d4e58a1e786a",
+        "wheel": "ackredit-0.12.2+7.ga95a95b-py3-none-any.whl"
+      },
+      "allomt": {
+        "sha256": "cd296743435e8359e767b5c17f4f2ccc2e46c8f919589749d316361fd67ccfc6",
+        "source_commit": "ff02c9497be7e78949a36033729f40eaf7bf3ba6",
+        "wheel": "allomt-0.1.0+47.gff02c94-py3-none-any.whl"
+      },
+      "argdigest": {
+        "sha256": "bebcdf3da149df43559d1a0ae33f02ede45b7f09affcf06c1f9f609f6a44c949",
+        "source_commit": "81f1c55e59a00f5afa3d5469b43cb23fc53833fe",
+        "wheel": "argdigest-0.17.1+20.g81f1c55-py3-none-any.whl"
+      },
+      "depdigest": {
+        "sha256": "b2189e95234afcdefb88be9de4c42c1026a0c0f1023c3655c9f9a6d49a81e067",
+        "source_commit": "5ef6b22c8dc1ddec99cf33f030d9ec70d693bc4b",
+        "wheel": "depdigest-0.15.2+8.g5ef6b22-py3-none-any.whl"
+      },
+      "elastnetmt": {
+        "sha256": "20236c6821a8ab1d779ccb38531885f47b6b48c1b2366c7b7b4ff17d39dd1558",
+        "source_commit": "435161fb37fdc69cb7682f60e7ceb8a10f7d3c40",
+        "wheel": "elastnetmt-0.2.0-cp311-abi3-linux_x86_64.whl"
+      },
+      "lindelint": {
+        "sha256": "05074b41fc459f4fe4d43e0d41ee056fece0925bad1e3cef2ceafb92725493df",
+        "source_commit": "150b2a4010bbed6918be96f209c4d90c9dddd1a0",
+        "wheel": "lindelint-0.3.0-py3-none-any.whl"
+      },
+      "molsysmt": {
+        "sha256": "f59d6192975c546816c1b1ab295958ccab72ec9e65272802228ceb608800dfb5",
+        "source_commit": "4326f837d9d8d6cbd3643fc4a4e4b933e571b8d3",
+        "wheel": "molsysmt-0.23.0+1094.g4326f837d-cp311-abi3-linux_x86_64.whl"
+      },
+      "molsysviewer": {
+        "sha256": "20f40890ebac86bb6053d3563fff7d51b446f64f28acf9a23dd2e0e7e164c89b",
+        "source_commit": "acf2edd211def5e3c9180a6c6849566694f3a894",
+        "wheel": "molsysviewer-0.24.0+567.gacf2edd2-py3-none-any.whl"
+      },
+      "pharmacophoremt": {
+        "sha256": "31424c536fbbca6c4381937eed793a7dc1e4f856f1b4b8c44f27468b0a75d1e3",
+        "source_commit": "1d109be5a7eefeeee619f553e274bf6ef574df62",
+        "wheel": "pharmacophoremt-0.8.0+54.g1d109be-py3-none-any.whl"
+      },
+      "pyunitwizard": {
+        "sha256": "ff9e971c395aaa9603630af2bf4a497ffb076326306f138eb65ec1a5f467ba3c",
+        "source_commit": "e26492d6eace02d64307b99e214d533be41fffe6",
+        "wheel": "pyunitwizard-0.29.6+1.ge26492d-py3-none-any.whl"
+      },
+      "recorda": {
+        "sha256": "7f6ef89e3625e0358301cfe30e301aedf8d83c250009c645ac7f033a490c5ba5",
+        "source_commit": "747447ab4248a2ef116f500f7bbb8330fe815ec7",
+        "wheel": "recorda-0.3.3-py3-none-any.whl"
+      },
+      "smonitor": {
+        "sha256": "c446060d34247db96d30f15f843a6c3f36396a9cf079ced068c4bc44d9da423f",
+        "source_commit": "1bf41a09aacc0d0db04aa8d64e9102ce08fde454",
+        "wheel": "smonitor-0.25.0+1.g1bf41a0-py3-none-any.whl"
+      },
+      "topomt": {
+        "sha256": "99e4b0c8c2a1cd89f64a2eea01a3ddbe5edaba9d4e8866f9bee753838039ed65",
+        "source_commit": "7318f27c4fe201014cec32387bd0f74d0ef9a30f",
+        "wheel": "topomt-0.5.0+600.g7318f27-py3-none-any.whl"
+      }
+    }
+  },
+  "heldout": {
+    "baseline_receipt": "heldout_panel_execution.json",
+    "case_outcomes_match_baseline": true,
+    "cases": [
+      {
+        "best_jaccard": 0.1794871794871795,
+        "candidate_count": 23,
+        "case": "casp7",
+        "functional_groups_without_ca": [],
+        "outcomes": {
+          "control_contrast": "rank_miss",
+          "distal_functional_prs": "recovered",
+          "functional_prs": "recovered",
+          "geometry": "rank_miss",
+          "matched_pocket_contrast": "unranked"
+        },
+        "ranks": {
+          "control_contrast": 14,
+          "distal_functional_prs": 3,
+          "functional_prs": 3,
+          "geometry": 19,
+          "matched_pocket_contrast": null
+        },
+        "reference_coverage": {
+          "as_deposited": 0.9,
+          "exchanged_subunits": 0.9
+        },
+        "unavailable_configurations": {
+          "10 angstrom, 10 modes": {
+            "error": "The AnisotropicNetworkModel network has 7 zero modes; expected 6 rigid modes. Check connectivity and geometric constraints; increase the cutoff or revise the node selection.",
+            "error_type": "DegenerateNetworkError"
+          },
+          "10 angstrom, 5 modes": {
+            "error": "The AnisotropicNetworkModel network has 7 zero modes; expected 6 rigid modes. Check connectivity and geometric constraints; increase the cutoff or revise the node selection.",
+            "error_type": "DegenerateNetworkError"
+          },
+          "8 angstrom, 10 modes": {
+            "error": "The AnisotropicNetworkModel network has 14 zero modes; expected 6 rigid modes. Check connectivity and geometric constraints; increase the cutoff or revise the node selection.",
+            "error_type": "DegenerateNetworkError"
+          },
+          "8 angstrom, 5 modes": {
+            "error": "The AnisotropicNetworkModel network has 14 zero modes; expected 6 rigid modes. Check connectivity and geometric constraints; increase the cutoff or revise the node selection.",
+            "error_type": "DegenerateNetworkError"
+          }
+        }
+      },
+      {
+        "best_jaccard": 0.6666666666666666,
+        "candidate_count": 56,
+        "case": "pdk2",
+        "functional_groups_without_ca": [
+          [
+            "A",
+            "315",
+            "LEU"
+          ],
+          [
+            "A",
+            "316",
+            "ALA"
+          ],
+          [
+            "A",
+            "317",
+            "GLY"
+          ],
+          [
+            "A",
+            "318",
+            "PHE"
+          ],
+          [
+            "A-2",
+            "315",
+            "LEU"
+          ],
+          [
+            "A-2",
+            "316",
+            "ALA"
+          ],
+          [
+            "A-2",
+            "317",
+            "GLY"
+          ],
+          [
+            "A-2",
+            "318",
+            "PHE"
+          ]
+        ],
+        "outcomes": {
+          "control_contrast": "rank_miss",
+          "distal_functional_prs": "rank_miss",
+          "functional_prs": "rank_miss",
+          "geometry": "recovered",
+          "matched_pocket_contrast": "unranked"
+        },
+        "ranks": {
+          "control_contrast": 13,
+          "distal_functional_prs": 41,
+          "functional_prs": 51,
+          "geometry": 1,
+          "matched_pocket_contrast": null
+        },
+        "reference_coverage": {
+          "as_deposited": 1.0,
+          "exchanged_subunits": 1.0
+        },
+        "unavailable_configurations": {}
+      },
+      {
+        "best_jaccard": 0.5555555555555556,
+        "candidate_count": 34,
+        "case": "shp2",
+        "functional_groups_without_ca": [],
+        "outcomes": {
+          "control_contrast": "rank_miss",
+          "distal_functional_prs": "rank_miss",
+          "functional_prs": "rank_miss",
+          "geometry": "rank_miss",
+          "matched_pocket_contrast": "unranked"
+        },
+        "ranks": {
+          "control_contrast": 11,
+          "distal_functional_prs": 24,
+          "functional_prs": 26,
+          "geometry": 18,
+          "matched_pocket_contrast": null
+        },
+        "reference_coverage": {
+          "as_deposited": 1.0
+        },
+        "unavailable_configurations": {}
+      }
+    ],
+    "manifest_sha256": "be9063eaf5b0cb058e6c61ec6a00865a7729a3b377f21b3cdc5a992f76c641fa",
+    "matched_protocol_sha256": "a0c071c1219b0d8b9d1deb07295f637a857be83ce6a72de6f9ad1c6c5fbcf6d4",
+    "report_sha256": "625e08507b3fdbd81696dd300724cbfab4cc51a2fa57352c0139cf72714347b0"
+  },
+  "preflight_without_openmm": {
+    "handoff_error_type": "StructuralInconsistencyError",
+    "handoff_reason": "isolated_connected_component_required",
+    "heldout_completed": true,
+    "metadata_check": "No broken requirements found."
+  },
+  "recipes": {
+    "examples/evaluate_design_panel.py": "392f249bae8355f2f15640b5842b81ee79b9be013e420ece5c86716a987bbc4d",
+    "examples/prioritize_site_states.py": "c74d084da239eea7c82c97023a5d80c15b996508019c5ca488afe53a95458eef",
+    "examples/replay_tctim_handoff.py": "6b1e241c7a31fa06f540e62b4b797133a899e622fffcd366e6780279fbc3fbad"
+  },
+  "schema": 1,
+  "scope": "Installed AlloMT MVP and provider replay on Linux x86-64 with Python 3.14.10",
+  "tctim": {
+    "decisions_match_ranked_baseline": true,
+    "deposited_control": "StructuralInconsistencyError",
+    "handoff_report_sha256": "85bcfaf781c5fb1116e6f323092b0c5e3cb9d77e67fbf9115c1b4d305051f3cd",
+    "invalid_correspondence_controls": {
+      "contradictory_abstention": {
+        "exception": "ValueError",
+        "output_created": false,
+        "reason": "inconsistent ranked selections for positive_residue_selectivity"
+      },
+      "duplicate": {
+        "exception": "ValueError",
+        "output_created": false,
+        "reason": "deposited atom indices must be distinct integers"
+      },
+      "missing": {
+        "exception": "ValueError",
+        "output_created": false,
+        "reason": "deposited atom 999999 has no prepared protein correspondence"
+      }
+    },
+    "joint_objective": {
+      "below_or_at_bound": 23
+    },
+    "manifest_sha256": "2a8f87e0c452b36d04b29302c172d9bad6de34101a198b2ca02b6cfcb4faab32",
+    "ranking_report_sha256": "08497e3ae48642d10d192267c5674035b83b75798b71b5dedbe3ec045b9dad6f",
+    "reopened_reference_hypotheses": 4,
+    "selected_site": "POC-16/1",
+    "selected_site_atoms": 14,
+    "selected_site_provider_status": "no_supported_features"
+  }
+}

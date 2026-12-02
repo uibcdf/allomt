@@ -5,11 +5,12 @@ GitHub issue mappings and recovery status.
 
 ## Development checkpoint
 
-The installed AlloMT wheel has reproduced the reference, ranked and empty
-1TCD/1SUX handoffs. The next MVP checks are the held-out panel replay and the
-dependency closure of the installed workflow.
+The installed MVP replay reproduced the 1TCD/1SUX handoff controls and the
+three held-out cases in a fresh Linux x86-64 Conda prefix with Python 3.14.10.
+The receipt identifies the wheel set and the exact dependency closure. The
+next scientific check uses independently matched functional measurements.
 [MVP closure work plan](ROADMAP.md#mvp-closure-work-plan) ·
-[1TCD replay evidence](pending_proposals/first_scientific_workflow.md#ranked-and-empty-shortlist-handoffs)
+[Isolated replay evidence](pending_proposals/first_scientific_workflow.md#isolated-installed-mvp-replay)
 
 AlloMT #2 delivers an integrated design workflow and a structural evaluation
 panel. `analyze_candidate_sites` compares the same pockets by native geometry,

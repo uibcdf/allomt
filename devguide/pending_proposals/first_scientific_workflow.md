@@ -1520,8 +1520,10 @@ phosphatase family already represented by PTP1B.
   [5EHR](https://www.rcsb.org/structure/5EHR)
 
 Use the filenames in the manifest with the RCSB download service and verify
-their SHA-256 values. Replay with the providers pinned in the original
-[environment receipt](../validation/design_panel_execution.json).
+their SHA-256 values. The original replay and the isolated profile each record
+their provider revisions. [RCSB download service](https://www.rcsb.org/docs/programmatic-access/file-download-services) ·
+[Original environment](../validation/design_panel_execution.json) ·
+[Isolated environment](#isolated-installed-mvp-replay)
 
 ```bash
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 \
@@ -1563,6 +1565,55 @@ overlap despite its PRS rank. For PDK2, eight of 36 ATP-contact receiver
 residues lacked Cα coordinates in 2BTZ. The replay preserved these
 coverage limits. [Execution receipt](../validation/heldout_panel_execution.json) ·
 [Panel summary tests](../../tests/test_recovery_panel.py)
+
+### Isolated installed MVP replay
+
+The replay profile uses Linux x86-64 and Python 3.14.10. The
+[explicit Conda lock](../validation/mvp_linux_64_conda.lock) records the base
+stack. The [execution receipt](../validation/mvp_isolated_execution.json)
+identifies the AlloMT and provider wheels by source revision and SHA-256.
+The profile includes the Python packages required by the selected providers,
+including NetworkX, and the native MolSysMT and ElastNetMT extensions.
+OpenMM 8.6.1 supports the legacy PDB bond inference used by MolSysMT in these
+recipes. In a first isolated prefix without OpenMM, `pip check` passed and
+the structural panel ran. The 1TCD chemistry template then failed its
+connected-component check after the reader retained only declared bonds.
+The executed profile pins OpenMM and its Conda dependencies.
+
+The final prefix installed 274 pinned Conda packages and 13 local wheels.
+`pip check` passed. Imported Python packages resolved in the new prefix, with
+the example drivers loaded from the checkout. The processes loaded shared
+libraries from the prefix and the operating system. The TcTIM replay preserved
+all ranked decisions, reopened four BTS hypotheses and stopped the malformed
+shortlist inputs before creating output. The held-out replay reproduced the
+original status and rank for every evaluated method and case, including the
+unranked matched-pocket comparisons and the four unavailable caspase-7
+configurations.
+
+```bash
+mamba create --no-rc --prefix /work/allomt-mvp-env \
+  --file /path/to/allomt/devguide/validation/mvp_linux_64_conda.lock
+/work/allomt-mvp-env/bin/python -I -m pip install --no-index --no-deps \
+  /path/to/profile-wheels/*.whl
+/work/allomt-mvp-env/bin/python -I -m pip check
+```
+
+Use the wheel set recorded in the receipt. To build another set, use clean
+checkouts of the recorded revisions and the build tools in the locked prefix.
+Pure Python wheels can be staged with `pip wheel --no-deps --no-build-isolation`.
+TopoMT's build writes its tracked version file, so the recorded wheel used the
+PEP 517 `build_wheel` backend directly from a clean checkout. The native wheels
+used that backend with the pinned Rust lockfiles, a serial Cargo build and the
+system C linker. Clear inherited compiler and loader paths to any development
+prefix when building and running the native artifacts.
+
+Use the new prefix's Python for the
+[TcTIM ranked handoff](#ranked-and-empty-shortlist-handoffs) and
+[held-out panel](#held-out-structural-recovery) commands. Run from outside the
+checkout with absolute script and manifest paths. Unset `PYTHONPATH` and
+`LD_LIBRARY_PATH` and set `PYTHONNOUSERSITE=1` to use the profile's installed
+packages. Preserve the pinned structure hashes and the same ranking and
+recovery criteria.
 
 ## Residue-matched mechanical baseline
 
