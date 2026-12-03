@@ -125,6 +125,12 @@ residue routes and test a route-specific perturbation in the model.
 [Communication routes](devguide/archive/first_scientific_workflow.md#comparing-communication-routes-and-perturbations) ·
 [Provider example](examples/site_to_pharmacophore.py)
 
+Use `compare_state_populations` to quantify a modulator-induced change in a
+declared conformational population. `assemble_conformational_design_evidence`
+connects the result to supplied binding and functional comparisons and
+reports their context compatibility.
+[Population comparison and Aurora A replay](devguide/state_populations.md)
+
 The design discussion spans several rounds. [The developer guide](devguide/README.md)
 maintains the thirteen stated
 needs, accepted objectives, component responsibilities, discussion history, open

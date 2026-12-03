@@ -16,6 +16,11 @@ from .communication import (
     RouteStep,
     compare_communication_routes,
 )
+from .conformational_design import (
+    ConformationalDesignEvidence,
+    EvidenceMatch,
+    assemble_conformational_design_evidence,
+)
 from .design_workflow import (
     CandidateCommunication,
     DesignAnalysis,
@@ -180,6 +185,12 @@ from .state_mechanism import (
     StateSiteMechanism,
     explain_state_design_site,
 )
+from .state_population import (
+    StatePopulation,
+    StatePopulationContext,
+    StatePopulationShift,
+    compare_state_populations,
+)
 from .state_residue_controls import (
     ResidueMatchedStatePriorities,
     ResidueMatchedStateSite,
@@ -218,6 +229,7 @@ __all__ = [
     "CommunicationModel",
     "CommunicationRoute",
     "ConfigurationPriorities",
+    "ConformationalDesignEvidence",
     "ConditionalBinding",
     "ContactSupport",
     "CouplingPath",
@@ -228,6 +240,7 @@ __all__ = [
     "EnsembleRouteComparison",
     "EnsembleRouteSupport",
     "EnsembleSiteRouteComparison",
+    "EvidenceMatch",
     "FunctionalAssay",
     "FunctionalCandidateDecision",
     "FunctionalCandidateSelection",
@@ -316,6 +329,9 @@ __all__ = [
     "StateDesignPriorities",
     "StateDesignShortlist",
     "StateDesignSite",
+    "StatePopulation",
+    "StatePopulationContext",
+    "StatePopulationShift",
     "StateResponses",
     "StateResidueContrast",
     "StateResidueSourceContrasts",
@@ -336,6 +352,7 @@ __all__ = [
     "assess_sites",
     "assess_spectral_site_evidence",
     "assess_thermodynamic_coupling",
+    "assemble_conformational_design_evidence",
     "capture_site_features",
     "combine_site_ranks",
     "compare_communication_routes",
@@ -345,6 +362,7 @@ __all__ = [
     "compare_site_motion",
     "compare_site_regions",
     "compare_site_states",
+    "compare_state_populations",
     "evaluate_site_poses",
     "evaluate_site_recovery",
     "explain_state_design_site",

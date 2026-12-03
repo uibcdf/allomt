@@ -1,0 +1,34 @@
+{
+  "case_id": "human_aurora_a_tpx2_activation_loop_population",
+  "role": "software validation using fitted populations for one human Aurora A reporter construct",
+  "source": {
+    "doi": "https://doi.org/10.1039/C8SC03669A",
+    "article": "https://pubs.rsc.org/en/content/articlelanding/2019/sc/c8sc03669a",
+    "table": "https://pubs.rsc.org/en/content/articlepdf/2019/sc/c8sc03669a#page=4",
+    "location": "Table 1, unphosphorylated K224C/S283C rows for apo and TPX2, Figure 1b and 1f, and the experimental methods",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "Gilburt, Girvan, Blagg, Ying and Dodson. Chemical Science 10, 4069–4076 (2019). Selected population estimates and fitting errors transcribed from Table 1."
+  },
+  "target": "Unphosphorylated human Aurora A kinase domain (122-403), TMR-labeled K224C/S283C reporter with C290A/C393A",
+  "conditions": "Single-molecule fluorescence intensity measurements at room temperature on the same reporter construct. Apo and 5 micromolar TPX2(1-43) conditions from Figure 1b and 1f.",
+  "modulator": "TPX2(1-43)",
+  "probe": null,
+  "design_state": "active loop",
+  "neutral_margin": 0.0,
+  "uncertainty": {
+    "source": "Propagated fitting errors as reported for the fluorescence histograms in Table 1.",
+    "interpretation": "Use the reported percentage plus or minus its fitting error as a descriptive sensitivity range. Propagate the enclosing rectangle to the population difference. Preserve both fitted populations individually."
+  },
+  "states": {
+    "active loop": {
+      "definition": "Fitted population of the activation-loop conformation assigned as active by the K224C/S283C TMR fluorescence reporter.",
+      "apo": {"percent": 46, "fitting_error_percent": 2},
+      "tpx2": {"percent": 56, "fitting_error_percent": 4}
+    },
+    "inactive loop": {
+      "definition": "Fitted population of the activation-loop conformation assigned as inactive by the K224C/S283C TMR fluorescence reporter.",
+      "apo": {"percent": 52, "fitting_error_percent": 1},
+      "tpx2": {"percent": 46, "fitting_error_percent": 2}
+    }
+  }
+}

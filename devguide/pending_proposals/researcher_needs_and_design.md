@@ -74,9 +74,12 @@ The first commissioned P03 increment compares equilibrium binding under two
 partner-site occupancies. It records coupling free energy, uncertainty and
 reciprocal closure for compatible binding estimates. The published M4 data
 exercise one path per probe, and the published Aurora A data exercise both
-paths with four separately estimated affinities. The other P03 objectives cover
-broader state, population and kinetic questions.
-[Equilibrium coupling contract and replays](../thermodynamic_coupling.md)
+paths with four separately estimated affinities. The conformational population
+increment compares supplied state estimates across an intervention and
+assembles compatible design evidence. Further P03 objectives cover
+trajectory-derived states and kinetics.
+[Equilibrium coupling contract and replays](../thermodynamic_coupling.md) ·
+[Conformational population shifts](../state_populations.md)
 
 ## What was refuted
 
