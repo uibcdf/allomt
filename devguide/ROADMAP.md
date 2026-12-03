@@ -290,11 +290,21 @@ Compare supplied populations of one defined state with and without an
 allosteric modulator. Preserve matched conditions, descriptive uncertainty and
 unavailable outcomes. Attach affinity and functional results for a declared
 design question and report compatibility of each input. Aurora A provides
-published active- and inactive-loop estimates; analytic cases exercise complete
-and incomplete evidence joins. General trajectory-based state estimation and
-kinetics remain subsequent provider integrations.
+published active- and inactive-loop estimates. Analytic cases exercise complete
+and incomplete evidence joins. General trajectory-based state estimation
+remains coordinated with LandscapeMT.
 [Population comparison and replay](state_populations.md) ·
 [AlloMT #6](https://git.uibcdf.org/MolI/allomt/issues/6)
+
+### P03 conformational kinetics
+
+Compare supplied directional transition rates and mean state dwell times.
+Keep the estimate definition, matched condition, uncertainty and dependence
+on other observations. Attach those comparisons to the same allosteric
+design question when the state and intervention match. The Aurora A replay
+exercises a population shift, both rate directions and active-state dwell.
+[Kinetic comparison and replay](state_kinetics.md) ·
+[AlloMT #7](https://git.uibcdf.org/MolI/allomt/issues/7)
 
 ## Later integration and delivery
 

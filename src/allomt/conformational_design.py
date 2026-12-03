@@ -1,10 +1,12 @@
-"""Assemble comparable population, affinity and functional evidence for design."""
+"""Assemble comparable conformational and allosteric evidence for design."""
 
+from collections.abc import Iterable
 from dataclasses import dataclass
 from typing import Literal
 
 from .functional_modulation import FunctionalModulation
 from .functional_replicates import PairedFunctionalModulation
+from .state_kinetics import StateKineticShift
 from .state_population import StatePopulationShift
 from .thermodynamic_coupling import ThermodynamicCoupling
 
@@ -30,6 +32,22 @@ class ConformationalDesignEvidence:
     functional: _FunctionalEvidence | None
     affinity_match: EvidenceMatch
     functional_match: EvidenceMatch
+
+
+@dataclass(frozen=True)
+class StateKineticEvidence:
+    """A kinetic comparison and its match to the population design question."""
+
+    comparison: StateKineticShift
+    match: EvidenceMatch
+
+
+@dataclass(frozen=True)
+class KineticDesignEvidence:
+    """The conformational design report with its supplied kinetic evidence."""
+
+    design: ConformationalDesignEvidence
+    kinetics: tuple[StateKineticEvidence, ...]
 
 
 def _match(expected, observed, missing):
@@ -118,4 +136,45 @@ def assemble_conformational_design_evidence(
         functional,
         _match_affinity(expected, context.temperature, affinity),
         _match_functional(expected, functional),
+    )
+
+
+def _kinetic_evidence(population, comparison):
+    if not isinstance(comparison, StateKineticShift):
+        raise TypeError("kinetic evidence must contain StateKineticShift results")
+    context = population.context
+    destination = comparison.context.destination
+    kinetic_state = comparison.context.origin
+    if destination is not None and destination.state == context.state:
+        kinetic_state = destination
+
+    shared_fields = ("target", "conditions", "probe", "state", "state_definition")
+    missing = ()
+    if (context.temperature is None) != (kinetic_state.temperature is None):
+        missing = ("temperature",)
+    else:
+        shared_fields += ("temperature",)
+    if comparison.change is None:
+        missing += ("kinetic_contrast",)
+    expected = {name: getattr(context, name) for name in shared_fields}
+    expected["modulator"] = population.modulator
+    observed = {name: getattr(kinetic_state, name) for name in shared_fields}
+    observed["modulator"] = comparison.modulator
+    return StateKineticEvidence(comparison, _match(expected, observed, missing))
+
+
+def attach_state_kinetics(
+    design: ConformationalDesignEvidence, *, kinetics: Iterable[StateKineticShift]
+) -> KineticDesignEvidence:
+    """Add supplied kinetic contrasts to a design question.
+
+    A rate can match at either endpoint when its state definition and context
+    agree with the design population. A dwell time matches its own state.
+    Preserve the original transition direction, intervention and provenance,
+    including any dependence of a kinetic estimate on the supplied populations.
+    """
+    if not isinstance(design, ConformationalDesignEvidence):
+        raise TypeError("kinetic design evidence requires ConformationalDesignEvidence")
+    return KineticDesignEvidence(
+        design, tuple(_kinetic_evidence(design.population, shift) for shift in kinetics)
     )

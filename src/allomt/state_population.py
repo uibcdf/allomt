@@ -72,6 +72,34 @@ class StatePopulationShift:
     direction: _Direction
 
 
+def _paired_change(context, modulator, observations, record_type, *, label):
+    records = dict.fromkeys((None, modulator))
+    for observation in observations:
+        if not isinstance(observation, record_type):
+            raise TypeError(
+                f"{label} observations must be {record_type.__name__} instances"
+            )
+        if observation.context != context:
+            raise ValueError(f"{label} observations must share the declared context")
+        if observation.modulator not in records:
+            raise ValueError("observation must use the reference or named modulator")
+        if records[observation.modulator] is not None:
+            raise ValueError(f"each {label} condition must have at most one estimate")
+        records[observation.modulator] = observation
+
+    reference, treated = records[None], records[modulator]
+    difference = _difference(
+        None if treated is None else treated.estimate,
+        None if reference is None else reference.estimate,
+    )
+    change = (
+        None
+        if difference is None
+        else ThermodynamicQuantity(difference.value, difference.unit, difference.bounds)
+    )
+    return reference, treated, change
+
+
 def compare_state_populations(
     context: StatePopulationContext,
     *,
@@ -101,27 +129,8 @@ def compare_state_populations(
     if margin > 1:
         raise ValueError("population margins must lie in [0, 1]")
 
-    records = dict.fromkeys((None, modulator))
-    for observation in observations:
-        if not isinstance(observation, StatePopulation):
-            raise TypeError("population observations must be StatePopulation instances")
-        if observation.context != context:
-            raise ValueError("population observations must share the declared context")
-        if observation.modulator not in records:
-            raise ValueError("observation must use the reference or named modulator")
-        if records[observation.modulator] is not None:
-            raise ValueError("each population condition must have at most one estimate")
-        records[observation.modulator] = observation
-
-    reference, treated = records[None], records[modulator]
-    difference = _difference(
-        None if treated is None else treated.estimate,
-        None if reference is None else reference.estimate,
-    )
-    change = (
-        None
-        if difference is None
-        else ThermodynamicQuantity(difference.value, difference.unit, difference.bounds)
+    reference, treated, change = _paired_change(
+        context, modulator, observations, StatePopulation, label="population"
     )
     return StatePopulationShift(
         context,

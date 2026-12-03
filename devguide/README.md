@@ -36,6 +36,11 @@ connects affinity and functional evidence for the same design question. The
 replay uses both published Aurora A activation-loop populations with and
 without TPX2. [Conformational population shifts](state_populations.md)
 
+The kinetic operation compares supplied conformational rates and dwell times.
+The Aurora A phosphorylation replay links both transition directions and the
+mean active-state dwell time to the population evidence.
+[Conformational kinetics](state_kinetics.md)
+
 AlloMT #2 delivered an integrated design workflow and a structural evaluation
 panel. `analyze_candidate_sites` compares the same pockets by native geometry,
 functional PRS and contrast against controls, then evaluates communication for

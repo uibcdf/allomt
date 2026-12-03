@@ -19,7 +19,10 @@ from .communication import (
 from .conformational_design import (
     ConformationalDesignEvidence,
     EvidenceMatch,
+    KineticDesignEvidence,
+    StateKineticEvidence,
     assemble_conformational_design_evidence,
+    attach_state_kinetics,
 )
 from .design_workflow import (
     CandidateCommunication,
@@ -180,6 +183,12 @@ from .state_design import (
     StateDesignSite,
     prioritize_state_design_sites,
 )
+from .state_kinetics import (
+    StateKineticContext,
+    StateKineticEstimate,
+    StateKineticShift,
+    compare_state_kinetics,
+)
 from .state_mechanism import (
     SiteResidueSensitivity,
     StateSiteMechanism,
@@ -261,6 +270,7 @@ __all__ = [
     "FunctionalSelectivityDecision",
     "FunctionalSelectivitySelection",
     "FunctionalVariant",
+    "KineticDesignEvidence",
     "MatchedPocket",
     "MatchedPocketResponse",
     "MechanismResidue",
@@ -329,6 +339,10 @@ __all__ = [
     "StateDesignPriorities",
     "StateDesignShortlist",
     "StateDesignSite",
+    "StateKineticContext",
+    "StateKineticEstimate",
+    "StateKineticEvidence",
+    "StateKineticShift",
     "StatePopulation",
     "StatePopulationContext",
     "StatePopulationShift",
@@ -353,6 +367,7 @@ __all__ = [
     "assess_spectral_site_evidence",
     "assess_thermodynamic_coupling",
     "assemble_conformational_design_evidence",
+    "attach_state_kinetics",
     "capture_site_features",
     "combine_site_ranks",
     "compare_communication_routes",
@@ -362,6 +377,7 @@ __all__ = [
     "compare_site_motion",
     "compare_site_regions",
     "compare_site_states",
+    "compare_state_kinetics",
     "compare_state_populations",
     "evaluate_site_poses",
     "evaluate_site_recovery",

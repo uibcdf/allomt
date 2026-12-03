@@ -76,10 +76,12 @@ reciprocal closure for compatible binding estimates. The published M4 data
 exercise one path per probe, and the published Aurora A data exercise both
 paths with four separately estimated affinities. The conformational population
 increment compares supplied state estimates across an intervention and
-assembles compatible design evidence. Further P03 objectives cover
-trajectory-derived states and kinetics.
+assembles compatible design evidence. The kinetic increment adds comparisons
+of supplied directed rates and dwell times. Trajectory-derived states, barriers
+and kinetics retain their provider coordination.
 [Equilibrium coupling contract and replays](../thermodynamic_coupling.md) ·
-[Conformational population shifts](../state_populations.md)
+[Conformational population shifts](../state_populations.md) ·
+[Conformational kinetics](../state_kinetics.md)
 
 ## What was refuted
 

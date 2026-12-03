@@ -131,6 +131,10 @@ connects the result to supplied binding and functional comparisons and
 reports their context compatibility.
 [Population comparison and Aurora A replay](devguide/state_populations.md)
 
+Use `compare_state_kinetics` for supplied conformational transition rates and
+dwell times. `attach_state_kinetics` adds the comparisons to the design report.
+[Kinetic comparison and Aurora A replay](devguide/state_kinetics.md)
+
 The design discussion spans several rounds. [The developer guide](devguide/README.md)
 maintains the thirteen stated
 needs, accepted objectives, component responsibilities, discussion history, open

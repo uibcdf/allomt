@@ -1,0 +1,65 @@
+{
+  "case_id": "human_aurora_a_phosphorylation_loop_kinetics",
+  "role": "software validation using published estimates for the two apo reporter preparations",
+  "sources": {
+    "comparison": {
+      "doi": "https://doi.org/10.1039/C8SC03669A",
+      "article": "https://pubs.rsc.org/en/content/articlelanding/2019/sc/c8sc03669a",
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "credit": "Gilburt, Girvan, Blagg, Ying and Dodson. Chemical Science 10, 4069–4076 (2019)."
+    },
+    "phosphorylated_fit": {
+      "doi": "https://doi.org/10.1002/anie.201704654",
+      "article": "https://pubmed.ncbi.nlm.nih.gov/28700101/",
+      "credit": "Gilburt, Sarkar, Sheldrake, Blagg, Ying and Dodson. Angewandte Chemie International Edition 56, 11409–11414 (2017)."
+    }
+  },
+  "target": "Human Aurora A kinase domain (122-403), K224C/S283C TMR reporter with C290A/C393A",
+  "conditions": "Apo single-molecule TMR measurements for the two preparations compared by Gilburt et al. 2019 using the same K224C/S283C reporter and assay design. The treatments differ in activation-loop phosphorylation.",
+  "modulator": "activation-loop phosphorylation",
+  "states": {
+    "active loop": "Active activation-loop assignment from the K224C/S283C TMR fluorescence reporter.",
+    "inactive loop": "Inactive activation-loop assignment from the K224C/S283C TMR fluorescence reporter."
+  },
+  "uncertainty": {
+    "method": "Use each published estimate plus or minus its reported error as a descriptive sensitivity range and propagate the enclosing rectangle.",
+    "entry_rate_source": "The 2017 article is the original source for the phosphorylated entry fit and gives 2.3 plus or minus 0.2 per second. The 2019 comparison quotes 0.1 per second for that error. The replay uses the original fit's error.",
+    "dependence": "The published exit rates use the fitted entry rates and equilibrium constants. The reported active-state dwell times derive from the exit rates in the same model."
+  },
+  "population": {
+    "state": "active loop",
+    "reference": {"value": 46, "error": 2, "source": "comparison", "location": "Table 1, unphosphorylated K224C/S283C apo"},
+    "treated": {"value": 77, "error": 1, "source": "comparison", "location": "Table 1, phosphorylated K224C/S283C apo, reproduced from ref. 11"}
+  },
+  "kinetics": {
+    "enter active loop": {
+      "origin": "inactive loop",
+      "destination": "active loop",
+      "endpoint": "transition_rate",
+      "unit": "1/s",
+      "definition": "Rate of entering the active loop from the inactive loop, fitted on the inactive-state dwell times.",
+      "reference": {"value": 2.1, "error": 0.1, "source": "comparison", "location": "Figure 1e and Results, phosphorylation and residence time"},
+      "treated": {"value": 2.3, "error": 0.2, "source": "phosphorylated_fit", "location": "Figure 2b and accompanying text"}
+    },
+    "leave active loop": {
+      "origin": "active loop",
+      "destination": "inactive loop",
+      "endpoint": "transition_rate",
+      "unit": "1/s",
+      "definition": "Rate of entering the inactive loop from the active loop under the published two-state model.",
+      "derivation": "Reported calculation from the fitted activation rate and the conformational equilibrium constant.",
+      "reference": {"value": 2.4, "error": 0.2, "source": "comparison", "location": "Results, phosphorylation and residence time"},
+      "treated": {"value": 0.7, "error": 0.2, "source": "phosphorylated_fit", "location": "Results, text accompanying Figure 2b"}
+    },
+    "active loop dwell": {
+      "origin": "active loop",
+      "destination": null,
+      "endpoint": "mean_dwell_time",
+      "unit": "s",
+      "definition": "Mean duration of a visit to the active loop before an exit in the published two-state model.",
+      "derivation": "Reported residence estimate from the exit rate in the same two-state model.",
+      "reference": {"value": 0.4, "error": 0.1, "source": "comparison", "location": "Results, phosphorylation and residence time"},
+      "treated": {"value": 1.5, "error": 0.5, "source": "comparison", "location": "Results, phosphorylation and residence time"}
+    }
+  }
+}
