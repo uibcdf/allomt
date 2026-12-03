@@ -31,7 +31,7 @@ uncertainty of the coupling and the status of reciprocal closure.
 [M4 design handoff](validation/m4_design_handoff_execution.json) ·
 [Equilibrium coupling](thermodynamic_coupling.md)
 
-The next P03 operation compares supplied conformational populations and
+The population operation in P03 compares supplied conformational populations and
 connects affinity and functional evidence for the same design question. The
 replay uses both published Aurora A activation-loop populations with and
 without TPX2. [Conformational population shifts](state_populations.md)

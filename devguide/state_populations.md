@@ -113,3 +113,9 @@ It reads the versioned data summaries offline and writes a new JSON report.
 ```bash
 python examples/replay_aurora_a_state_populations.py /path/to/new-report.json
 ```
+
+The source replay on Linux with Python 3.14 reproduced both shifts, their
+reported-fit sensitivity ranges and the compatibility outcomes. The report
+was byte-identical with a different session unit policy. The receipt
+identifies the executed commit, input and report digests, and 52 focused
+tests. [Execution evidence](validation/aurora_a_population_execution.json)

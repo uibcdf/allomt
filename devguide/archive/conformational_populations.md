@@ -1,12 +1,12 @@
 ---
 summary: Compare supplied conformational populations and connect compatible design evidence.
 issue: uibcdf/allomt#6
-status: active
+status: resolved
 opened: 2026-12-03
-closed:
-verification: inspected
+closed: 2026-12-03
+verification: reproduced
 area: [scientific-design, p03]
-guard:
+guard: tests/test_state_population.py
 normative:
 blocked_by: []
 supersedes: []
@@ -56,3 +56,18 @@ provider coordination with LandscapeMT.
   ranges with the versioned inputs.
 - Preserve the evidence from all three channels on their original scales
   and diagnose incompatible identities or missing contrasts.
+
+## Technical closeout
+
+The source replay at `1472600` reproduced a 10 percentage point increase for
+the active loop and a 6 percentage point decrease for the inactive loop. The
+propagated sensitivity ranges agreed with an independent calculation. The
+same run preserved the published affinity cycle with incompatible context
+and marked the functional comparison missing. A different session unit
+policy reproduced the report byte for byte.
+[Executed replay](../validation/aurora_a_population_execution.json)
+
+The focused suite passed 52 tests. The durable controls check directional
+decisions across the full population interval, incomplete and incompatible
+records, and compatible joins that retain each channel's source and unit.
+[Regression guard](../../tests/test_state_population.py)

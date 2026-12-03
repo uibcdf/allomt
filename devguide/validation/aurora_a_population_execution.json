@@ -1,0 +1,152 @@
+{
+  "case_id": "human_aurora_a_tpx2_activation_loop_population",
+  "execution_date": "2026-12-03",
+  "source_commit": "14726000ca75d722e8d7136829337c4b574d43cc",
+  "command": "python examples/replay_aurora_a_state_populations.py /path/to/new-report.json",
+  "report_sha256": "eace0b251699297a196d66d8a8dbfe3460b16ad29185a1cf89460f88f2573b77",
+  "example_sha256": "920c6ebaba5a148074c88c9467dcc7a751df059ff274cd28544aac035530af1f",
+  "protocol_sha256": "8fab324e2b753b0808c992c00e505a35fcccaf57e41dcf385137df83f8a7ba91",
+  "reference_affinity_receipt_sha256": "5ea32eb36c418f307e34dc36c8c194923121c114d16fc32f90fa9615e79daf7b",
+  "source": {
+    "doi": "https://doi.org/10.1039/C8SC03669A",
+    "article": "https://pubs.rsc.org/en/content/articlelanding/2019/sc/c8sc03669a",
+    "table": "https://pubs.rsc.org/en/content/articlepdf/2019/sc/c8sc03669a#page=4",
+    "location": "Table 1, unphosphorylated K224C/S283C rows for apo and TPX2, Figure 1b and 1f, and the experimental methods",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "Gilburt, Girvan, Blagg, Ying and Dodson. Chemical Science 10, 4069\u20134076 (2019). Selected population estimates and fitting errors transcribed from Table 1."
+  },
+  "uncertainty": {
+    "source": "Propagated fitting errors as reported for the fluorescence histograms in Table 1.",
+    "interpretation": "Use the reported percentage plus or minus its fitting error as a descriptive sensitivity range. Propagate the enclosing rectangle to the population difference. Preserve both fitted populations individually."
+  },
+  "environment": {
+    "platform": "Linux x86_64",
+    "python": "3.14.10",
+    "profile": "MolI_dev@3.14",
+    "import_origin": "Exact temporary source checkout on an explicit PYTHONPATH. The CLI reported the shared environment's existing editable distribution metadata.",
+    "allomt_source_version": "0.1.0+1.g1472600",
+    "allomt_distribution_metadata": "0.1.0+9.g906093c",
+    "pyunitwizard": "0.29.5+5.g4b68ca4"
+  },
+  "population_shifts": {
+    "active loop": {
+      "reference_estimate": {
+        "value": 0.46,
+        "unit": "dimensionless",
+        "bounds": [
+          0.44,
+          0.48
+        ]
+      },
+      "reference_provenance": "https://doi.org/10.1039/C8SC03669A | Table 1 | active loop | apo",
+      "treated_estimate": {
+        "value": 0.56,
+        "unit": "dimensionless",
+        "bounds": [
+          0.52,
+          0.6
+        ]
+      },
+      "treated_provenance": "https://doi.org/10.1039/C8SC03669A | Table 1 | active loop | TPX2(1-43)",
+      "change": {
+        "value": 0.10000000000000003,
+        "unit": "dimensionless",
+        "bounds": [
+          0.040000000000000036,
+          0.15999999999999998
+        ]
+      },
+      "direction": "increased"
+    },
+    "inactive loop": {
+      "reference_estimate": {
+        "value": 0.52,
+        "unit": "dimensionless",
+        "bounds": [
+          0.51,
+          0.53
+        ]
+      },
+      "reference_provenance": "https://doi.org/10.1039/C8SC03669A | Table 1 | inactive loop | apo",
+      "treated_estimate": {
+        "value": 0.46,
+        "unit": "dimensionless",
+        "bounds": [
+          0.44,
+          0.48
+        ]
+      },
+      "treated_provenance": "https://doi.org/10.1039/C8SC03669A | Table 1 | inactive loop | TPX2(1-43)",
+      "change": {
+        "value": -0.06,
+        "unit": "dimensionless",
+        "bounds": [
+          -0.09000000000000002,
+          -0.030000000000000027
+        ]
+      },
+      "direction": "decreased"
+    }
+  },
+  "design_evidence": {
+    "state": "active loop",
+    "population_context": {
+      "target": "Unphosphorylated human Aurora A kinase domain (122-403), TMR-labeled K224C/S283C reporter with C290A/C393A",
+      "state": "active loop",
+      "state_definition": "Fitted population of the activation-loop conformation assigned as active by the K224C/S283C TMR fluorescence reporter.",
+      "conditions": "Single-molecule fluorescence intensity measurements at room temperature on the same reporter construct. Apo and 5 micromolar TPX2(1-43) conditions from Figure 1b and 1f.",
+      "probe": null,
+      "temperature": null
+    },
+    "affinity_context": {
+      "target": "Unphosphorylated human Aurora A kinase domain, donor- and acceptor-labeled FRET construct",
+      "conditions": "Steady-state FRET ligand titrations with the other site vacant or the partner ligand pre-bound. Figure 2c shows separate fitted dissociation constants for ADP and the TPX2 peptide in each occupancy condition.",
+      "temperature": {
+        "value": 295.15,
+        "unit": "K",
+        "bounds": null
+      },
+      "standard_state": "1 mol/L concentration standard for the affinity ratios"
+    },
+    "affinity_match": {
+      "status": "incompatible",
+      "mismatches": [
+        "target",
+        "conditions",
+        "probe"
+      ],
+      "missing": [
+        "temperature"
+      ]
+    },
+    "functional_match": {
+      "status": "missing",
+      "mismatches": [],
+      "missing": []
+    }
+  },
+  "verification": {
+    "published_table": "Both pairs and their fitting errors verified against the publisher PDF, Table 1.",
+    "independent_decimal_comparison": "passed",
+    "companion_affinity_energies_and_bounds": "reproduced",
+    "byte_identical_alternate_standard_units": [
+      "percent",
+      "millimolar",
+      "kcal/mol",
+      "millikelvin"
+    ],
+    "core_import_without_pyunitwizard_landscapemt_or_bindingmt": "passed",
+    "focused_tests": {
+      "files": [
+        "tests/test_state_population.py",
+        "tests/test_thermodynamic_coupling.py",
+        "tests/test_functional_modulation.py",
+        "tests/test_functional_replicates.py",
+        "tests/test_reporting_protocol.py"
+      ],
+      "passed": 52
+    },
+    "ruff_and_developer_guide_index": "passed",
+    "molsyssuite_policy_v1_6_0_checker": "passed locally"
+  }
+}
