@@ -108,6 +108,27 @@ investigated around a similar mean structure. Hypotheses about dynamic allostery
 can also be tested with matched experimental or trajectory evidence.
 [Dynamically driven protein allostery](https://pmc.ncbi.nlm.nih.gov/articles/PMC2757644/)
 
+### Receiving fixed 3LKF pocket rankings
+
+The integration test uses the saved seven-pocket TopoMT result and the
+ElastNetMT 0.3.0 receiving replay added at `fe78fcf`. The replay checks
+the original atom and residue axes, archive readback and delivery of both
+maximum and median rankings to AlloMT. The test also checks the reported
+ESSA2 coverage separately for each pocket. Its five native tryptophan
+targets exercise partial coverage on this cohort.
+[Receiving test](../tests/test_elastnetmt_3lkf_handoff.py) · [ElastNetMT replay](https://git.uibcdf.org/MolI/elastnetmt/src/commit/fe78fcf995776a97b733b0f68d2a8f25cb1f499e/devtools/pocket_handoff_reference.py)
+
+Run from AlloMT with ElastNetMT, MolSysMT and TopoMT importable. Set
+`ALLOMT_3LKF_WORKSPACE` to the directory containing the sibling checkouts
+`elastnetmt` and `topomt`. The test uses the saved fpocket files in the
+TopoMT 3LKF fixture. Use a release-profile ElastNetMT Rust extension for
+routine runs of the complete replay.
+
+```bash
+ALLOMT_3LKF_WORKSPACE=/path/to/workspace \
+  python -m pytest --receptor=llm tests/test_elastnetmt_3lkf_handoff.py
+```
+
 The proposed first increment can consume the delivered models. For further
 objectives, add methods according to the observable. Use contact or interaction
 graphs for candidate communication paths, molecular dynamics and information
