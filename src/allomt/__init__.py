@@ -24,6 +24,14 @@ from .conformational_design import (
     assemble_conformational_design_evidence,
     attach_state_kinetics,
 )
+from .conformational_selection import (
+    ConformationalCandidateDecision,
+    ConformationalCandidateSelection,
+    ConformationalCriterionDecision,
+    ConformationalDesignCriterion,
+    ConformationalDesignObjective,
+    select_conformational_candidates,
+)
 from .design_workflow import (
     CandidateCommunication,
     DesignAnalysis,
@@ -238,7 +246,12 @@ __all__ = [
     "CommunicationModel",
     "CommunicationRoute",
     "ConfigurationPriorities",
+    "ConformationalCandidateDecision",
+    "ConformationalCandidateSelection",
+    "ConformationalCriterionDecision",
+    "ConformationalDesignCriterion",
     "ConformationalDesignEvidence",
+    "ConformationalDesignObjective",
     "ConditionalBinding",
     "ContactSupport",
     "CouplingPath",
@@ -392,6 +405,7 @@ __all__ = [
     "prioritize_sites",
     "prioritize_state_design_sites",
     "prioritize_state_selective_sites",
+    "select_conformational_candidates",
     "select_functional_candidates",
     "select_functional_candidates_across_contexts",
     "summarize_recovery_panel",

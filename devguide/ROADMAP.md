@@ -306,6 +306,16 @@ exercises a population shift, both rate directions and active-state dwell.
 [Kinetic comparison and replay](state_kinetics.md) ·
 [AlloMT #7](https://git.uibcdf.org/MolI/allomt/issues/7)
 
+### P05 conformational candidate objectives
+
+Select candidate exposures against explicit changes in state population or
+directed conformational kinetics. Preserve every criterion, the original
+evidence and any coverage gaps. The mGluR2 replay evaluates published state
+populations. The combined evidence controls exercise conformational and
+kinetic goals in the same objective.
+[Selection and replay](conformational_selection.md) ·
+[AlloMT #8](https://git.uibcdf.org/MolI/allomt/issues/8)
+
 ## Later integration and delivery
 
 Assess visualization, additional mechanisms/methods, portable results, scientific

@@ -1,0 +1,36 @@
+{
+  "case_id": "mouse_mglur2_crd_conformational_candidate_selection",
+  "role": "software validation of a declared conformational design objective using published occupancy estimates",
+  "source": {
+    "doi": "https://doi.org/10.7554/eLife.78982",
+    "pdf": "https://cdn.elifesciences.org/articles/78982/elife-78982-v2.pdf",
+    "pdf_sha256": "fcb5a3fc889481c5f47304bc67fcc29ddd9f4119743718cf0bceca601cbb25da",
+    "location": "Table 3, state 4 at 1 mM glutamate. Figures 3 and 4 and the single-molecule FRET methods.",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "credit": "Liauw, Foroutan, Schamber, Lu, Afsari and Vafabakhsh. eLife 11:e78982 (2022). Selected state 4 mean occupancies and SEMs transcribed from Table 3."
+  },
+  "context": {
+    "target": "Mouse mGluR2 azi-CRD reporter",
+    "state": "active CRD conformation (state 4)",
+    "state_definition": "State 4 occupancy from the fitted area of its single-molecule FRET peak as a fraction of the total fitted peak area.",
+    "conditions": "SiMPull single-molecule FRET of the azi-CRD sensor at fixed saturating glutamate, with glutamate-only reference and the separately indicated modulator exposures.",
+    "probe": "L-glutamate at 1 millimolar"
+  },
+  "objective": {
+    "unit": "dimensionless",
+    "minimum": 0.10
+  },
+  "objective_provenance": "Illustrative software criterion of at least ten percentage points of additional active-state occupancy at the declared exposure.",
+  "uncertainty": {
+    "family_confidence": 0.95,
+    "replicates": 3,
+    "method": "Two-sided Bonferroni-adjusted Student t intervals for the three unique condition means, constrained to the physical fraction range.",
+    "assumptions": "Each condition mean and SEM summarize three independent experiments. The nominal family coverage uses the t-model approximation for experiment-level estimates. The shared reference is counted once.",
+    "propagation": "Propagate the enclosing rectangle to the differences, preserving the observed point and its uncertainty for each candidate."
+  },
+  "reference": {"mean": 0.60386, "sem": 0.01743},
+  "candidates": {
+    "BINA at 10 micromolar": {"mean": 0.74162, "sem": 0.01093},
+    "MNI-137 at 5 micromolar": {"mean": 0.10725, "sem": 0.00734}
+  }
+}

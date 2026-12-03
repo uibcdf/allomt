@@ -41,6 +41,11 @@ The Aurora A phosphorylation replay links both transition directions and the
 mean active-state dwell time to the population evidence.
 [Conformational kinetics](state_kinetics.md)
 
+The first P05 conformational objective selects candidate exposures using
+matched state-population and kinetic intervals. Its mGluR2 replay validates
+the distinction between a definite failure and an unresolved estimate.
+[Conformational candidate selection](conformational_selection.md)
+
 AlloMT #2 delivered an integrated design workflow and a structural evaluation
 panel. `analyze_candidate_sites` compares the same pockets by native geometry,
 functional PRS and contrast against controls, then evaluates communication for

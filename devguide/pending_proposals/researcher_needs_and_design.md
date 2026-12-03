@@ -83,6 +83,10 @@ and kinetics retain their provider coordination.
 [Conformational population shifts](../state_populations.md) ·
 [Conformational kinetics](../state_kinetics.md)
 
+The first P05 conformational selection increment applies population and
+kinetic requirements to individual candidates in a declared context.
+[Conformational candidate selection](../conformational_selection.md)
+
 ## What was refuted
 
 No scientific method or architecture was evaluated and rejected in R01. The

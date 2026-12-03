@@ -135,6 +135,10 @@ Use `compare_state_kinetics` for supplied conformational transition rates and
 dwell times. `attach_state_kinetics` adds the comparisons to the design report.
 [Kinetic comparison and Aurora A replay](devguide/state_kinetics.md)
 
+`select_conformational_candidates` evaluates candidate evidence against
+explicit requirements for a state population or its transition kinetics.
+[Conformational objectives and mGluR2 replay](devguide/conformational_selection.md)
+
 The design discussion spans several rounds. [The developer guide](devguide/README.md)
 maintains the thirteen stated
 needs, accepted objectives, component responsibilities, discussion history, open
