@@ -4,8 +4,9 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 
 <!-- generated: devguide_index -->
 
-### Resolved (2)
+### Resolved (3)
 
+- [`conformational_kinetics.md`](conformational_kinetics.md) — [#7](https://github.com/uibcdf/allomt/issues/7) — Compare supplied conformational rates and dwell times across an intervention. *(resolved, reproduced)*
 - [`conformational_populations.md`](conformational_populations.md) — [#6](https://github.com/uibcdf/allomt/issues/6) — Compare supplied conformational populations and connect compatible design evidence. *(resolved, reproduced)*
 - [`first_scientific_workflow.md`](first_scientific_workflow.md) — [#2](https://github.com/uibcdf/allomt/issues/2) — Deliver reusable allosteric site assessment for pharmacophore-guided design. *(resolved, reproduced)*
 

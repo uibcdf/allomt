@@ -108,3 +108,8 @@ versioned estimates.
 ```bash
 python examples/replay_aurora_a_state_kinetics.py /path/to/new-report.json
 ```
+
+The source replay on Linux with Python 3.14 reproduced the four contrasts
+and their sensitivity ranges. It produced identical bytes under an alternate
+session unit policy. The receipt identifies the input and output digests and
+the 59 focused tests. [Execution evidence](validation/aurora_a_kinetic_execution.json)

@@ -1,0 +1,255 @@
+{
+  "case_id": "human_aurora_a_phosphorylation_loop_kinetics",
+  "execution_date": "2026-12-03",
+  "source_commit": "f88fccfe1838fd220033d6ff75badd95bdf2942d",
+  "command": "python examples/replay_aurora_a_state_kinetics.py /path/to/new-report.json",
+  "report_sha256": "da7ff948d5cfa54d1329e270b0d477f70e83cb33d23fe3a4488cf77ba0373470",
+  "example_sha256": "687667ff3de8ccee9a1165dc7334c4ad0a539b515b5c009c19c024d2d150b62a",
+  "protocol_sha256": "4638a894c15b3af93c4f5bc8ae31fe96d910b8715ae16765bc8f4cf4851b29f1",
+  "sources": {
+    "comparison": {
+      "doi": "https://doi.org/10.1039/C8SC03669A",
+      "article": "https://pubs.rsc.org/en/content/articlelanding/2019/sc/c8sc03669a",
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "credit": "Gilburt, Girvan, Blagg, Ying and Dodson. Chemical Science 10, 4069\u20134076 (2019)."
+    },
+    "phosphorylated_fit": {
+      "doi": "https://doi.org/10.1002/anie.201704654",
+      "article": "https://pubmed.ncbi.nlm.nih.gov/28700101/",
+      "credit": "Gilburt, Sarkar, Sheldrake, Blagg, Ying and Dodson. Angewandte Chemie International Edition 56, 11409\u201311414 (2017)."
+    }
+  },
+  "uncertainty": {
+    "method": "Use each published estimate plus or minus its reported error as a descriptive sensitivity range and propagate the enclosing rectangle.",
+    "entry_rate_source": "The 2017 article is the original source for the phosphorylated entry fit and gives 2.3 plus or minus 0.2 per second. The 2019 comparison quotes 0.1 per second for that error. The replay uses the original fit's error.",
+    "dependence": "The published exit rates use the fitted entry rates and equilibrium constants. The reported active-state dwell times derive from the exit rates in the same model."
+  },
+  "environment": {
+    "platform": "Linux x86_64",
+    "python": "3.14.10",
+    "profile": "MolI_dev@3.14",
+    "import_origin": "Exact temporary source checkout on an explicit PYTHONPATH. The CLI reported the shared environment's existing editable distribution metadata.",
+    "allomt_source_version": "0.1.0+3.gf88fccf",
+    "allomt_distribution_metadata": "0.1.0+9.g906093c",
+    "pyunitwizard": "0.29.5+5.g4b68ca4"
+  },
+  "population": {
+    "context": {
+      "target": "Human Aurora A kinase domain (122-403), K224C/S283C TMR reporter with C290A/C393A",
+      "state": "active loop",
+      "state_definition": "Active activation-loop assignment from the K224C/S283C TMR fluorescence reporter.",
+      "conditions": "Apo single-molecule TMR measurements for the two preparations compared by Gilburt et al. 2019 using the same K224C/S283C reporter and assay design. The treatments differ in activation-loop phosphorylation.",
+      "probe": null,
+      "temperature": null
+    },
+    "modulator": "activation-loop phosphorylation",
+    "reference": {
+      "context": {
+        "target": "Human Aurora A kinase domain (122-403), K224C/S283C TMR reporter with C290A/C393A",
+        "state": "active loop",
+        "state_definition": "Active activation-loop assignment from the K224C/S283C TMR fluorescence reporter.",
+        "conditions": "Apo single-molecule TMR measurements for the two preparations compared by Gilburt et al. 2019 using the same K224C/S283C reporter and assay design. The treatments differ in activation-loop phosphorylation.",
+        "probe": null,
+        "temperature": null
+      },
+      "modulator": null,
+      "estimate": {
+        "value": 0.46,
+        "unit": "dimensionless",
+        "bounds": [
+          0.44,
+          0.48
+        ]
+      },
+      "provenance": "https://doi.org/10.1039/C8SC03669A | Table 1, unphosphorylated K224C/S283C apo"
+    },
+    "treated": {
+      "context": {
+        "target": "Human Aurora A kinase domain (122-403), K224C/S283C TMR reporter with C290A/C393A",
+        "state": "active loop",
+        "state_definition": "Active activation-loop assignment from the K224C/S283C TMR fluorescence reporter.",
+        "conditions": "Apo single-molecule TMR measurements for the two preparations compared by Gilburt et al. 2019 using the same K224C/S283C reporter and assay design. The treatments differ in activation-loop phosphorylation.",
+        "probe": null,
+        "temperature": null
+      },
+      "modulator": "activation-loop phosphorylation",
+      "estimate": {
+        "value": 0.77,
+        "unit": "dimensionless",
+        "bounds": [
+          0.76,
+          0.78
+        ]
+      },
+      "provenance": "https://doi.org/10.1039/C8SC03669A | Table 1, phosphorylated K224C/S283C apo, reproduced from ref. 11"
+    },
+    "change": {
+      "value": 0.31,
+      "unit": "dimensionless",
+      "bounds": [
+        0.28,
+        0.34
+      ]
+    },
+    "neutral_margin": 0.0,
+    "direction": "increased"
+  },
+  "kinetics": {
+    "enter active loop": {
+      "endpoint": "transition_rate",
+      "definition": "Rate of entering the active loop from the inactive loop, fitted on the inactive-state dwell times.",
+      "origin": "inactive loop",
+      "destination": "active loop",
+      "reference": {
+        "estimate": {
+          "value": 2.1,
+          "unit": "1/s",
+          "bounds": [
+            2.0,
+            2.2
+          ]
+        },
+        "provenance": "https://doi.org/10.1039/C8SC03669A | Figure 1e and Results, phosphorylation and residence time",
+        "derivation": null
+      },
+      "treated": {
+        "estimate": {
+          "value": 2.3,
+          "unit": "1/s",
+          "bounds": [
+            2.0999999999999996,
+            2.5
+          ]
+        },
+        "provenance": "https://doi.org/10.1002/anie.201704654 | Figure 2b and accompanying text",
+        "derivation": null
+      },
+      "change": {
+        "value": 0.19999999999999973,
+        "unit": "1/s",
+        "bounds": [
+          -0.10000000000000053,
+          0.5
+        ]
+      },
+      "direction": "unresolved",
+      "match": {
+        "status": "compatible",
+        "mismatches": [],
+        "missing": []
+      }
+    },
+    "leave active loop": {
+      "endpoint": "transition_rate",
+      "definition": "Rate of entering the inactive loop from the active loop under the published two-state model.",
+      "origin": "active loop",
+      "destination": "inactive loop",
+      "reference": {
+        "estimate": {
+          "value": 2.4,
+          "unit": "1/s",
+          "bounds": [
+            2.1999999999999997,
+            2.6
+          ]
+        },
+        "provenance": "https://doi.org/10.1039/C8SC03669A | Results, phosphorylation and residence time",
+        "derivation": "Reported calculation from the fitted activation rate and the conformational equilibrium constant."
+      },
+      "treated": {
+        "estimate": {
+          "value": 0.7,
+          "unit": "1/s",
+          "bounds": [
+            0.49999999999999994,
+            0.8999999999999999
+          ]
+        },
+        "provenance": "https://doi.org/10.1002/anie.201704654 | Results, text accompanying Figure 2b",
+        "derivation": "Reported calculation from the fitted activation rate and the conformational equilibrium constant."
+      },
+      "change": {
+        "value": -1.7,
+        "unit": "1/s",
+        "bounds": [
+          -2.1,
+          -1.2999999999999998
+        ]
+      },
+      "direction": "decreased",
+      "match": {
+        "status": "compatible",
+        "mismatches": [],
+        "missing": []
+      }
+    },
+    "active loop dwell": {
+      "endpoint": "mean_dwell_time",
+      "definition": "Mean duration of a visit to the active loop before an exit in the published two-state model.",
+      "origin": "active loop",
+      "destination": null,
+      "reference": {
+        "estimate": {
+          "value": 0.4,
+          "unit": "s",
+          "bounds": [
+            0.30000000000000004,
+            0.5
+          ]
+        },
+        "provenance": "https://doi.org/10.1039/C8SC03669A | Results, phosphorylation and residence time",
+        "derivation": "Reported residence estimate from the exit rate in the same two-state model."
+      },
+      "treated": {
+        "estimate": {
+          "value": 1.5,
+          "unit": "s",
+          "bounds": [
+            1.0,
+            2.0
+          ]
+        },
+        "provenance": "https://doi.org/10.1039/C8SC03669A | Results, phosphorylation and residence time",
+        "derivation": "Reported residence estimate from the exit rate in the same two-state model."
+      },
+      "change": {
+        "value": 1.1,
+        "unit": "s",
+        "bounds": [
+          0.5,
+          1.7
+        ]
+      },
+      "direction": "increased",
+      "match": {
+        "status": "compatible",
+        "mismatches": [],
+        "missing": []
+      }
+    }
+  },
+  "verification": {
+    "published_observations": "Verified the reported population pair and all rate and dwell inputs against the primary publications cited in the protocol.",
+    "independent_decimal_comparison": "passed",
+    "byte_identical_alternate_standard_units": [
+      "percent",
+      "millisecond",
+      "kcal/mol"
+    ],
+    "prior_population_example_remains_byte_identical": true,
+    "core_import_without_pyunitwizard_landscapemt_or_bindingmt": "passed",
+    "focused_tests": {
+      "files": [
+        "tests/test_state_kinetics.py",
+        "tests/test_state_population.py",
+        "tests/test_thermodynamic_coupling.py",
+        "tests/test_functional_modulation.py",
+        "tests/test_functional_replicates.py",
+        "tests/test_reporting_protocol.py"
+      ],
+      "passed": 59
+    },
+    "ruff_and_developer_guide_index": "passed",
+    "molsyssuite_policy_v1_6_0_checker": "passed locally"
+  }
+}

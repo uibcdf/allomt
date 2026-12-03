@@ -1,12 +1,12 @@
 ---
 summary: Compare supplied conformational rates and dwell times across an intervention.
 issue: uibcdf/allomt#7
-status: active
+status: resolved
 opened: 2026-12-03
-closed:
-verification: inspected
+closed: 2026-12-03
+verification: reproduced
 area: [scientific-design, p03]
-guard:
+guard: tests/test_state_kinetics.py
 normative:
 blocked_by: []
 supersedes: []
@@ -55,3 +55,19 @@ provider routes.
 - Preserve incomplete evidence, signed changes, uncertainty and derivations.
 - Reproduce the published Aurora A results and link both transition
   directions and the dwell change to the active-loop population comparison.
+
+## Technical closeout
+
+The source replay at `f88fccf` reproduced the 31 percentage point increase
+in active-loop population, the unresolved entry-rate change, the lower exit
+rate and the 1.1 s increase in mean dwell time. Independent arithmetic
+agreed with the reported changes and their sensitivity ranges. The three
+kinetic comparisons matched the defined population state and retained the
+direction and derivation of each estimate. The replay under an alternative
+unit policy matched byte for byte.
+[Execution receipt](../validation/aurora_a_kinetic_execution.json)
+
+The 59 focused tests passed. The durable guard exercises directed transition
+matching, physical units, missing estimates, propagated uncertainty and
+conflicting state definitions.
+[Regression guard](../../tests/test_state_kinetics.py)
