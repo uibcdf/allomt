@@ -80,7 +80,9 @@ experiment-level uncertainty.
 | MNI-137, 5 µM | −49.66 | [−68.61, −30.71] | Fails |
 
 The BINA range overlaps the goal. The MNI-137 range lies fully below it.
-The report returns an empty shortlist under this objective.
+The report returns an empty shortlist under this objective. An independent
+calculation reproduced the ranges and decisions.
+[Execution receipt](validation/mglur2_conformational_selection_execution.json)
 
 With AlloMT and SciPy available, run the offline replay from the versioned
 data summaries.

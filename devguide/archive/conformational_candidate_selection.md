@@ -1,12 +1,12 @@
 ---
 summary: Select candidates against declared conformational population and kinetic goals.
 issue: uibcdf/allomt#8
-status: active
+status: resolved
 opened: 2026-12-03
-closed:
-verification: inspected
+closed: 2026-12-03
+verification: reproduced
 area: [scientific-design, p05]
-guard:
+guard: tests/test_conformational_selection.py
 normative:
 blocked_by: []
 supersedes: []
@@ -52,3 +52,19 @@ binding quantities, pharmacophores and molecular design inputs.
 - Preserve outcomes for missing, incompatible, overlapping or ambiguous evidence.
 - Reproduce the published mGluR2 decisions, and show that a compatible candidate
   can meet combined population and kinetic goals on analytic controls.
+
+## Technical closeout
+
+The replay used source commit `8b433b6` and the published mouse mGluR2
+occupancy summaries. Against the illustrative goal of a ten percentage point
+increase in state 4 occupancy, BINA was unresolved and MNI-137 failed. The
+selection was empty. An independent calculation reproduced both ranges and
+decisions. The alternate standard unit policy and both prior Aurora A
+replays reproduced their reports byte for byte.
+[Execution receipt](../validation/mglur2_conformational_selection_execution.json)
+
+The 65 focused tests passed. The durable guard shows that a candidate with
+compatible changes can meet a combined population and dwell time objective.
+It also exercises directed rate matching, inclusive bounds, and insufficient
+or conflicting evidence.
+[Regression guard](../../tests/test_conformational_selection.py)

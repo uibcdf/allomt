@@ -1,0 +1,149 @@
+{
+  "case_id": "mouse_mglur2_crd_conformational_candidate_selection",
+  "execution_date": "2026-12-03",
+  "source_commit": "8b433b63cd05794bfaf3c5378c167ef4a732f584",
+  "command": "python examples/replay_mglur2_conformational_selection.py /path/to/new-report.json",
+  "report_sha256": "01d947e6e3115c74867881fe380def05a553879f77eddf0b30b23a24fc219271",
+  "example_sha256": "b2b620555f3f30a5bf231f664d30962c56654997d41cf2347277d73162434d5d",
+  "protocol_sha256": "74c535074724e21544bd507d37ae0fcb258b2a147c7bb454a3481118c4f51a7f",
+  "source": {
+    "doi": "https://doi.org/10.7554/eLife.78982",
+    "pdf": "https://cdn.elifesciences.org/articles/78982/elife-78982-v2.pdf",
+    "pdf_sha256": "fcb5a3fc889481c5f47304bc67fcc29ddd9f4119743718cf0bceca601cbb25da",
+    "location": "Table 3, state 4 at 1 mM glutamate. Figures 3 and 4 and the single-molecule FRET methods.",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "credit": "Liauw, Foroutan, Schamber, Lu, Afsari and Vafabakhsh. eLife 11:e78982 (2022). Selected state 4 mean occupancies and SEMs transcribed from Table 3."
+  },
+  "uncertainty": {
+    "family_confidence": 0.95,
+    "replicates": 3,
+    "method": "Two-sided Bonferroni-adjusted Student t intervals for the three unique condition means, constrained to the physical fraction range.",
+    "assumptions": "Each condition mean and SEM summarize three independent experiments. The nominal family coverage uses the t-model approximation for experiment-level estimates. The shared reference is counted once.",
+    "propagation": "Propagate the enclosing rectangle to the differences, preserving the observed point and its uncertainty for each candidate.",
+    "parameter_count": 3,
+    "critical_value": 7.648803937915537
+  },
+  "environment": {
+    "platform": "Linux x86_64",
+    "python": "3.14.10",
+    "profile": "MolI_dev@3.14",
+    "import_origin": "Exact temporary source checkout on an explicit PYTHONPATH. The CLI recorded the shared environment's existing editable distribution metadata.",
+    "allomt_source_version": "0.1.0+5.g8b433b6",
+    "allomt_distribution_metadata": "0.1.0+9.g906093c",
+    "scipy": "1.18.1",
+    "pyunitwizard": "0.29.5+5.g4b68ca4"
+  },
+  "objective": {
+    "context": {
+      "target": "Mouse mGluR2 azi-CRD reporter",
+      "state": "active CRD conformation (state 4)",
+      "state_definition": "State 4 occupancy from the fitted area of its single-molecule FRET peak as a fraction of the total fitted peak area.",
+      "conditions": "SiMPull single-molecule FRET of the azi-CRD sensor at fixed saturating glutamate, with glutamate-only reference and the separately indicated modulator exposures.",
+      "probe": "L-glutamate at 1 millimolar",
+      "temperature": null
+    },
+    "criteria": [
+      {
+        "unit": "dimensionless",
+        "minimum": 0.1,
+        "maximum": null,
+        "kinetic_context": null
+      }
+    ]
+  },
+  "objective_provenance": "Illustrative software criterion of at least ten percentage points of additional active-state occupancy at the declared exposure.",
+  "reference": {
+    "input": {
+      "mean": 0.60386,
+      "sem": 0.01743
+    },
+    "estimate": {
+      "value": 0.60386,
+      "unit": "dimensionless",
+      "bounds": [
+        0.47054134736213216,
+        0.7371786526378677
+      ]
+    },
+    "provenance": "https://doi.org/10.7554/eLife.78982 | Table 3 | state 4 | glutamate-only reference"
+  },
+  "decisions": {
+    "BINA at 10 micromolar": {
+      "input": {
+        "mean": 0.74162,
+        "sem": 0.01093
+      },
+      "treated_estimate": {
+        "value": 0.74162,
+        "unit": "dimensionless",
+        "bounds": [
+          0.6580185729585831,
+          0.8252214270414168
+        ]
+      },
+      "population_direction": "unresolved",
+      "change": {
+        "value": 0.13776,
+        "unit": "dimensionless",
+        "bounds": [
+          -0.07916007967928462,
+          0.3546800796792846
+        ]
+      },
+      "status": "unresolved",
+      "reason": "overlaps_required_range"
+    },
+    "MNI-137 at 5 micromolar": {
+      "input": {
+        "mean": 0.10725,
+        "sem": 0.00734
+      },
+      "treated_estimate": {
+        "value": 0.10725,
+        "unit": "dimensionless",
+        "bounds": [
+          0.051107779095699954,
+          0.16339222090430006
+        ]
+      },
+      "population_direction": "decreased",
+      "change": {
+        "value": -0.49660999999999994,
+        "unit": "dimensionless",
+        "bounds": [
+          -0.6860708735421678,
+          -0.3071491264578321
+        ]
+      },
+      "status": "fails",
+      "reason": "outside_required_range"
+    }
+  },
+  "selected": [],
+  "checks": {
+    "primary_source_and_source_file_digests": "passed",
+    "published_input_transcription": "Table 3 occupancy means and SEMs match the three versioned summaries.",
+    "independent_decimal_comparison": "An analytic two-degree-of-freedom Student t quantile and an independent propagation reproduced the intervals and threshold decisions.",
+    "byte_identical_alternate_standard_units": [
+      "percent",
+      "millisecond",
+      "kcal/mol"
+    ],
+    "prior_aurora_a_population_and_kinetics_reports_byte_identical": true,
+    "core_import_without_scipy_pyunitwizard_landscapemt_or_bindingmt": "passed",
+    "focused_tests": {
+      "files": [
+        "tests/test_conformational_selection.py",
+        "tests/test_state_population.py",
+        "tests/test_state_kinetics.py",
+        "tests/test_functional_design.py",
+        "tests/test_functional_selectivity.py",
+        "tests/test_reporting_protocol.py"
+      ],
+      "passed": 65
+    },
+    "ruff_and_developer_guide_index": "passed",
+    "molsyssuite_policy_v1_6_0_checker": "passed locally with --skip-guide-content",
+    "scope": "Source replay and focused tests. Installed-package, platform-matrix and hosted gate evidence have their own receiving scope."
+  }
+}
