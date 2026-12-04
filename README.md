@@ -155,6 +155,10 @@ Use `evaluate_design_decision_panel` to compare joint decisions with the
 functional-only baseline at frozen candidate exposures.
 [Decision panel and P2X4 replay](devguide/decision_panel.md)
 
+Use `evaluate_dose_selectivity_panel` to validate tested-dose selectivity
+against a matched target-only baseline.
+[Dose selectivity panel](devguide/dose_decision_panel.md)
+
 The design discussion spans several rounds. [The developer guide](devguide/README.md)
 maintains the thirteen stated
 needs, accepted objectives, component responsibilities, discussion history, open

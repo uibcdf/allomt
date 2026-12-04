@@ -104,6 +104,10 @@ The first P07 decision panel compares joint eligibility with the functional
 baseline under frozen reference objectives and preserves abstention.
 [Design decision panel](../decision_panel.md)
 
+The P07 tested-dose panel checks cross-activity, abstention and agreement
+against a matched target-only baseline in multiple receptor cohorts.
+[Dose selectivity panel](../dose_decision_panel.md)
+
 ## What was refuted
 
 No scientific method or architecture was evaluated and rejected in R01. The

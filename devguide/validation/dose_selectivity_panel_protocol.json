@@ -1,0 +1,77 @@
+{
+  "case_id": "tested_dose_selectivity_reference_panel",
+  "role": "Audit supported dose selection, cross-activity, incomplete evidence and abstention.",
+  "gaba_a": {
+    "source": {
+      "doi": "https://doi.org/10.1016/j.ejphar.2010.03.015",
+      "article": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7615656/",
+      "archive_xml": "https://pmc.ncbi.nlm.nih.gov/api/oai/v1/mh/?verb=GetRecord&identifier=oai:pubmedcentral.nih.gov:7615656&metadataPrefix=pmc",
+      "retrieved_xml_sha256": "8a8896bc850dfb1c3793471f2b1ea1b05dbaff202bbe6c2183ae03a247bc9ea6",
+      "institution_pdf": "https://neurocluster-db.meduniwien.ac.at/db_files/pub_art_214.pdf",
+      "institution_pdf_sha256": "fb384ecdf09a748fee6a68b1802a8c4bd9dbd60f27aed8a2a4361a8a05bf4762",
+      "location": "Table 1, wild-type alpha1-beta3-gamma2, alpha2-beta3-gamma2 and alpha3-beta3-gamma2 columns.",
+      "credit": "Ramerstorfer, Furtmüller, Vogel, Huck and Sieghart. European Journal of Pharmacology 636, 18–27 (2010)."
+    },
+    "assay": {
+      "endpoint": "GABA-evoked chloride current",
+      "probe": "GABA at each oocyte's own EC3",
+      "conditions": "Recombinant rat GABA-A receptor in Xenopus oocytes, with the probe response normalized within each construct as in Table 1.",
+      "unit": "percent of the oocyte's GABA EC3 control current"
+    },
+    "receptors": {
+      "alpha1": "Rat GABA-A alpha1-beta3-gamma2",
+      "alpha2": "Rat GABA-A alpha2-beta3-gamma2",
+      "alpha3": "Rat GABA-A alpha3-beta3-gamma2"
+    },
+    "concentrations": [0.1, 1.0, 10.0],
+    "concentration_unit": "uM",
+    "bounds": "The input ranges use each reported mean plus or minus its SEM as descriptive envelopes. Entries marked ns carry no quantitative point or enclosing bound.",
+    "goal": {
+      "alpha1": {"minimum": 160},
+      "alpha2": {"minimum": 85, "maximum": 145},
+      "alpha3": {"minimum": 85, "maximum": 145}
+    },
+    "observations": {
+      "zolpidem": {
+        "0.1": {"alpha1": [180, 14], "alpha2": [132, 4], "alpha3": [121, 3]},
+        "1.0": {"alpha1": [310, 36], "alpha2": [280, 19], "alpha3": [255, 14]},
+        "10.0": {"alpha1": [417, 51], "alpha2": [511, 9], "alpha3": [645, 50]}
+      },
+      "diazepam": {
+        "0.1": {"alpha1": [239, 23], "alpha2": [426, 22], "alpha3": [437, 32]},
+        "1.0": {"alpha1": [314, 29], "alpha2": [536, 26], "alpha3": [752, 48]},
+        "10.0": {"alpha1": [324, 22], "alpha2": [532, 20], "alpha3": [738, 36]}
+      },
+      "CL 218872": {
+        "0.1": {"alpha1": [119, 7], "alpha2": "ns", "alpha3": [114, 2]},
+        "1.0": {"alpha1": [172, 10], "alpha2": "ns", "alpha3": [138, 7]},
+        "10.0": {"alpha1": [214, 13], "alpha2": [162, 3], "alpha3": [195, 8]}
+      }
+    },
+    "cases": [
+      {"case_id": "zolpidem_low", "compound": "zolpidem", "concentration": 0.1, "expected": "meets", "rationale": "The target interval [166, 194] clears the minimum. Both comparator intervals are within tolerance."},
+      {"case_id": "zolpidem_mid", "compound": "zolpidem", "concentration": 1.0, "expected": "fails", "rationale": "Both comparator intervals exceed 145."},
+      {"case_id": "zolpidem_high", "compound": "zolpidem", "concentration": 10.0, "expected": "fails", "rationale": "Both comparator intervals exceed 145."},
+      {"case_id": "diazepam_low", "compound": "diazepam", "concentration": 0.1, "expected": "fails", "rationale": "Both comparator intervals exceed 145."},
+      {"case_id": "diazepam_mid", "compound": "diazepam", "concentration": 1.0, "expected": "fails", "rationale": "Both comparator intervals exceed 145."},
+      {"case_id": "diazepam_high", "compound": "diazepam", "concentration": 10.0, "expected": "fails", "rationale": "Both comparator intervals exceed 145."},
+      {"case_id": "cl218872_low", "compound": "CL 218872", "concentration": 0.1, "expected": "fails", "rationale": "The target upper bound is 126, below 160."},
+      {"case_id": "cl218872_mid", "compound": "CL 218872", "concentration": 1.0, "expected": "unresolved", "rationale": "The source marks alpha2 ns. The other two receptors meet their intervals."},
+      {"case_id": "cl218872_high", "compound": "CL 218872", "concentration": 10.0, "expected": "fails", "rationale": "Both comparator intervals exceed 145."}
+    ],
+    "controls": [
+      {"case_id": "zolpidem_low_comparator_withheld", "compound": "zolpidem", "concentration": 0.1, "withheld_context": "alpha2", "expected": "meets", "rationale": "The same full-reference case meets; withhold the alpha2 observation in the replay."},
+      {"case_id": "zolpidem_low_stricter_target", "compound": "zolpidem", "concentration": 0.1, "target_minimum": 180, "expected": "unresolved", "rationale": "The target interval [166, 194] overlaps the stricter threshold."}
+    ]
+  },
+  "mglur": {
+    "input": {
+      "file": "mglur2_mglur3_dose_selectivity_protocol.json",
+      "sha256": "5f74372f46481073f9784c3055377b8028463e06508e85c44db8362f2da7aca8"
+    },
+    "cases": [
+      {"case_id": "mglur_bina", "study": "bina", "compound": "BINA", "concentration": 1.1, "expected": "meets", "rationale": "Earlier assay reference for BINA at the approximate 1.1 micromolar plotted point."},
+      {"case_id": "mglur_mni", "study": "mni_137", "compound": "MNI-137", "concentration": 10.0, "expected": "fails", "rationale": "Previously measured full inhibition in the comparator exceeds its tolerance."}
+    ]
+  }
+}

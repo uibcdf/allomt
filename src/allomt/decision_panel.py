@@ -18,6 +18,13 @@ _CALLED = ("meets", "fails")
 _OUTCOMES = (*_REFERENCE_OUTCOMES, "not_run", "execution_failed")
 
 
+def _reference_fields(reference):
+    for field in ("case_id", "group", "candidate_id", "source", "rationale"):
+        _text(getattr(reference, field), field)
+    if reference.expected not in _REFERENCE_OUTCOMES:
+        raise ValueError("reference outcome must be meets, fails or unresolved")
+
+
 @dataclass(frozen=True)
 class DesignDecisionReference:
     """One candidate and declared exposure with a reference outcome and provenance."""
@@ -31,12 +38,9 @@ class DesignDecisionReference:
     rationale: str
 
     def __post_init__(self):
-        for field in ("case_id", "group", "candidate_id", "source", "rationale"):
-            _text(getattr(self, field), field)
+        _reference_fields(self)
         if not isinstance(self.objective, AllostericDesignObjective):
             raise TypeError("a panel case requires an AllostericDesignObjective")
-        if self.expected not in _REFERENCE_OUTCOMES:
-            raise ValueError("reference outcome must be meets, fails or unresolved")
 
 
 @dataclass(frozen=True)
@@ -221,7 +225,7 @@ def _method_summary(cases, method):
     )
 
 
-def _paired_summary(cases):
+def _paired_counts(cases, primary, baseline):
     correctness = dict.fromkeys(
         ((True, True), (True, False), (False, True), (False, False)), 0
     )
@@ -230,11 +234,17 @@ def _paired_summary(cases):
         expected = case.reference.expected
         if expected not in _CALLED:
             continue
-        called = case.joint in _CALLED, case.functional_only in _CALLED
+        first, second = getattr(case, primary), getattr(case, baseline)
+        called = first in _CALLED, second in _CALLED
         if all(called):
-            correctness[case.joint == expected, case.functional_only == expected] += 1
+            correctness[first == expected, second == expected] += 1
         else:
             availability[called] += 1
+    return correctness, availability
+
+
+def _paired_summary(cases):
+    correctness, availability = _paired_counts(cases, "joint", "functional_only")
     return DesignDecisionPairedSummary(
         both_correct=correctness[True, True],
         only_joint_correct=correctness[True, False],
@@ -254,6 +264,28 @@ def _summarize(cases):
     )
 
 
+def _pair_references(references, reports, reference_type):
+    keyed = {}
+    for reference in references:
+        if not isinstance(reference, reference_type):
+            raise TypeError(f"supply {reference_type.__name__} cases")
+        if reference.case_id in keyed:
+            raise ValueError("reference case IDs must be unique")
+        keyed[reference.case_id] = reference
+    if not keyed:
+        raise ValueError("declare at least one reference case")
+    if reports.keys() - keyed.keys():
+        raise ValueError("case reports must use declared reference case IDs")
+    return ((reference, reports.get(case_id)) for case_id, reference in keyed.items())
+
+
+def _case_groups(cases):
+    grouped = {}
+    for case in cases:
+        grouped.setdefault(case.reference.group, []).append(case)
+    return grouped
+
+
 def evaluate_design_decision_panel(
     references: Iterable[DesignDecisionReference],
     *,
@@ -270,26 +302,14 @@ def evaluate_design_decision_panel(
     and excluded from correctness denominators. Group labels preserve related
     studies or control cohorts in the descriptive summaries.
     """
-    keyed = {}
-    for reference in references:
-        if not isinstance(reference, DesignDecisionReference):
-            raise TypeError("supply DesignDecisionReference cases")
-        if reference.case_id in keyed:
-            raise ValueError("reference case IDs must be unique")
-        keyed[reference.case_id] = reference
-    if not keyed:
-        raise ValueError("declare at least one reference case")
-    if reports.keys() - keyed.keys():
-        raise ValueError("case reports must use declared reference case IDs")
     cases = tuple(
-        _evaluate_case(reference, reports.get(case_id))
-        for case_id, reference in keyed.items()
+        _evaluate_case(reference, report)
+        for reference, report in _pair_references(
+            references, reports, DesignDecisionReference
+        )
     )
-    grouped = {}
-    for case in cases:
-        grouped.setdefault(case.reference.group, []).append(case)
     return DesignDecisionPanel(
         cases,
         _summarize(cases),
-        {group: _summarize(rows) for group, rows in grouped.items()},
+        {group: _summarize(rows) for group, rows in _case_groups(cases).items()},
     )

@@ -357,6 +357,16 @@ those data and the prior mGluR2 incompatibility replay.
 [Decision panel and replay](decision_panel.md) ·
 [AlloMT #12](https://git.uibcdf.org/MolI/allomt/issues/12)
 
+### P07 validation of tested-dose selectivity
+
+Compare full selectivity decisions with the same target-only criteria
+at frozen compound exposures. The GABA-A panel adds positive, cross-active
+and unquantified reference cases across three receptor subtypes. The prior
+mGluR replays and the withheld comparator control retain their study group
+and evidence coverage.
+[Dose selectivity panel](dose_decision_panel.md) ·
+[AlloMT #13](https://git.uibcdf.org/MolI/allomt/issues/13)
+
 ## Later integration and delivery
 
 Assess visualization, additional mechanisms/methods, portable results, scientific

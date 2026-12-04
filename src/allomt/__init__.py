@@ -62,6 +62,14 @@ from .distal_footprints import (
     ResidueContacts,
     extract_distal_footprints,
 )
+from .dose_decision_panel import (
+    DoseSelectivityPairedSummary,
+    DoseSelectivityPanel,
+    DoseSelectivityPanelCase,
+    DoseSelectivityPanelSummary,
+    DoseSelectivityReference,
+    evaluate_dose_selectivity_panel,
+)
 from .dose_selectivity import (
     AllostericDoseCandidate,
     AllostericDoseDecision,
@@ -312,6 +320,11 @@ __all__ = [
     "DesignDecisionReference",
     "DistalFootprints",
     "DistalSitePriorities",
+    "DoseSelectivityPairedSummary",
+    "DoseSelectivityPanel",
+    "DoseSelectivityPanelCase",
+    "DoseSelectivityPanelSummary",
+    "DoseSelectivityReference",
     "EnsembleRouteComparison",
     "EnsembleRouteSupport",
     "EnsembleSiteRouteComparison",
@@ -454,6 +467,7 @@ __all__ = [
     "compare_state_kinetics",
     "compare_state_populations",
     "evaluate_design_decision_panel",
+    "evaluate_dose_selectivity_panel",
     "evaluate_site_poses",
     "evaluate_site_recovery",
     "explain_state_design_site",

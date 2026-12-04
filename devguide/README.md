@@ -65,6 +65,11 @@ with published P2X4 readouts and abstention controls. Its summaries show both
 decision coverage and agreement with resolved references.
 [Design decision panel](decision_panel.md)
 
+The tested-dose panel compares selectivity with the same target criteria
+and preserves incomplete comparator evidence. It uses published GABA-A
+subtype data and the prior mGluR replays.
+[Dose selectivity panel](dose_decision_panel.md)
+
 AlloMT #2 delivered an integrated design workflow and a structural evaluation
 panel. `analyze_candidate_sites` compares the same pockets by native geometry,
 functional PRS and contrast against controls, then evaluates communication for
