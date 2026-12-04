@@ -88,6 +88,10 @@ The assembly function assessment tests a fixed-activity mixture model
 against matched function and retains independently usable mismatched
 observations. [Assembly and functional evidence](assembly_function.md)
 
+The assembly selector checks exact candidate exposures and their uncertainty
+against declared assembly and functional requirements.
+[Assembly objectives and PKM2 replay](assembly_selection.md)
+
 AlloMT #2 delivered an integrated design workflow and a structural evaluation
 panel. `analyze_candidate_sites` compares the same pockets by native geometry,
 functional PRS and contrast against controls, then evaluates communication for

@@ -19,6 +19,15 @@ _Basis = Literal["particle_fraction", "subunit_fraction", "signal_fraction"]
 _UNIT = "dimensionless"
 
 
+def _exposure_history(labels):
+    if isinstance(labels, str):
+        raise TypeError("exposures must be an ordered sequence of labels")
+    exposures = tuple(labels)
+    for exposure in exposures:
+        _text(exposure, "exposure")
+    return exposures
+
+
 @dataclass(frozen=True)
 class AssemblyState:
     """A named assembly and the component counts of one particle."""
@@ -102,11 +111,7 @@ class AssemblyDistribution:
         _text(self.provenance, "assembly distribution provenance")
         if not isinstance(self.context, AssemblyDistributionContext):
             raise TypeError("declare an AssemblyDistributionContext")
-        if isinstance(self.exposures, str):
-            raise TypeError("exposures must be an ordered sequence of labels")
-        exposures = tuple(self.exposures)
-        for exposure in exposures:
-            _text(exposure, "exposure")
+        exposures = _exposure_history(self.exposures)
         fractions = tuple(self.fractions)
         if any(not isinstance(row, AssemblyFraction) for row in fractions):
             raise TypeError("distribution estimates must be AssemblyFraction records")
@@ -180,10 +185,14 @@ def _shift(state, before, after, margin):
     return AssemblyShift(state, difference, _direction(difference, margin))
 
 
-def _match_context(reference, other):
-    if set(reference.states) != set(other.states) or reference != replace(
+def _same_context(reference, other):
+    return set(reference.states) == set(other.states) and reference == replace(
         other, states=reference.states
-    ):
+    )
+
+
+def _match_context(reference, other):
+    if not _same_context(reference, other):
         raise ValueError(
             "assembly distributions require matching contexts, basis and normalization"
         )

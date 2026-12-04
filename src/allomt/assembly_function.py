@@ -4,7 +4,11 @@ from dataclasses import dataclass
 from math import fsum
 from typing import Literal
 
-from .assembly_distributions import AssemblyDistributionComparison, AssemblyState
+from .assembly_distributions import (
+    AssemblyDistributionComparison,
+    AssemblyState,
+    _exposure_history,
+)
 from .conformational_design import EvidenceMatch, _match
 from .functional_modulation import (
     FunctionalChange,
@@ -59,13 +63,7 @@ class AssemblyFunctionalContrast:
 
     def __post_init__(self):
         for name in ("reference_exposures", "treated_exposures"):
-            labels = getattr(self, name)
-            if isinstance(labels, str):
-                raise TypeError("exposures must be an ordered sequence of labels")
-            labels = tuple(labels)
-            for label in labels:
-                _text(label, "exposure")
-            object.__setattr__(self, name, labels)
+            object.__setattr__(self, name, _exposure_history(getattr(self, name)))
         for readout in (self.reference, self.treated):
             if readout is not None:
                 _readout_on_scale(readout, self.context)

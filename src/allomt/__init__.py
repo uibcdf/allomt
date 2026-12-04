@@ -30,6 +30,15 @@ from .assembly_function import (
     AssemblyFunctionAssessment,
     assess_assembly_function,
 )
+from .assembly_selection import (
+    AssemblyCandidateDecision,
+    AssemblyCandidateSelection,
+    AssemblyCriterionDecision,
+    AssemblyDesignCandidate,
+    AssemblyDesignCriterion,
+    AssemblyDesignObjective,
+    select_assembly_candidates,
+)
 from .communication import (
     CommunicationAnalysis,
     CommunicationConfiguration,
@@ -314,6 +323,12 @@ __all__ = [
     "AllostericDoseObjective",
     "AllostericDoseSelection",
     "AssemblyActivityModel",
+    "AssemblyCandidateDecision",
+    "AssemblyCandidateSelection",
+    "AssemblyCriterionDecision",
+    "AssemblyDesignCandidate",
+    "AssemblyDesignCriterion",
+    "AssemblyDesignObjective",
     "AssemblyDistribution",
     "AssemblyDistributionComparison",
     "AssemblyDistributionContext",
@@ -531,6 +546,7 @@ __all__ = [
     "prioritize_state_selective_sites",
     "select_allosteric_candidates",
     "select_allosteric_doses",
+    "select_assembly_candidates",
     "select_conformational_candidates",
     "select_functional_candidates",
     "select_functional_candidates_across_contexts",

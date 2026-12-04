@@ -125,6 +125,10 @@ Use `assess_assembly_function` to compare functional changes with the
 prediction from a declared fixed-activity assembly model.
 [Assembly and functional evidence](devguide/assembly_function.md)
 
+Use `select_assembly_candidates` to shortlist exact exposures against
+assembly and optional functional requirements.
+[Assembly objectives and PKM2 replay](devguide/assembly_selection.md)
+
 Use `compare_site_motion` to compare a specified directional perturbation
 with an aligned structural change at the functional region.
 Use `compare_communication_routes` to compare alternative contact-supported

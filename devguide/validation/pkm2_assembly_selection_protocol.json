@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "study": {
+    "doi": "10.1038/s41467-024-51875-9",
+    "panel": "Figure 1c, glycerol gradient immunoblot profiles of recombinant human PKM2",
+    "primary_xml_url": "https://pmc.ncbi.nlm.nih.gov/api/oai/v1/mh/?verb=GetRecord&identifier=oai:pubmedcentral.nih.gov:11358145&metadataPrefix=pmc",
+    "primary_xml_sha256": "06183689178cee62abddfa5d664823a795a5c5ee2b3d9fc632e09e2e4e53adc2",
+    "workbook_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-024-51875-9/MediaObjects/41467_2024_51875_MOESM7_ESM.xlsx",
+    "workbook_sha256": "13d93b51b4529f5929f5df29c5c5553428c587e919ad00d1f894bf002a9c9dad",
+    "workbook_sheet": "Figure 1c",
+    "figure_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-024-51875-9/MediaObjects/41467_2024_51875_Fig1_HTML.png",
+    "figure_sha256": "aeb974d61cf7e7d15811d05199e21fbf9cbff61814a2343cc9753c669c65a4cb",
+    "target": "human PKM2",
+    "conditions": "recombinant PKM2 glycerol-gradient immunoblot profiles, Figure 1c",
+    "normalization": "Fraction of summed reported PKM2 immunoblot signal in fractions 16–36 within each replicate",
+    "basis": "signal_fraction",
+    "region": {
+      "light_fractions": [
+        16,
+        26
+      ],
+      "tetramer_enriched_fractions": [
+        27,
+        36
+      ]
+    },
+    "bounds": "Minimum and maximum of the replicate signal fractions"
+  },
+  "objective": {
+    "minimum_fraction": 0.7,
+    "minimum_shift": 0.1
+  },
+  "conditions": {
+    "vehicle": {
+      "source_condition": "WT-Con",
+      "exposures": [],
+      "replicates": [
+        {
+          "column": "C",
+          "light_signal": "3.168589257768285240",
+          "tetramer_region_signal": "4.947538853728875599"
+        },
+        {
+          "column": "D",
+          "light_signal": "4.55692980380817214",
+          "tetramer_region_signal": "6.59708822936656099"
+        },
+        {
+          "column": "E",
+          "light_signal": "4.53118629282307580",
+          "tetramer_region_signal": "6.75131088628239351"
+        },
+        {
+          "column": "F",
+          "light_signal": "2.43352154900369682",
+          "tetramer_region_signal": "6.10449914344964412"
+        },
+        {
+          "column": "G",
+          "light_signal": "8.45083130988096269",
+          "tetramer_region_signal": "3.59496452235373748"
+        }
+      ]
+    },
+    "fbp": {
+      "source_condition": "WT-FBP",
+      "exposures": [
+        "fructose 1,6-bisphosphate at 100 micromolar"
+      ],
+      "replicates": [
+        {
+          "column": "J",
+          "light_signal": "0.361295218039376295",
+          "tetramer_region_signal": "8.29875587567152658"
+        },
+        {
+          "column": "K",
+          "light_signal": "0.604090256487420147",
+          "tetramer_region_signal": "7.61381433345245489"
+        },
+        {
+          "column": "L",
+          "light_signal": "1.148314798882054555",
+          "tetramer_region_signal": "6.10424359666326393"
+        },
+        {
+          "column": "M",
+          "light_signal": "0.713595077644301166",
+          "tetramer_region_signal": "6.47338607285867738"
+        },
+        {
+          "column": "N",
+          "light_signal": "0.8091108818608547508",
+          "tetramer_region_signal": "5.78168258237012181"
+        }
+      ]
+    },
+    "nahs": {
+      "source_condition": "WT-NaHS",
+      "exposures": [
+        "NaHS at 100 micromolar"
+      ],
+      "replicates": [
+        {
+          "column": "Q",
+          "light_signal": "7.15521173981148107",
+          "tetramer_region_signal": "5.65456136011798413"
+        },
+        {
+          "column": "R",
+          "light_signal": "8.14500818153249274",
+          "tetramer_region_signal": "1.430305263271962702"
+        },
+        {
+          "column": "S",
+          "light_signal": "4.467054674591235284",
+          "tetramer_region_signal": "6.50934918247059108"
+        },
+        {
+          "column": "T",
+          "light_signal": "3.876897404839831858",
+          "tetramer_region_signal": "6.57012988686441741"
+        }
+      ]
+    },
+    "fbp_nahs": {
+      "source_condition": "WT-FBP+NaHS",
+      "exposures": [
+        "co-exposure: fructose 1,6-bisphosphate and NaHS at 100 micromolar each"
+      ],
+      "replicates": [
+        {
+          "column": "W",
+          "light_signal": "2.668586943495096556",
+          "tetramer_region_signal": "7.12075014774009269"
+        },
+        {
+          "column": "X",
+          "light_signal": "1.258717874318005551",
+          "tetramer_region_signal": "7.48943295168601795"
+        },
+        {
+          "column": "Y",
+          "light_signal": "7.63956778114604772",
+          "tetramer_region_signal": "2.15083924500840482"
+        }
+      ]
+    }
+  }
+}

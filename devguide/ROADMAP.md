@@ -407,6 +407,15 @@ bounds and residual decisions.
 [Assembly and functional evidence](assembly_function.md) ·
 [AlloMT #17](https://git.uibcdf.org/MolI/allomt/issues/17)
 
+### N12/P05/P09 candidate selection with assembly objectives
+
+Apply explicit assembly or matched functional thresholds at exact candidate
+exposures. Report missing, incompatible or crossing intervals alongside
+supported selections. The independent PKM2 workbook replay checks
+tetramer-enriched signal and the effect of adding a functional requirement.
+[Assembly objectives](assembly_selection.md) ·
+[AlloMT #18](https://git.uibcdf.org/MolI/allomt/issues/18)
+
 ## Later integration and delivery
 
 Assess visualization, additional mechanisms/methods, portable results, scientific

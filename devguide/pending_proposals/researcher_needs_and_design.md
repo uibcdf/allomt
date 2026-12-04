@@ -124,6 +124,10 @@ The next N12/P09 increment tests an assembly-only functional prediction and
 retains incompatibility between function and assembly measurements.
 [Assembly and functional evidence](../assembly_function.md)
 
+The assembly selector applies declared assembly and optional functional
+criteria to measured candidate exposures.
+[Assembly objectives](../assembly_selection.md)
+
 ## What was refuted
 
 No scientific method or architecture was evaluated and rejected in R01. The
