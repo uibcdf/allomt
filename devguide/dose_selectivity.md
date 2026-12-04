@@ -81,7 +81,8 @@ reports 100% inhibition in every recorded calcium readout at 10 µM for
 mGluR2 (three values) and mGluR3 (five values). On the descriptive observed
 ranges for this assay, mGluR3 exceeds the illustrative 35% inhibition limit.
 [Primary study](https://doi.org/10.7554/eLife.67027) ·
-[Pinned protocol](validation/mglur2_mglur3_dose_selectivity_protocol.json)
+[Pinned protocol](validation/mglur2_mglur3_dose_selectivity_protocol.json) ·
+[Execution receipt](validation/mglur2_mglur3_dose_selectivity_execution.json)
 
 Run the offline replay with AlloMT available.
 

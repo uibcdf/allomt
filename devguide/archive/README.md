@@ -4,8 +4,9 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 
 <!-- generated: devguide_index -->
 
-### Resolved (5)
+### Resolved (6)
 
+- [`allosteric_dose_selectivity.md`](allosteric_dose_selectivity.md) — [#10](https://github.com/uibcdf/allomt/issues/10) — Select tested modulator concentrations against target and comparator receptor objectives. *(resolved, reproduced)*
 - [`conformational_candidate_selection.md`](conformational_candidate_selection.md) — [#8](https://github.com/uibcdf/allomt/issues/8) — Select candidates against declared conformational population and kinetic goals. *(resolved, reproduced)*
 - [`conformational_kinetics.md`](conformational_kinetics.md) — [#7](https://github.com/uibcdf/allomt/issues/7) — Compare supplied conformational rates and dwell times across an intervention. *(resolved, reproduced)*
 - [`conformational_populations.md`](conformational_populations.md) — [#6](https://github.com/uibcdf/allomt/issues/6) — Compare supplied conformational populations and connect compatible design evidence. *(resolved, reproduced)*

@@ -1,12 +1,12 @@
 ---
 summary: Select tested modulator concentrations against target and comparator receptor objectives.
 issue: uibcdf/allomt#10
-status: active
+status: resolved
 opened: 2026-12-03
-closed:
-verification: inspected
+closed: 2026-12-03
+verification: reproduced
 area: [scientific-design, p05]
-guard:
+guard: tests/test_dose_selectivity.py
 normative:
 blocked_by: []
 supersedes: []
@@ -54,3 +54,19 @@ scales and uncertainty.
   with a joint functional and conformational target requirement when declared.
 - Validate selectivity, cross-activity and missing evidence using analytic
   controls and reproducible observations from the two published assay cases.
+
+## Technical closeout
+
+The source replay at `6909b65` selected the digitized BINA point at
+approximately 1.1 µM under the illustrative target and comparator thresholds.
+The same point became unresolved when the comparator readout was removed.
+MNI-137 at 10 µM failed the comparator tolerance. The source workbook
+confirmed the values at the assay ceiling for both receptor groups.
+[Execution receipt](../validation/mglur2_mglur3_dose_selectivity_execution.json)
+
+The 95 focused tests passed on the exact source. The regression guard
+exercises selection, cross-activity, missing and mismatched conditions,
+the shared-calibration requirement, and matching joint target evidence at
+the requested concentration. The joint mGluR2 replay and the alternate
+standard unit policy reproduced their respective reports byte for byte.
+[Regression guard](../../tests/test_dose_selectivity.py)
