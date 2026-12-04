@@ -367,6 +367,16 @@ and evidence coverage.
 [Dose selectivity panel](dose_decision_panel.md) ·
 [AlloMT #13](https://git.uibcdf.org/MolI/allomt/issues/13)
 
+### P04 functional recovery in mutation cycles
+
+Compare an affected single substitution and its exact double against a common
+reference at a declared exposure. Apply separate requirements for improvement,
+reference restoration and preservation of the unmodulated response. Keep
+epistasis available as an independent contrast. The LacI replay uses nine
+observed cycles at two IPTG concentrations.
+[Functional mutation rescue](mutation_rescue.md) ·
+[AlloMT #14](https://git.uibcdf.org/MolI/allomt/issues/14)
+
 ## Later integration and delivery
 
 Assess visualization, additional mechanisms/methods, portable results, scientific

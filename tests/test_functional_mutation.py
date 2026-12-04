@@ -1,4 +1,6 @@
 from dataclasses import replace
+from pathlib import Path
+from runpy import run_path
 
 import pytest
 
@@ -13,6 +15,7 @@ from allomt import (
     ResidueSubstitution,
     assess_functional_modulation,
     assess_mutation_epistasis,
+    assess_mutation_rescue,
     compare_mutation_modulation,
 )
 
@@ -185,3 +188,142 @@ def test_hypothesis_links_exact_construct_site_and_reference_residue(cycle):
             neutral_margin=0.5,
             hypothesis=hypothesis,
         )
+
+
+@pytest.mark.parametrize(
+    ("double_response", "status"),
+    [
+        (4, "restored"),
+        (2, "partial"),
+        (5, "overcorrected"),
+        (0, "no_improvement"),
+        (3.5, "unresolved"),
+        (None, "unresolved"),
+    ],
+)
+def test_rescue_requires_both_improvement_and_reference_agreement(
+    cycle, double_response, status
+):
+    double = _variant("double", (FIRST, SECOND), double_response)
+    result = assess_mutation_rescue(
+        *cycle[:3],
+        double,
+        desired_change="increase",
+        reference_tolerance=0.5,
+        minimum_improvement=0.25,
+        probe_only_tolerance=0.5,
+    )
+    assert result.status == status
+    assert result.probe_only_requirement == "met"
+    assert result.affected_vs_reference == FunctionalChange(
+        -4, "dimensionless", (-4.25, -3.75)
+    )
+    assert (
+        result.epistasis
+        == assess_mutation_epistasis(*cycle[:3], double, neutral_margin=0.5).epistasis
+    )
+
+
+def test_decreasing_response_can_rescue_an_excess_with_changed_probe_only(cycle):
+    reference, _, suppressor, _ = cycle
+    result = assess_mutation_rescue(
+        reference,
+        _variant("first", (FIRST,), 7),
+        suppressor,
+        _variant("double", (FIRST, SECOND), 4, offset=2),
+        desired_change="decrease",
+        reference_tolerance=0.5,
+        probe_only_tolerance=0.25,
+    )
+    assert result.status == "restored"
+    assert result.improvement.value == -3
+    assert result.probe_only_requirement == "failed"
+    assert result.probe_only_change.value == 2
+
+
+def test_positive_epistasis_can_occur_without_a_deficient_single(cycle):
+    reference, _, suppressor, double = cycle
+    result = assess_mutation_rescue(
+        reference,
+        _variant("first", (FIRST,), 4),
+        suppressor,
+        double,
+        desired_change="increase",
+        reference_tolerance=0.5,
+    )
+    assert result.epistasis.bounds[0] > 0
+    assert result.status == "no_deficit"
+    assert result.probe_only_requirement is None
+
+
+def test_fixed_probe_rescue_uses_two_arms_and_keeps_a_missing_single(cycle):
+    samples = tuple(
+        replace(
+            item,
+            modulation=assess_functional_modulation(
+                item.modulation.assay,
+                basal=None,
+                probe_only=item.modulation.probe_only,
+                intervention_only=None,
+                combined=None if index == 2 else item.modulation.combined,
+                neutral_margin=0.5,
+            ),
+        )
+        for index, item in enumerate(cycle)
+    )
+    options = dict(desired_change="increase", reference_tolerance=0.5)
+    result = assess_mutation_rescue(
+        *samples, response="intervention_at_fixed_probe", **options
+    )
+    assert result.status == "restored"
+    assert result.improvement == FunctionalChange(4, "dimensionless", (3.875, 4.125))
+    assert result.epistasis is None
+    assert result.suppressor.modulation.combined is None
+    assert assess_mutation_rescue(*samples, **options).status == "unresolved"
+
+    different_level = replace(
+        samples[-1],
+        modulation=replace(
+            samples[-1].modulation,
+            assay=replace(samples[-1].modulation.assay, intervention="different dose"),
+        ),
+    )
+    with pytest.raises(ValueError, match="same endpoint, probe, intervention"):
+        assess_mutation_rescue(*samples[:3], different_level, **options)
+
+
+def test_unbounded_point_improvement_leaves_rescue_undecided(cycle):
+    result = assess_mutation_rescue(
+        *cycle[:3],
+        _variant("double", (FIRST, SECOND), 4, bounds=False),
+        desired_change="increase",
+        reference_tolerance=0.5,
+        probe_only_tolerance=0.5,
+    )
+    assert result.improvement == FunctionalChange(4, "dimensionless", None)
+    assert result.status == result.probe_only_requirement == "unresolved"
+
+
+def test_laci_replay_separates_positive_epistasis_and_functional_rescue():
+    script = (
+        Path(__file__).resolve().parents[1] / "examples/replay_laci_mutation_rescue.py"
+    )
+    report = run_path(str(script))["run"]()
+    assert report["status_counts"] == {
+        "no_deficit": 9,
+        "no_improvement": 4,
+        "unresolved": 5,
+    }
+    (case,) = (
+        row
+        for row in report["cases"]
+        if row["concentration"] == 1000 and row["constructs"]["double"] == "Y20I-Q294V"
+    )
+    assert case["epistasis"]["bounds"][0] == pytest.approx(0.138293454)
+    assert case["status"] == "unresolved"
+    assert case["probe_only_requirement"] == "failed"
+    masked = report["controls"]
+    assert masked["withheld-suppressor-alone"]["status"] == "no_improvement"
+    assert masked["withheld-suppressor-alone"]["epistasis"] is None
+    assert masked["withheld-double"]["status"] == "unresolved"
+    assert masked["withheld-double"]["probe_only_requirement"] == "met"

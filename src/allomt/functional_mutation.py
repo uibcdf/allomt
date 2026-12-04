@@ -9,7 +9,7 @@ from .functional_modulation import (
     FunctionalModulation,
     _difference,
     _direction,
-    _finite,
+    _neutral_margin,
     _text,
 )
 from .state_mechanism import StateSiteMechanism
@@ -18,6 +18,11 @@ _Direction = Literal[
     "increased", "decreased", "within_margin", "unresolved", "missing_conditions"
 ]
 _Goal = Literal["increase", "decrease"]
+_RescueResponse = Literal["modulation", "intervention_at_fixed_probe"]
+_RescueStatus = Literal[
+    "restored", "partial", "overcorrected", "no_improvement", "no_deficit", "unresolved"
+]
+_Requirement = Literal["met", "failed", "unresolved"]
 
 
 @dataclass(frozen=True)
@@ -151,6 +156,28 @@ class MutationEpistasis:
     add_second_to_first: FunctionalChange | None
 
 
+@dataclass(frozen=True)
+class MutationRescue:
+    """Response recovery and unmodulated function for an exact mutant cycle."""
+
+    reference: FunctionalVariant
+    affected: FunctionalVariant
+    suppressor: FunctionalVariant
+    double: FunctionalVariant
+    response: _RescueResponse
+    desired_change: _Goal
+    reference_tolerance: float
+    minimum_improvement: float
+    status: _RescueStatus
+    affected_vs_reference: FunctionalChange | None
+    double_vs_reference: FunctionalChange | None
+    improvement: FunctionalChange | None
+    epistasis: FunctionalChange | None
+    probe_only_change: FunctionalChange | None
+    probe_only_tolerance: float | None
+    probe_only_requirement: _Requirement | None
+
+
 def map_mutation_hypothesis(
     mechanism: StateSiteMechanism,
     *,
@@ -222,6 +249,19 @@ def _link_substitutions(reference, variant, hypothesis):
     return tuple(evidence)
 
 
+def _match_variant_assay(reference, variant):
+    if reference.substitutions or not variant.substitutions:
+        raise ValueError("supply a reference construct and an observed variant")
+    if reference.reference_construct != variant.reference_construct:
+        raise ValueError("assays must identify the same reference construct")
+    baseline, changed = reference.modulation, variant.modulation
+    if baseline.assay != replace(changed.assay, target=baseline.assay.target):
+        raise ValueError(
+            "variants require the same endpoint, probe, intervention, conditions, unit and site"
+        )
+    return baseline, changed
+
+
 def compare_mutation_modulation(
     reference: FunctionalVariant,
     variant: FunctionalVariant,
@@ -244,18 +284,8 @@ def compare_mutation_modulation(
     context. A mechanism hypothesis links measured substitutions by exact
     reference residue identity and the declared site ID.
     """
-    if reference.substitutions or not variant.substitutions:
-        raise ValueError("supply a reference construct and an observed variant")
-    if reference.reference_construct != variant.reference_construct:
-        raise ValueError("assays must identify the same reference construct")
-    baseline, changed = reference.modulation, variant.modulation
-    if baseline.assay != replace(changed.assay, target=baseline.assay.target):
-        raise ValueError(
-            "variants require the same endpoint, probe, intervention, conditions, unit and site"
-        )
-    margin = _finite(neutral_margin, "neutral margin")
-    if margin < 0:
-        raise ValueError("neutral margin must be nonnegative")
+    baseline, changed = _match_variant_assay(reference, variant)
+    margin = _neutral_margin(neutral_margin)
     if desired_change not in (None, "increase", "decrease"):
         raise ValueError("desired change must be increase or decrease")
     substitutions = _link_substitutions(reference, variant, hypothesis)
@@ -291,23 +321,7 @@ def compare_mutation_modulation(
     )
 
 
-def assess_mutation_epistasis(
-    reference: FunctionalVariant,
-    first: FunctionalVariant,
-    second: FunctionalVariant,
-    double: FunctionalVariant,
-    *,
-    neutral_margin: float,
-    desired_change: _Goal | None = None,
-    hypothesis: MutationMechanismHypothesis | None = None,
-) -> MutationEpistasis:
-    """Compare two single mutants and their exact double on the assay scale.
-
-    The additive expectation is ``first + second - reference`` modulation.
-    Epistasis is ``double - first - second + reference``. Each construct
-    contributes once to its bounds. Retain partial comparisons and both
-    observed effects of adding one substitution to the other single mutant.
-    """
+def _validate_mutation_cycle(reference, first, second, double):
     singles = first.substitutions + second.substitutions
     if (
         len(first.substitutions) != 1
@@ -328,6 +342,30 @@ def assess_mutation_epistasis(
         != 4
     ):
         raise ValueError("the four constructs in the epistasis cycle must be distinct")
+
+
+def _departure_from_additivity(observed_addition, added_single, reference):
+    return _difference(observed_addition, _difference(added_single, reference))
+
+
+def assess_mutation_epistasis(
+    reference: FunctionalVariant,
+    first: FunctionalVariant,
+    second: FunctionalVariant,
+    double: FunctionalVariant,
+    *,
+    neutral_margin: float,
+    desired_change: _Goal | None = None,
+    hypothesis: MutationMechanismHypothesis | None = None,
+) -> MutationEpistasis:
+    """Compare two single mutants and their exact double on the assay scale.
+
+    The additive expectation is ``first + second - reference`` modulation.
+    Epistasis is ``double - first - second + reference``. Each construct
+    contributes once to its bounds. Retain partial comparisons and both
+    observed effects of adding one substitution to the other single mutant.
+    """
+    _validate_mutation_cycle(reference, first, second, double)
     first_effect, second_effect, double_effect = (
         compare_mutation_modulation(
             reference,
@@ -342,7 +380,7 @@ def assess_mutation_epistasis(
         item.modulation.modulation for item in (reference, first, second, double)
     )
     add_a, add_b = _difference(ab, b), _difference(ab, a)
-    departure = _difference(add_b, second_effect.modulation_change)
+    departure = _departure_from_additivity(add_b, b, base)
     return MutationEpistasis(
         first_effect,
         second_effect,
@@ -352,4 +390,125 @@ def assess_mutation_epistasis(
         _direction(departure, first_effect.neutral_margin),
         add_a,
         add_b,
+    )
+
+
+def _directional_requirement(effect, direction, minimum) -> _Requirement:
+    if effect is None or effect.bounds is None:
+        return "unresolved"
+    lower, upper = effect.bounds
+    if direction == "decrease":
+        lower, upper = -upper, -lower
+    if lower > minimum:
+        return "met"
+    if upper <= minimum:
+        return "failed"
+    return "unresolved"
+
+
+def _rescue_status(
+    affected, double, improvement, desired_change, tolerance, minimum
+) -> _RescueStatus:
+    loss = "decrease" if desired_change == "increase" else "increase"
+    deficit = _directional_requirement(affected, loss, tolerance)
+    if deficit == "failed":
+        return "no_deficit"
+    if deficit == "unresolved":
+        return "unresolved"
+    recovery = _directional_requirement(improvement, desired_change, minimum)
+    if recovery == "failed":
+        return "no_improvement"
+    if recovery == "unresolved":
+        return "unresolved"
+    difference = _direction(double, tolerance)
+    if difference == "within_margin":
+        return "restored"
+    if difference == ("increased" if loss == "increase" else "decreased"):
+        return "partial"
+    if difference in ("increased", "decreased"):
+        return "overcorrected"
+    return "unresolved"
+
+
+def assess_mutation_rescue(
+    reference: FunctionalVariant,
+    affected: FunctionalVariant,
+    suppressor: FunctionalVariant,
+    double: FunctionalVariant,
+    *,
+    desired_change: _Goal,
+    reference_tolerance: float,
+    minimum_improvement: float = 0.0,
+    response: _RescueResponse = "modulation",
+    probe_only_tolerance: float | None = None,
+) -> MutationRescue:
+    """Evaluate how adding an observed substitution recovers allosteric response.
+
+    Compare the affected single mutant, proposed suppressor alone and exact
+    double with the same reference and assay. Select four-arm net modulation
+    or the two-arm intervention contrast at a fixed probe. Evaluate the
+    deficit and improvement in the declared direction. Restoration requires
+    an affected response outside the reference tolerance on the deficient
+    side, improvement beyond the minimum and a double within that tolerance.
+    Partial rescue remains deficient and overcorrection crosses to the
+    opposite side. All thresholds use the original endpoint unit.
+
+    Bounds must jointly enclose the observations for the intended uncertainty
+    interpretation. Unbounded or missing effects cannot resolve a requirement.
+    The suppressor-alone response is needed for epistasis. Direct recovery
+    can be determined with the reference, affected single and double.
+    The optional probe-only tolerance separately checks response without
+    the intervention. This check can qualify a recovered response when
+    unmodulated function needs to be preserved.
+    """
+    if desired_change not in ("increase", "decrease"):
+        raise ValueError("desired change must be increase or decrease")
+    if response not in ("modulation", "intervention_at_fixed_probe"):
+        raise ValueError("response must be modulation or intervention_at_fixed_probe")
+    tolerance = _neutral_margin(reference_tolerance)
+    minimum = _neutral_margin(minimum_improvement)
+    probe_tolerance = (
+        None if probe_only_tolerance is None else _neutral_margin(probe_only_tolerance)
+    )
+    _validate_mutation_cycle(reference, affected, suppressor, double)
+    for variant in (affected, suppressor, double):
+        _match_variant_assay(reference, variant)
+    base, first, second, both = (
+        getattr(variant.modulation, response)
+        for variant in (reference, affected, suppressor, double)
+    )
+    deficit = _difference(first, base)
+    remaining = _difference(both, base)
+    improvement = _difference(both, first)
+    probe_only_change = _difference(
+        double.modulation.probe_only, reference.modulation.probe_only
+    )
+    requirement = None
+    if probe_tolerance is not None:
+        direction = _direction(probe_only_change, probe_tolerance)
+        if direction == "within_margin":
+            requirement = "met"
+        elif direction in ("increased", "decreased"):
+            requirement = "failed"
+        else:
+            requirement = "unresolved"
+    return MutationRescue(
+        reference=reference,
+        affected=affected,
+        suppressor=suppressor,
+        double=double,
+        response=response,
+        desired_change=desired_change,
+        reference_tolerance=tolerance,
+        minimum_improvement=minimum,
+        status=_rescue_status(
+            deficit, remaining, improvement, desired_change, tolerance, minimum
+        ),
+        affected_vs_reference=deficit,
+        double_vs_reference=remaining,
+        improvement=improvement,
+        epistasis=_departure_from_additivity(improvement, second, base),
+        probe_only_change=probe_only_change,
+        probe_only_tolerance=probe_tolerance,
+        probe_only_requirement=requirement,
     )

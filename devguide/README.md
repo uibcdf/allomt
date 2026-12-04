@@ -70,6 +70,11 @@ and preserves incomplete comparator evidence. It uses published GABA-A
 subtype data and the prior mGluR replays.
 [Dose selectivity panel](dose_decision_panel.md)
 
+The P04 mutation rescue operation compares an affected single mutant and its
+double against a shared functional reference. The LacI replay distinguishes
+epistasis, direct improvement and preservation of the unmodulated response.
+[Functional mutation rescue](mutation_rescue.md)
+
 AlloMT #2 delivered an integrated design workflow and a structural evaluation
 panel. `analyze_candidate_sites` compares the same pockets by native geometry,
 functional PRS and contrast against controls, then evaluates communication for

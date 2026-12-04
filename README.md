@@ -109,6 +109,10 @@ assayed sequence variants, retain basal and probe changes, and link observed
 substitutions to a site mechanism.
 [Mutation workflow](devguide/archive/first_scientific_workflow.md#comparing-assayed-variants-and-their-double-mutant)
 
+Use `assess_mutation_rescue` to evaluate directional recovery in an exact
+double mutant and check preservation of the unmodulated probe response.
+[Functional rescue and LacI replay](devguide/mutation_rescue.md)
+
 Use `compare_site_motion` to compare a specified directional perturbation
 with an aligned structural change at the functional region.
 Use `compare_communication_routes` to compare alternative contact-supported

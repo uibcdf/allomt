@@ -108,6 +108,10 @@ The P07 tested-dose panel checks cross-activity, abstention and agreement
 against a matched target-only baseline in multiple receptor cohorts.
 [Dose selectivity panel](../dose_decision_panel.md)
 
+The P04 rescue increment evaluates reference restoration and unmodulated
+function alongside epistasis in matched double-mutant cycles.
+[Functional mutation rescue](../mutation_rescue.md)
+
 ## What was refuted
 
 No scientific method or architecture was evaluated and rejected in R01. The
