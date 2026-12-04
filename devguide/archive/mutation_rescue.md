@@ -1,12 +1,12 @@
 ---
 summary: Assess functional recovery in an exact double-mutant cycle.
 issue: uibcdf/allomt#14
-status: active
+status: resolved
 opened: 2026-12-03
-closed:
-verification: asserted
+closed: 2026-12-03
+verification: reproduced
 area: [scientific-design, p04]
-guard:
+guard: tests/test_functional_mutation.py
 normative:
 blocked_by: []
 supersedes: []
@@ -52,3 +52,23 @@ Keep interpretation on the supplied endpoint scale.
 - Retain evaluable edges when a construct readout is missing.
 - Reproduce the published observations and independently check the decisions
   and descriptive bounds.
+
+## Technical closeout
+
+Exact source `cf71170` reproduced 18 published-data cases and two evidence
+controls. The independent check reconciled 48 means and SEMs with 518 processed
+replicate rows. It reproduced all contrasts, descriptive bounds and decisions
+from the source observations.
+[Execution receipt](../validation/laci_mutation_rescue_execution.json)
+
+The nine 25 µM cases excluded the declared directional deficit. At 1,000 µM
+four cases failed the minimum improvement and five remained unresolved. In
+the Y20I–Q294V case, positive epistasis coexisted with unresolved improvement
+and a failed probe-only requirement. The Q21M–Q294V controls established which
+decisions survive withholding a candidate single or double response.
+[Replay and interpretation](../mutation_rescue.md)
+
+The 154 scoped tests passed. Analytic cases guard full and partial rescue,
+overcorrection, confirmed failure, unknown bounds, exact input matching and
+preservation of the original epistasis computation.
+[Regression guard](../../tests/test_functional_mutation.py)

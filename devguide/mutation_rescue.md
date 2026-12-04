@@ -74,3 +74,4 @@ Y20I–Q294V double at 1,000 µM has positive epistasis across the descriptive
 envelope, while improvement over Y20I straddles the minimum and the
 unmodulated reporter requirement fails. Two masked replays show how removing
 the candidate single or double affects different parts of the decision.
+[Execution receipt](validation/laci_mutation_rescue_execution.json)

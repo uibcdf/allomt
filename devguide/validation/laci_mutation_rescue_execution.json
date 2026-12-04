@@ -1,0 +1,180 @@
+{
+  "case_id": "laci_functional_mutation_rescue",
+  "execution_date": "2026-12-03",
+  "source_commit": "cf7117070e785483de2141ea604d7e6fd3b123c4",
+  "command": "python examples/replay_laci_mutation_rescue.py --output /tmp/laci-rescue.json",
+  "report_sha256": "3b4ea55cf13faf927c676af22303f005100fbb670ce68fdcc65f6dd02da60c41",
+  "protocol_sha256": "671c44670bdecfecfd4f91f516ff9ee5857fa9f8df2d0366551a55641619375a",
+  "example_sha256": "aa85d8f12509dbdc53d5f41668c617debb16282401be3993149143ff032669e0",
+  "source_verification": {
+    "publication": "https://doi.org/10.1073/pnas.1907869116",
+    "source_revision": "0f89b3920c6f7a8956f48874615fd1977891e33c",
+    "sources": {
+      "compiled_data.csv": {
+        "sha256": "69bb8960329ae7a40e36f61f7df931a68c417214a9519b18ba10682ae5d96aa9",
+        "url": "https://raw.githubusercontent.com/RPGroup-PBoC/mwc_mutants/0f89b3920c6f7a8956f48874615fd1977891e33c/data/csv/compiled_data.csv"
+      },
+      "summarized_data.csv": {
+        "sha256": "3943f9eaff87161cdd4fda023523c510d798442897f614d48d5df130e65ffa83",
+        "url": "https://raw.githubusercontent.com/RPGroup-PBoC/mwc_mutants/0f89b3920c6f7a8956f48874615fd1977891e33c/data/csv/summarized_data.csv"
+      }
+    },
+    "selected_reported_summaries": 48,
+    "selected_processed_biological_replicate_rows": 518,
+    "reported_mean_and_sem": "Each frozen value matches the numerical value in the reported summary. Recomputed mean and sample SEM agree with the summaries within 1e-14.",
+    "contrast_oracle": "Independent Decimal contrasts from signed readout coefficients and additive descriptive radii. Values and bounds agree within 1e-14. Every decision and probe-only requirement agrees."
+  },
+  "environment": {
+    "python": "3.14.10",
+    "platform": "Linux x86_64",
+    "profile": "MolI_dev@3.14",
+    "import_origin": "Exact git-archive source snapshot, made first on import by PYTHONPATH=src."
+  },
+  "published_case_counts": {
+    "no_deficit": 9,
+    "no_improvement": 4,
+    "unresolved": 5
+  },
+  "case_with_positive_epistasis": {
+    "affected_vs_reference": {
+      "bounds": [
+        -0.4462331020758817,
+        -0.3613736446165504
+      ],
+      "unit": "dimensionless",
+      "value": -0.4038033733462161
+    },
+    "concentration": 1000,
+    "constructs": {
+      "affected": "Y20I",
+      "double": "Y20I-Q294V",
+      "reference": "wt",
+      "suppressor": "Q294V"
+    },
+    "double_vs_reference": {
+      "bounds": [
+        -0.46190341505788923,
+        -0.24063904665459612
+      ],
+      "unit": "dimensionless",
+      "value": -0.3512712308562427
+    },
+    "epistasis": {
+      "bounds": [
+        0.138293454045888,
+        0.5448209301770992
+      ],
+      "unit": "dimensionless",
+      "value": 0.3415571921114936
+    },
+    "improvement": {
+      "bounds": [
+        -0.0630516505140033,
+        0.16811593549395004
+      ],
+      "unit": "dimensionless",
+      "value": 0.0525321424899734
+    },
+    "omitted_combined_readout": null,
+    "probe_only_change": {
+      "bounds": [
+        0.4443106366198968,
+        0.5468186901250442
+      ],
+      "unit": "dimensionless",
+      "value": 0.4955646633724705
+    },
+    "probe_only_requirement": "failed",
+    "status": "unresolved"
+  },
+  "retention_controls": {
+    "withheld-double": {
+      "affected_vs_reference": {
+        "bounds": [
+          -0.23697934973455792,
+          -0.15556663934759896
+        ],
+        "unit": "dimensionless",
+        "value": -0.19627299454107838
+      },
+      "concentration": 1000,
+      "constructs": {
+        "affected": "Q21M",
+        "double": "Q21M-Q294V",
+        "reference": "wt",
+        "suppressor": "Q294V"
+      },
+      "double_vs_reference": null,
+      "epistasis": null,
+      "improvement": null,
+      "omitted_combined_readout": "double",
+      "probe_only_change": {
+        "bounds": [
+          -0.06086743022072414,
+          0.03883045302861646
+        ],
+        "unit": "dimensionless",
+        "value": -0.011018488596053845
+      },
+      "probe_only_requirement": "met",
+      "status": "unresolved"
+    },
+    "withheld-suppressor-alone": {
+      "affected_vs_reference": {
+        "bounds": [
+          -0.23697934973455792,
+          -0.15556663934759896
+        ],
+        "unit": "dimensionless",
+        "value": -0.19627299454107838
+      },
+      "concentration": 1000,
+      "constructs": {
+        "affected": "Q21M",
+        "double": "Q21M-Q294V",
+        "reference": "wt",
+        "suppressor": "Q294V"
+      },
+      "double_vs_reference": {
+        "bounds": [
+          -0.600733062481522,
+          -0.3666223200552112
+        ],
+        "unit": "dimensionless",
+        "value": -0.4836776912683666
+      },
+      "epistasis": null,
+      "improvement": {
+        "bounds": [
+          -0.40768830320658755,
+          -0.16712109024798882
+        ],
+        "unit": "dimensionless",
+        "value": -0.28740469672728824
+      },
+      "omitted_combined_readout": "suppressor",
+      "probe_only_change": {
+        "bounds": [
+          -0.06086743022072414,
+          0.03883045302861646
+        ],
+        "unit": "dimensionless",
+        "value": -0.011018488596053845
+      },
+      "probe_only_requirement": "met",
+      "status": "no_improvement"
+    }
+  },
+  "validation": {
+    "scoped_tests_passed": 154,
+    "test_command": "python -m pytest --receptor=llm tests/test_functional*.py tests/test_dose*.py tests/test_allosteric_selection.py tests/test_conformational_selection.py tests/test_decision_panel.py tests/test_measurement_planning.py tests/test_state_kinetics.py tests/test_state_population.py tests/test_thermodynamic_coupling.py tests/test_import.py tests/test_reporting_protocol.py",
+    "ruff_check": "passed",
+    "ruff_format_check": "160 files already formatted",
+    "devguide_indexes": "passed",
+    "repository_checker": {
+      "policy_source": "698fbdfd4b0a53b6b7cc49815e1102cd9c117749",
+      "command": "python devtools/scripts/check_repository.py ALLOMT_SOURCE --repository uibcdf/allomt --skip-guide-content",
+      "status": "passed with hosted structural checker arguments"
+    }
+  }
+}
