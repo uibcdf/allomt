@@ -147,6 +147,10 @@ Use `select_allosteric_doses` to find tested modulator concentrations that
 meet the target and comparison receptor requirements.
 [Dose selectivity and mGluR2/mGluR3 replay](devguide/dose_selectivity.md)
 
+Use `identify_measurement_gaps` and `plan_measurements` to turn unresolved
+selection decisions into a set of proposed measurements within a budget.
+[Measurement planning](devguide/measurement_planning.md)
+
 The design discussion spans several rounds. [The developer guide](devguide/README.md)
 maintains the thirteen stated
 needs, accepted objectives, component responsibilities, discussion history, open

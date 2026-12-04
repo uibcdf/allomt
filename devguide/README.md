@@ -55,6 +55,11 @@ target and comparison receptor criteria. The BINA and MNI-137 replays exercise
 selective activity, cross-activity and incomplete evidence.
 [Dose selectivity](dose_selectivity.md)
 
+P06 measurement planning uses unresolved criteria and declared costs to
+select measurements under a budget. Its BINA replays exercise a masked
+comparator readout and two complementary target requirements.
+[Measurement planning](measurement_planning.md)
+
 AlloMT #2 delivered an integrated design workflow and a structural evaluation
 panel. `analyze_candidate_sites` compares the same pockets by native geometry,
 functional PRS and contrast against controls, then evaluates communication for

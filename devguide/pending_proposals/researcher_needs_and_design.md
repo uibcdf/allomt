@@ -96,6 +96,10 @@ receptors at each tested concentration and reports the supported candidates
 and exposures.
 [Dose selectivity](../dose_selectivity.md)
 
+The first P06 planning increment chooses costed measurements that could
+resolve the design criteria at declared exposures.
+[Measurement planning](../measurement_planning.md)
+
 ## What was refuted
 
 No scientific method or architecture was evaluated and rejected in R01. The

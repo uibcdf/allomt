@@ -1,0 +1,37 @@
+{
+  "case_id": "bina_measurement_planning",
+  "role": "Replay measurement planning against held-out and complementary evidence needs.",
+  "inputs": {
+    "dose": {
+      "file": "mglur2_mglur3_dose_selectivity_protocol.json",
+      "sha256": "5f74372f46481073f9784c3055377b8028463e06508e85c44db8362f2da7aca8"
+    },
+    "joint": {
+      "file": "mglur2_joint_selection_protocol.json",
+      "sha256": "b7e56cbe54346f4ce7cc0a1fd7ea6189649eb6d8bf5aa8ae7acff67c46f678e7"
+    },
+    "population": {
+      "file": "mglur2_conformational_selection_protocol.json",
+      "sha256": "74c535074724e21544bd507d37ae0fcb258b2a147c7bb454a3481118c4f51a7f"
+    },
+    "joint_execution": {
+      "file": "mglur2_joint_selection_execution.json",
+      "sha256": "1a3bdf67fd5ee940e11731fca2c0fe70092b0397cb4eb9d0b408915e22075ac9"
+    }
+  },
+  "cost_unit": "illustrative effort unit",
+  "cost_provenance": "Declared scenario costs for exercising the planner.",
+  "dose_holdout": {
+    "concentration": 1.1,
+    "context": "mGluR3",
+    "budget": 1,
+    "recover_comparator": 1,
+    "recover_target_bounds": 2
+  },
+  "joint": {
+    "functional_cost": 1,
+    "population_cost": 1,
+    "first_budget": 1,
+    "second_budget": 2
+  }
+}

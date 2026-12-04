@@ -336,6 +336,17 @@ MNI-137 replay uses independent mGluR2 and mGluR3 assays.
 [Dose selectivity and replay](dose_selectivity.md) ·
 [AlloMT #10](https://git.uibcdf.org/MolI/allomt/issues/10)
 
+### P06 measurement planning for unresolved decisions
+
+Use unresolved joint or dose-selectivity criteria to specify the evidence
+needed at each exposure. Choose among proposed measurements under a declared
+cost bound, with priority for covering complete decisions. Preserve the
+criteria that still need work and show how passing or failing outcomes would
+affect eligibility. The BINA replays exercise a withheld observation and a
+joint decision with two complementary gaps.
+[Measurement planning and replay](measurement_planning.md) ·
+[AlloMT #11](https://git.uibcdf.org/MolI/allomt/issues/11)
+
 ## Later integration and delivery
 
 Assess visualization, additional mechanisms/methods, portable results, scientific

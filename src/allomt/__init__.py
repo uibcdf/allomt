@@ -139,6 +139,15 @@ from .matched_sites import (
     MatchedPocketResponse,
     prioritize_matched_sites,
 )
+from .measurement_planning import (
+    MeasurementExposure,
+    MeasurementExposurePlan,
+    MeasurementGap,
+    MeasurementPlan,
+    MeasurementProposal,
+    identify_measurement_gaps,
+    plan_measurements,
+)
 from .pose_evaluation import (
     CandidatePose,
     PoseEvaluation,
@@ -314,6 +323,11 @@ __all__ = [
     "KineticDesignEvidence",
     "MatchedPocket",
     "MatchedPocketResponse",
+    "MeasurementExposure",
+    "MeasurementExposurePlan",
+    "MeasurementGap",
+    "MeasurementPlan",
+    "MeasurementProposal",
     "MechanismResidue",
     "MutationEpistasis",
     "MutationMechanismHypothesis",
@@ -425,7 +439,9 @@ __all__ = [
     "explain_state_design_site",
     "extract_distal_footprints",
     "generate_site_pharmacophores",
+    "identify_measurement_gaps",
     "map_mutation_hypothesis",
+    "plan_measurements",
     "prioritize_apop_size_adjusted",
     "prioritize_matched_sites",
     "prioritize_residue_matched_sites",
