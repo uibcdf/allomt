@@ -64,6 +64,15 @@ provenance in Git. Use the existing example and test arguments to select the
 input directory. See [shared development data](devguide/shared_development_data.md)
 for locations, integrity checks and use from other hosts.
 
+## Closeout for caches, builds and environments
+
+Prefer the existing shared development environment for supported AlloMT work.
+Give isolated runs an owned scratch directory and retire their environments,
+build trees and caches after the last required use, including failed runs.
+Keep exact artifacts and evidence needed for receiving or follow-up. Record
+the owner and next review trigger for resources retained across tasks.
+[AlloMT cleanup procedure](devguide/shared_development_data.md#close-out-builds-caches-and-environments)
+
 ## Local development commands
 
 The generated `devtools/conda-envs/` files are CI/bootstrap and clean

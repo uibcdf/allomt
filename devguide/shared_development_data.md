@@ -23,14 +23,19 @@ component dictionary.
 
 ```bash
 allomt_data_root=/fast_data_2/MolI/allomt/local_data
-(cd "$allomt_data_root" && sha256sum --check --quiet SHA256SUMS)
-allomt_run_root=$(mktemp -d)
-python examples/replay_tctim_handoff.py \
-    --structures "$allomt_data_root/structures" \
-    --output "$allomt_run_root/tctim"
+(
+    cd "$allomt_data_root" && sha256sum --check --quiet SHA256SUMS
+) && (
+    allomt_run_root=$(mktemp -d) || exit
+    trap 'rm -rf -- "$allomt_run_root"' EXIT
+    PYTHONDONTWRITEBYTECODE=1 python examples/replay_tctim_handoff.py \
+        --structures "$allomt_data_root/structures" \
+        --output "$allomt_run_root/tctim"
+)
 ```
 
-Write routine outputs to the site-appropriate scratch path for each run.
+The smoke replay removes its scratch output on exit. Use an explicit
+output path for runs whose results you need to retain.
 Retain only inputs and artifacts that developers need to reuse or that support
 a reproducibility receipt. Record the source, hash and path relative to the
 data root in the owning protocol or receipt. Preserve the bytes at paths
@@ -40,3 +45,39 @@ hosts to run their normal checks independently of the shared mount.
 
 The site profile covers the allocation of local scratch and compute capacity.
 [MolI-Infraestructura Ixtlilton profile](https://git.uibcdf.org/MolI/MolI-Infraestructura/src/branch/main/operations/ixtlilton-local-ci.md)
+
+
+## Close out builds, caches and environments
+
+Use the approved shared development environment for routine work. When a
+build, compatibility check or reproduction needs an isolated Conda or virtual
+environment, put it under an owned, site-appropriate scratch directory.
+Record its path, purpose and last required use in the working record if it
+will span tasks. Keep required receipts, exact wheels and retained scientific
+outputs where their owners can find and verify them.
+
+At task closeout, after success or failure, check the specific paths for
+tracked or user-maintained contents, ownership and active use. Retire the
+task's disposable build output, cache directories and one-off environments
+after their last required use. Remove a disposable Conda prefix through Conda
+after deactivating it. Review `build/`, Python bytecode, and the pytest and
+Ruff caches in the clone when they were created by the task or are explicitly
+in scope for a cleanup. Preserve the shared development environment and the
+metadata of active editable installations. Record the disposition of
+nontrivial resources in the owning issue and give retained resources an owner
+and a review trigger.
+
+Short checks can avoid regenerating caches:
+
+```bash
+ruff check --no-cache .
+ruff format --check --no-cache .
+PYTHONDONTWRITEBYTECODE=1 python -m pytest --receptor=llm \
+    -p no:cacheprovider tests/test_reporting_protocol.py
+```
+
+Use the shared data root for retained inputs and validation artifacts, and
+keep transient build and test files in scratch. A replay collection may have
+its own checksum manifest for additions to the original shared snapshot.
+Validate those manifests from the shared data root.
+[MolSysSuite temporary-resource policy](https://github.com/uibcdf/molsyssuite/blob/main/devguide/temporary_resources.md)
