@@ -100,6 +100,10 @@ The first P06 planning increment chooses costed measurements that could
 resolve the design criteria at declared exposures.
 [Measurement planning](../measurement_planning.md)
 
+The first P07 decision panel compares joint eligibility with the functional
+baseline under frozen reference objectives and preserves abstention.
+[Design decision panel](../decision_panel.md)
+
 ## What was refuted
 
 No scientific method or architecture was evaluated and rejected in R01. The

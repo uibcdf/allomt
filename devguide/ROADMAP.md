@@ -347,6 +347,16 @@ joint decision with two complementary gaps.
 [Measurement planning and replay](measurement_planning.md) ·
 [AlloMT #11](https://git.uibcdf.org/MolI/allomt/issues/11)
 
+### P07 validation of joint design decisions
+
+Benchmark the joint selector and its functional-only baseline on identical
+case exposures. Record resolved and unresolved references, scientific
+abstentions and execution availability. The first panel uses published
+matched P2X4 conductance and open-dwell properties, controls derived from
+those data and the prior mGluR2 incompatibility replay.
+[Decision panel and replay](decision_panel.md) ·
+[AlloMT #12](https://git.uibcdf.org/MolI/allomt/issues/12)
+
 ## Later integration and delivery
 
 Assess visualization, additional mechanisms/methods, portable results, scientific

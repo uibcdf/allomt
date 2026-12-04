@@ -60,6 +60,11 @@ select measurements under a budget. Its BINA replays exercise a masked
 comparator readout and two complementary target requirements.
 [Measurement planning](measurement_planning.md)
 
+The first P07 decision panel compares joint and functional-only decisions
+with published P2X4 readouts and abstention controls. Its summaries show both
+decision coverage and agreement with resolved references.
+[Design decision panel](decision_panel.md)
+
 AlloMT #2 delivered an integrated design workflow and a structural evaluation
 panel. `analyze_candidate_sites` compares the same pockets by native geometry,
 functional PRS and contrast against controls, then evaluates communication for

@@ -1,0 +1,107 @@
+{
+  "case_id": "joint_design_decision_reference_panel",
+  "role": "Initial audit of selective decisions on matched and incomplete allosteric evidence.",
+  "p2x4": {
+    "source": {
+      "doi": "https://doi.org/10.1085/jgp.200308986",
+      "article": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2217454/",
+      "archive_xml": "https://pmc.ncbi.nlm.nih.gov/api/oai/v1/mh/?verb=GetRecord&identifier=oai:pubmedcentral.nih.gov:2217454&metadataPrefix=pmc",
+      "retrieved_xml_sha256": "26a08e7a604f772594fba9e8d74c16e273666bd2d4c1ce78a8e53aca02a80986",
+      "location": "Table I, Figure 8 legend and the cell-attached recordings results.",
+      "credit": "Priel and Silberberg. Journal of General Physiology 123, 281–293 (2004).",
+      "article_license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    },
+    "target": "Recombinant human P2X4 in HEK293 cells",
+    "conditions": "Cell-attached recordings as in Figure 8 with ATP in the pipette and the indicated ivermectin exposure after equilibration.",
+    "probe": "ATP",
+    "probe_concentration": 0.3,
+    "concentration_unit": "uM",
+    "modulator": "ivermectin",
+    "conductance_unit": "pS",
+    "state": "conducting open interval",
+    "state_definition": "Opening delimited using half-amplitude threshold analysis of the channel current.",
+    "dwell_definition": "Across-patch mean of the reported per-patch mean open interval durations.",
+    "dwell_unit": "s",
+    "conductance_bounds": "Published means with plus or minus the reported errors as descriptive intervals.",
+    "dwell_bounds": "Observed range across the reported patch means as descriptive intervals. Table I milliseconds are transcribed in seconds.",
+    "control": {
+      "conductance": {"mean": 11.8, "error": 0.8, "n": 5},
+      "patch_open_dwell": {"C02": 0.0034, "C04": 0.0019, "C05": 0.0039, "C07": 0.0068}
+    },
+    "exposures": {
+      "low": {
+        "concentration": 0.3,
+        "conductance": null,
+        "patch_open_dwell": {"I031": 0.004, "I034": 0.0038, "I038": 0.0032, "I039": 0.004}
+      },
+      "high": {
+        "concentration": 1.5,
+        "conductance": {"mean": 15.3, "error": 0.7, "n": 5},
+        "patch_open_dwell": {"I151": 0.035, "I152": 0.066, "I159": 0.016}
+      }
+    },
+    "objective": {"conductance_minimum": 1.0, "dwell_minimum_s": 0.008},
+    "cases": [
+      {
+        "case_id": "p2x4_high_matched",
+        "group": "p2x4_published_conditions",
+        "exposure": "high",
+        "expected": "meets",
+        "rationale": "The conductance-change range is [2, 5] pS and the open-dwell range is [9.2, 64.1] ms. Both whole ranges clear the illustrative thresholds."
+      },
+      {
+        "case_id": "p2x4_low_matched",
+        "group": "p2x4_published_conditions",
+        "exposure": "low",
+        "expected": "fails",
+        "rationale": "The open-dwell change has a maximum of 2.1 ms, below the 8 ms minimum. The source lacks a usable numeric conductance summary at this concentration."
+      },
+      {
+        "case_id": "p2x4_high_dwell_withheld",
+        "group": "p2x4_decision_controls",
+        "exposure": "high",
+        "withhold_open_dwell": true,
+        "expected": "meets",
+        "rationale": "The full published condition meets both criteria. The supplied replay evidence withholds the treated dwell estimate to exercise abstention."
+      },
+      {
+        "case_id": "p2x4_high_stricter_dwell",
+        "group": "p2x4_decision_controls",
+        "exposure": "high",
+        "dwell_minimum_s": 0.08,
+        "expected": "fails",
+        "rationale": "The functional interval meets its own criterion. The whole dwell-change range is below the stricter 80 ms minimum."
+      },
+      {
+        "case_id": "p2x4_high_overlapping_conductance",
+        "group": "p2x4_decision_controls",
+        "exposure": "high",
+        "conductance_minimum": 3,
+        "expected": "unresolved",
+        "rationale": "The conductance interval [2, 5] pS overlaps this criterion and leaves the reference unresolved."
+      }
+    ]
+  },
+  "mglur2": {
+    "case": {
+      "case_id": "mglur2_bina_incompatible_calcium",
+      "group": "prior_mglur2_compatibility_control",
+      "expected": "unresolved",
+      "rationale": "The calcium source and occupancy source use different preparations and exposures. The occupancy interval also crosses its declared criterion."
+    },
+    "inputs": {
+      "joint": {
+        "file": "mglur2_joint_selection_protocol.json",
+        "sha256": "b7e56cbe54346f4ce7cc0a1fd7ea6189649eb6d8bf5aa8ae7acff67c46f678e7"
+      },
+      "population": {
+        "file": "mglur2_conformational_selection_protocol.json",
+        "sha256": "74c535074724e21544bd507d37ae0fcb258b2a147c7bb454a3481118c4f51a7f"
+      },
+      "joint_execution": {
+        "file": "mglur2_joint_selection_execution.json",
+        "sha256": "1a3bdf67fd5ee940e11731fca2c0fe70092b0397cb4eb9d0b408915e22075ac9"
+      }
+    }
+  }
+}

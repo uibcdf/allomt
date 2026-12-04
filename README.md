@@ -151,6 +151,10 @@ Use `identify_measurement_gaps` and `plan_measurements` to turn unresolved
 selection decisions into a set of proposed measurements within a budget.
 [Measurement planning](devguide/measurement_planning.md)
 
+Use `evaluate_design_decision_panel` to compare joint decisions with the
+functional-only baseline at frozen candidate exposures.
+[Decision panel and P2X4 replay](devguide/decision_panel.md)
+
 The design discussion spans several rounds. [The developer guide](devguide/README.md)
 maintains the thirteen stated
 needs, accepted objectives, component responsibilities, discussion history, open
