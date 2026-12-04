@@ -1,12 +1,12 @@
 ---
 summary: Select candidate exposures against joint functional and conformational goals.
 issue: uibcdf/allomt#9
-status: active
+status: resolved
 opened: 2026-12-03
-closed:
-verification: inspected
+closed: 2026-12-03
+verification: reproduced
 area: [scientific-design, p05]
-guard:
+guard: tests/test_allosteric_selection.py
 normative:
 blocked_by: []
 supersedes: []
@@ -53,3 +53,19 @@ evidence with its original conditions and provenance.
 - Retain missing or incompatible evidence and all available interval decisions.
 - Reproduce selection with matched analytic inputs and explain the mismatch
   between the published mGluR2 assays.
+
+## Technical closeout
+
+The exact `710675a` source replay preserved both published dose pairs and
+identified the incompatible context and missing functional measurement for
+each declared exposure. BINA remained unresolved and MNI-137 failed the
+occupancy criterion. Neither was selected. The approximate calcium readouts
+and source image digest are retained with the assay identities in the
+execution receipt. The previous population replay and the joint replay under
+the alternate unit policy both reproduced their respective reports byte for byte.
+[Execution receipt](../validation/mglur2_joint_selection_execution.json)
+
+The 85 focused tests passed on the replay source. The joint guard exercises
+selection with matched functional, population and kinetic evidence, plus
+missing and mismatched control cases and optional site/pose correspondence.
+[Regression guard](../../tests/test_allosteric_selection.py)

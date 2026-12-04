@@ -1,0 +1,253 @@
+{
+  "case_id": "mouse_mglur2_joint_functional_conformational_selection",
+  "execution_date": "2026-12-03",
+  "source_commit": "710675a593d0d580d9f32682c7c89d216c8b4e80",
+  "command": "python examples/replay_mglur2_joint_selection.py /path/to/new-report.json",
+  "report_sha256": "95fc3121d2f315db4d72ae5df83385232397689e1c537cc3775b954c1006eee7",
+  "example_sha256": "652db2fa54def1896ffb3bf36f214cd0e43c08b1d67fef68c882dde9db814a2f",
+  "protocol_sha256": "b7e56cbe54346f4ce7cc0a1fd7ea6189649eb6d8bf5aa8ae7acff67c46f678e7",
+  "population_protocol_sha256": "74c535074724e21544bd507d37ae0fcb258b2a147c7bb454a3481118c4f51a7f",
+  "source": {
+    "doi": "https://doi.org/10.7554/eLife.78982",
+    "calcium_figure": "https://cdn.elifesciences.org/articles/78982/elife-78982-fig2-figsupp4-v2.jpg",
+    "calcium_figure_sha256": "5dfff29b882a88660c5e5256e58c7cf808e5ecc6ccff88418141d4d1ae6aaff1",
+    "credit": "Liauw, Foroutan, Schamber, Lu, Afsari and Vafabakhsh. eLife 11:e78982 (2022).",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "population_uncertainty": {
+    "family_confidence": 0.95,
+    "replicates": 3,
+    "method": "Two-sided Bonferroni-adjusted Student t intervals for the three unique condition means, constrained to the physical fraction range.",
+    "assumptions": "Each condition mean and SEM summarize three independent experiments. The nominal family coverage uses the t-model approximation for experiment-level estimates. The shared reference is counted once.",
+    "propagation": "Propagate the enclosing rectangle to the differences, preserving the observed point and its uncertainty for each candidate.",
+    "critical_value": 7.648803937915537
+  },
+  "functional_digitization": "Panel A gives the experimental doses. Panel B gives the fixed-probe efficacy difference. Read the approximate y-coordinate of the marker center from the 1763 by 791 publisher image. Use the plotted difference divided by 100 on the normalized response scale. Carry point values given figure-reading precision.",
+  "calcium_construct_note": "The supplemental figure does not name the calcium reporter. The methods describe Gqo5 assays with SNAP or UAA receptors. The replay keeps the calcium construct identity local to the assay.",
+  "environment": {
+    "platform": "Linux x86_64",
+    "python": "3.14.10",
+    "profile": "MolI_dev@3.14",
+    "import_origin": "Exact temporary source checkout on an explicit PYTHONPATH. The CLI recorded the shared environment's existing editable distribution metadata.",
+    "allomt_source_version": "0.1.0+8.g710675a",
+    "allomt_distribution_metadata": "0.1.0+9.g906093c",
+    "scipy": "1.18.1",
+    "pyunitwizard": "0.29.5+5.g4b68ca4"
+  },
+  "decisions": {
+    "BINA": {
+      "objective": {
+        "functional": {
+          "target": "Mouse mGluR2 azi-CRD reporter",
+          "endpoint": "intracellular calcium response",
+          "probe": "L-glutamate",
+          "conditions": "SiMPull single-molecule FRET of the azi-CRD sensor at fixed saturating glutamate, with glutamate-only reference and the separately indicated modulator exposures.",
+          "unit": "fraction of the 1 mM glutamate response",
+          "concentration_unit": "uM",
+          "criteria": [
+            {
+              "effect": "intervention_at_fixed_probe",
+              "probe_concentration": 1000.0,
+              "intervention_concentration": 10.0,
+              "minimum": 0.1,
+              "maximum": null
+            }
+          ]
+        },
+        "conformational": {
+          "context": {
+            "target": "Mouse mGluR2 azi-CRD reporter",
+            "state": "active CRD conformation (state 4)",
+            "state_definition": "State 4 occupancy from the fitted area of its single-molecule FRET peak as a fraction of the total fitted peak area.",
+            "conditions": "SiMPull single-molecule FRET of the azi-CRD sensor at fixed saturating glutamate, with glutamate-only reference and the separately indicated modulator exposures.",
+            "probe": "L-glutamate at 1000.0 uM",
+            "temperature": null
+          },
+          "criteria": [
+            {
+              "unit": "dimensionless",
+              "minimum": 0.1,
+              "maximum": null,
+              "kinetic_context": null
+            }
+          ]
+        }
+      },
+      "observed_calcium_exposure": {
+        "probe_concentration": 1000.0,
+        "modulator_concentration": 1.0,
+        "unit": "uM",
+        "context": {
+          "target": "Mouse mGluR2 calcium imaging construct",
+          "endpoint": "intracellular calcium response",
+          "probe": "L-glutamate at 1000.0 uM",
+          "intervention": "BINA at 1.0 uM",
+          "conditions": "Live-cell calcium imaging of HEK293T cells with chimeric G protein Gqo5.",
+          "unit": "fraction of the 1 mM glutamate response",
+          "site_id": null
+        }
+      },
+      "calcium_change": {
+        "value": 0.35633484162895934,
+        "unit": "fraction of the 1 mM glutamate response",
+        "bounds": null
+      },
+      "functional_match": {
+        "status": "incompatible",
+        "mismatches": [
+          "target",
+          "conditions"
+        ],
+        "missing": [
+          "dose_pair"
+        ]
+      },
+      "conformational_match": {
+        "status": "compatible",
+        "mismatches": [],
+        "missing": []
+      },
+      "population_criterion": {
+        "criterion": {
+          "unit": "dimensionless",
+          "minimum": 0.1,
+          "maximum": null,
+          "kinetic_context": null
+        },
+        "status": "unresolved",
+        "reason": "overlaps_required_range",
+        "change": {
+          "value": 0.13776,
+          "unit": "dimensionless",
+          "bounds": [
+            -0.07916007967928462,
+            0.3546800796792846
+          ]
+        }
+      },
+      "joint_status": "unresolved",
+      "selected": []
+    },
+    "MNI-137": {
+      "objective": {
+        "functional": {
+          "target": "Mouse mGluR2 azi-CRD reporter",
+          "endpoint": "intracellular calcium response",
+          "probe": "L-glutamate",
+          "conditions": "SiMPull single-molecule FRET of the azi-CRD sensor at fixed saturating glutamate, with glutamate-only reference and the separately indicated modulator exposures.",
+          "unit": "fraction of the 1 mM glutamate response",
+          "concentration_unit": "uM",
+          "criteria": [
+            {
+              "effect": "intervention_at_fixed_probe",
+              "probe_concentration": 1000.0,
+              "intervention_concentration": 5.0,
+              "minimum": 0.1,
+              "maximum": null
+            }
+          ]
+        },
+        "conformational": {
+          "context": {
+            "target": "Mouse mGluR2 azi-CRD reporter",
+            "state": "active CRD conformation (state 4)",
+            "state_definition": "State 4 occupancy from the fitted area of its single-molecule FRET peak as a fraction of the total fitted peak area.",
+            "conditions": "SiMPull single-molecule FRET of the azi-CRD sensor at fixed saturating glutamate, with glutamate-only reference and the separately indicated modulator exposures.",
+            "probe": "L-glutamate at 1000.0 uM",
+            "temperature": null
+          },
+          "criteria": [
+            {
+              "unit": "dimensionless",
+              "minimum": 0.1,
+              "maximum": null,
+              "kinetic_context": null
+            }
+          ]
+        }
+      },
+      "observed_calcium_exposure": {
+        "probe_concentration": 1000.0,
+        "modulator_concentration": 0.015,
+        "unit": "uM",
+        "context": {
+          "target": "Mouse mGluR2 calcium imaging construct",
+          "endpoint": "intracellular calcium response",
+          "probe": "L-glutamate at 1000.0 uM",
+          "intervention": "MNI-137 at 0.015 uM",
+          "conditions": "Live-cell calcium imaging of HEK293T cells with chimeric G protein Gqo5.",
+          "unit": "fraction of the 1 mM glutamate response",
+          "site_id": null
+        }
+      },
+      "calcium_change": {
+        "value": -0.2273755656108597,
+        "unit": "fraction of the 1 mM glutamate response",
+        "bounds": null
+      },
+      "functional_match": {
+        "status": "incompatible",
+        "mismatches": [
+          "target",
+          "conditions"
+        ],
+        "missing": [
+          "dose_pair"
+        ]
+      },
+      "conformational_match": {
+        "status": "compatible",
+        "mismatches": [],
+        "missing": []
+      },
+      "population_criterion": {
+        "criterion": {
+          "unit": "dimensionless",
+          "minimum": 0.1,
+          "maximum": null,
+          "kinetic_context": null
+        },
+        "status": "fails",
+        "reason": "outside_required_range",
+        "change": {
+          "value": -0.49660999999999994,
+          "unit": "dimensionless",
+          "bounds": [
+            -0.6860708735421678,
+            -0.3071491264578321
+          ]
+        }
+      },
+      "joint_status": "fails",
+      "selected": []
+    }
+  },
+  "checks": {
+    "source_and_input_digests": "passed",
+    "independent_replay_comparison": "Published exposure labels, approximate calcium point contrasts, population contrasts and expected eligibility agree.",
+    "byte_identical_alternate_standard_units": [
+      "percent",
+      "millisecond",
+      "kcal/mol"
+    ],
+    "prior_mglur2_population_report_byte_identical": true,
+    "core_import_without_scipy_bindingmt_pharmacophoremt_or_pyunitwizard": "passed",
+    "focused_tests": {
+      "files": [
+        "tests/test_allosteric_selection.py",
+        "tests/test_conformational_selection.py",
+        "tests/test_state_population.py",
+        "tests/test_state_kinetics.py",
+        "tests/test_functional_design.py",
+        "tests/test_functional_selectivity.py",
+        "tests/test_functional_dose_profile.py",
+        "tests/test_pose_evaluation.py",
+        "tests/test_reporting_protocol.py"
+      ],
+      "passed": 85
+    },
+    "ruff_and_developer_guide_index": "passed",
+    "molsyssuite_policy_v1_6_0_checker": "passed locally with --skip-guide-content",
+    "scope": "Source replay and focused tests. Installed-package, platform-matrix and hosted gate evidence have their own receiving scope."
+  }
+}

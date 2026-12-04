@@ -82,6 +82,7 @@ unresolved and MNI-137 fails. The functional record for each compound has
 incompatible conditions and lacks measurements at the declared dose pair.
 Neither exposure is selected. The analytic controls exercise successful
 selection using matched functional, population and dwell-time intervals.
+[Execution receipt](validation/mglur2_joint_selection_execution.json)
 
 With AlloMT and SciPy available, execute the offline replay.
 
