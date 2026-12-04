@@ -137,4 +137,5 @@ assembly selector. Intervals above, below and across the functional boundary
 agree with the planner previews of eligibility, rejection and unresolved
 evidence, respectively.
 [Published PKM2 input](assembly_selection.md#replay-published-pkm2-gradient-profiles) ·
-[Pinned evidence plan and controls](validation/pkm2_measurement_planning_protocol.json)
+[Pinned evidence plan and controls](validation/pkm2_measurement_planning_protocol.json) ·
+[Execution receipt](validation/pkm2_measurement_planning_execution.json)

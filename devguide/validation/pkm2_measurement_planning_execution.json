@@ -1,0 +1,330 @@
+{
+  "case_id": "pkm2_measurement_planning",
+  "execution_date": "2026-12-04",
+  "source_commit": "27a37ec0712fcb1e8b0a9f928cfdc3b287be70ae",
+  "command": "python examples/replay_pkm2_measurement_planning.py --output /tmp/pkm2-measurement-plan.json",
+  "report_sha256": "355ba4c4a2b3a03f073a7f92c1b1e6a4a1ea4d5706883b6f3b0d4a3bf8a06fde",
+  "protocol_sha256": "8c14af69d31e6a62d426c394dc744731d985220d5dbb664079f6d28c7e6ac47e",
+  "example_sha256": "63a7b3e87682bac9e6c1a040910d1238dae131edec9f3bff139a36f040ac9002",
+  "assembly_selection_input": {
+    "file": "pkm2_assembly_selection_protocol.json",
+    "sha256": "0fff3004912f4392f7ef888bc6bcfb80a845d9e1ccdc41d86f4c2175d92395e7"
+  },
+  "environment": {
+    "platform": "Linux x86_64",
+    "python": "3.14.10",
+    "profile": "MolI_dev@3.14",
+    "import_origin": "Exact git-archive source snapshot with explicit PYTHONPATH=src."
+  },
+  "selection_status": {
+    "fbp": "unresolved",
+    "fbp_nahs": "unresolved",
+    "nahs": "fails"
+  },
+  "gaps": [
+    {
+      "exposure": {
+        "candidate_id": "fbp",
+        "reference_exposures": [],
+        "treated_exposures": [
+          "fructose 1,6-bisphosphate at 100 micromolar"
+        ]
+      },
+      "criterion": {
+        "assembly_id": null,
+        "maximum": null,
+        "measure": "observed_change",
+        "minimum": 0.0,
+        "unit": "1/s"
+      },
+      "reason": "missing_functional_evidence",
+      "requests": [
+        {
+          "arms": [
+            "reference",
+            "treated"
+          ],
+          "assembly_ids": [],
+          "kind": "functional_readout"
+        }
+      ]
+    },
+    {
+      "exposure": {
+        "candidate_id": "fbp_nahs",
+        "reference_exposures": [],
+        "treated_exposures": [
+          "co-exposure: fructose 1,6-bisphosphate and NaHS at 100 micromolar each"
+        ]
+      },
+      "criterion": {
+        "assembly_id": "tetramer_enriched",
+        "maximum": null,
+        "measure": "fraction",
+        "minimum": 0.7,
+        "unit": "dimensionless"
+      },
+      "reason": "overlaps_required_range",
+      "requests": [
+        {
+          "arms": [
+            "treated"
+          ],
+          "assembly_ids": [
+            "tetramer_enriched"
+          ],
+          "kind": "assembly_fraction"
+        }
+      ]
+    },
+    {
+      "exposure": {
+        "candidate_id": "fbp_nahs",
+        "reference_exposures": [],
+        "treated_exposures": [
+          "co-exposure: fructose 1,6-bisphosphate and NaHS at 100 micromolar each"
+        ]
+      },
+      "criterion": {
+        "assembly_id": "tetramer_enriched",
+        "maximum": null,
+        "measure": "shift",
+        "minimum": 0.1,
+        "unit": "dimensionless"
+      },
+      "reason": "overlaps_required_range",
+      "requests": [
+        {
+          "arms": [
+            "reference",
+            "treated"
+          ],
+          "assembly_ids": [
+            "tetramer_enriched"
+          ],
+          "kind": "assembly_fraction"
+        }
+      ]
+    },
+    {
+      "exposure": {
+        "candidate_id": "fbp_nahs",
+        "reference_exposures": [],
+        "treated_exposures": [
+          "co-exposure: fructose 1,6-bisphosphate and NaHS at 100 micromolar each"
+        ]
+      },
+      "criterion": {
+        "assembly_id": null,
+        "maximum": null,
+        "measure": "observed_change",
+        "minimum": 0.0,
+        "unit": "1/s"
+      },
+      "reason": "missing_functional_evidence",
+      "requests": [
+        {
+          "arms": [
+            "reference",
+            "treated"
+          ],
+          "assembly_ids": [],
+          "kind": "functional_readout"
+        }
+      ]
+    }
+  ],
+  "plans": [
+    {
+      "budget": 1.0,
+      "cost": 1.0,
+      "cost_unit": "measurement bundle",
+      "exposures": [
+        {
+          "confirmation_covered": true,
+          "covered": [
+            "observed_change"
+          ],
+          "exposure": {
+            "candidate_id": "fbp",
+            "reference_exposures": [],
+            "treated_exposures": [
+              "fructose 1,6-bisphosphate at 100 micromolar"
+            ]
+          },
+          "rejection_covered": true,
+          "remaining": []
+        },
+        {
+          "confirmation_covered": false,
+          "covered": [],
+          "exposure": {
+            "candidate_id": "fbp_nahs",
+            "reference_exposures": [],
+            "treated_exposures": [
+              "co-exposure: fructose 1,6-bisphosphate and NaHS at 100 micromolar each"
+            ]
+          },
+          "rejection_covered": false,
+          "remaining": [
+            "fraction",
+            "shift",
+            "observed_change"
+          ]
+        }
+      ],
+      "selected": [
+        "fbp_matched_activity"
+      ]
+    },
+    {
+      "budget": 2.0,
+      "cost": 2.0,
+      "cost_unit": "measurement bundle",
+      "exposures": [
+        {
+          "confirmation_covered": true,
+          "covered": [
+            "observed_change"
+          ],
+          "exposure": {
+            "candidate_id": "fbp",
+            "reference_exposures": [],
+            "treated_exposures": [
+              "fructose 1,6-bisphosphate at 100 micromolar"
+            ]
+          },
+          "rejection_covered": true,
+          "remaining": []
+        },
+        {
+          "confirmation_covered": false,
+          "covered": [
+            "fraction",
+            "shift"
+          ],
+          "exposure": {
+            "candidate_id": "fbp_nahs",
+            "reference_exposures": [],
+            "treated_exposures": [
+              "co-exposure: fructose 1,6-bisphosphate and NaHS at 100 micromolar each"
+            ]
+          },
+          "rejection_covered": true,
+          "remaining": [
+            "observed_change"
+          ]
+        }
+      ],
+      "selected": [
+        "fbp_matched_activity",
+        "combined_assembly_signal"
+      ]
+    },
+    {
+      "budget": 3.0,
+      "cost": 3.0,
+      "cost_unit": "measurement bundle",
+      "exposures": [
+        {
+          "confirmation_covered": true,
+          "covered": [
+            "observed_change"
+          ],
+          "exposure": {
+            "candidate_id": "fbp",
+            "reference_exposures": [],
+            "treated_exposures": [
+              "fructose 1,6-bisphosphate at 100 micromolar"
+            ]
+          },
+          "rejection_covered": true,
+          "remaining": []
+        },
+        {
+          "confirmation_covered": true,
+          "covered": [
+            "fraction",
+            "shift",
+            "observed_change"
+          ],
+          "exposure": {
+            "candidate_id": "fbp_nahs",
+            "reference_exposures": [],
+            "treated_exposures": [
+              "co-exposure: fructose 1,6-bisphosphate and NaHS at 100 micromolar each"
+            ]
+          },
+          "rejection_covered": true,
+          "remaining": []
+        }
+      ],
+      "selected": [
+        "fbp_matched_activity",
+        "combined_assembly_signal",
+        "combined_matched_activity"
+      ]
+    }
+  ],
+  "analytic_function": {
+    "fails": {
+      "observed_change": {
+        "bounds": [
+          -1.25,
+          -0.75
+        ],
+        "unit": "1/s",
+        "value": -1.0
+      },
+      "preview": "fails",
+      "reselected_status": "fails",
+      "selected": []
+    },
+    "meets": {
+      "observed_change": {
+        "bounds": [
+          0.75,
+          1.25
+        ],
+        "unit": "1/s",
+        "value": 1.0
+      },
+      "preview": "meets",
+      "reselected_status": "meets",
+      "selected": [
+        "fbp"
+      ]
+    },
+    "unresolved": {
+      "observed_change": {
+        "bounds": [
+          -0.25,
+          0.25
+        ],
+        "unit": "1/s",
+        "value": 0.0
+      },
+      "preview": "unresolved",
+      "reselected_status": "unresolved",
+      "selected": []
+    }
+  },
+  "validation": {
+    "brute_force": "Enumerated all eight subsets of the declared measurements and independently reproduced the four requests, three optimal plans, all coverage flags and three analytic interval decisions.",
+    "alternate_pyunitwizard_standard_units": {
+      "units": [
+        "percent",
+        "millisecond",
+        "kcal/mol"
+      ],
+      "report": "byte-identical, application policy preserved"
+    },
+    "prior_reports": "The previous PKM2 assembly selector and the BINA joint and tested-dose planning replay both remained byte-identical.",
+    "scoped_tests_passed": 199,
+    "test_command": "python -m pytest --receptor=llm tests/test_assembly_measurement_planning.py tests/test_assembly_selection.py tests/test_assembly_function.py tests/test_assembly_distributions.py tests/test_state_population.py tests/test_state_kinetics.py tests/test_thermodynamic_coupling.py tests/test_functional*.py tests/test_allosteric_selection.py tests/test_conformational_selection.py tests/test_decision_panel.py tests/test_dose*.py tests/test_measurement_planning.py tests/test_mutation_sensitivity.py tests/test_import.py tests/test_reporting_protocol.py",
+    "ruff_check": "passed",
+    "ruff_format": "183 files already formatted",
+    "devguide_index": "passed",
+    "local_policy_structure": "passed with policy-v1.6.0 and --skip-guide-content, matching the hosted structural checker arguments"
+  }
+}
