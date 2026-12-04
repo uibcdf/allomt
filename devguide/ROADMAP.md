@@ -316,6 +316,16 @@ kinetic goals in the same objective.
 [Selection and replay](conformational_selection.md) ·
 [AlloMT #8](https://git.uibcdf.org/MolI/allomt/issues/8)
 
+### P05 joint candidate selection
+
+Require functional and conformational criteria at an exact probe and modulator
+exposure in a declared receptor context. Retain the original reports, optional
+affinity and pose evidence, and coverage or mismatch diagnostics. The mGluR2
+replay uses the published calcium and occupancy assays to exercise mismatched
+conditions and concentrations. A matched analytic control exercises selection.
+[Joint selection and replay](allosteric_selection.md) ·
+[AlloMT #9](https://git.uibcdf.org/MolI/allomt/issues/9)
+
 ## Later integration and delivery
 
 Assess visualization, additional mechanisms/methods, portable results, scientific

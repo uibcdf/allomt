@@ -27,11 +27,15 @@ def _concentration(value, role):
     return concentration
 
 
+def _dose_label(ligand, concentration, unit):
+    return f"{ligand} at {concentration} {unit}"
+
+
 def _assay_at_dose(assay, probe, intervention, concentration_unit):
     return replace(
         assay,
-        probe=f"{assay.probe} at {probe} {concentration_unit}",
-        intervention=f"{assay.intervention} at {intervention} {concentration_unit}",
+        probe=_dose_label(assay.probe, probe, concentration_unit),
+        intervention=_dose_label(assay.intervention, intervention, concentration_unit),
     )
 
 

@@ -1,5 +1,12 @@
 """Prediction and characterization of allosteric mechanisms."""
 
+from .allosteric_selection import (
+    AllostericCandidateDecision,
+    AllostericCandidateEvidence,
+    AllostericCandidateSelection,
+    AllostericDesignObjective,
+    select_allosteric_candidates,
+)
 from .apop_size import (
     ApopSizeAdjustment,
     ApopSizePriorities,
@@ -234,6 +241,10 @@ from .thermodynamic_coupling import (
 )
 
 __all__ = [
+    "AllostericCandidateDecision",
+    "AllostericCandidateEvidence",
+    "AllostericCandidateSelection",
+    "AllostericDesignObjective",
     "ActiveRoutePattern",
     "ApopSizeAdjustment",
     "ApopSizePriorities",
@@ -405,6 +416,7 @@ __all__ = [
     "prioritize_sites",
     "prioritize_state_design_sites",
     "prioritize_state_selective_sites",
+    "select_allosteric_candidates",
     "select_conformational_candidates",
     "select_functional_candidates",
     "select_functional_candidates_across_contexts",

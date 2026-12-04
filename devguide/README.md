@@ -46,6 +46,10 @@ matched state-population and kinetic intervals. Its mGluR2 replay validates
 the distinction between a definite failure and an unresolved estimate.
 [Conformational candidate selection](conformational_selection.md)
 
+The joint selection uses both functional and conformational goals at a declared
+exposure. Its mGluR2 replay exercises mismatched biological preparations and
+concentrations. [Joint candidate selection](allosteric_selection.md)
+
 AlloMT #2 delivered an integrated design workflow and a structural evaluation
 panel. `analyze_candidate_sites` compares the same pockets by native geometry,
 functional PRS and contrast against controls, then evaluates communication for

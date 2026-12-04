@@ -1,0 +1,42 @@
+{
+  "case_id": "mouse_mglur2_joint_functional_conformational_selection",
+  "source": {
+    "doi": "https://doi.org/10.7554/eLife.78982",
+    "calcium_figure": "https://cdn.elifesciences.org/articles/78982/elife-78982-fig2-figsupp4-v2.jpg",
+    "calcium_figure_sha256": "5dfff29b882a88660c5e5256e58c7cf808e5ecc6ccff88418141d4d1ae6aaff1",
+    "credit": "Liauw, Foroutan, Schamber, Lu, Afsari and Vafabakhsh. eLife 11:e78982 (2022).",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "population_protocol": {
+    "file": "mglur2_conformational_selection_protocol.json",
+    "sha256": "74c535074724e21544bd507d37ae0fcb258b2a147c7bb454a3481118c4f51a7f"
+  },
+  "functional": {
+    "target": "Mouse mGluR2 calcium imaging construct",
+    "construct_note": "The supplemental figure does not name the calcium reporter. The methods describe Gqo5 assays with SNAP or UAA receptors. The replay keeps the calcium construct identity local to the assay.",
+    "conditions": "Live-cell calcium imaging of HEK293T cells with chimeric G protein Gqo5.",
+    "endpoint": "intracellular calcium response",
+    "unit": "fraction of the 1 mM glutamate response",
+    "reference": 1.0,
+    "panel_b_axis": {"zero_pixel_y": 376.5, "pixels_per_unit_fraction": 442.0},
+    "digitization": "Panel A gives the experimental doses. Panel B gives the fixed-probe efficacy difference. Read the approximate y-coordinate of the marker center from the 1763 by 791 publisher image. Use the plotted difference divided by 100 on the normalized response scale. Carry point values given figure-reading precision."
+  },
+  "probe": "L-glutamate",
+  "probe_concentration": 1000.0,
+  "concentration_unit": "uM",
+  "illustrative_functional_minimum": 0.10,
+  "candidates": {
+    "BINA": {
+      "population_record": "BINA at 10 micromolar",
+      "population_dose": 10.0,
+      "calcium_dose": 1.0,
+      "marker_pixel_y": 219.0
+    },
+    "MNI-137": {
+      "population_record": "MNI-137 at 5 micromolar",
+      "population_dose": 5.0,
+      "calcium_dose": 0.015,
+      "marker_pixel_y": 477.0
+    }
+  }
+}

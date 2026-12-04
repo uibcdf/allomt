@@ -139,6 +139,10 @@ dwell times. `attach_state_kinetics` adds the comparisons to the design report.
 explicit requirements for a state population or its transition kinetics.
 [Conformational objectives and mGluR2 replay](devguide/conformational_selection.md)
 
+Use `select_allosteric_candidates` for a shortlist that requires both
+functional and conformational effects at one declared exposure.
+[Joint candidate selection and replay](devguide/allosteric_selection.md)
+
 The design discussion spans several rounds. [The developer guide](devguide/README.md)
 maintains the thirteen stated
 needs, accepted objectives, component responsibilities, discussion history, open
