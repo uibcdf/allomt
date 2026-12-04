@@ -1,12 +1,13 @@
 # Measurement planning for unresolved allosteric decisions
 
-Use `identify_measurement_gaps` on an `AllostericCandidateSelection` or an
-`AllostericDoseSelection` to find the requirements that still block a decision.
-Each gap retains the compound, modulator concentration and unit, receptor and
-assay or state context, threshold, reason and available observation. Missing
-controls and context mismatches remain inspectable.
+Use `identify_measurement_gaps` on an `AllostericCandidateSelection`,
+`AllostericDoseSelection` or `AssemblyCandidateSelection` to find the
+requirements that still block a decision. Each gap retains the candidate,
+exact exposure, objective, threshold, reason and available observation.
+Missing controls and context mismatches remain inspectable.
 [P06](PROPOSED_EXTENSIONS.md#p06--choose-informative-next-experiments-under-a-budget) ·
-[AlloMT #11](https://git.uibcdf.org/MolI/allomt/issues/11)
+[AlloMT #11](https://git.uibcdf.org/MolI/allomt/issues/11) ·
+[AlloMT #19](https://git.uibcdf.org/MolI/allomt/issues/19)
 
 ## Declare costed measurements
 
@@ -88,3 +89,52 @@ offline example.
 ```bash
 python examples/replay_mglur2_measurement_planning.py /path/to/new-report.json
 ```
+
+## Plan measurements for assembly candidates
+
+The selector produces an `AssemblyMeasurementGap` for an unresolved
+criterion on an unresolved exposure. Its `AssemblyMeasurementExposure`
+holds the exact ordered reference and treated histories. Distinct doses
+and orders of the same compound remain distinct. Each gap carries the
+native match diagnostics and one or more requests.
+
+| Request kind | Evidence to supply |
+| --- | --- |
+| `assembly_fraction` | A bounded fraction for the named state and requested arms. |
+| `assembly_distribution` | A complete bounded distribution in the objective's basis for the requested arms. |
+| `assembly_comparison` | A matched assembly comparison record to anchor a functional observation under the same histories. |
+| `functional_readout` | A bounded readout for the declared assay, endpoint and exact requested arms. |
+| `assembly_activity` | Compatible fixed-activity model evidence and any required per-state activities. An empty state list requests only the model declaration. |
+
+For a missing or mismatched arm, the request retains the usable companion
+arm. For an interval that crosses a threshold, it identifies observations
+with uncertainty that contributes to that interval. A residual can
+require functional readouts, calibrated distribution evidence and
+assembly activities together. One measurement proposal can address
+several gaps. Declare that coverage and experimental feasibility when
+creating the costed proposal.
+[Assembly selection](assembly_selection.md) ·
+[Assembly function model](assembly_function.md)
+
+### PKM2 planning replay
+
+```bash
+python examples/replay_pkm2_measurement_planning.py --output /tmp/pkm2-measurement-plan.json
+```
+
+The pinned Figure 1c replay gives FBP one outstanding criterion, turnover per
+PKM2 subunit at matched vehicle and FBP exposures. The combined exposure
+still needs both assembly criteria and matched turnover. With one bundle,
+the plan chooses the matched FBP readings because they could resolve a
+complete decision. With two bundles it adds the combined assembly-signal
+measurement. With three it can evaluate every outstanding criterion. Bundle
+costs and required precision are illustrative. The observed replicate
+extrema describe the original data; a proposal supplies a new or otherwise
+qualified bounded contrast for reassessment.
+
+The replay feeds three labeled analytic turnover outcomes back into the
+assembly selector. Intervals above, below and across the functional boundary
+agree with the planner previews of eligibility, rejection and unresolved
+evidence, respectively.
+[Published PKM2 input](assembly_selection.md#replay-published-pkm2-gradient-profiles) ·
+[Pinned evidence plan and controls](validation/pkm2_measurement_planning_protocol.json)

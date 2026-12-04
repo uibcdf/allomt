@@ -128,6 +128,10 @@ The assembly selector applies declared assembly and optional functional
 criteria to measured candidate exposures.
 [Assembly objectives](../assembly_selection.md)
 
+The P06 planning extension identifies measurements for unresolved assembly
+exposures and tests their effect on selection with matched controls.
+[Assembly measurement planning](../measurement_planning.md#plan-measurements-for-assembly-candidates)
+
 ## What was refuted
 
 No scientific method or architecture was evaluated and rejected in R01. The

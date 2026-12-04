@@ -67,9 +67,7 @@ def _summary(selection):
     }
 
 
-def run(protocol_path=_PROTOCOL):
-    content = protocol_path.read_bytes()
-    protocol = json.loads(content)
+def _selections(protocol):
     study = protocol["study"]
     context = AssemblyDistributionContext(
         study["target"],
@@ -116,14 +114,23 @@ def run(protocol_path=_PROTOCOL):
             "total PKM2 subunit pool",
         ),
     )
+    return (
+        distributions,
+        select_assembly_candidates(objective, candidates=exposures),
+        select_assembly_candidates(joint, candidates=exposures),
+    )
+
+
+def run(protocol_path=_PROTOCOL):
+    content = protocol_path.read_bytes()
+    protocol = json.loads(content)
+    distributions, assembly_only, joint = _selections(protocol)
     return {
         "protocol_sha256": sha256(content).hexdigest(),
-        "study": study,
+        "study": protocol["study"],
         "distributions": {key: asdict(row) for key, row in distributions.items()},
-        "assembly_only": _summary(
-            select_assembly_candidates(objective, candidates=exposures)
-        ),
-        "joint": _summary(select_assembly_candidates(joint, candidates=exposures)),
+        "assembly_only": _summary(assembly_only),
+        "joint": _summary(joint),
     }
 
 

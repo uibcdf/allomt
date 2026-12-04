@@ -416,6 +416,16 @@ tetramer-enriched signal and the effect of adding a functional requirement.
 [Assembly objectives](assembly_selection.md) ·
 [AlloMT #18](https://git.uibcdf.org/MolI/allomt/issues/18)
 
+### P06 evidence planning for assembly candidates
+
+Translate unresolved assembly and functional criteria into measurement
+requests with the exact histories and assay arms. Reuse the existing
+costed portfolio planner. The PKM2 replay prioritizes matched turnover
+for FBP, evaluates the combined exposure under larger budgets and checks
+conditional outcomes against the native selector.
+[Assembly measurement planning](measurement_planning.md#plan-measurements-for-assembly-candidates) ·
+[AlloMT #19](https://git.uibcdf.org/MolI/allomt/issues/19)
+
 ## Later integration and delivery
 
 Assess visualization, additional mechanisms/methods, portable results, scientific

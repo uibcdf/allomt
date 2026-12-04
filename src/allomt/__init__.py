@@ -188,6 +188,9 @@ from .matched_sites import (
     prioritize_matched_sites,
 )
 from .measurement_planning import (
+    AssemblyMeasurementExposure,
+    AssemblyMeasurementGap,
+    AssemblyMeasurementRequest,
     MeasurementExposure,
     MeasurementExposurePlan,
     MeasurementGap,
@@ -333,6 +336,9 @@ __all__ = [
     "AssemblyDistributionComparison",
     "AssemblyDistributionContext",
     "AssemblyFraction",
+    "AssemblyMeasurementExposure",
+    "AssemblyMeasurementGap",
+    "AssemblyMeasurementRequest",
     "AssemblyFunctionalContext",
     "AssemblyFunctionalContrast",
     "AssemblyFunctionAssessment",

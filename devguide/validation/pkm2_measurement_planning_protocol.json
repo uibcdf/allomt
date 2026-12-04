@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "assembly_selection_input": {
+    "file": "pkm2_assembly_selection_protocol.json",
+    "sha256": "0fff3004912f4392f7ef888bc6bcfb80a845d9e1ccdc41d86f4c2175d92395e7"
+  },
+  "cost_unit": "measurement bundle",
+  "budgets": [1, 2, 3],
+  "measurements": [
+    {
+      "measurement_id": "fbp_matched_activity",
+      "candidate_id": "fbp",
+      "description": "Measure turnover per PKM2 subunit for vehicle and FBP at the selector's matched exposure and preparation. Report the two readouts with enclosing bounds in 1/s.",
+      "measures": ["observed_change"],
+      "cost": 1
+    },
+    {
+      "measurement_id": "combined_assembly_signal",
+      "candidate_id": "fbp_nahs",
+      "description": "Resolve the tetramer-enriched signal share and its shift for vehicle and the combined exposure under a declared measurement precision.",
+      "measures": ["fraction", "shift"],
+      "cost": 1
+    },
+    {
+      "measurement_id": "combined_matched_activity",
+      "candidate_id": "fbp_nahs",
+      "description": "Measure matched turnover per PKM2 subunit for vehicle and the combined exposure, preserving the declared co-exposure.",
+      "measures": ["observed_change"],
+      "cost": 1
+    }
+  ],
+  "analytic_function": {
+    "candidate_id": "fbp",
+    "unit": "1/s",
+    "reference": {"value": 4, "bounds": [3.875, 4.125]},
+    "treated": {
+      "meets": {"value": 5, "bounds": [4.875, 5.125]},
+      "fails": {"value": 3, "bounds": [2.875, 3.125]},
+      "unresolved": {"value": 4, "bounds": [3.875, 4.125]}
+    },
+    "provenance": "Analytic planning controls; no new functional measurements."
+  }
+}

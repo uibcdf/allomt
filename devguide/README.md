@@ -92,6 +92,10 @@ The assembly selector checks exact candidate exposures and their uncertainty
 against declared assembly and functional requirements.
 [Assembly objectives and PKM2 replay](assembly_selection.md)
 
+The P06 planner now requests assembly and functional observations for
+unresolved assembly selections while retaining ordered exposure histories.
+[Assembly measurement planning](measurement_planning.md#plan-measurements-for-assembly-candidates)
+
 AlloMT #2 delivered an integrated design workflow and a structural evaluation
 panel. `analyze_candidate_sites` compares the same pockets by native geometry,
 functional PRS and contrast against controls, then evaluates communication for

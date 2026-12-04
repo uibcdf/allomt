@@ -61,7 +61,8 @@ Every requirement must pass for shortlist entry. An independent functional
 requirement can use matched observations when an optional model has
 incompatible inputs.
 [Assembly comparisons](assembly_distributions.md) ·
-[Assembly and function](assembly_function.md)
+[Assembly and function](assembly_function.md) ·
+[Plan measurements for unresolved exposures](measurement_planning.md#plan-measurements-for-assembly-candidates)
 
 ## Replay published PKM2 gradient profiles
 

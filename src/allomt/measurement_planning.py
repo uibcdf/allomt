@@ -3,8 +3,16 @@
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from fractions import Fraction
+from typing import Literal
 
 from .allosteric_selection import AllostericCandidateSelection
+from .assembly_distributions import _exposure_history
+from .assembly_function import AssemblyFunctionAssessment
+from .assembly_selection import (
+    AssemblyCandidateSelection,
+    AssemblyDesignCriterion,
+    AssemblyDesignObjective,
+)
 from .conformational_design import EvidenceMatch
 from .conformational_selection import (
     ConformationalDesignCriterion,
@@ -21,18 +29,31 @@ from .functional_modulation import FunctionalChange, FunctionalReadout, _finite,
 from .functional_selectivity import FunctionalContext, FunctionalSelectivityCriterion
 from .thermodynamic_coupling import ThermodynamicQuantity
 
-_Selection = AllostericCandidateSelection | AllostericDoseSelection
+_Selection = (
+    AllostericCandidateSelection | AllostericDoseSelection | AssemblyCandidateSelection
+)
 _Objective = (
     FunctionalDesignObjective
     | FixedProbeResponseObjective
     | ConformationalDesignObjective
     | tuple[FunctionalContext, FunctionalContext]
+    | AssemblyDesignObjective
 )
 _Criterion = (
     FunctionalDesignCriterion
     | ConformationalDesignCriterion
     | FunctionalSelectivityCriterion
+    | AssemblyDesignCriterion
 )
+_Arm = Literal["reference", "treated"]
+_ARMS = ("reference", "treated")
+_RequestKind = Literal[
+    "assembly_comparison",
+    "assembly_fraction",
+    "assembly_distribution",
+    "functional_readout",
+    "assembly_activity",
+]
 
 
 @dataclass(frozen=True)
@@ -45,10 +66,27 @@ class MeasurementExposure:
 
 
 @dataclass(frozen=True)
+class AssemblyMeasurementExposure:
+    """A candidate and both exact ordered exposure histories."""
+
+    candidate_id: str
+    reference_exposures: tuple[str, ...]
+    treated_exposures: tuple[str, ...]
+
+    def __post_init__(self):
+        _text(self.candidate_id, "candidate ID")
+        for field in ("reference_exposures", "treated_exposures"):
+            object.__setattr__(self, field, _exposure_history(getattr(self, field)))
+
+
+_Exposure = MeasurementExposure | AssemblyMeasurementExposure
+
+
+@dataclass(frozen=True)
 class MeasurementGap:
     """The declared comparison and its outstanding evidence at one exposure."""
 
-    exposure: MeasurementExposure
+    exposure: _Exposure
     context_label: str
     objective: _Objective
     criterion: _Criterion | None
@@ -58,6 +96,22 @@ class MeasurementGap:
     )
     matches: tuple[tuple[str, EvidenceMatch], ...] = ()
     missing_conditions: tuple[tuple[str, tuple[str, ...]], ...] = ()
+
+
+@dataclass(frozen=True)
+class AssemblyMeasurementRequest:
+    """Evidence to obtain under the gap's histories, context and threshold."""
+
+    kind: _RequestKind
+    arms: tuple[_Arm, ...] = ()
+    assembly_ids: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True, kw_only=True)
+class AssemblyMeasurementGap(MeasurementGap):
+    """An unresolved assembly decision with its required observations."""
+
+    requests: tuple[AssemblyMeasurementRequest, ...]
 
 
 def _assay_gaps(exposure, label, objective, decision, match):
@@ -183,15 +237,174 @@ def _dose_gaps(selection):
                 )
 
 
+def _needs_observation(observation, refine):
+    if observation is None or observation.bounds is None:
+        return True
+    lower, upper = observation.bounds
+    return refine and lower != upper
+
+
+def _distribution_arms(assembly, refine):
+    arms = []
+    for arm in _ARMS:
+        row = getattr(assembly, arm, None)
+        if (
+            row is None
+            or row.missing_assemblies
+            or row.unreported_fraction
+            or any(_needs_observation(item.estimate, refine) for item in row.fractions)
+        ):
+            arms.append(arm)
+    return tuple(arms)
+
+
+def _fraction_request(assembly, criterion, refine):
+    potential = ("treated",) if criterion.measure == "fraction" else _ARMS
+    arms = []
+    for arm in potential:
+        distribution = getattr(assembly, arm, None)
+        fractions = () if distribution is None else distribution.fractions
+        estimate = next(
+            (
+                item.estimate
+                for item in fractions
+                if item.assembly_id == criterion.assembly_id
+            ),
+            None,
+        )
+        if _needs_observation(estimate, refine):
+            arms.append(arm)
+    return AssemblyMeasurementRequest(
+        "assembly_fraction", tuple(arms), (criterion.assembly_id,)
+    )
+
+
+def _functional_arms(assessment, context, exposure, refine):
+    observed = None if assessment is None else assessment.observed
+    if observed is None or observed.context != context:
+        return _ARMS
+    return tuple(
+        arm
+        for arm in _ARMS
+        if getattr(observed, f"{arm}_exposures")
+        != getattr(exposure, f"{arm}_exposures")
+        or _needs_observation(getattr(observed, arm), refine)
+    )
+
+
+def _activity_request(assembly, assessment, objective, refine):
+    states = (
+        objective.context.states
+        if assembly is None
+        else tuple(
+            row.state
+            for row in assembly.shifts
+            if row.change is None or row.change.bounds != (0.0, 0.0)
+        )
+    )
+    model = None if assessment is None else assessment.model
+    needs_model = (
+        model is None
+        or model.context != objective.functional_context
+        or assessment.model_match.status == "incompatible"
+    )
+    activities = {} if needs_model else dict(model.activities)
+    ids = tuple(
+        state.assembly_id
+        for state in states
+        if _needs_observation(activities.get(state), refine)
+    )
+    if not ids and not needs_model:
+        return None
+    return AssemblyMeasurementRequest("assembly_activity", assembly_ids=ids)
+
+
+def _assembly_requests(objective, exposure, row, criterion, assessment):
+    assembly = assessment.assembly if assessment is not None else row.candidate.evidence
+    if row.evidence_match.status != "compatible":
+        assembly = None
+    refine = criterion.reason == "overlaps_required_range"
+    measure = criterion.criterion.measure
+    if measure in ("fraction", "shift"):
+        return "assembly", (_fraction_request(assembly, criterion.criterion, refine),)
+    if measure == "total_variation":
+        return "assembly", (
+            AssemblyMeasurementRequest(
+                "assembly_distribution", _distribution_arms(assembly, refine)
+            ),
+        )
+    function_arms = _functional_arms(
+        assessment, objective.functional_context, exposure, refine
+    )
+    requests = []
+    if measure == "residual":
+        distribution_arms = _distribution_arms(assembly, refine)
+        if distribution_arms:
+            requests.append(
+                AssemblyMeasurementRequest("assembly_distribution", distribution_arms)
+            )
+        activity = _activity_request(assembly, assessment, objective, refine)
+        if activity is not None:
+            requests.append(activity)
+    elif assembly is None:
+        requests.append(AssemblyMeasurementRequest("assembly_comparison", _ARMS))
+    if function_arms:
+        requests.append(AssemblyMeasurementRequest("functional_readout", function_arms))
+    return "functional" if measure == "observed_change" else "assembly model", tuple(
+        requests
+    )
+
+
+def _assembly_gaps(selection):
+    objective = selection.objective
+    for row in selection.decisions:
+        if row.status != "unresolved":
+            continue
+        candidate = row.candidate
+        exposure = AssemblyMeasurementExposure(
+            candidate.candidate_id,
+            objective.reference_exposures,
+            candidate.treated_exposures,
+        )
+        evidence = candidate.evidence
+        assessment = (
+            evidence if isinstance(evidence, AssemblyFunctionAssessment) else None
+        )
+        matches = (("assembly", row.evidence_match),)
+        if assessment is not None:
+            matches += (
+                ("functional", assessment.functional_match),
+                ("assembly model", assessment.model_match),
+            )
+        for criterion in row.criteria:
+            if criterion.status == "unresolved":
+                label, requests = _assembly_requests(
+                    objective, exposure, row, criterion, assessment
+                )
+                yield AssemblyMeasurementGap(
+                    exposure,
+                    label,
+                    objective,
+                    criterion.criterion,
+                    criterion.reason,
+                    observation=criterion.estimate,
+                    matches=matches,
+                    requests=requests,
+                )
+
+
 def identify_measurement_gaps(selection: _Selection) -> tuple[MeasurementGap, ...]:
     """Identify outstanding requirements for each unresolved candidate exposure.
 
-    Inspect a joint selection or a dose selectivity report. Keep the original
-    assay or state objective, criterion, diagnostic and observed interval where
+    Inspect a joint selection, dose selectivity or assembly report. Keep the
+    original objective, criterion, diagnostic and observed interval where
     available. Required contexts missing from a selection contribute gaps at
     the evaluated exposure. A joint target inside a dose study contributes its
-    distinct conformational gaps. Results follow the input decision order.
+    distinct conformational gaps. Assembly gaps also identify requested
+    observations at exact ordered histories. Results follow decision order.
     """
+    if isinstance(selection, AssemblyCandidateSelection):
+        return tuple(_assembly_gaps(selection))
     if isinstance(selection, AllostericDoseSelection):
         return tuple(dict.fromkeys(_dose_gaps(selection)))
     if isinstance(selection, AllostericCandidateSelection):
@@ -210,7 +423,7 @@ def identify_measurement_gaps(selection: _Selection) -> tuple[MeasurementGap, ..
                 objective,
             )
         )
-    raise TypeError("supply a joint candidate or dose selectivity report")
+    raise TypeError("supply a joint candidate, dose selectivity or assembly report")
 
 
 def _cost(value, label):
@@ -247,7 +460,7 @@ class MeasurementProposal:
 class MeasurementExposurePlan:
     """The covered and remaining requirements for one unresolved exposure."""
 
-    exposure: MeasurementExposure
+    exposure: _Exposure
     covered: tuple[MeasurementGap, ...]
     remaining: tuple[MeasurementGap, ...]
 
@@ -274,7 +487,7 @@ class MeasurementPlan:
 
     def assess_outcomes(
         self, outcomes: Mapping[MeasurementGap, _Status]
-    ) -> dict[MeasurementExposure, _Status]:
+    ) -> dict[_Exposure, _Status]:
         """Preview decisions for caller-supplied criterion outcomes of planned work.
 
         Apply the existing conjunction rule. A definite failure rejects the
