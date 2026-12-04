@@ -74,6 +74,7 @@ three. On the two cases where both make a definite call, both agree on one
 case and only the joint method agrees on the stricter dwell case. These are
 descriptive panel counts. The P2X4 controls share source measurements, and
 their group remains visible alongside the published exposure cases.
+[Execution receipt](validation/joint_design_decision_panel_execution.json)
 
 Run the replay with AlloMT and the previous mGluR2 example's SciPy dependency.
 

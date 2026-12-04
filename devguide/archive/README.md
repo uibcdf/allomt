@@ -4,7 +4,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 
 <!-- generated: devguide_index -->
 
-### Resolved (7)
+### Resolved (8)
 
 - [`allosteric_dose_selectivity.md`](allosteric_dose_selectivity.md) — [#10](https://github.com/uibcdf/allomt/issues/10) — Select tested modulator concentrations against target and comparator receptor objectives. *(resolved, reproduced)*
 - [`allosteric_measurement_planning.md`](allosteric_measurement_planning.md) — [#11](https://github.com/uibcdf/allomt/issues/11) — Plan measurements under a budget to resolve allosteric design decisions. *(resolved, reproduced)*
@@ -13,5 +13,6 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`conformational_populations.md`](conformational_populations.md) — [#6](https://github.com/uibcdf/allomt/issues/6) — Compare supplied conformational populations and connect compatible design evidence. *(resolved, reproduced)*
 - [`first_scientific_workflow.md`](first_scientific_workflow.md) — [#2](https://github.com/uibcdf/allomt/issues/2) — Deliver reusable allosteric site assessment for pharmacophore-guided design. *(resolved, reproduced)*
 - [`joint_allosteric_candidate_selection.md`](joint_allosteric_candidate_selection.md) — [#9](https://github.com/uibcdf/allomt/issues/9) — Select candidate exposures against joint functional and conformational goals. *(resolved, reproduced)*
+- [`joint_design_decision_panel.md`](joint_design_decision_panel.md) — [#12](https://github.com/uibcdf/allomt/issues/12) — Validate joint design decisions on a reference panel with an explicit baseline. *(resolved, reproduced)*
 
 <!-- /generated -->

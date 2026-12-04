@@ -1,0 +1,466 @@
+{
+  "case_id": "joint_design_decision_reference_panel",
+  "execution_date": "2026-12-03",
+  "source_commit": "0588da65a5355199f0d105d3d21651016cf22e17",
+  "command": "python examples/replay_joint_design_decision_panel.py /path/to/new-report.json",
+  "report_sha256": "60577c651070de6314004c43a0ea788bf4ceb6f5641bcf6db2f763540fcfcecc",
+  "protocol_sha256": "1479002f86e7dc50379b92f4fbe8e877590d04308ef88999b30f37c3c41c49f1",
+  "example_sha256": "2358a930e405567d9cf350fd6d12a8e60901244cc33f88dacd10a2059467fcf7",
+  "sources": {
+    "p2x4": {
+      "doi": "https://doi.org/10.1085/jgp.200308986",
+      "article": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2217454/",
+      "archive_xml": "https://pmc.ncbi.nlm.nih.gov/api/oai/v1/mh/?verb=GetRecord&identifier=oai:pubmedcentral.nih.gov:2217454&metadataPrefix=pmc",
+      "retrieved_xml_sha256": "26a08e7a604f772594fba9e8d74c16e273666bd2d4c1ce78a8e53aca02a80986",
+      "location": "Table I, Figure 8 legend and the cell-attached recordings results.",
+      "credit": "Priel and Silberberg. Journal of General Physiology 123, 281\u2013293 (2004).",
+      "article_license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    },
+    "mglur2": "https://doi.org/10.7554/eLife.78982"
+  },
+  "descriptive_bounds": {
+    "conductance": "Published means with plus or minus the reported errors as descriptive intervals.",
+    "dwell": "Observed range across the reported patch means as descriptive intervals. Table I milliseconds are transcribed in seconds."
+  },
+  "environment": {
+    "platform": "Linux x86_64",
+    "python": "3.14.10",
+    "profile": "MolI_dev@3.14",
+    "import_origin": "Exact temporary source checkout on explicit PYTHONPATH. The CLI recorded the shared environment's existing editable distribution metadata.",
+    "allomt_source_version": "0.1.0+14.g0588da6",
+    "allomt_distribution_metadata": "0.1.0+9.g906093c",
+    "scipy": "1.18.1",
+    "pyunitwizard": "0.29.5+5.g4b68ca4"
+  },
+  "cases": {
+    "p2x4_high_matched": {
+      "group": "p2x4_published_conditions",
+      "reference": "meets",
+      "source": "https://doi.org/10.1085/jgp.200308986",
+      "joint": "meets",
+      "functional_only": "meets",
+      "open_dwell_change": {
+        "value": 0.035,
+        "unit": "s",
+        "bounds": [
+          0.0092,
+          0.0641
+        ]
+      },
+      "conductance_change": {
+        "value": 3.5,
+        "unit": "pS",
+        "bounds": [
+          2.0,
+          5.0
+        ]
+      }
+    },
+    "p2x4_low_matched": {
+      "group": "p2x4_published_conditions",
+      "reference": "fails",
+      "source": "https://doi.org/10.1085/jgp.200308986",
+      "joint": "fails",
+      "functional_only": "unresolved",
+      "open_dwell_change": {
+        "value": -0.0002500000000000002,
+        "unit": "s",
+        "bounds": [
+          -0.0035999999999999995,
+          0.0021000000000000003
+        ]
+      }
+    },
+    "p2x4_high_dwell_withheld": {
+      "group": "p2x4_decision_controls",
+      "reference": "meets",
+      "source": "https://doi.org/10.1085/jgp.200308986",
+      "joint": "unresolved",
+      "functional_only": "meets"
+    },
+    "p2x4_high_stricter_dwell": {
+      "group": "p2x4_decision_controls",
+      "reference": "fails",
+      "source": "https://doi.org/10.1085/jgp.200308986",
+      "joint": "fails",
+      "functional_only": "meets"
+    },
+    "p2x4_high_overlapping_conductance": {
+      "group": "p2x4_decision_controls",
+      "reference": "unresolved",
+      "source": "https://doi.org/10.1085/jgp.200308986",
+      "joint": "unresolved",
+      "functional_only": "unresolved"
+    },
+    "mglur2_bina_incompatible_calcium": {
+      "group": "prior_mglur2_compatibility_control",
+      "reference": "unresolved",
+      "source": "https://doi.org/10.7554/eLife.78982",
+      "joint": "unresolved",
+      "functional_only": "unresolved"
+    }
+  },
+  "overall": {
+    "joint": {
+      "outcomes": [
+        {
+          "reference": "meets",
+          "meets": 1,
+          "fails": 0,
+          "unresolved": 1,
+          "not_run": 0,
+          "execution_failed": 0
+        },
+        {
+          "reference": "fails",
+          "meets": 0,
+          "fails": 2,
+          "unresolved": 0,
+          "not_run": 0,
+          "execution_failed": 0
+        },
+        {
+          "reference": "unresolved",
+          "meets": 0,
+          "fails": 0,
+          "unresolved": 2,
+          "not_run": 0,
+          "execution_failed": 0
+        }
+      ],
+      "resolved_references": 4,
+      "calls_on_resolved_references": 3,
+      "correct_calls": 3,
+      "false_selections": 0,
+      "false_rejections": 0,
+      "coverage": 0.75,
+      "agreement_among_calls": 1.0
+    },
+    "functional_only": {
+      "outcomes": [
+        {
+          "reference": "meets",
+          "meets": 2,
+          "fails": 0,
+          "unresolved": 0,
+          "not_run": 0,
+          "execution_failed": 0
+        },
+        {
+          "reference": "fails",
+          "meets": 1,
+          "fails": 0,
+          "unresolved": 1,
+          "not_run": 0,
+          "execution_failed": 0
+        },
+        {
+          "reference": "unresolved",
+          "meets": 0,
+          "fails": 0,
+          "unresolved": 2,
+          "not_run": 0,
+          "execution_failed": 0
+        }
+      ],
+      "resolved_references": 4,
+      "calls_on_resolved_references": 3,
+      "correct_calls": 2,
+      "false_selections": 1,
+      "false_rejections": 0,
+      "coverage": 0.75,
+      "agreement_among_calls": 0.6666666666666666
+    },
+    "paired": {
+      "both_correct": 1,
+      "only_joint_correct": 1,
+      "only_functional_correct": 0,
+      "both_incorrect": 0,
+      "only_joint_called": 1,
+      "only_functional_called": 1,
+      "neither_called": 0,
+      "both_called": 2
+    }
+  },
+  "groups": {
+    "p2x4_published_conditions": {
+      "joint": {
+        "outcomes": [
+          {
+            "reference": "meets",
+            "meets": 1,
+            "fails": 0,
+            "unresolved": 0,
+            "not_run": 0,
+            "execution_failed": 0
+          },
+          {
+            "reference": "fails",
+            "meets": 0,
+            "fails": 1,
+            "unresolved": 0,
+            "not_run": 0,
+            "execution_failed": 0
+          },
+          {
+            "reference": "unresolved",
+            "meets": 0,
+            "fails": 0,
+            "unresolved": 0,
+            "not_run": 0,
+            "execution_failed": 0
+          }
+        ],
+        "resolved_references": 2,
+        "calls_on_resolved_references": 2,
+        "correct_calls": 2,
+        "false_selections": 0,
+        "false_rejections": 0,
+        "coverage": 1.0,
+        "agreement_among_calls": 1.0
+      },
+      "functional_only": {
+        "outcomes": [
+          {
+            "reference": "meets",
+            "meets": 1,
+            "fails": 0,
+            "unresolved": 0,
+            "not_run": 0,
+            "execution_failed": 0
+          },
+          {
+            "reference": "fails",
+            "meets": 0,
+            "fails": 0,
+            "unresolved": 1,
+            "not_run": 0,
+            "execution_failed": 0
+          },
+          {
+            "reference": "unresolved",
+            "meets": 0,
+            "fails": 0,
+            "unresolved": 0,
+            "not_run": 0,
+            "execution_failed": 0
+          }
+        ],
+        "resolved_references": 2,
+        "calls_on_resolved_references": 1,
+        "correct_calls": 1,
+        "false_selections": 0,
+        "false_rejections": 0,
+        "coverage": 0.5,
+        "agreement_among_calls": 1.0
+      },
+      "paired": {
+        "both_correct": 1,
+        "only_joint_correct": 0,
+        "only_functional_correct": 0,
+        "both_incorrect": 0,
+        "only_joint_called": 1,
+        "only_functional_called": 0,
+        "neither_called": 0,
+        "both_called": 1
+      }
+    },
+    "p2x4_decision_controls": {
+      "joint": {
+        "outcomes": [
+          {
+            "reference": "meets",
+            "meets": 0,
+            "fails": 0,
+            "unresolved": 1,
+            "not_run": 0,
+            "execution_failed": 0
+          },
+          {
+            "reference": "fails",
+            "meets": 0,
+            "fails": 1,
+            "unresolved": 0,
+            "not_run": 0,
+            "execution_failed": 0
+          },
+          {
+            "reference": "unresolved",
+            "meets": 0,
+            "fails": 0,
+            "unresolved": 1,
+            "not_run": 0,
+            "execution_failed": 0
+          }
+        ],
+        "resolved_references": 2,
+        "calls_on_resolved_references": 1,
+        "correct_calls": 1,
+        "false_selections": 0,
+        "false_rejections": 0,
+        "coverage": 0.5,
+        "agreement_among_calls": 1.0
+      },
+      "functional_only": {
+        "outcomes": [
+          {
+            "reference": "meets",
+            "meets": 1,
+            "fails": 0,
+            "unresolved": 0,
+            "not_run": 0,
+            "execution_failed": 0
+          },
+          {
+            "reference": "fails",
+            "meets": 1,
+            "fails": 0,
+            "unresolved": 0,
+            "not_run": 0,
+            "execution_failed": 0
+          },
+          {
+            "reference": "unresolved",
+            "meets": 0,
+            "fails": 0,
+            "unresolved": 1,
+            "not_run": 0,
+            "execution_failed": 0
+          }
+        ],
+        "resolved_references": 2,
+        "calls_on_resolved_references": 2,
+        "correct_calls": 1,
+        "false_selections": 1,
+        "false_rejections": 0,
+        "coverage": 1.0,
+        "agreement_among_calls": 0.5
+      },
+      "paired": {
+        "both_correct": 0,
+        "only_joint_correct": 1,
+        "only_functional_correct": 0,
+        "both_incorrect": 0,
+        "only_joint_called": 0,
+        "only_functional_called": 1,
+        "neither_called": 0,
+        "both_called": 1
+      }
+    },
+    "prior_mglur2_compatibility_control": {
+      "joint": {
+        "outcomes": [
+          {
+            "reference": "meets",
+            "meets": 0,
+            "fails": 0,
+            "unresolved": 0,
+            "not_run": 0,
+            "execution_failed": 0
+          },
+          {
+            "reference": "fails",
+            "meets": 0,
+            "fails": 0,
+            "unresolved": 0,
+            "not_run": 0,
+            "execution_failed": 0
+          },
+          {
+            "reference": "unresolved",
+            "meets": 0,
+            "fails": 0,
+            "unresolved": 1,
+            "not_run": 0,
+            "execution_failed": 0
+          }
+        ],
+        "resolved_references": 0,
+        "calls_on_resolved_references": 0,
+        "correct_calls": 0,
+        "false_selections": 0,
+        "false_rejections": 0,
+        "coverage": null,
+        "agreement_among_calls": null
+      },
+      "functional_only": {
+        "outcomes": [
+          {
+            "reference": "meets",
+            "meets": 0,
+            "fails": 0,
+            "unresolved": 0,
+            "not_run": 0,
+            "execution_failed": 0
+          },
+          {
+            "reference": "fails",
+            "meets": 0,
+            "fails": 0,
+            "unresolved": 0,
+            "not_run": 0,
+            "execution_failed": 0
+          },
+          {
+            "reference": "unresolved",
+            "meets": 0,
+            "fails": 0,
+            "unresolved": 1,
+            "not_run": 0,
+            "execution_failed": 0
+          }
+        ],
+        "resolved_references": 0,
+        "calls_on_resolved_references": 0,
+        "correct_calls": 0,
+        "false_selections": 0,
+        "false_rejections": 0,
+        "coverage": null,
+        "agreement_among_calls": null
+      },
+      "paired": {
+        "both_correct": 0,
+        "only_joint_correct": 0,
+        "only_functional_correct": 0,
+        "both_incorrect": 0,
+        "only_joint_called": 0,
+        "only_functional_called": 0,
+        "neither_called": 0,
+        "both_called": 0
+      }
+    }
+  },
+  "checks": {
+    "pinned_source_and_input_digests": "passed",
+    "primary_source_observations": "Table I patch durations and both Figure 8 conductance summaries match the archived article XML.",
+    "independent_change_intervals_and_panel_counts": "passed",
+    "byte_identical_alternate_standard_units": [
+      "percent",
+      "millisecond",
+      "kcal/mol"
+    ],
+    "prior_joint_and_planning_reports_byte_identical": true,
+    "core_import_without_optional_scientific_providers": "passed",
+    "focused_tests": {
+      "files": [
+        "tests/test_decision_panel.py",
+        "tests/test_recovery_panel.py",
+        "tests/test_measurement_planning.py",
+        "tests/test_dose_selectivity.py",
+        "tests/test_allosteric_selection.py",
+        "tests/test_conformational_selection.py",
+        "tests/test_state_population.py",
+        "tests/test_state_kinetics.py",
+        "tests/test_functional_design.py",
+        "tests/test_functional_selectivity.py",
+        "tests/test_functional_dose_profile.py",
+        "tests/test_pose_evaluation.py",
+        "tests/test_reporting_protocol.py"
+      ],
+      "passed": 110
+    },
+    "ruff_and_developer_guide_index": "passed",
+    "molsyssuite_policy_v1_6_0_checker": "passed locally with --skip-guide-content",
+    "scope": "Descriptive source replay and focused tests. P2X4 controls reuse the same published measurements. Installed-package, platform-matrix and hosted gate evidence have their own receiving scope."
+  }
+}

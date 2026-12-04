@@ -1,12 +1,12 @@
 ---
 summary: Validate joint design decisions on a reference panel with an explicit baseline.
 issue: uibcdf/allomt#12
-status: active
+status: resolved
 opened: 2026-12-03
-closed:
-verification: inspected
+closed: 2026-12-03
+verification: reproduced
 area: [scientific-design, p07]
-guard:
+guard: tests/test_decision_panel.py
 normative:
 blocked_by: []
 supersedes: []
@@ -57,3 +57,19 @@ describe these cases and retain their study groups.
 - Replay matched P2X4 conductance and dwell estimates and show a selection,
   a rejection and an abstention through the same public operation.
 - Preserve the case evidence and reproduce the paired functional baseline.
+
+## Technical closeout
+
+The exact `0588da6` source reproduced all six labeled cases and both method
+summaries. The archived primary article supplied the P2X4 patch durations and
+conductance summaries. Independent checks verified the propagated ranges and
+all of the evaluated denominators. Each method called three of four resolved
+references. The joint calls agreed with three references and the functional
+baseline with two.
+[Execution receipt](../validation/joint_design_decision_panel_execution.json)
+
+All 110 focused tests passed on the replay source. The guard checks exact
+case correspondence, per-method and paired denominators, false selections and
+rejections, and execution gaps. The alternate unit policy and both preceding
+replays reproduced their corresponding reports byte for byte.
+[Regression guard](../../tests/test_decision_panel.py)
