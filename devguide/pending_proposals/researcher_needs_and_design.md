@@ -91,6 +91,11 @@ Joint selection applies functional and conformational criteria to the same
 candidate exposure, with an explicit check on the shared receptor context.
 [Joint candidate selection](../allosteric_selection.md)
 
+The dose selectivity increment compares the target with declared comparator
+receptors at each tested concentration and reports the supported candidates
+and exposures.
+[Dose selectivity](../dose_selectivity.md)
+
 ## What was refuted
 
 No scientific method or architecture was evaluated and rejected in R01. The

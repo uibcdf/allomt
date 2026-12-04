@@ -50,6 +50,11 @@ The joint selection uses both functional and conformational goals at a declared
 exposure. Its mGluR2 replay exercises mismatched biological preparations and
 concentrations. [Joint candidate selection](allosteric_selection.md)
 
+The dose selectivity operation finds measured concentrations that satisfy the
+target and comparison receptor criteria. The BINA and MNI-137 replays exercise
+selective activity, cross-activity and incomplete evidence.
+[Dose selectivity](dose_selectivity.md)
+
 AlloMT #2 delivered an integrated design workflow and a structural evaluation
 panel. `analyze_candidate_sites` compares the same pockets by native geometry,
 functional PRS and contrast against controls, then evaluates communication for

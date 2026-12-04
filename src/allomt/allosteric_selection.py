@@ -133,30 +133,38 @@ class AllostericCandidateSelection:
         )
 
 
+def _functional_assay_match(
+    compound, profile, expected, concentration_unit, missing=()
+):
+    assay = profile.assay
+    context = {field: getattr(expected, field) for field in _ASSAY_FIELDS}
+    observed = {field: getattr(assay, field) for field in _ASSAY_FIELDS}
+    return _match(
+        dict(context, intervention=compound, concentration_unit=concentration_unit),
+        dict(
+            observed,
+            intervention=assay.intervention,
+            concentration_unit=profile.concentration_unit,
+        ),
+        missing,
+    )
+
+
 def _functional_decision(compound, profile, objective):
     if profile is None:
         return EvidenceMatch("missing"), None
     expected = objective.functional
-    assay = profile.assay
-    context = {field: getattr(expected, field) for field in _ASSAY_FIELDS}
-    observed = {field: getattr(assay, field) for field in _ASSAY_FIELDS}
     same_unit = profile.concentration_unit == expected.concentration_unit
     has_dose = any(
         (point.probe_concentration, point.intervention_concentration)
         == objective.dose_pair
         for point in profile.comparisons
     )
-    match = _match(
-        dict(
-            context,
-            intervention=compound,
-            concentration_unit=expected.concentration_unit,
-        ),
-        dict(
-            observed,
-            intervention=assay.intervention,
-            concentration_unit=profile.concentration_unit,
-        ),
+    match = _functional_assay_match(
+        compound,
+        profile,
+        expected,
+        expected.concentration_unit,
         ("dose_pair",) if same_unit and not has_dose else (),
     )
     if match.status == "incompatible":

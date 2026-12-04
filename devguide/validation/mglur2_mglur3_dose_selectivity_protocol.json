@@ -1,0 +1,54 @@
+{
+  "case_id": "mglur2_mglur3_reported_dose_selectivity",
+  "role": "Validate tested-dose selection using independent published receptor comparisons.",
+  "concentration_unit": "uM",
+  "bina": {
+    "source": {
+      "doi": "https://doi.org/10.1038/npp.2010.82",
+      "figure": "https://www.nature.com/articles/npp201082/figures/1",
+      "image": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fnpp.2010.82/MediaObjects/41386_2010_Article_BFnpp201082_Fig1_HTML.jpg",
+      "sha256": "beda652a8dea73daaba483bc34a279fa1092340e1933533ff9157396267b8c09",
+      "location": "Figure 1C, three selected marker columns in the publisher's 361 by 892 pixel figure."
+    },
+    "assay": {
+      "endpoint": "Glutamate-evoked GIRK thallium flux slope",
+      "probe": "L-glutamate at the assay-specific EC20",
+      "conditions": "Jin et al. Figure 1C. Use each cell line's own glutamate normalization and probe condition.",
+      "unit": "percent of the receptor's glutamate maximum slope"
+    },
+    "axis": {
+      "x_log10_molar_reference": -5.0,
+      "x_reference": 319.0,
+      "x_pixels_per_decade": 69.0,
+      "y_zero": 822.0,
+      "y_pixels_per_percent": 1.98,
+      "y_edge_allowance": 2.0,
+      "dose_significant_figures": 2
+    },
+    "points": [
+      {"x": 221, "mGluR2": {"y": 725, "edges": [714, 735]}, "mGluR3": {"y": 785, "edges": [775, 795]}},
+      {"x": 254, "mGluR2": {"y": 668, "edges": [661, 675]}, "mGluR3": {"y": 789, "edges": [779, 799]}},
+      {"x": 286, "mGluR2": {"y": 664, "edges": null}, "mGluR3": {"y": 780, "edges": [768, 789]}}
+    ],
+    "reading": "Approximate concentrations and response means read from marker positions. At selected points where error-bar caps are discernible, use their displayed range plus two pixels on each edge as descriptive bounds. Keep the mGluR2 point at the highest of the three selected concentrations without bounds because its marker obscures the caps.",
+    "objective": {"mGluR2": {"minimum": 60}, "mGluR3": {"minimum": 0, "maximum": 35}}
+  },
+  "mni_137": {
+    "source": {
+      "doi": "https://doi.org/10.7554/eLife.67027",
+      "workbook": "https://cdn.elifesciences.org/articles/67027/elife-67027-fig4-data1-v2.xlsx",
+      "sha256": "85077773c397155cda06c74ce4d0531a5564008702a5f802361c15cd9e60e22d",
+      "location": "Fig 4 Data sheet, part E, Function columns D and H."
+    },
+    "assay": {
+      "endpoint": "Inhibition of glutamate-evoked intracellular calcium response",
+      "probe": "L-glutamate under the Figure 4E protocol",
+      "conditions": "Thibado et al. Figure 4E and Figure 4 supplement 3H–I. Glutamate-evoked calcium imaging in HEK293T cells with G-protein chimera and GCaMP6f.",
+      "unit": "percent inhibition of the receptor's glutamate response"
+    },
+    "dose": 10.0,
+    "values": {"mGluR2": [100, 100, 100], "mGluR3": [100, 100, 100, 100, 100]},
+    "reading": "The reported values reach the assay ceiling for all cells in both receptor groups. Use their mean and observed range as descriptive sample summaries.",
+    "objective": {"mGluR2": {"minimum": 60}, "mGluR3": {"minimum": 0, "maximum": 35}}
+  }
+}

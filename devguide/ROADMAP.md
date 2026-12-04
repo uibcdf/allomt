@@ -326,6 +326,16 @@ conditions and concentrations. A matched analytic control exercises selection.
 [Joint selection and replay](allosteric_selection.md) ·
 [AlloMT #9](https://git.uibcdf.org/MolI/allomt/issues/9)
 
+### P05 selectivity at tested concentrations
+
+Evaluate candidates across a declared dose grid with one target and one or more
+comparison receptor contexts. Apply functional thresholds on their declared
+scales and optional joint conformational criteria on the target. Preserve
+per-dose eligibility and missing or incompatible observations. The BINA and
+MNI-137 replay uses independent mGluR2 and mGluR3 assays.
+[Dose selectivity and replay](dose_selectivity.md) ·
+[AlloMT #10](https://git.uibcdf.org/MolI/allomt/issues/10)
+
 ## Later integration and delivery
 
 Assess visualization, additional mechanisms/methods, portable results, scientific

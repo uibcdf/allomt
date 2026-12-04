@@ -143,6 +143,10 @@ Use `select_allosteric_candidates` for a shortlist that requires both
 functional and conformational effects at one declared exposure.
 [Joint candidate selection and replay](devguide/allosteric_selection.md)
 
+Use `select_allosteric_doses` to find tested modulator concentrations that
+meet the target and comparison receptor requirements.
+[Dose selectivity and mGluR2/mGluR3 replay](devguide/dose_selectivity.md)
+
 The design discussion spans several rounds. [The developer guide](devguide/README.md)
 maintains the thirteen stated
 needs, accepted objectives, component responsibilities, discussion history, open
