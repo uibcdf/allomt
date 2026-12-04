@@ -79,7 +79,8 @@ requirement passes, the outcome remains unresolved. If either fails, the
 exposure is rejected. If both pass, the exposure qualifies. Costs are
 illustrative and the joint outcomes are conditional.
 [Joint replay](allosteric_selection.md#published-mglur2-replay) ·
-[Pinned inputs and costs](validation/mglur2_measurement_planning_protocol.json)
+[Pinned inputs and costs](validation/mglur2_measurement_planning_protocol.json) ·
+[Execution receipt](validation/mglur2_measurement_planning_execution.json)
 
 With AlloMT and the previous replay's SciPy dependency available, run the
 offline example.

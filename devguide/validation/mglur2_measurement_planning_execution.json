@@ -1,0 +1,249 @@
+{
+  "case_id": "bina_measurement_planning",
+  "execution_date": "2026-12-03",
+  "source_commit": "29d4c80a9d0c169b385dcb0d0f20326cff69c23e",
+  "command": "python examples/replay_mglur2_measurement_planning.py /path/to/new-report.json",
+  "report_sha256": "d63404fcc6767c9c41adba40ed0aaf8c7bb332bae951ffc92a8a4da5131975f8",
+  "protocol_sha256": "57315fbfc077339dcccf74ebb94624bf408cd9e85db7cd668c069ea254dcca55",
+  "example_sha256": "5b6e58ba7c93a4b0e7fd71028f7279abaf37f4ce5777b2a2ed470c622cb9b343",
+  "inputs": {
+    "dose": {
+      "file": "mglur2_mglur3_dose_selectivity_protocol.json",
+      "sha256": "5f74372f46481073f9784c3055377b8028463e06508e85c44db8362f2da7aca8"
+    },
+    "joint": {
+      "file": "mglur2_joint_selection_protocol.json",
+      "sha256": "b7e56cbe54346f4ce7cc0a1fd7ea6189649eb6d8bf5aa8ae7acff67c46f678e7"
+    },
+    "population": {
+      "file": "mglur2_conformational_selection_protocol.json",
+      "sha256": "74c535074724e21544bd507d37ae0fcb258b2a147c7bb454a3481118c4f51a7f"
+    },
+    "joint_execution": {
+      "file": "mglur2_joint_selection_execution.json",
+      "sha256": "1a3bdf67fd5ee940e11731fca2c0fe70092b0397cb4eb9d0b408915e22075ac9"
+    }
+  },
+  "cost_provenance": "Declared scenario costs for exercising the planner.",
+  "environment": {
+    "platform": "Linux x86_64",
+    "python": "3.14.10",
+    "profile": "MolI_dev@3.14",
+    "import_origin": "Exact temporary source checkout on explicit PYTHONPATH. The CLI recorded the shared environment's existing editable distribution metadata.",
+    "allomt_source_version": "0.1.0+12.g29d4c80",
+    "allomt_distribution_metadata": "0.1.0+9.g906093c",
+    "scipy": "1.18.1",
+    "pyunitwizard": "0.29.5+5.g4b68ca4"
+  },
+  "dose_holdout": {
+    "cost": {
+      "value": 1.0,
+      "unit": "illustrative effort unit"
+    },
+    "chosen_measurement": "recover_comparator_readout",
+    "covered": {
+      "exposure": {
+        "candidate_id": "BINA",
+        "concentration": 1.1,
+        "concentration_unit": "uM"
+      },
+      "context_label": "mGluR3",
+      "objective": {
+        "target": "mGluR3",
+        "endpoint": "Glutamate-evoked GIRK thallium flux slope",
+        "probe": "L-glutamate at the assay-specific EC20",
+        "conditions": "Jin et al. Figure 1C. Use each cell line's own glutamate normalization and probe condition.",
+        "unit": "percent of the receptor's glutamate maximum slope",
+        "minimum": 0.0,
+        "maximum": 35.0
+      },
+      "criterion": null,
+      "reason": "missing_concentration",
+      "observation": null,
+      "matches": [],
+      "missing_conditions": []
+    },
+    "remaining": {
+      "exposure": {
+        "candidate_id": "BINA",
+        "concentration": 3.3,
+        "concentration_unit": "uM"
+      },
+      "context_label": "mGluR2",
+      "objective": {
+        "target": "mGluR2",
+        "endpoint": "Glutamate-evoked GIRK thallium flux slope",
+        "probe": "L-glutamate at the assay-specific EC20",
+        "conditions": "Jin et al. Figure 1C. Use each cell line's own glutamate normalization and probe condition.",
+        "unit": "percent of the receptor's glutamate maximum slope",
+        "minimum": 60.0,
+        "maximum": null
+      },
+      "criterion": null,
+      "reason": "missing_bounds",
+      "observation": {
+        "value": 79.79797979797979,
+        "unit": "percent of the receptor's glutamate maximum slope",
+        "provenance": "https://doi.org/10.1038/npp.2010.82 | Figure 1C | digitized marker",
+        "bounds": null
+      },
+      "matches": [],
+      "missing_conditions": []
+    },
+    "masked_selected": [],
+    "restored_selected": [
+      "BINA"
+    ],
+    "restored_eligible_concentrations": [
+      1.1
+    ]
+  },
+  "joint": {
+    "baseline": "unresolved",
+    "requirements": [
+      {
+        "exposure": {
+          "candidate_id": "BINA",
+          "concentration": 10.0,
+          "concentration_unit": "uM"
+        },
+        "context_label": "functional",
+        "objective": {
+          "target": "Mouse mGluR2 azi-CRD reporter",
+          "endpoint": "intracellular calcium response",
+          "probe": "L-glutamate",
+          "conditions": "SiMPull single-molecule FRET of the azi-CRD sensor at fixed saturating glutamate, with glutamate-only reference and the separately indicated modulator exposures.",
+          "unit": "fraction of the 1 mM glutamate response",
+          "concentration_unit": "uM",
+          "criteria": [
+            {
+              "effect": "intervention_at_fixed_probe",
+              "probe_concentration": 1000.0,
+              "intervention_concentration": 10.0,
+              "minimum": 0.1,
+              "maximum": null
+            }
+          ]
+        },
+        "criterion": {
+          "effect": "intervention_at_fixed_probe",
+          "probe_concentration": 1000.0,
+          "intervention_concentration": 10.0,
+          "minimum": 0.1,
+          "maximum": null
+        },
+        "reason": "incompatible_evidence",
+        "observation": null,
+        "matches": [
+          [
+            "functional",
+            {
+              "status": "incompatible",
+              "mismatches": [
+                "target",
+                "conditions"
+              ],
+              "missing": [
+                "dose_pair"
+              ]
+            }
+          ]
+        ],
+        "missing_conditions": []
+      },
+      {
+        "exposure": {
+          "candidate_id": "BINA",
+          "concentration": 10.0,
+          "concentration_unit": "uM"
+        },
+        "context_label": "conformational",
+        "objective": {
+          "context": {
+            "target": "Mouse mGluR2 azi-CRD reporter",
+            "state": "active CRD conformation (state 4)",
+            "state_definition": "State 4 occupancy from the fitted area of its single-molecule FRET peak as a fraction of the total fitted peak area.",
+            "conditions": "SiMPull single-molecule FRET of the azi-CRD sensor at fixed saturating glutamate, with glutamate-only reference and the separately indicated modulator exposures.",
+            "probe": "L-glutamate at 1000.0 uM",
+            "temperature": null
+          },
+          "criteria": [
+            {
+              "unit": "dimensionless",
+              "minimum": 0.1,
+              "maximum": null,
+              "kinetic_context": null
+            }
+          ]
+        },
+        "criterion": {
+          "unit": "dimensionless",
+          "minimum": 0.1,
+          "maximum": null,
+          "kinetic_context": null
+        },
+        "reason": "overlaps_required_range",
+        "observation": {
+          "value": 0.13776,
+          "unit": "dimensionless",
+          "bounds": [
+            -0.07916007967928462,
+            0.3546800796792846
+          ]
+        },
+        "matches": [],
+        "missing_conditions": []
+      }
+    ],
+    "illustrative_cost_unit": "illustrative effort unit",
+    "coverage": [
+      {
+        "budget": 1.0,
+        "cost": 1.0,
+        "covered": 1,
+        "remaining": 1
+      },
+      {
+        "budget": 2.0,
+        "cost": 2.0,
+        "covered": 2,
+        "remaining": 0
+      }
+    ],
+    "conditional_decisions": {
+      "one_requirement_passing": "unresolved",
+      "one_requirement_failing": "fails",
+      "both_requirements_passing": "meets"
+    }
+  },
+  "checks": {
+    "pinned_source_and_input_digests": "passed",
+    "independent_expected_plan_and_prior_record_comparison": "passed",
+    "byte_identical_alternate_standard_units": [
+      "percent",
+      "millisecond",
+      "kcal/mol"
+    ],
+    "prior_joint_and_dose_reports_byte_identical": true,
+    "core_import_without_optional_scientific_providers": "passed",
+    "focused_tests": {
+      "files": [
+        "tests/test_measurement_planning.py",
+        "tests/test_dose_selectivity.py",
+        "tests/test_allosteric_selection.py",
+        "tests/test_conformational_selection.py",
+        "tests/test_state_population.py",
+        "tests/test_state_kinetics.py",
+        "tests/test_functional_design.py",
+        "tests/test_functional_selectivity.py",
+        "tests/test_functional_dose_profile.py",
+        "tests/test_pose_evaluation.py",
+        "tests/test_reporting_protocol.py"
+      ],
+      "passed": 103
+    },
+    "ruff_and_developer_guide_index": "passed",
+    "molsyssuite_policy_v1_6_0_checker": "passed locally with --skip-guide-content",
+    "scope": "Source replay and focused tests. Installed-package, platform-matrix and hosted gate evidence have their own receiving scope."
+  }
+}
