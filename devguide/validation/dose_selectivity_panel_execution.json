@@ -1,0 +1,655 @@
+{
+  "case_id": "tested_dose_selectivity_reference_panel",
+  "execution_date": "2026-12-03",
+  "source_commit": "c16607d5bda55064f97617d87abd5f65728ee0ba",
+  "command": "python examples/replay_dose_selectivity_panel.py /path/to/new-report.json",
+  "report_sha256": "fb6f5f0ca2cc00a34d868b900c50c01b6319970011a826f9cab6012473c2f4b0",
+  "protocol_sha256": "4a645cc1b2db96601ef609c01859018d36ed5805105c8e5110360a0d7dfca6e0",
+  "example_sha256": "130a8ab8cd13b821dadf48f0ddbb779ff9f73a6557c1b7115b4c314b6584bb4f",
+  "sources": {
+    "gaba_a": {
+      "doi": "https://doi.org/10.1016/j.ejphar.2010.03.015",
+      "article": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7615656/",
+      "archive_xml": "https://pmc.ncbi.nlm.nih.gov/api/oai/v1/mh/?verb=GetRecord&identifier=oai:pubmedcentral.nih.gov:7615656&metadataPrefix=pmc",
+      "retrieved_xml_sha256": "8a8896bc850dfb1c3793471f2b1ea1b05dbaff202bbe6c2183ae03a247bc9ea6",
+      "institution_pdf": "https://neurocluster-db.meduniwien.ac.at/db_files/pub_art_214.pdf",
+      "institution_pdf_sha256": "fb384ecdf09a748fee6a68b1802a8c4bd9dbd60f27aed8a2a4361a8a05bf4762",
+      "location": "Table 1, wild-type alpha1-beta3-gamma2, alpha2-beta3-gamma2 and alpha3-beta3-gamma2 columns.",
+      "credit": "Ramerstorfer, Furtm\u00fcller, Vogel, Huck and Sieghart. European Journal of Pharmacology 636, 18\u201327 (2010)."
+    },
+    "mglur_protocol": {
+      "file": "mglur2_mglur3_dose_selectivity_protocol.json",
+      "sha256": "5f74372f46481073f9784c3055377b8028463e06508e85c44db8362f2da7aca8"
+    }
+  },
+  "gaba_a_descriptive_bounds": "The input ranges use each reported mean plus or minus its SEM as descriptive envelopes. Entries marked ns carry no quantitative point or enclosing bound.",
+  "environment": {
+    "platform": "Linux x86_64",
+    "python": "3.14.10",
+    "profile": "MolI_dev@3.14",
+    "import_origin": "Exact temporary source checkout on explicit PYTHONPATH. The CLI recorded the shared environment's existing editable distribution metadata.",
+    "allomt_source_version": "0.1.0+16.gc16607d",
+    "allomt_distribution_metadata": "0.1.0+9.g906093c",
+    "pyunitwizard": "0.29.5+5.g4b68ca4"
+  },
+  "cases": {
+    "zolpidem_low": {
+      "group": "gaba_a_published_doses",
+      "candidate": "zolpidem",
+      "concentration": {
+        "value": 0.1,
+        "unit": "uM"
+      },
+      "reference": "meets",
+      "source": "https://doi.org/10.1016/j.ejphar.2010.03.015",
+      "selectivity": "meets",
+      "target_only": "meets"
+    },
+    "zolpidem_mid": {
+      "group": "gaba_a_published_doses",
+      "candidate": "zolpidem",
+      "concentration": {
+        "value": 1.0,
+        "unit": "uM"
+      },
+      "reference": "fails",
+      "source": "https://doi.org/10.1016/j.ejphar.2010.03.015",
+      "selectivity": "fails",
+      "target_only": "meets"
+    },
+    "zolpidem_high": {
+      "group": "gaba_a_published_doses",
+      "candidate": "zolpidem",
+      "concentration": {
+        "value": 10.0,
+        "unit": "uM"
+      },
+      "reference": "fails",
+      "source": "https://doi.org/10.1016/j.ejphar.2010.03.015",
+      "selectivity": "fails",
+      "target_only": "meets"
+    },
+    "diazepam_low": {
+      "group": "gaba_a_published_doses",
+      "candidate": "diazepam",
+      "concentration": {
+        "value": 0.1,
+        "unit": "uM"
+      },
+      "reference": "fails",
+      "source": "https://doi.org/10.1016/j.ejphar.2010.03.015",
+      "selectivity": "fails",
+      "target_only": "meets"
+    },
+    "diazepam_mid": {
+      "group": "gaba_a_published_doses",
+      "candidate": "diazepam",
+      "concentration": {
+        "value": 1.0,
+        "unit": "uM"
+      },
+      "reference": "fails",
+      "source": "https://doi.org/10.1016/j.ejphar.2010.03.015",
+      "selectivity": "fails",
+      "target_only": "meets"
+    },
+    "diazepam_high": {
+      "group": "gaba_a_published_doses",
+      "candidate": "diazepam",
+      "concentration": {
+        "value": 10.0,
+        "unit": "uM"
+      },
+      "reference": "fails",
+      "source": "https://doi.org/10.1016/j.ejphar.2010.03.015",
+      "selectivity": "fails",
+      "target_only": "meets"
+    },
+    "cl218872_low": {
+      "group": "gaba_a_published_doses",
+      "candidate": "CL 218872",
+      "concentration": {
+        "value": 0.1,
+        "unit": "uM"
+      },
+      "reference": "fails",
+      "source": "https://doi.org/10.1016/j.ejphar.2010.03.015",
+      "selectivity": "fails",
+      "target_only": "fails"
+    },
+    "cl218872_mid": {
+      "group": "gaba_a_published_doses",
+      "candidate": "CL 218872",
+      "concentration": {
+        "value": 1.0,
+        "unit": "uM"
+      },
+      "reference": "unresolved",
+      "source": "https://doi.org/10.1016/j.ejphar.2010.03.015",
+      "selectivity": "unresolved",
+      "target_only": "meets"
+    },
+    "cl218872_high": {
+      "group": "gaba_a_published_doses",
+      "candidate": "CL 218872",
+      "concentration": {
+        "value": 10.0,
+        "unit": "uM"
+      },
+      "reference": "fails",
+      "source": "https://doi.org/10.1016/j.ejphar.2010.03.015",
+      "selectivity": "fails",
+      "target_only": "meets"
+    },
+    "mglur_bina": {
+      "group": "prior_mglur_bina",
+      "candidate": "BINA",
+      "concentration": {
+        "value": 1.1,
+        "unit": "uM"
+      },
+      "reference": "meets",
+      "source": "https://doi.org/10.1038/npp.2010.82",
+      "selectivity": "meets",
+      "target_only": "meets"
+    },
+    "mglur_mni": {
+      "group": "prior_mglur_mni_137",
+      "candidate": "MNI-137",
+      "concentration": {
+        "value": 10.0,
+        "unit": "uM"
+      },
+      "reference": "fails",
+      "source": "https://doi.org/10.7554/eLife.67027",
+      "selectivity": "fails",
+      "target_only": "meets"
+    },
+    "zolpidem_low_comparator_withheld": {
+      "group": "gaba_a_controls",
+      "candidate": "zolpidem",
+      "concentration": {
+        "value": 0.1,
+        "unit": "uM"
+      },
+      "reference": "meets",
+      "source": "https://doi.org/10.1016/j.ejphar.2010.03.015",
+      "selectivity": "unresolved",
+      "target_only": "meets"
+    },
+    "zolpidem_low_stricter_target": {
+      "group": "gaba_a_controls",
+      "candidate": "zolpidem",
+      "concentration": {
+        "value": 0.1,
+        "unit": "uM"
+      },
+      "reference": "unresolved",
+      "source": "https://doi.org/10.1016/j.ejphar.2010.03.015",
+      "selectivity": "unresolved",
+      "target_only": "unresolved"
+    }
+  },
+  "unquantified_observations": [
+    {
+      "compound": "CL 218872",
+      "concentration": 0.1,
+      "unit": "uM",
+      "context": "alpha2",
+      "published_entry": "ns"
+    },
+    {
+      "compound": "CL 218872",
+      "concentration": 1.0,
+      "unit": "uM",
+      "context": "alpha2",
+      "published_entry": "ns"
+    }
+  ],
+  "overall": {
+    "selectivity": {
+      "outcomes": [
+        {
+          "reference": "meets",
+          "meets": 2,
+          "fails": 0,
+          "unresolved": 1,
+          "not_run": 0,
+          "execution_failed": 0
+        },
+        {
+          "reference": "fails",
+          "meets": 0,
+          "fails": 8,
+          "unresolved": 0,
+          "not_run": 0,
+          "execution_failed": 0
+        },
+        {
+          "reference": "unresolved",
+          "meets": 0,
+          "fails": 0,
+          "unresolved": 2,
+          "not_run": 0,
+          "execution_failed": 0
+        }
+      ],
+      "resolved_references": 11,
+      "calls_on_resolved_references": 10,
+      "correct_calls": 10,
+      "false_selections": 0,
+      "false_rejections": 0,
+      "coverage": 0.9090909090909091,
+      "agreement_among_calls": 1.0
+    },
+    "target_only": {
+      "outcomes": [
+        {
+          "reference": "meets",
+          "meets": 3,
+          "fails": 0,
+          "unresolved": 0,
+          "not_run": 0,
+          "execution_failed": 0
+        },
+        {
+          "reference": "fails",
+          "meets": 7,
+          "fails": 1,
+          "unresolved": 0,
+          "not_run": 0,
+          "execution_failed": 0
+        },
+        {
+          "reference": "unresolved",
+          "meets": 1,
+          "fails": 0,
+          "unresolved": 1,
+          "not_run": 0,
+          "execution_failed": 0
+        }
+      ],
+      "resolved_references": 11,
+      "calls_on_resolved_references": 11,
+      "correct_calls": 4,
+      "false_selections": 7,
+      "false_rejections": 0,
+      "coverage": 1.0,
+      "agreement_among_calls": 0.36363636363636365
+    },
+    "paired": {
+      "both_correct": 3,
+      "only_selectivity_correct": 7,
+      "only_target_correct": 0,
+      "both_incorrect": 0,
+      "only_selectivity_called": 0,
+      "only_target_called": 1,
+      "neither_called": 0,
+      "both_called": 10
+    }
+  },
+  "groups": {
+    "gaba_a_published_doses": {
+      "selectivity": {
+        "outcomes": [
+          {
+            "reference": "meets",
+            "meets": 1,
+            "fails": 0,
+            "unresolved": 0,
+            "not_run": 0,
+            "execution_failed": 0
+          },
+          {
+            "reference": "fails",
+            "meets": 0,
+            "fails": 7,
+            "unresolved": 0,
+            "not_run": 0,
+            "execution_failed": 0
+          },
+          {
+            "reference": "unresolved",
+            "meets": 0,
+            "fails": 0,
+            "unresolved": 1,
+            "not_run": 0,
+            "execution_failed": 0
+          }
+        ],
+        "resolved_references": 8,
+        "calls_on_resolved_references": 8,
+        "correct_calls": 8,
+        "false_selections": 0,
+        "false_rejections": 0,
+        "coverage": 1.0,
+        "agreement_among_calls": 1.0
+      },
+      "target_only": {
+        "outcomes": [
+          {
+            "reference": "meets",
+            "meets": 1,
+            "fails": 0,
+            "unresolved": 0,
+            "not_run": 0,
+            "execution_failed": 0
+          },
+          {
+            "reference": "fails",
+            "meets": 6,
+            "fails": 1,
+            "unresolved": 0,
+            "not_run": 0,
+            "execution_failed": 0
+          },
+          {
+            "reference": "unresolved",
+            "meets": 1,
+            "fails": 0,
+            "unresolved": 0,
+            "not_run": 0,
+            "execution_failed": 0
+          }
+        ],
+        "resolved_references": 8,
+        "calls_on_resolved_references": 8,
+        "correct_calls": 2,
+        "false_selections": 6,
+        "false_rejections": 0,
+        "coverage": 1.0,
+        "agreement_among_calls": 0.25
+      },
+      "paired": {
+        "both_correct": 2,
+        "only_selectivity_correct": 6,
+        "only_target_correct": 0,
+        "both_incorrect": 0,
+        "only_selectivity_called": 0,
+        "only_target_called": 0,
+        "neither_called": 0,
+        "both_called": 8
+      }
+    },
+    "gaba_a_controls": {
+      "selectivity": {
+        "outcomes": [
+          {
+            "reference": "meets",
+            "meets": 0,
+            "fails": 0,
+            "unresolved": 1,
+            "not_run": 0,
+            "execution_failed": 0
+          },
+          {
+            "reference": "fails",
+            "meets": 0,
+            "fails": 0,
+            "unresolved": 0,
+            "not_run": 0,
+            "execution_failed": 0
+          },
+          {
+            "reference": "unresolved",
+            "meets": 0,
+            "fails": 0,
+            "unresolved": 1,
+            "not_run": 0,
+            "execution_failed": 0
+          }
+        ],
+        "resolved_references": 1,
+        "calls_on_resolved_references": 0,
+        "correct_calls": 0,
+        "false_selections": 0,
+        "false_rejections": 0,
+        "coverage": 0.0,
+        "agreement_among_calls": null
+      },
+      "target_only": {
+        "outcomes": [
+          {
+            "reference": "meets",
+            "meets": 1,
+            "fails": 0,
+            "unresolved": 0,
+            "not_run": 0,
+            "execution_failed": 0
+          },
+          {
+            "reference": "fails",
+            "meets": 0,
+            "fails": 0,
+            "unresolved": 0,
+            "not_run": 0,
+            "execution_failed": 0
+          },
+          {
+            "reference": "unresolved",
+            "meets": 0,
+            "fails": 0,
+            "unresolved": 1,
+            "not_run": 0,
+            "execution_failed": 0
+          }
+        ],
+        "resolved_references": 1,
+        "calls_on_resolved_references": 1,
+        "correct_calls": 1,
+        "false_selections": 0,
+        "false_rejections": 0,
+        "coverage": 1.0,
+        "agreement_among_calls": 1.0
+      },
+      "paired": {
+        "both_correct": 0,
+        "only_selectivity_correct": 0,
+        "only_target_correct": 0,
+        "both_incorrect": 0,
+        "only_selectivity_called": 0,
+        "only_target_called": 1,
+        "neither_called": 0,
+        "both_called": 0
+      }
+    },
+    "prior_mglur_bina": {
+      "selectivity": {
+        "outcomes": [
+          {
+            "reference": "meets",
+            "meets": 1,
+            "fails": 0,
+            "unresolved": 0,
+            "not_run": 0,
+            "execution_failed": 0
+          },
+          {
+            "reference": "fails",
+            "meets": 0,
+            "fails": 0,
+            "unresolved": 0,
+            "not_run": 0,
+            "execution_failed": 0
+          },
+          {
+            "reference": "unresolved",
+            "meets": 0,
+            "fails": 0,
+            "unresolved": 0,
+            "not_run": 0,
+            "execution_failed": 0
+          }
+        ],
+        "resolved_references": 1,
+        "calls_on_resolved_references": 1,
+        "correct_calls": 1,
+        "false_selections": 0,
+        "false_rejections": 0,
+        "coverage": 1.0,
+        "agreement_among_calls": 1.0
+      },
+      "target_only": {
+        "outcomes": [
+          {
+            "reference": "meets",
+            "meets": 1,
+            "fails": 0,
+            "unresolved": 0,
+            "not_run": 0,
+            "execution_failed": 0
+          },
+          {
+            "reference": "fails",
+            "meets": 0,
+            "fails": 0,
+            "unresolved": 0,
+            "not_run": 0,
+            "execution_failed": 0
+          },
+          {
+            "reference": "unresolved",
+            "meets": 0,
+            "fails": 0,
+            "unresolved": 0,
+            "not_run": 0,
+            "execution_failed": 0
+          }
+        ],
+        "resolved_references": 1,
+        "calls_on_resolved_references": 1,
+        "correct_calls": 1,
+        "false_selections": 0,
+        "false_rejections": 0,
+        "coverage": 1.0,
+        "agreement_among_calls": 1.0
+      },
+      "paired": {
+        "both_correct": 1,
+        "only_selectivity_correct": 0,
+        "only_target_correct": 0,
+        "both_incorrect": 0,
+        "only_selectivity_called": 0,
+        "only_target_called": 0,
+        "neither_called": 0,
+        "both_called": 1
+      }
+    },
+    "prior_mglur_mni_137": {
+      "selectivity": {
+        "outcomes": [
+          {
+            "reference": "meets",
+            "meets": 0,
+            "fails": 0,
+            "unresolved": 0,
+            "not_run": 0,
+            "execution_failed": 0
+          },
+          {
+            "reference": "fails",
+            "meets": 0,
+            "fails": 1,
+            "unresolved": 0,
+            "not_run": 0,
+            "execution_failed": 0
+          },
+          {
+            "reference": "unresolved",
+            "meets": 0,
+            "fails": 0,
+            "unresolved": 0,
+            "not_run": 0,
+            "execution_failed": 0
+          }
+        ],
+        "resolved_references": 1,
+        "calls_on_resolved_references": 1,
+        "correct_calls": 1,
+        "false_selections": 0,
+        "false_rejections": 0,
+        "coverage": 1.0,
+        "agreement_among_calls": 1.0
+      },
+      "target_only": {
+        "outcomes": [
+          {
+            "reference": "meets",
+            "meets": 0,
+            "fails": 0,
+            "unresolved": 0,
+            "not_run": 0,
+            "execution_failed": 0
+          },
+          {
+            "reference": "fails",
+            "meets": 1,
+            "fails": 0,
+            "unresolved": 0,
+            "not_run": 0,
+            "execution_failed": 0
+          },
+          {
+            "reference": "unresolved",
+            "meets": 0,
+            "fails": 0,
+            "unresolved": 0,
+            "not_run": 0,
+            "execution_failed": 0
+          }
+        ],
+        "resolved_references": 1,
+        "calls_on_resolved_references": 1,
+        "correct_calls": 0,
+        "false_selections": 1,
+        "false_rejections": 0,
+        "coverage": 1.0,
+        "agreement_among_calls": 0.0
+      },
+      "paired": {
+        "both_correct": 0,
+        "only_selectivity_correct": 1,
+        "only_target_correct": 0,
+        "both_incorrect": 0,
+        "only_selectivity_called": 0,
+        "only_target_called": 0,
+        "neither_called": 0,
+        "both_called": 1
+      }
+    }
+  },
+  "checks": {
+    "pinned_source_and_input_digests": "passed",
+    "primary_source_cells": "All 27 selected Table 1 cells match the archived article XML, including the two ns annotations.",
+    "independent_interval_decisions_and_denominators": "passed",
+    "byte_identical_alternate_standard_units": [
+      "percent",
+      "millisecond",
+      "kcal/mol"
+    ],
+    "prior_joint_panel_and_dose_reports_byte_identical": true,
+    "core_import_without_optional_scientific_providers": "passed",
+    "focused_tests": {
+      "files": [
+        "tests/test_dose_decision_panel.py",
+        "tests/test_decision_panel.py",
+        "tests/test_dose_selectivity.py",
+        "tests/test_recovery_panel.py",
+        "tests/test_measurement_planning.py",
+        "tests/test_allosteric_selection.py",
+        "tests/test_conformational_selection.py",
+        "tests/test_state_population.py",
+        "tests/test_state_kinetics.py",
+        "tests/test_functional_design.py",
+        "tests/test_functional_selectivity.py",
+        "tests/test_functional_dose_profile.py",
+        "tests/test_pose_evaluation.py",
+        "tests/test_reporting_protocol.py"
+      ],
+      "passed": 114
+    },
+    "ruff_and_developer_guide_index": "passed",
+    "molsyssuite_policy_v1_6_0_checker": "passed locally with --skip-guide-content",
+    "scope": "Descriptive source replay and focused tests. GABA-A controls reuse the same published observations. Installed-package, platform-matrix and hosted gate evidence have their own receiving scope."
+  }
+}

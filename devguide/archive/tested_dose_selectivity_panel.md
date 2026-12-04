@@ -1,12 +1,12 @@
 ---
 summary: Validate tested-dose selectivity with frozen receptor references and a matched baseline.
 issue: uibcdf/allomt#13
-status: active
+status: resolved
 opened: 2026-12-03
-closed:
-verification: inspected
+closed: 2026-12-03
+verification: reproduced
 area: [scientific-design, p07]
-guard:
+guard: tests/test_dose_decision_panel.py
 normative:
 blocked_by: []
 supersedes: []
@@ -54,3 +54,20 @@ remain grouped with their shared provenance in the descriptive results.
 - Reproduce selective and cross-active GABA-A exposures and the unresolved
   comparison, and measure agreement and coverage against the target-only
   baseline.
+
+## Technical closeout
+
+The exact source `c16607d` reproduced all 13 labeled cases. Verification
+against the archived article checked all 27 Table 1 entries, including two
+non-significant annotations without numerical estimates. The full selector
+agreed on 10 of 10 paired calls, and the target-only baseline agreed on three.
+Withholding the α2 reading at the eligible zolpidem exposure left the full
+decision unresolved.
+[Execution receipt](../validation/dose_selectivity_panel_execution.json)
+
+All 114 focused tests passed. The guard verifies exact compound and dose
+correspondence, context mismatch, reference and agreement denominators, and
+retention of the target conformational requirement in the baseline.
+The alternate-unit report and both prior replays matched their reports byte
+for byte.
+[Regression guard](../../tests/test_dose_decision_panel.py)

@@ -52,10 +52,10 @@ The earlier BINA and MNI-137 cases provide separate mGluR groups.
 The panel contains 13 exposures or controls and 11 resolved references. Ten
 of the resolved cases have a definite call from both methods. The full
 selectivity decision agrees on all 10 paired calls and the target-only
-baseline agrees on three. The
-target-only baseline also calls the withheld comparator case. These counts
-describe the frozen cases, including controls that reuse the published
+baseline agrees on three. The baseline also calls the withheld comparator
+case. These counts describe the frozen cases, including controls that reuse the published
 GABA-A measurements. The group summaries retain that provenance.
+[Execution receipt](validation/dose_selectivity_panel_execution.json)
 
 Run the offline replay with AlloMT available.
 
