@@ -13,4 +13,8 @@ Open proposals following [`reporting_protocol.md`](../reporting_protocol.md).
 
 - [`component_bootstrap.md`](component_bootstrap.md) — [#1](https://github.com/uibcdf/allomt/issues/1) — Establish the AlloMT source foundation and complete central member receiving. *(partial, measured)*
 
+### Open (1)
+
+- [`ensemble_site_selection.md`](ensemble_site_selection.md) — [#20](https://github.com/uibcdf/allomt/issues/20) — State-dependent pocket selection with same-frame route support. *(open, asserted)*
+
 <!-- /generated -->

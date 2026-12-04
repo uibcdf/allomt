@@ -129,6 +129,16 @@ from .ensemble_site_availability import (
     SiteRouteSupport,
     compare_ensemble_site_availability,
 )
+from .ensemble_site_selection import (
+    EnsemblePocketFootprint,
+    EnsembleSiteCandidate,
+    EnsembleSiteCriterion,
+    EnsembleSiteCriterionDecision,
+    EnsembleSiteDecision,
+    EnsembleSiteObjective,
+    EnsembleSiteSelection,
+    select_ensemble_sites,
+)
 from .functional_design import (
     FunctionalCandidateDecision,
     FunctionalCandidateSelection,
@@ -237,8 +247,10 @@ from .site_assessment import (
 from .site_comparison import ReceiverChange, SiteStateComparison, compare_site_states
 from .site_motion import ReceiverMotion, SiteMotionComparison, compare_site_motion
 from .site_pharmacophores import (
+    EnsembleSiteFeatureInventory,
     SiteFeatureInventory,
     SitePharmacophores,
+    capture_ensemble_site_features,
     capture_site_features,
     generate_site_pharmacophores,
 )
@@ -383,9 +395,17 @@ __all__ = [
     "DoseSelectivityPanelCase",
     "DoseSelectivityPanelSummary",
     "DoseSelectivityReference",
+    "EnsemblePocketFootprint",
     "EnsembleRouteComparison",
     "EnsembleRouteSupport",
+    "EnsembleSiteCandidate",
+    "EnsembleSiteCriterion",
+    "EnsembleSiteCriterionDecision",
+    "EnsembleSiteDecision",
+    "EnsembleSiteFeatureInventory",
+    "EnsembleSiteObjective",
     "EnsembleSiteRouteComparison",
+    "EnsembleSiteSelection",
     "EvidenceMatch",
     "FixedProbeDoseProfile",
     "FixedProbeResponseDecision",
@@ -520,6 +540,7 @@ __all__ = [
     "assess_thermodynamic_coupling",
     "assemble_conformational_design_evidence",
     "attach_state_kinetics",
+    "capture_ensemble_site_features",
     "capture_site_features",
     "combine_site_ranks",
     "compare_communication_routes",
@@ -554,6 +575,7 @@ __all__ = [
     "select_allosteric_doses",
     "select_assembly_candidates",
     "select_conformational_candidates",
+    "select_ensemble_sites",
     "select_functional_candidates",
     "select_functional_candidates_across_contexts",
     "summarize_recovery_panel",

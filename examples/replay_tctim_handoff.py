@@ -7,7 +7,6 @@ from functools import partial
 from hashlib import sha256
 from pathlib import Path
 
-import elastnetmt as enm
 import molsysmt as msm
 import numpy as np
 import pyunitwizard as puw
@@ -124,6 +123,8 @@ def _reference_groups(bound, case, contact_angstrom):
 
 
 def _assess(system, source_id, sites, functional_atoms):
+    import elastnetmt as enm
+
     receptor = ReceptorContext(
         source_id,
         "1TCD assembly 1, chains A+B",

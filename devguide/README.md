@@ -100,6 +100,11 @@ The P06 planner now requests assembly and functional observations for
 unresolved assembly selections while retaining ordered exposure histories.
 [Assembly measurement planning](measurement_planning.md#plan-measurements-for-assembly-candidates)
 
+The P01/P08 site selector checks pocket accessibility and same-frame
+allosteric route evidence under explicit coverage and support criteria.
+The PTP1B replay carries an eligible TopoMT footprint into PharmacophoreMT.
+[State-dependent pocket selection](ensemble_site_selection.md)
+
 AlloMT #2 delivered an integrated design workflow and a structural evaluation
 panel. `analyze_candidate_sites` compares the same pockets by native geometry,
 functional PRS and contrast against controls, then evaluates communication for

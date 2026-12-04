@@ -4,6 +4,11 @@ from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any
 
+from .ensemble_site_selection import (
+    EnsemblePocketFootprint,
+    EnsembleSiteDecision,
+    EnsembleSiteSelection,
+)
 from .site_assessment import SiteAssessment, SiteResponse, _atoms, _index
 
 
@@ -17,10 +22,19 @@ class SiteFeatureInventory:
 
 
 @dataclass(frozen=True)
-class SitePharmacophores:
-    """Provider hypotheses and their mapped receptor and mechanical evidence."""
+class EnsembleSiteFeatureInventory:
+    """Native features linked to a selected site's observed pocket frame."""
 
-    features: SiteFeatureInventory
+    decision: EnsembleSiteDecision
+    footprint: EnsemblePocketFootprint
+    inventory: Mapping[str, Any]
+
+
+@dataclass(frozen=True)
+class SitePharmacophores:
+    """Provider hypotheses and their mapped receptor and site evidence."""
+
+    features: SiteFeatureInventory | EnsembleSiteFeatureInventory
     models: tuple[Any, ...]
     report: Mapping[str, Any]
     complete: bool
@@ -37,12 +51,10 @@ def _validate_context(record, receptor, description):
         )
 
 
-def _validate_inventory(features):
-    receptor = features.assessment.receptor
+def _validate_inventory(inventory, receptor, site_atoms):
     size = len(receptor.atom_groups)
-    inventory = features.inventory
     _validate_context(inventory, receptor, "feature inventory")
-    selected = set(features.site.site_atoms)
+    selected = set(site_atoms)
     atoms = _atoms(inventory["selected_atom_indices"], "feature selection", size)
     if set(atoms) != selected:
         raise ValueError(
@@ -54,6 +66,18 @@ def _validate_inventory(features):
             raise ValueError(
                 "all feature atoms must belong to the assessed receptor selection"
             )
+
+
+def _capture(molecular_system, receptor, site_atoms, capture, families):
+    inventory = capture(
+        molecular_system,
+        selection=list(site_atoms),
+        structure_index=receptor.structure_index,
+        chemical_state=receptor.chemical_state,
+        features=families,
+    )
+    _validate_inventory(inventory, receptor, site_atoms)
+    return inventory
 
 
 def capture_site_features(
@@ -78,20 +102,46 @@ def capture_site_features(
     site = next((site for site in assessment.sites if site.site_id == site_id), None)
     if site is None:
         raise KeyError(f"assessment has no site {site_id!r}")
-    inventory = capture(
-        molecular_system,
-        selection=list(site.site_atoms),
-        structure_index=receptor.structure_index,
-        chemical_state=receptor.chemical_state,
-        features=families,
+    inventory = _capture(molecular_system, receptor, site.site_atoms, capture, families)
+    return SiteFeatureInventory(assessment, site, inventory)
+
+
+def capture_ensemble_site_features(
+    molecular_system: Any,
+    selection: EnsembleSiteSelection,
+    *,
+    site_id: str,
+    source_id: str,
+    structure_index: int,
+    capture: Callable[..., Mapping[str, Any]],
+    families: Sequence[str],
+) -> EnsembleSiteFeatureInventory:
+    """Capture native features from an eligible pocket in the preferred cohort.
+
+    Pass the same prepared receptor used for the observations, its source ID
+    and the original frame index. The configured provider receives the exact
+    pocket atom selection and chemical state for that frame.
+    """
+    decision = selection.decisions[site_id]
+    if decision.status != "meets":
+        raise ValueError("site must meet the ensemble design objective")
+    frame = _index(structure_index, "structure_index")
+    footprint = next(
+        (row for row in decision.handoffs if row.receptor.structure_index == frame),
+        None,
     )
-    features = SiteFeatureInventory(assessment, site, inventory)
-    _validate_inventory(features)
-    return features
+    if footprint is None or source_id != footprint.receptor.source_id:
+        raise ValueError(
+            "source and frame must identify an eligible pocket observation"
+        )
+    inventory = _capture(
+        molecular_system, footprint.receptor, footprint.atom_indices, capture, families
+    )
+    return EnsembleSiteFeatureInventory(decision, footprint, inventory)
 
 
 def generate_site_pharmacophores(
-    features: SiteFeatureInventory,
+    features: SiteFeatureInventory | EnsembleSiteFeatureInventory,
     *,
     generate: Callable[[Mapping[str, Any]], Mapping[str, Any]],
 ) -> SitePharmacophores:
@@ -101,12 +151,17 @@ def generate_site_pharmacophores(
     budget to ``generate``. The result preserves native models, the generation
     report and its completeness, including empty and truncated enumerations.
     """
-    _validate_inventory(features)
     inventory = features.inventory
+    if isinstance(features, EnsembleSiteFeatureInventory):
+        receptor = features.footprint.receptor
+        site_atoms = features.footprint.atom_indices
+    else:
+        receptor = features.assessment.receptor
+        site_atoms = features.site.site_atoms
+    _validate_inventory(inventory, receptor, site_atoms)
     generation = generate(inventory)
     models = tuple(generation["models"])
-    receptor = features.assessment.receptor
-    selected = set(features.site.site_atoms)
+    selected = set(site_atoms)
     records = inventory["features"]
     for model in models:
         for interaction_site in model.interaction_sites:

@@ -27,6 +27,9 @@ software functions remain distinguished from demonstrated upstream results.
   the concrete TopoMT pocket contract and molecular/ensemble input contracts.
 - Allocation: cryptic-pocket detection belongs to TopoMT; ensemble sources may
   include LandscapeMT. AlloMT owns the allosteric relevance/coupling assessment.
+- Implemented increment: compare TopoMT accessibility and joint route support
+  on identical frames, and hand off the selected atom footprint.
+  [State-dependent pocket selection](ensemble_site_selection.md)
 
 ## P02 — Contextual functional profiles beyond a binary label
 
@@ -129,6 +132,9 @@ software functions remain distinguished from demonstrated upstream results.
   and the evidence needed to separate effects. No universal mechanism is assumed.
 - Allocation: compose qualified molecular, ENM, landscape and sampling operations;
   develop allostery-specific analyses and interpretations in AlloMT.
+- Implemented increment: compare declared structural conditions with fixed
+  routes and incomplete-frame bounds.
+  [PTP1B case and scope](ensemble_site_selection.md#ptp1b-replay)
 
 ## P09 — Additional intervention types and association mechanisms
 
