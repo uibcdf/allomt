@@ -66,20 +66,22 @@ class FunctionalVariant:
     substitutions: tuple[ResidueSubstitution, ...] = ()
 
     def __post_init__(self):
-        _text(self.reference_construct, "reference construct")
-        substitutions = tuple(self.substitutions)
-        if len({_position(item.residue) for item in substitutions}) != len(
-            substitutions
-        ):
-            raise ValueError(
-                "a construct may declare only one substitution per position"
-            )
-        is_reference = self.modulation.assay.target == self.reference_construct
-        if is_reference == bool(substitutions):
-            raise ValueError(
-                "construct identity and substitutions must agree with the reference"
-            )
+        substitutions = _variant_substitutions(
+            self.reference_construct, self.modulation.assay.target, self.substitutions
+        )
         object.__setattr__(self, "substitutions", substitutions)
+
+
+def _variant_substitutions(reference_construct, target, substitutions):
+    _text(reference_construct, "reference construct")
+    substitutions = tuple(substitutions)
+    if len({_position(item.residue) for item in substitutions}) != len(substitutions):
+        raise ValueError("a construct may declare only one substitution per position")
+    if (target == reference_construct) == bool(substitutions):
+        raise ValueError(
+            "construct identity and substitutions must agree with the reference"
+        )
+    return substitutions
 
 
 @dataclass(frozen=True)
@@ -249,16 +251,20 @@ def _link_substitutions(reference, variant, hypothesis):
     return tuple(evidence)
 
 
-def _match_variant_assay(reference, variant):
+def _match_variant_context(reference, variant, reference_assay, variant_assay):
     if reference.substitutions or not variant.substitutions:
         raise ValueError("supply a reference construct and an observed variant")
     if reference.reference_construct != variant.reference_construct:
         raise ValueError("assays must identify the same reference construct")
-    baseline, changed = reference.modulation, variant.modulation
-    if baseline.assay != replace(changed.assay, target=baseline.assay.target):
+    if reference_assay != replace(variant_assay, target=reference_assay.target):
         raise ValueError(
             "variants require the same endpoint, probe, intervention, conditions, unit and site"
         )
+
+
+def _match_variant_assay(reference, variant):
+    baseline, changed = reference.modulation, variant.modulation
+    _match_variant_context(reference, variant, baseline.assay, changed.assay)
     return baseline, changed
 
 
@@ -406,6 +412,15 @@ def _directional_requirement(effect, direction, minimum) -> _Requirement:
     return "unresolved"
 
 
+def _within_tolerance(effect, tolerance) -> _Requirement:
+    direction = _direction(effect, tolerance)
+    if direction == "within_margin":
+        return "met"
+    if direction in ("increased", "decreased"):
+        return "failed"
+    return "unresolved"
+
+
 def _rescue_status(
     affected, double, improvement, desired_change, tolerance, minimum
 ) -> _RescueStatus:
@@ -483,15 +498,11 @@ def assess_mutation_rescue(
     probe_only_change = _difference(
         double.modulation.probe_only, reference.modulation.probe_only
     )
-    requirement = None
-    if probe_tolerance is not None:
-        direction = _direction(probe_only_change, probe_tolerance)
-        if direction == "within_margin":
-            requirement = "met"
-        elif direction in ("increased", "decreased"):
-            requirement = "failed"
-        else:
-            requirement = "unresolved"
+    requirement = (
+        None
+        if probe_tolerance is None
+        else _within_tolerance(probe_only_change, probe_tolerance)
+    )
     return MutationRescue(
         reference=reference,
         affected=affected,

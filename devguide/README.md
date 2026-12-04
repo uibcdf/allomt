@@ -75,6 +75,10 @@ double against a shared functional reference. The LacI replay distinguishes
 epistasis, direct improvement and preservation of the unmodulated response.
 [Functional mutation rescue](mutation_rescue.md)
 
+The CaSR mutation sensitivity replay evaluates a positive and a negative
+modulator using matched pEC50 estimates and a separate unmodulated capacity
+check. [Functional mutation sensitivity](mutation_sensitivity.md)
+
 AlloMT #2 delivered an integrated design workflow and a structural evaluation
 panel. `analyze_candidate_sites` compares the same pockets by native geometry,
 functional PRS and contrast against controls, then evaluates communication for

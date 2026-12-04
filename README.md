@@ -113,6 +113,10 @@ Use `assess_mutation_rescue` to evaluate directional recovery in an exact
 double mutant and check preservation of the unmodulated probe response.
 [Functional rescue and LacI replay](devguide/mutation_rescue.md)
 
+Use `assess_mutation_sensitivity` to measure reduced modulator response in a
+variant while checking preservation of unmodulated probe function.
+[Functional sensitivity and CaSR replay](devguide/mutation_sensitivity.md)
+
 Use `compare_site_motion` to compare a specified directional perturbation
 with an aligned structural change at the functional region.
 Use `compare_communication_routes` to compare alternative contact-supported

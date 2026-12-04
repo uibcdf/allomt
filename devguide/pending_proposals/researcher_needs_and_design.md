@@ -112,6 +112,10 @@ The P04 rescue increment evaluates reference restoration and unmodulated
 function alongside epistasis in matched double-mutant cycles.
 [Functional mutation rescue](../mutation_rescue.md)
 
+The next P04 increment evaluates reduced sensitivity to positive and negative
+modulators with matched unmodulated probe-function checks.
+[Functional mutation sensitivity](../mutation_sensitivity.md)
+
 ## What was refuted
 
 No scientific method or architecture was evaluated and rejected in R01. The

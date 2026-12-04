@@ -169,6 +169,12 @@ from .measurement_planning import (
     identify_measurement_gaps,
     plan_measurements,
 )
+from .mutation_sensitivity import (
+    MutationSensitivity,
+    ProbeCapacityCheck,
+    VariantInterventionResponse,
+    assess_mutation_sensitivity,
+)
 from .pose_evaluation import (
     CandidatePose,
     PoseEvaluation,
@@ -367,6 +373,7 @@ __all__ = [
     "MutationMechanismHypothesis",
     "MutationModulationComparison",
     "MutationRescue",
+    "MutationSensitivity",
     "PairedRank",
     "PairedRankComparison",
     "PairedFunctionalEffect",
@@ -375,6 +382,7 @@ __all__ = [
     "PerturbationOutcome",
     "PocketFootprints",
     "PoseEvaluation",
+    "ProbeCapacityCheck",
     "RankingRecovery",
     "ReceiverChange",
     "ReceiverMotion",
@@ -446,6 +454,7 @@ __all__ = [
     "SubstitutionEvidence",
     "ThermodynamicCoupling",
     "ThermodynamicQuantity",
+    "VariantInterventionResponse",
     "SiteStateComparison",
     "analyze_candidate_sites",
     "assess_functional_dose_profile",
@@ -454,6 +463,7 @@ __all__ = [
     "assess_paired_functional_modulation",
     "assess_mutation_epistasis",
     "assess_mutation_rescue",
+    "assess_mutation_sensitivity",
     "assess_sites",
     "assess_spectral_site_evidence",
     "assess_thermodynamic_coupling",

@@ -4,9 +4,10 @@ Open proposals following [`reporting_protocol.md`](../reporting_protocol.md).
 
 <!-- generated: devguide_index -->
 
-### Active (2)
+### Active (3)
 
 - [`discussions_resource_catalog.md`](discussions_resource_catalog.md) — [#4](https://github.com/uibcdf/allomt/issues/4) — Establish and maintain a Discussions catalog of scientific resources and functions. *(active, inspected)*
+- [`mutation_sensitivity.md`](mutation_sensitivity.md) — [#15](https://github.com/uibcdf/allomt/issues/15) — Test for reduced allosteric sensitivity with matched probe-function controls. *(active, asserted)*
 - [`researcher_needs_and_design.md`](researcher_needs_and_design.md) — [#3](https://github.com/uibcdf/allomt/issues/3) — Maintain researcher needs and the negotiated AlloMT design across discussion rounds. *(active, inspected)*
 
 ### Partial (1)

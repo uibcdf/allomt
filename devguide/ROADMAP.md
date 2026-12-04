@@ -377,6 +377,16 @@ observed cycles at two IPTG concentrations.
 [Functional mutation rescue](mutation_rescue.md) ·
 [AlloMT #14](https://git.uibcdf.org/MolI/allomt/issues/14)
 
+### P04 reduced functional sensitivity to allosteric interventions
+
+Compare the direction and magnitude of the functional effect at a matched
+modulator exposure in an assayed variant and its reference. Check both the
+unmodulated probe endpoint and optional functional capacity. The human CaSR
+replay exercises positive and negative modulators with separate outcomes
+for response loss, altered probe potency and uncertain maximal response.
+[Functional mutation sensitivity](mutation_sensitivity.md) ·
+[AlloMT #15](https://git.uibcdf.org/MolI/allomt/issues/15)
+
 ## Later integration and delivery
 
 Assess visualization, additional mechanisms/methods, portable results, scientific

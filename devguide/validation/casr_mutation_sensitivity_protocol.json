@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "study": {
+    "doi": "10.1038/srep46355",
+    "location": "Table 3, HA-CaSR Gq/IP-One functional parameters",
+    "xml": "https://pmc.ncbi.nlm.nih.gov/api/oai/v1/mh/?verb=GetRecord&identifier=oai:pubmedcentral.nih.gov:5394417&metadataPrefix=pmc",
+    "xml_sha256": "d9e5730bc865acf3e4a6fb0d74fea32e680e30575a2202f6628071bb82eda283",
+    "publisher_pdf": "https://www.nature.com/articles/srep46355.pdf",
+    "publisher_pdf_sha256": "d04fa1388738e70b90bb5042d0f5913010622979dc14468714596ce589dba437",
+    "reference": "HA-CaSR WT",
+    "probe": "extracellular calcium titration",
+    "assay_conditions": "Human HA-CaSR constructs in HEK293T cells, Gq/IP-One, Table 3",
+    "endpoint": "pEC50 of calcium response, negative log base 10 of EC50 in molar units",
+    "endpoint_unit": "dimensionless",
+    "capacity_endpoint": "maximum calcium-only response relative to HA-CaSR WT",
+    "capacity_unit": "percent",
+    "bounds": "descriptive reported mean ± one SEM"
+  },
+  "requirements": {
+    "minimum_reference_effect": 0.2,
+    "minimum_loss": 0.18,
+    "probe_tolerance": 0.125,
+    "minimum_probe_capacity": 70
+  },
+  "exposures": {
+    "with_r568": {
+      "modulator": "NPS R-568",
+      "concentration": {
+        "value": 1,
+        "unit": "micromolar"
+      },
+      "expected_direction": "increase"
+    },
+    "with_2143": {
+      "modulator": "NPS 2143",
+      "concentration": {
+        "value": 5,
+        "unit": "micromolar"
+      },
+      "expected_direction": "decrease"
+    }
+  },
+  "observations": [
+    {
+      "construct": "HA-CaSR WT",
+      "probe_only": {
+        "mean": 2.49,
+        "sem": 0.01
+      },
+      "probe_only_maximum": {
+        "mean": 100.0,
+        "sem": null,
+        "approximate": true
+      },
+      "with_r568": {
+        "mean": 2.89,
+        "sem": 0.01
+      },
+      "with_2143": {
+        "mean": 2.08,
+        "sem": 0.01
+      }
+    },
+    {
+      "construct": "HA-F684A",
+      "probe_only": {
+        "mean": 2.18,
+        "sem": 0.01
+      },
+      "probe_only_maximum": {
+        "mean": 97.0,
+        "sem": 3.4
+      },
+      "with_r568": {
+        "mean": 2.54,
+        "sem": 0.02
+      },
+      "with_2143": {
+        "mean": 2.09,
+        "sem": 0.004
+      }
+    },
+    {
+      "construct": "HA-F688A",
+      "probe_only": {
+        "mean": 2.21,
+        "sem": 0.01
+      },
+      "probe_only_maximum": {
+        "mean": 86.0,
+        "sem": 3.1
+      },
+      "with_r568": {
+        "mean": 2.54,
+        "sem": 0.02
+      },
+      "with_2143": {
+        "mean": 2.08,
+        "sem": 0.01
+      }
+    },
+    {
+      "construct": "HA-F821A",
+      "probe_only": {
+        "mean": 2.63,
+        "sem": 0.02
+      },
+      "probe_only_maximum": {
+        "mean": 87.0,
+        "sem": 4.3
+      },
+      "with_r568": {
+        "mean": 2.72,
+        "sem": 0.01
+      },
+      "with_2143": {
+        "mean": 2.25,
+        "sem": 0.05
+      }
+    },
+    {
+      "construct": "HA-E837A",
+      "probe_only": {
+        "mean": 2.47,
+        "sem": 0.01
+      },
+      "probe_only_maximum": {
+        "mean": 87.0,
+        "sem": 16.0
+      },
+      "with_r568": {
+        "mean": 2.41,
+        "sem": 0.04
+      },
+      "with_2143": {
+        "mean": 2.46,
+        "sem": 0.02
+      }
+    },
+    {
+      "construct": "HA-I841A",
+      "probe_only": {
+        "mean": 2.59,
+        "sem": 0.01
+      },
+      "probe_only_maximum": {
+        "mean": 81.0,
+        "sem": 14.0
+      },
+      "with_r568": {
+        "mean": 2.54,
+        "sem": 0.05
+      },
+      "with_2143": {
+        "mean": 2.28,
+        "sem": 0.03
+      }
+    }
+  ],
+  "controls": [
+    {
+      "id": "withheld_modulated_potency",
+      "construct": "HA-E837A",
+      "exposure": "with_r568",
+      "omit": "with_intervention"
+    },
+    {
+      "id": "unconfirmed_capacity",
+      "construct": "HA-E837A",
+      "exposure": "with_2143",
+      "minimum_probe_capacity": 80
+    }
+  ]
+}
