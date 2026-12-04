@@ -1,5 +1,20 @@
 # Shared development data
 
+## Where development files belong
+
+- Keep work intended for version control in the checkout and commit it to
+  `main` or a temporary Forgejo branch. This includes source, documentation,
+  portable fixtures and compact provenance. Use a branch available on Forgejo
+  when handing off unfinished work to another developer.
+- Store reusable development data and artifacts kept outside Git in the shared
+  data root. Reference their locations and checksums in the owning protocol or
+  receipt so another checkout can use the same files.
+- Keep regenerable, disposable files local when they serve a single checkout
+  or run. Remove them after their last use, following the
+  [closeout procedure](#close-out-builds-caches-and-environments).
+
+## Shared data root on Ixtlilton
+
 On Ixtlilton, AlloMT's shared development data root is
 `/fast_data_2/MolI/allomt/local_data/`. It uses the same project group
 (`moli-users`) as the other MolI repositories. Directories have set-group-ID
@@ -45,7 +60,6 @@ hosts to run their normal checks independently of the shared mount.
 
 The site profile covers the allocation of local scratch and compute capacity.
 [MolI-Infraestructura Ixtlilton profile](https://git.uibcdf.org/MolI/MolI-Infraestructura/src/branch/main/operations/ixtlilton-local-ci.md)
-
 
 ## Close out builds, caches and environments
 
