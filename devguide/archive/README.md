@@ -4,11 +4,12 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 
 <!-- generated: devguide_index -->
 
-### Resolved (12)
+### Resolved (13)
 
 - [`allosteric_dose_selectivity.md`](allosteric_dose_selectivity.md) — [#10](https://github.com/uibcdf/allomt/issues/10) — Select tested modulator concentrations against target and comparator receptor objectives. *(resolved, reproduced)*
 - [`allosteric_measurement_planning.md`](allosteric_measurement_planning.md) — [#11](https://github.com/uibcdf/allomt/issues/11) — Plan measurements under a budget to resolve allosteric design decisions. *(resolved, reproduced)*
 - [`assembly_distributions.md`](assembly_distributions.md) — [#16](https://github.com/uibcdf/allomt/issues/16) — Compare assembly distributions under matched and ordered allosteric exposures. *(resolved, reproduced)*
+- [`assembly_function.md`](assembly_function.md) — [#17](https://github.com/uibcdf/allomt/issues/17) — Test whether assembly redistribution accounts for an observed functional contrast. *(resolved, reproduced)*
 - [`conformational_candidate_selection.md`](conformational_candidate_selection.md) — [#8](https://github.com/uibcdf/allomt/issues/8) — Select candidates against declared conformational population and kinetic goals. *(resolved, reproduced)*
 - [`conformational_kinetics.md`](conformational_kinetics.md) — [#7](https://github.com/uibcdf/allomt/issues/7) — Compare supplied conformational rates and dwell times across an intervention. *(resolved, reproduced)*
 - [`conformational_populations.md`](conformational_populations.md) — [#6](https://github.com/uibcdf/allomt/issues/6) — Compare supplied conformational populations and connect compatible design evidence. *(resolved, reproduced)*

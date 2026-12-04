@@ -1,0 +1,196 @@
+{
+  "case_id": "pkm2_assembly_function",
+  "execution_date": "2026-12-03",
+  "source_commit": "3a9be95c4c857a972076d2edfb2fbb6ff3089e57",
+  "command": "python examples/replay_pkm2_assembly_function.py --output /tmp/pkm2-assembly-function.json",
+  "report_sha256": "29fb1af2201b800917a028321e92efc6c77a02ab08cbb2c7c552d119503f216d",
+  "protocol_sha256": "09d59eff8a874ed4c191d5754ee23825436745099e75a9293b89bc8f60a5191e",
+  "example_sha256": "b6bd46f4035c2ba60844501813e888314d329520d27c685202a21e2fd2dbe775",
+  "study": {
+    "assembly_figure": "10.7554/eLife.45068.015",
+    "basis": "subunit_fraction",
+    "bounds_meaning": "Each Table 3 point plus or minus its reported spread, used as a descriptive enclosure",
+    "conditions": "5 nM PKM2, steady-state PEP titration at 5 mM ADP, pH 7.5, 37 C, Tris-HCl/KCl/MgCl2/TCEP",
+    "doi": "10.7554/eLife.45068",
+    "endpoint": "reported steady-state kcat with a PEP titration",
+    "functional_table": "10.7554/eLife.45068.011",
+    "normalization": "catalytic turnover per reported enzyme active-site pool",
+    "primary_xml_sha256": "09188409ed3dcf819ca611b2b14dc8b6dbd9f6baa47b9f81422db9c68ead64de",
+    "target": "human PKM2",
+    "unit": "1/s"
+  },
+  "environment": {
+    "platform": "Linux x86_64",
+    "python": "3.14.10",
+    "profile": "MolI_dev@3.14",
+    "import_origin": "Exact git-archive source snapshot, with explicit PYTHONPATH=src."
+  },
+  "published_case": {
+    "assembly_basis": "signal_fraction",
+    "assembly_total_variation": {
+      "bounds": [
+        0.0,
+        0.03000000000000001
+      ],
+      "unit": "dimensionless",
+      "value": 0.0
+    },
+    "observed_change": {
+      "bounds": [
+        -166.39999999999998,
+        -102.39999999999998
+      ],
+      "unit": "1/s",
+      "value": -134.39999999999998
+    },
+    "predicted_change": null,
+    "residual": null,
+    "status": "incompatible",
+    "functional_match": {
+      "mismatches": [
+        "conditions",
+        "reference_exposures",
+        "treated_exposures"
+      ],
+      "missing": [],
+      "status": "incompatible"
+    },
+    "model_match": {
+      "mismatches": [],
+      "missing": [],
+      "status": "missing"
+    }
+  },
+  "analytic_controls": {
+    "outside_margin": {
+      "observed_change": {
+        "bounds": [
+          6.25,
+          6.75
+        ],
+        "unit": "1/s",
+        "value": 6.5
+      },
+      "predicted_change": {
+        "bounds": [
+          3.5,
+          4.5
+        ],
+        "unit": "1/s",
+        "value": 4.0
+      },
+      "residual": {
+        "bounds": [
+          1.75,
+          3.25
+        ],
+        "unit": "1/s",
+        "value": 2.5
+      },
+      "status": "outside_margin",
+      "functional_match": {
+        "mismatches": [],
+        "missing": [],
+        "status": "compatible"
+      },
+      "model_match": {
+        "mismatches": [],
+        "missing": [],
+        "status": "compatible"
+      }
+    },
+    "unresolved": {
+      "observed_change": {
+        "bounds": [
+          4.75,
+          5.25
+        ],
+        "unit": "1/s",
+        "value": 5.0
+      },
+      "predicted_change": {
+        "bounds": [
+          3.5,
+          4.5
+        ],
+        "unit": "1/s",
+        "value": 4.0
+      },
+      "residual": {
+        "bounds": [
+          0.25,
+          1.75
+        ],
+        "unit": "1/s",
+        "value": 1.0
+      },
+      "status": "unresolved",
+      "functional_match": {
+        "mismatches": [],
+        "missing": [],
+        "status": "compatible"
+      },
+      "model_match": {
+        "mismatches": [],
+        "missing": [],
+        "status": "compatible"
+      }
+    },
+    "within_margin": {
+      "observed_change": {
+        "bounds": [
+          3.75,
+          4.25
+        ],
+        "unit": "1/s",
+        "value": 4.0
+      },
+      "predicted_change": {
+        "bounds": [
+          3.5,
+          4.5
+        ],
+        "unit": "1/s",
+        "value": 4.0
+      },
+      "residual": {
+        "bounds": [
+          -0.75,
+          0.75
+        ],
+        "unit": "1/s",
+        "value": 0.0
+      },
+      "status": "within_margin",
+      "functional_match": {
+        "mismatches": [],
+        "missing": [],
+        "status": "compatible"
+      },
+      "model_match": {
+        "mismatches": [],
+        "missing": [],
+        "status": "compatible"
+      }
+    }
+  },
+  "validation": {
+    "table_reconciliation": "Verified both Table 3 kcat observations and spreads against the archived XML. The FBP-only table value is 356.7 per second, while the Results narrative names 349.3 per second for that starting value. Table 3 assigns 349.3 per second to the apo sample.",
+    "numeric_oracle": "Independent Decimal subtraction reproduces the published kcat contrast and its descriptive bounds. Independent two-state algebra reproduces all analytic predictions, residual intervals and margin decisions.",
+    "alternate_pyunitwizard_standard_units": {
+      "units": [
+        "percent",
+        "millisecond",
+        "kcal/mol"
+      ],
+      "report": "byte-identical, application policy preserved"
+    },
+    "assembly_replay_regression": "byte-identical to the prior PKM2 assembly report",
+    "scoped_tests_passed": 185,
+    "test_command": "python -m pytest --receptor=llm tests/test_assembly_function.py tests/test_assembly_distributions.py tests/test_state_population.py tests/test_state_kinetics.py tests/test_thermodynamic_coupling.py tests/test_functional*.py tests/test_allosteric_selection.py tests/test_conformational_selection.py tests/test_decision_panel.py tests/test_dose*.py tests/test_measurement_planning.py tests/test_mutation_sensitivity.py tests/test_import.py tests/test_reporting_protocol.py",
+    "ruff_check": "passed",
+    "ruff_format": "175 files already formatted",
+    "devguide_index": "passed",
+    "local_policy_structure": "passed with policy-v1.6.0 and --skip-guide-content, matching the hosted structural checker arguments"
+  }
+}

@@ -71,3 +71,4 @@ spreads as descriptive ranges.
 The matched analytic controls independently change the functional readout
 while holding the assembly prediction fixed. Their residuals exercise
 all three margin outcomes.
+[Execution receipt](validation/pkm2_assembly_function_execution.json)

@@ -1,12 +1,12 @@
 ---
 summary: Test whether assembly redistribution accounts for an observed functional contrast.
 issue: uibcdf/allomt#17
-status: active
+status: resolved
 opened: 2026-12-03
-closed:
-verification: asserted
+closed: 2026-12-03
+verification: reproduced
 area: [scientific-design, p09]
-guard:
+guard: tests/test_assembly_function.py
 normative:
 blocked_by: []
 supersedes: []
@@ -54,3 +54,20 @@ prediction and residual.
 - Require complete calibrated fractions and the activities of states that
   could contribute to the shift.
 - Reproduce the PKM2 context mismatch and bounded analytic outcomes.
+
+## Technical closeout
+
+Exact source `3a9be95` reproduced the Table 3 drop of 134.4 s⁻¹ with a
+descriptive range from −166.4 to −102.4 s⁻¹. The native-MS signal
+comparison and kinetic readouts have different conditions and ordered
+exposures. Both source observations remain in the result. The residual
+requires compatible exposures and a calibrated state activity model.
+
+The analytic comparison predicted a change of 4 s⁻¹, bounded from 3.5
+to 4.5 s⁻¹. Three matched observations exercised residuals within the
+margin, outside it and overlapping its boundary. Independent two-state
+algebra reproduced their bounds. All 185 scoped tests passed, and the
+alternate-unit replay and prior PKM2 assembly replay matched their
+original outputs byte for byte.
+[Execution receipt](../validation/pkm2_assembly_function_execution.json) ·
+[Regression guard](../../tests/test_assembly_function.py)
