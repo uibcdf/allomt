@@ -116,6 +116,10 @@ The next P04 increment evaluates reduced sensitivity to positive and negative
 modulators with matched unmodulated probe-function checks.
 [Functional mutation sensitivity](../mutation_sensitivity.md)
 
+The N12/P09 assembly increment compares ordered interventions while
+retaining the scientific meaning of the declared assembly fractions.
+[Assembly distributions](../assembly_distributions.md)
+
 ## What was refuted
 
 No scientific method or architecture was evaluated and rejected in R01. The

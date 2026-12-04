@@ -79,6 +79,11 @@ The CaSR mutation sensitivity replay evaluates a positive and a negative
 modulator using matched pEC50 estimates and a separate unmodulated capacity
 check. [Functional mutation sensitivity](mutation_sensitivity.md)
 
+The first N12/P09 assembly operation compares matched distributions and
+conditional responses across ordered exposures. The PKM2 replay retains the
+native-MS signal basis and evaluates added Phe with and without prior FBP.
+[Assembly distributions](assembly_distributions.md)
+
 AlloMT #2 delivered an integrated design workflow and a structural evaluation
 panel. `analyze_candidate_sites` compares the same pockets by native geometry,
 functional PRS and contrast against controls, then evaluates communication for

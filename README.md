@@ -117,6 +117,10 @@ Use `assess_mutation_sensitivity` to measure reduced modulator response in a
 variant while checking preservation of unmodulated probe function.
 [Functional sensitivity and CaSR replay](devguide/mutation_sensitivity.md)
 
+Use `compare_assembly_distributions` and `compare_assembly_responses` to
+quantify assembly redistribution and the effect of a preceding exposure.
+[Assembly comparisons and PKM2 replay](devguide/assembly_distributions.md)
+
 Use `compare_site_motion` to compare a specified directional perturbation
 with an aligned structural change at the functional region.
 Use `compare_communication_routes` to compare alternative contact-supported

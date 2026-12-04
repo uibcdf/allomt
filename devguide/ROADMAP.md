@@ -387,6 +387,16 @@ for response loss, altered probe potency and uncertain maximal response.
 [Functional mutation sensitivity](mutation_sensitivity.md) ·
 [AlloMT #15](https://git.uibcdf.org/MolI/allomt/issues/15)
 
+### N12/P09 assembly distributions across allosteric exposures
+
+Compare a normalized assembly distribution under declared ligand histories.
+Preserve stoichiometry, denominator, basis and unavailable parts of the
+distribution. Test how one exposure changes the response to another with
+matched conditional contrasts. The PKM2 replay covers separate exposures,
+both orders of addition and incomplete measurements.
+[Assembly distributions](assembly_distributions.md) ·
+[AlloMT #16](https://git.uibcdf.org/MolI/allomt/issues/16)
+
 ## Later integration and delivery
 
 Assess visualization, additional mechanisms/methods, portable results, scientific

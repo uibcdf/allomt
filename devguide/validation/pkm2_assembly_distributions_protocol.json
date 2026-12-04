@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "study": {
+    "doi": "10.7554/eLife.45068",
+    "figure_doi": "10.7554/eLife.45068.015",
+    "panel": "Figure 4B",
+    "figure_url": "https://cdn.elifesciences.org/articles/45068/elife-45068-fig4-v2.jpg",
+    "figure_sha256": "fcff72c2a1ebfac1acdf1add8265d08bfd4daf96bc7c6b5979cf70745789cce4",
+    "xml_url": "https://pmc.ncbi.nlm.nih.gov/api/oai/v1/mh/?verb=GetRecord&identifier=oai:pubmedcentral.nih.gov:6636998&metadataPrefix=pmc",
+    "xml_sha256": "09188409ed3dcf819ca611b2b14dc8b6dbd9f6baa47b9f81422db9c68ead64de",
+    "conditions": "Native MS of human PKM2 in 200 mM ammonium acetate, pH 6.8; reference is apo* (no added ligand, residual FBP reported)",
+    "protein_concentration": {
+      "value": 10,
+      "unit": "micromolar"
+    },
+    "basis": "signal_fraction",
+    "normalization": "Assigned oligomer peak areas as fractions of total area across all assigned charge states in the same spectrum"
+  },
+  "digitization": {
+    "image_size_px": [
+      2470,
+      2923
+    ],
+    "image_origin": "top-left, x rightward and y downward",
+    "description": "Read center lines of the plotted bar outlines and internal boundaries. For absent internal bands the boundaries coincide with the 0% line.",
+    "half_width_fraction": {
+      "value": 0.02,
+      "unit": "dimensionless"
+    },
+    "half_width_definition": "Conservative figure-reading envelope, clipped to [0,1], with no sampling confidence interpretation"
+  },
+  "exposures": {
+    "FBP": {
+      "compound": "fructose 1,6-bisphosphate",
+      "concentration": {
+        "value": 10,
+        "unit": "micromolar"
+      }
+    },
+    "Phe": {
+      "compound": "L-phenylalanine",
+      "concentration": {
+        "value": 300,
+        "unit": "micromolar"
+      }
+    }
+  },
+  "states": {
+    "monomer": 1,
+    "dimer": 2,
+    "tetramer": 4
+  },
+  "bars": {
+    "apo_star": {
+      "exposures": [],
+      "column_px": 1828,
+      "boundaries_px": [
+        858,
+        827,
+        616.5,
+        269.5
+      ]
+    },
+    "fbp": {
+      "exposures": [
+        "FBP"
+      ],
+      "column_px": 1951,
+      "boundaries_px": [
+        858,
+        858,
+        858,
+        269.5
+      ]
+    },
+    "phe": {
+      "exposures": [
+        "Phe"
+      ],
+      "column_px": 2075,
+      "boundaries_px": [
+        858,
+        826.5,
+        453.5,
+        269.5
+      ]
+    },
+    "phe_then_fbp": {
+      "exposures": [
+        "Phe",
+        "FBP"
+      ],
+      "column_px": 2198,
+      "boundaries_px": [
+        858.5,
+        858.5,
+        858.5,
+        269.5
+      ]
+    },
+    "fbp_then_phe": {
+      "exposures": [
+        "FBP",
+        "Phe"
+      ],
+      "column_px": 2322,
+      "boundaries_px": [
+        858.5,
+        858.5,
+        858.5,
+        269.5
+      ]
+    }
+  },
+  "comparisons": {
+    "fbp_from_apo": [
+      "apo_star",
+      "fbp"
+    ],
+    "phe_from_apo": [
+      "apo_star",
+      "phe"
+    ],
+    "addition_order": [
+      "phe_then_fbp",
+      "fbp_then_phe"
+    ]
+  },
+  "conditional_responses": {
+    "phe_after_fbp": [
+      "apo_star",
+      "phe",
+      "fbp",
+      "fbp_then_phe"
+    ],
+    "fbp_after_phe": [
+      "apo_star",
+      "fbp",
+      "phe",
+      "phe_then_fbp"
+    ]
+  },
+  "missing_control": {
+    "reference": "apo_star",
+    "treated": "fbp",
+    "omit_reference": "dimer"
+  },
+  "margin": {
+    "value": 0.05,
+    "unit": "dimensionless"
+  }
+}
