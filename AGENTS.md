@@ -55,6 +55,15 @@ consumer copies. Use the central registered synchronizer for subsequent
 distribution; propose changes at the canonical provider source. Guide receipt
 does not establish a runtime dependency or accepted central membership.
 
+## Shared development data on Ixtlilton
+
+Keep retained non-Git benchmark inputs, test data and validation artifacts in
+`/fast_data_2/MolI/allomt/local_data/`, accessible to the `moli-users` project
+group. Reuse the shared paths across clones. Keep small portable fixtures and
+provenance in Git. Use the existing example and test arguments to select the
+input directory. See [shared development data](devguide/shared_development_data.md)
+for locations, integrity checks and use from other hosts.
+
 ## Local development commands
 
 The generated `devtools/conda-envs/` files are CI/bootstrap and clean

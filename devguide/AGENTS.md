@@ -18,6 +18,13 @@ report states. After a report lifecycle change, run
 Follow [the canonical instruction policy](../MOLSYSSUITE_GUIDE.md#durable-working-instructions)
 for accepted lasting actions and feedback beyond this component.
 
+## Shared-data records
+
+When documenting retained external inputs or run artifacts, record their source,
+path relative to the shared data root, and checksum in the owning protocol or
+execution receipt. Link the [shared-data guide](shared_development_data.md) for
+access and keep lightweight fixtures and provenance in Git.
+
 ## Iterative design records
 
 During the design discussion, maintain `RESEARCHER_NEEDS.md`,

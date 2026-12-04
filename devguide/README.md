@@ -3,6 +3,10 @@
 [Issue tracking](ISSUE_TRACKING.md) records the internal tracker,
 GitHub issue mappings and recovery status.
 
+[Shared development data](shared_development_data.md) records where Ixtlilton
+contributors can reuse the same verified structures, benchmark inputs and
+retained replay artifacts from any checkout.
+
 ## Development checkpoint
 
 The installed MVP replay reproduced the 1TCD/1SUX handoff controls and the
