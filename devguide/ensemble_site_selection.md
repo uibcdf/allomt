@@ -41,7 +41,8 @@ receptor is detected separately with TopoMT native fpocket4, after removing
 the ligand and other non-protein atoms. For BB3, complete the terminal
 oxygen of Met282 with MolSysMT and apply the declared peptide template
 before detection and modeling. The replay verifies atom identity and
-bitwise equality of the coordinates for the 2,304 deposited protein atoms.
+exact numerical equality of the coordinates for the 2,304 deposited
+protein atoms.
 
 The known BB2 ligand's heavy atoms within 4.5 Å of receptor heavy atoms
 define the reference contact residues. The candidate is available if a
@@ -57,8 +58,9 @@ Run the [replay](../examples/replay_ptp1b_ensemble_sites.py) in the shared
 development environment with MolSysMT, TopoMT and PharmacophoreMT available:
 
 ```bash
-python examples/replay_ptp1b_ensemble_sites.py \
-    --structures /path/to/pdb-files \
+allomt_data_root=/fast_data_2/MolI/allomt/local_data
+PYTHONDONTWRITEBYTECODE=1 python examples/replay_ptp1b_ensemble_sites.py \
+    --structures "$allomt_data_root/structures" \
     --output /path/to/replay-output
 ```
 
@@ -73,11 +75,18 @@ loading it back and comparing receptor participant metadata.
 | BB2 | POC-17 | 11 / 14 | Yes |
 | BB3 | POC-17 | 10 / 14 | Yes |
 
-Both objectives selected the BB3 pocket. Withholding BB3 route observations
-left its accessibility result intact and widened its joint support to
-`[0, 1]`, leaving the joint decision unresolved. PharmacophoreMT used
-the 46 native pocket atoms on the BB3 frame and produced four hypotheses
-from two aromatic rings.
+Both objectives selected the BB3 pocket. The apo structure supported one
+of the two paths and had zero joint support at the declared pocket
+threshold. Withholding the BB3 route observation left its accessibility
+result intact and widened its joint support to `[0, 1]`, leaving the joint
+decision unresolved. PharmacophoreMT used the 46 native pocket atoms on
+the BB3 frame and produced four hypotheses from two aromatic rings.
+
+Two runs from the same Git archive reproduced identical reports and
+native hypothesis files. The shared output directory relative to the data
+root is `replays/ptp1b-ensemble-site-selection/b87ace5/`. Check its
+`SHA256SUMS` from the data root.
+[Execution receipt](validation/ptp1b_ensemble_site_selection_execution.json)
 
 This retrospective replay uses a known ligand footprint and selected
 crystal structures. Its contact thresholds and criteria are illustrative.

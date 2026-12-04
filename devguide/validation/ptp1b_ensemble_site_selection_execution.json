@@ -1,0 +1,103 @@
+{
+  "case_id": "ptp1b_ensemble_site_selection",
+  "execution_date": "2026-12-04",
+  "source_commit": "b87ace593d0768b4a4dd6e5ea0b13a5bc5abf577",
+  "example_sha256": "93ac1089402ea7a258d404edf98106ca46ce6fc0a5581cce933c009738ec91c6",
+  "command": "PYTHONPATH=src python examples/replay_ptp1b_ensemble_sites.py --structures \"$allomt_data_root/structures\" --output \"$allomt_run_root\"",
+  "environment": {
+    "platform": "Linux x86_64",
+    "python": "3.14.10",
+    "profile": "MolI_dev@3.14",
+    "providers": {
+      "topomt": {
+        "checkout": "topomt",
+        "commit": "1cb8423f909849ae3ed9fbe49302b962b6925220",
+        "tracked_package_diffs": [],
+        "untracked_package_paths": [],
+        "package_path": "topomt/__init__.py",
+        "reported_version": "0.5.0+590.g8567b85.dirty"
+      },
+      "molsysmt": {
+        "checkout": "molsysmt",
+        "commit": "0853f211408c12ed1bbd59092fb4cd2f82e853af",
+        "tracked_package_diffs": [],
+        "untracked_package_paths": [],
+        "package_path": "molsysmt/__init__.py",
+        "reported_version": "0.23.0+1045.gbe9aadc06"
+      },
+      "pharmacophoremt": {
+        "checkout": "pharmacophoremt",
+        "commit": "6759e23a1436d49155f4d02e4545555c174fb7a2",
+        "tracked_package_diffs": [],
+        "untracked_package_paths": [],
+        "package_path": "pharmacophoremt/__init__.py",
+        "reported_version": "0.6.0+43.gdbabe6d"
+      }
+    },
+    "source": "AlloMT from the exact Git archive, providers from sibling checkout package trees."
+  },
+  "inputs": {
+    "apo": {
+      "path": "structures/1SUG.pdb",
+      "sha256": "27e1a7f14fcc4aec9fa02e188fea7ce89971b8c2a70f0ce84a3411a5bbb7d4e3"
+    },
+    "BB2": {
+      "path": "structures/1T49.pdb",
+      "sha256": "f834c9a63c4db8be2e0bb19ff1f7fb1fccf783094545c027d889acaebdaccf12"
+    },
+    "BB3": {
+      "path": "structures/1T4J.pdb",
+      "sha256": "0b80e135d99398b1c956742e01f875c3f637141f8dd627eb4aff94f9bf147166"
+    }
+  },
+  "shared_artifacts": {
+    "directory": "replays/ptp1b-ensemble-site-selection/b87ace5",
+    "manifest_sha256": "b04b1b061dbddfb7187e91de7e83da847b1a9418b6d8803e166dea2b37ced521",
+    "files": {
+      "report.json": {
+        "sha256": "8c404fdf1f95edbda44e49744470cd0e3a14995d94a4fd0e7ed3cfc1a0ae5ccf",
+        "bytes": 63393
+      },
+      "1T4J-BB3-hypothesis-1.json": {
+        "sha256": "fb57f17c2463980701367ee512a0f331f808b0c4ee5c0967aa24a7cd9326305b",
+        "bytes": 187203
+      },
+      "1T4J-BB3-hypothesis-2.json": {
+        "sha256": "0db1805ac5186d56a22cd188cf87e9e67e09354a98243b079f6b55a156d82693",
+        "bytes": 187213
+      },
+      "1T4J-BB3-hypothesis-3.json": {
+        "sha256": "714671e1c9715ea8284f9e4573d3bbc76cd9e9c77a19ab50fa273a83e23f2b4a",
+        "bytes": 187209
+      },
+      "1T4J-BB3-hypothesis-4.json": {
+        "sha256": "167ab28c1d69688656289892a7281becf722e5669e940057da0aa33e20b3dbe8",
+        "bytes": 187219
+      }
+    }
+  },
+  "verification": {
+    "exact_replay_outputs_match_on_repeat": true,
+    "scoped_regression_tests_passed": 72,
+    "pocket_available": {
+      "apo": false,
+      "BB2": true,
+      "BB3": true
+    },
+    "accessibility_baseline": "meets",
+    "joint_decision": "meets",
+    "withheld_route_joint_decision": "unresolved",
+    "withheld_route_joint_support_bounds": [
+      0.0,
+      1.0
+    ],
+    "handoff": {
+      "source": "1T4J/chain A/completed C terminus and template",
+      "structure_index": 0,
+      "selected_atom_count": 46,
+      "aromatic_features": 2,
+      "native_hypotheses": 4,
+      "participants_match_in_exported_models": true
+    }
+  }
+}
