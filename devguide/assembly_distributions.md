@@ -82,3 +82,4 @@ for the plotted tetramer signal, giving a conditional response difference
 of approximately **+28 points**. Both plotted addition orders reach the top
 of the chart within the reading precision. A control with the apo* dimer
 observation withheld retains the tetramer shift and withholds total variation.
+[Execution receipt](validation/pkm2_assembly_distributions_execution.json)

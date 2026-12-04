@@ -1,0 +1,300 @@
+{
+  "case_id": "pkm2_assembly_distributions",
+  "execution_date": "2026-12-03",
+  "source_commit": "47d2c73c4de4d0abb23fff08774014bfe832a5d2",
+  "command": "python examples/replay_pkm2_assembly_distributions.py --output /tmp/pkm2-assembly.json",
+  "report_sha256": "5bb9775e24055dd21c02f616540fb27e39ffd06299c124c10ad29d22d121a3dd",
+  "protocol_sha256": "5351af13eb54ad3e6191e620316aa3919ad7b635533a826000334d7e3868443f",
+  "example_sha256": "ce41864cd9521a552971864c78863a91426de75c97ed1e439ffa545dc3a5fb94",
+  "study": {
+    "basis": "signal_fraction",
+    "conditions": "Native MS of human PKM2 in 200 mM ammonium acetate, pH 6.8; reference is apo* (no added ligand, residual FBP reported)",
+    "doi": "10.7554/eLife.45068",
+    "figure_doi": "10.7554/eLife.45068.015",
+    "figure_sha256": "fcff72c2a1ebfac1acdf1add8265d08bfd4daf96bc7c6b5979cf70745789cce4",
+    "figure_url": "https://cdn.elifesciences.org/articles/45068/elife-45068-fig4-v2.jpg",
+    "normalization": "Assigned oligomer peak areas as fractions of total area across all assigned charge states in the same spectrum",
+    "panel": "Figure 4B",
+    "protein_concentration": {
+      "unit": "micromolar",
+      "value": 10
+    },
+    "xml_sha256": "09188409ed3dcf819ca611b2b14dc8b6dbd9f6baa47b9f81422db9c68ead64de",
+    "xml_url": "https://pmc.ncbi.nlm.nih.gov/api/oai/v1/mh/?verb=GetRecord&identifier=oai:pubmedcentral.nih.gov:6636998&metadataPrefix=pmc"
+  },
+  "environment": {
+    "platform": "Linux x86_64",
+    "python": "3.14.10",
+    "profile": "MolI_dev@3.14",
+    "import_origin": "Exact git-archive source snapshot with explicit PYTHONPATH=src."
+  },
+  "paired_comparisons": {
+    "addition_order": {
+      "shifts": {
+        "monomer": {
+          "change": {
+            "bounds": [
+              -0.02,
+              0.02
+            ],
+            "unit": "dimensionless",
+            "value": 0.0
+          },
+          "direction": "within_margin"
+        },
+        "dimer": {
+          "change": {
+            "bounds": [
+              -0.02,
+              0.02
+            ],
+            "unit": "dimensionless",
+            "value": 0.0
+          },
+          "direction": "within_margin"
+        },
+        "tetramer": {
+          "change": {
+            "bounds": [
+              -0.020000000000000018,
+              0.020000000000000018
+            ],
+            "unit": "dimensionless",
+            "value": 0.0
+          },
+          "direction": "within_margin"
+        }
+      },
+      "total_variation": {
+        "bounds": [
+          0.0,
+          0.03000000000000001
+        ],
+        "unit": "dimensionless",
+        "value": 0.0
+      }
+    },
+    "fbp_from_apo": {
+      "shifts": {
+        "monomer": {
+          "change": {
+            "bounds": [
+              -0.07267629566694987,
+              -0.012676295666949878
+            ],
+            "unit": "dimensionless",
+            "value": -0.052676295666949875
+          },
+          "direction": "unresolved"
+        },
+        "dimer": {
+          "change": {
+            "bounds": [
+              -0.3776890399320306,
+              -0.31768903993203057
+            ],
+            "unit": "dimensionless",
+            "value": -0.3576890399320306
+          },
+          "direction": "decreased"
+        },
+        "tetramer": {
+          "change": {
+            "bounds": [
+              0.37036533559898044,
+              0.4303653355989805
+            ],
+            "unit": "dimensionless",
+            "value": 0.4103653355989805
+          },
+          "direction": "increased"
+        }
+      },
+      "total_variation": {
+        "bounds": [
+          0.3503653355989804,
+          0.4403653355989805
+        ],
+        "unit": "dimensionless",
+        "value": 0.4103653355989805
+      }
+    },
+    "phe_from_apo": {
+      "shifts": {
+        "monomer": {
+          "change": {
+            "bounds": [
+              -0.03915038232795243,
+              0.040849617672047575
+            ],
+            "unit": "dimensionless",
+            "value": 0.0008496176720475743
+          },
+          "direction": "within_margin"
+        },
+        "dimer": {
+          "change": {
+            "bounds": [
+              0.236125743415463,
+              0.31612574341546307
+            ],
+            "unit": "dimensionless",
+            "value": 0.27612574341546303
+          },
+          "direction": "increased"
+        },
+        "tetramer": {
+          "change": {
+            "bounds": [
+              -0.3169753610875106,
+              -0.23697536108751055
+            ],
+            "unit": "dimensionless",
+            "value": -0.2769753610875106
+          },
+          "direction": "decreased"
+        }
+      },
+      "total_variation": {
+        "bounds": [
+          0.23655055225148677,
+          0.33697536108751064
+        ],
+        "unit": "dimensionless",
+        "value": 0.2769753610875106
+      }
+    }
+  },
+  "conditional_responses": {
+    "fbp_after_phe": {
+      "intervention": "fructose 1,6-bisphosphate at 10 micromolar",
+      "response_differences": {
+        "monomer": {
+          "change": {
+            "bounds": [
+              -0.06084961767204758,
+              0.05915038232795243
+            ],
+            "unit": "dimensionless",
+            "value": -0.0008496176720475743
+          },
+          "direction": "unresolved"
+        },
+        "dimer": {
+          "change": {
+            "bounds": [
+              -0.3361257434154631,
+              -0.21612574341546298
+            ],
+            "unit": "dimensionless",
+            "value": -0.27612574341546303
+          },
+          "direction": "decreased"
+        },
+        "tetramer": {
+          "change": {
+            "bounds": [
+              0.21697536108751048,
+              0.3369753610875106
+            ],
+            "unit": "dimensionless",
+            "value": 0.27697536108751053
+          },
+          "direction": "increased"
+        }
+      }
+    },
+    "phe_after_fbp": {
+      "intervention": "L-phenylalanine at 300 micromolar",
+      "response_differences": {
+        "monomer": {
+          "change": {
+            "bounds": [
+              -0.06084961767204758,
+              0.05915038232795243
+            ],
+            "unit": "dimensionless",
+            "value": -0.0008496176720475743
+          },
+          "direction": "unresolved"
+        },
+        "dimer": {
+          "change": {
+            "bounds": [
+              -0.3361257434154631,
+              -0.216125743415463
+            ],
+            "unit": "dimensionless",
+            "value": -0.27612574341546303
+          },
+          "direction": "decreased"
+        },
+        "tetramer": {
+          "change": {
+            "bounds": [
+              0.21697536108751053,
+              0.33697536108751064
+            ],
+            "unit": "dimensionless",
+            "value": 0.2769753610875106
+          },
+          "direction": "increased"
+        }
+      }
+    }
+  },
+  "missing_control": {
+    "missing_assemblies": [
+      "dimer"
+    ],
+    "unreported_fraction": 0.3576890399320306,
+    "shifts": {
+      "monomer": {
+        "change": {
+          "bounds": [
+            -0.07267629566694987,
+            -0.012676295666949878
+          ],
+          "unit": "dimensionless",
+          "value": -0.052676295666949875
+        },
+        "direction": "unresolved"
+      },
+      "dimer": {
+        "change": null,
+        "direction": "missing_conditions"
+      },
+      "tetramer": {
+        "change": {
+          "bounds": [
+            0.37036533559898044,
+            0.4303653355989805
+          ],
+          "unit": "dimensionless",
+          "value": 0.4103653355989805
+        },
+        "direction": "increased"
+      }
+    },
+    "total_variation": null
+  },
+  "checks": {
+    "figure": "Confirmed bar boundaries and interior colors against the pinned publisher image across the five bars.",
+    "replay": "Independent rational arithmetic reproduces 15 fractions, three pairwise comparisons, two conditional comparisons and one missing control within 1e-14. Every interval classification agrees.",
+    "alternate_pyunitwizard_standard_units": {
+      "units": [
+        "percent",
+        "millisecond",
+        "kcal/mol"
+      ],
+      "report": "byte-identical, application policy preserved"
+    },
+    "casr_regression": "byte-identical to the prior CaSR sensitivity report",
+    "scoped_tests_passed": 176,
+    "test_command": "python -m pytest --receptor=llm tests/test_assembly_distributions.py tests/test_state_population.py tests/test_state_kinetics.py tests/test_thermodynamic_coupling.py tests/test_functional*.py tests/test_allosteric_selection.py tests/test_conformational_selection.py tests/test_decision_panel.py tests/test_dose*.py tests/test_measurement_planning.py tests/test_mutation_sensitivity.py tests/test_import.py tests/test_reporting_protocol.py",
+    "ruff_check": "passed",
+    "ruff_format": "170 files already formatted",
+    "devguide_index": "passed",
+    "local_policy_structure": "passed with policy-v1.6.0 and --skip-guide-content, matching the hosted structural checker arguments"
+  }
+}
