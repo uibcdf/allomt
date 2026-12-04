@@ -121,6 +121,10 @@ Use `compare_assembly_distributions` and `compare_assembly_responses` to
 quantify assembly redistribution and the effect of a preceding exposure.
 [Assembly comparisons and PKM2 replay](devguide/assembly_distributions.md)
 
+Use `assess_assembly_function` to compare functional changes with the
+prediction from a declared fixed-activity assembly model.
+[Assembly and functional evidence](devguide/assembly_function.md)
+
 Use `compare_site_motion` to compare a specified directional perturbation
 with an aligned structural change at the functional region.
 Use `compare_communication_routes` to compare alternative contact-supported

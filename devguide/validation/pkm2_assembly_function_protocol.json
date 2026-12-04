@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "study": {
+    "doi": "10.7554/eLife.45068",
+    "functional_table": "10.7554/eLife.45068.011",
+    "assembly_figure": "10.7554/eLife.45068.015",
+    "primary_xml_sha256": "09188409ed3dcf819ca611b2b14dc8b6dbd9f6baa47b9f81422db9c68ead64de",
+    "target": "human PKM2",
+    "conditions": "5 nM PKM2, steady-state PEP titration at 5 mM ADP, pH 7.5, 37 C, Tris-HCl/KCl/MgCl2/TCEP",
+    "endpoint": "reported steady-state kcat with a PEP titration",
+    "unit": "1/s",
+    "basis": "subunit_fraction",
+    "normalization": "catalytic turnover per reported enzyme active-site pool",
+    "bounds_meaning": "Each Table 3 point plus or minus its reported spread, used as a descriptive enclosure"
+  },
+  "assembly_input": {
+    "file": "pkm2_assembly_distributions_protocol.json",
+    "sha256": "5351af13eb54ad3e6191e620316aa3919ad7b635533a826000334d7e3868443f",
+    "reference": "fbp",
+    "treated": "fbp_then_phe"
+  },
+  "functional_exposures": {
+    "FBP": {
+      "compound": "fructose 1,6-bisphosphate",
+      "concentration": {"value": 2, "unit": "micromolar"}
+    },
+    "Phe": {
+      "compound": "L-phenylalanine",
+      "concentration": {"value": 400, "unit": "micromolar"}
+    }
+  },
+  "functional_readouts": {
+    "reference": {
+      "source_row": "PKM2 FBP",
+      "exposures": ["FBP"],
+      "kcat": {"mean": 356.7, "spread": 25.7, "unit": "1/s"}
+    },
+    "treated": {
+      "source_row": "PKM2 FBP + Phe",
+      "exposures": ["FBP", "Phe"],
+      "kcat": {"mean": 222.3, "spread": 6.3, "unit": "1/s"}
+    }
+  },
+  "analytic_control": {
+    "unit": "1/s",
+    "conditions": "analytic matched preparation and substrate exposure",
+    "activity_by_state": {"monomer": 2, "tetramer": 10},
+    "tetramer_fractions": {"reference": 0.25, "treated": 0.75},
+    "fraction_half_width": {"value": 0.03125, "unit": "dimensionless"},
+    "functional_half_width": 0.125,
+    "reference_activity": 4,
+    "residual_margin": 1,
+    "treated_activities": {"within_margin": 8, "outside_margin": 10.5, "unresolved": 9}
+  }
+}

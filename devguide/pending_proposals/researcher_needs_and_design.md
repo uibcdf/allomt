@@ -120,6 +120,10 @@ The N12/P09 assembly increment compares ordered interventions while
 retaining the scientific meaning of the declared assembly fractions.
 [Assembly distributions](../assembly_distributions.md)
 
+The next N12/P09 increment tests an assembly-only functional prediction and
+retains incompatibility between function and assembly measurements.
+[Assembly and functional evidence](../assembly_function.md)
+
 ## What was refuted
 
 No scientific method or architecture was evaluated and rejected in R01. The

@@ -23,6 +23,13 @@ from .assembly_distributions import (
     compare_assembly_distributions,
     compare_assembly_responses,
 )
+from .assembly_function import (
+    AssemblyActivityModel,
+    AssemblyFunctionalContext,
+    AssemblyFunctionalContrast,
+    AssemblyFunctionAssessment,
+    assess_assembly_function,
+)
 from .communication import (
     CommunicationAnalysis,
     CommunicationConfiguration,
@@ -306,10 +313,14 @@ __all__ = [
     "AllostericDoseDecision",
     "AllostericDoseObjective",
     "AllostericDoseSelection",
+    "AssemblyActivityModel",
     "AssemblyDistribution",
     "AssemblyDistributionComparison",
     "AssemblyDistributionContext",
     "AssemblyFraction",
+    "AssemblyFunctionalContext",
+    "AssemblyFunctionalContrast",
+    "AssemblyFunctionAssessment",
     "AssemblyResponseComparison",
     "AssemblyShift",
     "AssemblyState",
@@ -475,6 +486,7 @@ __all__ = [
     "VariantInterventionResponse",
     "SiteStateComparison",
     "analyze_candidate_sites",
+    "assess_assembly_function",
     "assess_functional_dose_profile",
     "assess_functional_modulation",
     "assess_paired_functional_dose_profile",

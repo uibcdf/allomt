@@ -397,6 +397,16 @@ both orders of addition and incomplete measurements.
 [Assembly distributions](assembly_distributions.md) ·
 [AlloMT #16](https://git.uibcdf.org/MolI/allomt/issues/16)
 
+### N12/P09 functional effects of assembly redistribution
+
+Test the functional change predicted by a calibrated assembly mixture with
+fixed per-state activity. Match conditions, ordered exposures and output
+normalization. The PKM2 replay identifies the scope mismatch between
+function and native-MS measurements. Matched controls verify prediction,
+bounds and residual decisions.
+[Assembly and functional evidence](assembly_function.md) ·
+[AlloMT #17](https://git.uibcdf.org/MolI/allomt/issues/17)
+
 ## Later integration and delivery
 
 Assess visualization, additional mechanisms/methods, portable results, scientific

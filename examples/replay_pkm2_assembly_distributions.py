@@ -62,9 +62,7 @@ def _distribution(context, bar, labels, error, provenance):
     )
 
 
-def run(protocol_path=_PROTOCOL):
-    content = protocol_path.read_bytes()
-    protocol = json.loads(content)
+def _read_distributions(protocol):
     study = protocol["study"]
     amount = study["protein_concentration"]
     if amount["unit"] != "micromolar":
@@ -81,8 +79,7 @@ def run(protocol_path=_PROTOCOL):
     )
     labels = _labels(protocol["exposures"])
     error = _fraction(protocol["digitization"]["half_width_fraction"])
-    margin = _fraction(protocol["margin"])
-    rows = {
+    return {
         key: _distribution(
             context,
             bar,
@@ -92,6 +89,13 @@ def run(protocol_path=_PROTOCOL):
         )
         for key, bar in protocol["bars"].items()
     }
+
+
+def run(protocol_path=_PROTOCOL):
+    content = protocol_path.read_bytes()
+    protocol = json.loads(content)
+    rows = _read_distributions(protocol)
+    margin = _fraction(protocol["margin"])
     pairs = {
         key: asdict(
             compare_assembly_distributions(
@@ -125,7 +129,7 @@ def run(protocol_path=_PROTOCOL):
     )
     return {
         "protocol_sha256": sha256(content).hexdigest(),
-        "study": study,
+        "study": protocol["study"],
         "pairs": pairs,
         "responses": responses,
         "missing_control": {
