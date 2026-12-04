@@ -1,0 +1,623 @@
+{
+  "case_id": "casr_mutation_sensitivity",
+  "execution_date": "2026-12-03",
+  "source_commit": "43ef9b0c0d009379544ac8cc3926133a424e92a1",
+  "command": "python examples/replay_casr_mutation_sensitivity.py --output /tmp/casr-sensitivity.json",
+  "report_sha256": "0d4c1dad21204c6b1d16b1ebcc0dd51737acb37cb17fea2cdf6fcb8c9014fb14",
+  "protocol_sha256": "f247f5e554256f3ab068eeb6d9f09557db51669353a839b007f013351053e7bc",
+  "example_sha256": "5c6f28f3903fb0da8a796c311b2c5de4759fc271032654b56af42e8f3b8ba908",
+  "study": {
+    "assay_conditions": "Human HA-CaSR constructs in HEK293T cells, Gq/IP-One, Table 3",
+    "bounds": "descriptive reported mean \u00b1 one SEM",
+    "capacity_endpoint": "maximum calcium-only response relative to HA-CaSR WT",
+    "capacity_unit": "percent",
+    "doi": "10.1038/srep46355",
+    "endpoint": "pEC50 of calcium response, negative log base 10 of EC50 in molar units",
+    "endpoint_unit": "dimensionless",
+    "location": "Table 3, HA-CaSR Gq/IP-One functional parameters",
+    "probe": "extracellular calcium titration",
+    "publisher_pdf": "https://www.nature.com/articles/srep46355.pdf",
+    "publisher_pdf_sha256": "d04fa1388738e70b90bb5042d0f5913010622979dc14468714596ce589dba437",
+    "reference": "HA-CaSR WT",
+    "xml": "https://pmc.ncbi.nlm.nih.gov/api/oai/v1/mh/?verb=GetRecord&identifier=oai:pubmedcentral.nih.gov:5394417&metadataPrefix=pmc",
+    "xml_sha256": "d9e5730bc865acf3e4a6fb0d74fea32e680e30575a2202f6628071bb82eda283"
+  },
+  "environment": {
+    "platform": "Linux x86_64",
+    "python": "3.14.10",
+    "profile": "MolI_dev@3.14",
+    "import_origin": "Exact git-archive source snapshot with explicit PYTHONPATH=src."
+  },
+  "status_counts": {
+    "failed": 6,
+    "met": 2,
+    "unresolved": 2
+  },
+  "published_cases": [
+    {
+      "construct": "HA-F684A",
+      "exposure": {
+        "concentration": {
+          "unit": "micromolar",
+          "value": 1
+        },
+        "expected_direction": "increase",
+        "modulator": "NPS R-568"
+      },
+      "status": "failed",
+      "reference_requirement": "met",
+      "loss_requirement": "failed",
+      "probe_requirement": "failed",
+      "capacity_requirement": "met",
+      "reference_effect": {
+        "bounds": [
+          0.38000000000000034,
+          0.4199999999999995
+        ],
+        "unit": "dimensionless",
+        "value": 0.3999999999999999
+      },
+      "variant_effect": {
+        "bounds": [
+          0.33000000000000007,
+          0.3899999999999997
+        ],
+        "unit": "dimensionless",
+        "value": 0.3599999999999999
+      },
+      "response_loss": {
+        "bounds": [
+          -0.009999999999999343,
+          0.08999999999999941
+        ],
+        "unit": "dimensionless",
+        "value": 0.040000000000000036
+      },
+      "probe_change": {
+        "bounds": [
+          -0.3299999999999996,
+          -0.2900000000000005
+        ],
+        "unit": "dimensionless",
+        "value": -0.31000000000000005
+      }
+    },
+    {
+      "construct": "HA-F688A",
+      "exposure": {
+        "concentration": {
+          "unit": "micromolar",
+          "value": 1
+        },
+        "expected_direction": "increase",
+        "modulator": "NPS R-568"
+      },
+      "status": "failed",
+      "reference_requirement": "met",
+      "loss_requirement": "failed",
+      "probe_requirement": "failed",
+      "capacity_requirement": "met",
+      "reference_effect": {
+        "bounds": [
+          0.38000000000000034,
+          0.4199999999999995
+        ],
+        "unit": "dimensionless",
+        "value": 0.3999999999999999
+      },
+      "variant_effect": {
+        "bounds": [
+          0.30000000000000027,
+          0.3599999999999999
+        ],
+        "unit": "dimensionless",
+        "value": 0.33000000000000007
+      },
+      "response_loss": {
+        "bounds": [
+          0.020000000000000462,
+          0.11999999999999922
+        ],
+        "unit": "dimensionless",
+        "value": 0.06999999999999984
+      },
+      "probe_change": {
+        "bounds": [
+          -0.2999999999999998,
+          -0.2600000000000007
+        ],
+        "unit": "dimensionless",
+        "value": -0.28000000000000025
+      }
+    },
+    {
+      "construct": "HA-F821A",
+      "exposure": {
+        "concentration": {
+          "unit": "micromolar",
+          "value": 1
+        },
+        "expected_direction": "increase",
+        "modulator": "NPS R-568"
+      },
+      "status": "unresolved",
+      "reference_requirement": "met",
+      "loss_requirement": "met",
+      "probe_requirement": "unresolved",
+      "capacity_requirement": "met",
+      "reference_effect": {
+        "bounds": [
+          0.38000000000000034,
+          0.4199999999999995
+        ],
+        "unit": "dimensionless",
+        "value": 0.3999999999999999
+      },
+      "variant_effect": {
+        "bounds": [
+          0.0600000000000005,
+          0.1200000000000001
+        ],
+        "unit": "dimensionless",
+        "value": 0.0900000000000003
+      },
+      "response_loss": {
+        "bounds": [
+          0.26000000000000023,
+          0.359999999999999
+        ],
+        "unit": "dimensionless",
+        "value": 0.3099999999999996
+      },
+      "probe_change": {
+        "bounds": [
+          0.10999999999999988,
+          0.16999999999999948
+        ],
+        "unit": "dimensionless",
+        "value": 0.13999999999999968
+      }
+    },
+    {
+      "construct": "HA-E837A",
+      "exposure": {
+        "concentration": {
+          "unit": "micromolar",
+          "value": 1
+        },
+        "expected_direction": "increase",
+        "modulator": "NPS R-568"
+      },
+      "status": "met",
+      "reference_requirement": "met",
+      "loss_requirement": "met",
+      "probe_requirement": "met",
+      "capacity_requirement": "met",
+      "reference_effect": {
+        "bounds": [
+          0.38000000000000034,
+          0.4199999999999995
+        ],
+        "unit": "dimensionless",
+        "value": 0.3999999999999999
+      },
+      "variant_effect": {
+        "bounds": [
+          -0.10999999999999988,
+          -0.010000000000000231
+        ],
+        "unit": "dimensionless",
+        "value": -0.06000000000000005
+      },
+      "response_loss": {
+        "bounds": [
+          0.39000000000000057,
+          0.5299999999999994
+        ],
+        "unit": "dimensionless",
+        "value": 0.45999999999999996
+      },
+      "probe_change": {
+        "bounds": [
+          -0.03999999999999959,
+          -4.440892098500626e-16
+        ],
+        "unit": "dimensionless",
+        "value": -0.020000000000000018
+      }
+    },
+    {
+      "construct": "HA-I841A",
+      "exposure": {
+        "concentration": {
+          "unit": "micromolar",
+          "value": 1
+        },
+        "expected_direction": "increase",
+        "modulator": "NPS R-568"
+      },
+      "status": "unresolved",
+      "reference_requirement": "met",
+      "loss_requirement": "met",
+      "probe_requirement": "met",
+      "capacity_requirement": "unresolved",
+      "reference_effect": {
+        "bounds": [
+          0.38000000000000034,
+          0.4199999999999995
+        ],
+        "unit": "dimensionless",
+        "value": 0.3999999999999999
+      },
+      "variant_effect": {
+        "bounds": [
+          -0.10999999999999943,
+          0.009999999999999787
+        ],
+        "unit": "dimensionless",
+        "value": -0.04999999999999982
+      },
+      "response_loss": {
+        "bounds": [
+          0.37000000000000055,
+          0.5299999999999989
+        ],
+        "unit": "dimensionless",
+        "value": 0.44999999999999973
+      },
+      "probe_change": {
+        "bounds": [
+          0.08000000000000007,
+          0.11999999999999922
+        ],
+        "unit": "dimensionless",
+        "value": 0.09999999999999964
+      }
+    },
+    {
+      "construct": "HA-F684A",
+      "exposure": {
+        "concentration": {
+          "unit": "micromolar",
+          "value": 5
+        },
+        "expected_direction": "decrease",
+        "modulator": "NPS 2143"
+      },
+      "status": "failed",
+      "reference_requirement": "met",
+      "loss_requirement": "met",
+      "probe_requirement": "failed",
+      "capacity_requirement": "met",
+      "reference_effect": {
+        "bounds": [
+          -0.4299999999999997,
+          -0.39000000000000057
+        ],
+        "unit": "dimensionless",
+        "value": -0.41000000000000014
+      },
+      "variant_effect": {
+        "bounds": [
+          -0.10400000000000009,
+          -0.07600000000000051
+        ],
+        "unit": "dimensionless",
+        "value": -0.0900000000000003
+      },
+      "response_loss": {
+        "bounds": [
+          0.2860000000000005,
+          0.3539999999999992
+        ],
+        "unit": "dimensionless",
+        "value": 0.31999999999999984
+      },
+      "probe_change": {
+        "bounds": [
+          -0.3299999999999996,
+          -0.2900000000000005
+        ],
+        "unit": "dimensionless",
+        "value": -0.31000000000000005
+      }
+    },
+    {
+      "construct": "HA-F688A",
+      "exposure": {
+        "concentration": {
+          "unit": "micromolar",
+          "value": 5
+        },
+        "expected_direction": "decrease",
+        "modulator": "NPS 2143"
+      },
+      "status": "failed",
+      "reference_requirement": "met",
+      "loss_requirement": "met",
+      "probe_requirement": "failed",
+      "capacity_requirement": "met",
+      "reference_effect": {
+        "bounds": [
+          -0.4299999999999997,
+          -0.39000000000000057
+        ],
+        "unit": "dimensionless",
+        "value": -0.41000000000000014
+      },
+      "variant_effect": {
+        "bounds": [
+          -0.14999999999999947,
+          -0.11000000000000032
+        ],
+        "unit": "dimensionless",
+        "value": -0.1299999999999999
+      },
+      "response_loss": {
+        "bounds": [
+          0.2400000000000011,
+          0.3199999999999994
+        ],
+        "unit": "dimensionless",
+        "value": 0.28000000000000025
+      },
+      "probe_change": {
+        "bounds": [
+          -0.2999999999999998,
+          -0.2600000000000007
+        ],
+        "unit": "dimensionless",
+        "value": -0.28000000000000025
+      }
+    },
+    {
+      "construct": "HA-F821A",
+      "exposure": {
+        "concentration": {
+          "unit": "micromolar",
+          "value": 5
+        },
+        "expected_direction": "decrease",
+        "modulator": "NPS 2143"
+      },
+      "status": "failed",
+      "reference_requirement": "met",
+      "loss_requirement": "failed",
+      "probe_requirement": "unresolved",
+      "capacity_requirement": "met",
+      "reference_effect": {
+        "bounds": [
+          -0.4299999999999997,
+          -0.39000000000000057
+        ],
+        "unit": "dimensionless",
+        "value": -0.41000000000000014
+      },
+      "variant_effect": {
+        "bounds": [
+          -0.44999999999999973,
+          -0.31000000000000005
+        ],
+        "unit": "dimensionless",
+        "value": -0.3799999999999999
+      },
+      "response_loss": {
+        "bounds": [
+          -0.059999999999999165,
+          0.11999999999999966
+        ],
+        "unit": "dimensionless",
+        "value": 0.03000000000000025
+      },
+      "probe_change": {
+        "bounds": [
+          0.10999999999999988,
+          0.16999999999999948
+        ],
+        "unit": "dimensionless",
+        "value": 0.13999999999999968
+      }
+    },
+    {
+      "construct": "HA-E837A",
+      "exposure": {
+        "concentration": {
+          "unit": "micromolar",
+          "value": 5
+        },
+        "expected_direction": "decrease",
+        "modulator": "NPS 2143"
+      },
+      "status": "met",
+      "reference_requirement": "met",
+      "loss_requirement": "met",
+      "probe_requirement": "met",
+      "capacity_requirement": "met",
+      "reference_effect": {
+        "bounds": [
+          -0.4299999999999997,
+          -0.39000000000000057
+        ],
+        "unit": "dimensionless",
+        "value": -0.41000000000000014
+      },
+      "variant_effect": {
+        "bounds": [
+          -0.040000000000000036,
+          0.019999999999999574
+        ],
+        "unit": "dimensionless",
+        "value": -0.010000000000000231
+      },
+      "response_loss": {
+        "bounds": [
+          0.35000000000000053,
+          0.4499999999999993
+        ],
+        "unit": "dimensionless",
+        "value": 0.3999999999999999
+      },
+      "probe_change": {
+        "bounds": [
+          -0.03999999999999959,
+          -4.440892098500626e-16
+        ],
+        "unit": "dimensionless",
+        "value": -0.020000000000000018
+      }
+    },
+    {
+      "construct": "HA-I841A",
+      "exposure": {
+        "concentration": {
+          "unit": "micromolar",
+          "value": 5
+        },
+        "expected_direction": "decrease",
+        "modulator": "NPS 2143"
+      },
+      "status": "failed",
+      "reference_requirement": "met",
+      "loss_requirement": "failed",
+      "probe_requirement": "met",
+      "capacity_requirement": "unresolved",
+      "reference_effect": {
+        "bounds": [
+          -0.4299999999999997,
+          -0.39000000000000057
+        ],
+        "unit": "dimensionless",
+        "value": -0.41000000000000014
+      },
+      "variant_effect": {
+        "bounds": [
+          -0.34999999999999964,
+          -0.27000000000000046
+        ],
+        "unit": "dimensionless",
+        "value": -0.31000000000000005
+      },
+      "response_loss": {
+        "bounds": [
+          0.040000000000000924,
+          0.15999999999999925
+        ],
+        "unit": "dimensionless",
+        "value": 0.10000000000000009
+      },
+      "probe_change": {
+        "bounds": [
+          0.08000000000000007,
+          0.11999999999999922
+        ],
+        "unit": "dimensionless",
+        "value": 0.09999999999999964
+      }
+    }
+  ],
+  "controls": {
+    "unconfirmed_capacity": {
+      "construct": "HA-E837A",
+      "exposure": {
+        "concentration": {
+          "unit": "micromolar",
+          "value": 5
+        },
+        "expected_direction": "decrease",
+        "modulator": "NPS 2143"
+      },
+      "status": "unresolved",
+      "reference_requirement": "met",
+      "loss_requirement": "met",
+      "probe_requirement": "met",
+      "capacity_requirement": "unresolved",
+      "reference_effect": {
+        "bounds": [
+          -0.4299999999999997,
+          -0.39000000000000057
+        ],
+        "unit": "dimensionless",
+        "value": -0.41000000000000014
+      },
+      "variant_effect": {
+        "bounds": [
+          -0.040000000000000036,
+          0.019999999999999574
+        ],
+        "unit": "dimensionless",
+        "value": -0.010000000000000231
+      },
+      "response_loss": {
+        "bounds": [
+          0.35000000000000053,
+          0.4499999999999993
+        ],
+        "unit": "dimensionless",
+        "value": 0.3999999999999999
+      },
+      "probe_change": {
+        "bounds": [
+          -0.03999999999999959,
+          -4.440892098500626e-16
+        ],
+        "unit": "dimensionless",
+        "value": -0.020000000000000018
+      }
+    },
+    "withheld_modulated_potency": {
+      "construct": "HA-E837A",
+      "exposure": {
+        "concentration": {
+          "unit": "micromolar",
+          "value": 1
+        },
+        "expected_direction": "increase",
+        "modulator": "NPS R-568"
+      },
+      "status": "unresolved",
+      "reference_requirement": "met",
+      "loss_requirement": "unresolved",
+      "probe_requirement": "met",
+      "capacity_requirement": "met",
+      "reference_effect": {
+        "bounds": [
+          0.38000000000000034,
+          0.4199999999999995
+        ],
+        "unit": "dimensionless",
+        "value": 0.3999999999999999
+      },
+      "variant_effect": null,
+      "response_loss": null,
+      "probe_change": {
+        "bounds": [
+          -0.03999999999999959,
+          -4.440892098500626e-16
+        ],
+        "unit": "dimensionless",
+        "value": -0.020000000000000018
+      }
+    }
+  },
+  "checks": {
+    "table_3_cells": 24,
+    "published_cases": 10,
+    "controls": 2,
+    "independent_arithmetic": "Decimal contrasts from signed source-readout coefficients and additive descriptive radii agree within 5e-14 in each declared unit. All criterion and overall decisions agree.",
+    "alternate_pyunitwizard_standard_units": {
+      "units": [
+        "percent",
+        "millisecond",
+        "kcal/mol"
+      ],
+      "report": "byte-identical, application policy preserved"
+    },
+    "laci_regression": "byte-identical to the prior LacI rescue report",
+    "scoped_tests_passed": 165,
+    "test_command": "python -m pytest --receptor=llm tests/test_mutation_sensitivity.py tests/test_functional*.py tests/test_dose*.py tests/test_allosteric_selection.py tests/test_conformational_selection.py tests/test_decision_panel.py tests/test_measurement_planning.py tests/test_state_kinetics.py tests/test_state_population.py tests/test_thermodynamic_coupling.py tests/test_import.py tests/test_reporting_protocol.py",
+    "ruff_check": "passed",
+    "ruff_format": "165 files already formatted",
+    "devguide_index": "passed",
+    "local_policy_structure": "passed with policy-v1.6.0 and --skip-guide-content, matching the hosted structural checker arguments"
+  }
+}

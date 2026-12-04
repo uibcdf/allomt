@@ -4,7 +4,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 
 <!-- generated: devguide_index -->
 
-### Resolved (10)
+### Resolved (11)
 
 - [`allosteric_dose_selectivity.md`](allosteric_dose_selectivity.md) — [#10](https://github.com/uibcdf/allomt/issues/10) — Select tested modulator concentrations against target and comparator receptor objectives. *(resolved, reproduced)*
 - [`allosteric_measurement_planning.md`](allosteric_measurement_planning.md) — [#11](https://github.com/uibcdf/allomt/issues/11) — Plan measurements under a budget to resolve allosteric design decisions. *(resolved, reproduced)*
@@ -15,6 +15,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`joint_allosteric_candidate_selection.md`](joint_allosteric_candidate_selection.md) — [#9](https://github.com/uibcdf/allomt/issues/9) — Select candidate exposures against joint functional and conformational goals. *(resolved, reproduced)*
 - [`joint_design_decision_panel.md`](joint_design_decision_panel.md) — [#12](https://github.com/uibcdf/allomt/issues/12) — Validate joint design decisions on a reference panel with an explicit baseline. *(resolved, reproduced)*
 - [`mutation_rescue.md`](mutation_rescue.md) — [#14](https://github.com/uibcdf/allomt/issues/14) — Assess functional recovery in an exact double-mutant cycle. *(resolved, reproduced)*
+- [`mutation_sensitivity.md`](mutation_sensitivity.md) — [#15](https://github.com/uibcdf/allomt/issues/15) — Test for reduced allosteric sensitivity with matched probe-function controls. *(resolved, reproduced)*
 - [`tested_dose_selectivity_panel.md`](tested_dose_selectivity_panel.md) — [#13](https://github.com/uibcdf/allomt/issues/13) — Validate tested-dose selectivity with frozen receptor references and a matched baseline. *(resolved, reproduced)*
 
 <!-- /generated -->

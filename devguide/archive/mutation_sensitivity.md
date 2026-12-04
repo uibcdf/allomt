@@ -1,12 +1,12 @@
 ---
 summary: Test for reduced allosteric sensitivity with matched probe-function controls.
 issue: uibcdf/allomt#15
-status: active
+status: resolved
 opened: 2026-12-03
-closed:
-verification: asserted
+closed: 2026-12-03
+verification: reproduced
 area: [scientific-design, p04]
-guard:
+guard: tests/test_mutation_sensitivity.py
 normative:
 blocked_by: []
 supersedes: []
@@ -53,3 +53,18 @@ evidence requirements.
 - Orient the contrast for positive and negative modulators and keep each
   threshold outcome and missing condition.
 - Independently reproduce the CaSR contrasts and decisions.
+
+## Technical closeout
+
+Exact source `43ef9b0` reproduced all ten published comparisons and two
+controls. The independent calculation verified 24 Table 3 cells and reproduced
+every reported bound and criterion decision. E837A meets the declared
+requirements at both modulator exposures. Six comparisons fail and two are
+unresolved. F684A with NPS 2143 and I841A with NPS R-568 show how altered or
+uncertain unmodulated function affects the interpretation.
+[Execution receipt](../validation/casr_mutation_sensitivity_execution.json)
+
+The 165 scoped tests passed. The regression guard covers effect orientation,
+interval decisions, assay mismatches and both probe-function checks. The
+alternate-unit replay and prior LacI replay both matched their reports byte
+for byte. [Regression guard](../../tests/test_mutation_sensitivity.py)

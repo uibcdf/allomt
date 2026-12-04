@@ -74,3 +74,4 @@ negative modulator response and fails the untreated potency criterion.
 I841A has a smaller response to the positive modulator and its untreated
 maximum straddles the 70% floor. Withholding the E837A modulated potency
 leaves the loss unresolved and preserves both probe-only decisions.
+[Execution receipt](validation/casr_mutation_sensitivity_execution.json)
