@@ -1,0 +1,460 @@
+{
+  "case_id": "pkm2_assembly_selection",
+  "execution_date": "2026-12-04",
+  "source_commit": "d78881e73a57db587ae2bb0696f2f2ec2f76f0ae",
+  "command": "python examples/replay_pkm2_assembly_selection.py --output /tmp/pkm2-assembly-selection.json",
+  "report_sha256": "b2009ea58db3e862af153cae1a084d1fb02f7c05a96549b5754e978d9292d491",
+  "protocol_sha256": "0fff3004912f4392f7ef888bc6bcfb80a845d9e1ccdc41d86f4c2175d92395e7",
+  "example_sha256": "8d6df65156e6c83fc72e4eeb72dc3cdf4b8bc15200432b2298ab19ea2f415bd1",
+  "study": {
+    "basis": "signal_fraction",
+    "bounds": "Minimum and maximum of the replicate signal fractions",
+    "conditions": "recombinant PKM2 glycerol-gradient immunoblot profiles, Figure 1c",
+    "doi": "10.1038/s41467-024-51875-9",
+    "figure_sha256": "aeb974d61cf7e7d15811d05199e21fbf9cbff61814a2343cc9753c669c65a4cb",
+    "figure_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-024-51875-9/MediaObjects/41467_2024_51875_Fig1_HTML.png",
+    "normalization": "Fraction of summed reported PKM2 immunoblot signal in fractions 16\u201336 within each replicate",
+    "panel": "Figure 1c, glycerol gradient immunoblot profiles of recombinant human PKM2",
+    "primary_xml_sha256": "06183689178cee62abddfa5d664823a795a5c5ee2b3d9fc632e09e2e4e53adc2",
+    "primary_xml_url": "https://pmc.ncbi.nlm.nih.gov/api/oai/v1/mh/?verb=GetRecord&identifier=oai:pubmedcentral.nih.gov:11358145&metadataPrefix=pmc",
+    "region": {
+      "light_fractions": [
+        16,
+        26
+      ],
+      "tetramer_enriched_fractions": [
+        27,
+        36
+      ]
+    },
+    "target": "human PKM2",
+    "workbook_sha256": "13d93b51b4529f5929f5df29c5c5553428c587e919ad00d1f894bf002a9c9dad",
+    "workbook_sheet": "Figure 1c",
+    "workbook_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-024-51875-9/MediaObjects/41467_2024_51875_MOESM7_ESM.xlsx"
+  },
+  "environment": {
+    "platform": "Linux x86_64",
+    "python": "3.14.10",
+    "profile": "MolI_dev@3.14",
+    "import_origin": "Exact git-archive source snapshot with explicit PYTHONPATH=src."
+  },
+  "distributions": {
+    "fbp": {
+      "bounds": [
+        0.8416676245464807,
+        0.9582802440620983
+      ],
+      "unit": "dimensionless",
+      "value": 0.9008770130939989
+    },
+    "fbp_nahs": {
+      "bounds": [
+        0.21968843984346859,
+        0.8561161210691012
+      ],
+      "unit": "dimensionless",
+      "value": 0.6010677220968732
+    },
+    "nahs": {
+      "bounds": [
+        0.14937424988923398,
+        0.6288994661746132
+      ],
+      "unit": "dimensionless",
+      "value": 0.45318260338470956
+    },
+    "vehicle": {
+      "bounds": [
+        0.2984414290613799,
+        0.7149782558907759
+      ],
+      "unit": "dimensionless",
+      "value": 0.5625710278641897
+    }
+  },
+  "assembly_only": {
+    "decisions": [
+      {
+        "candidate_id": "fbp",
+        "criteria": [
+          {
+            "criterion": {
+              "assembly_id": "tetramer_enriched",
+              "maximum": null,
+              "measure": "fraction",
+              "minimum": 0.7,
+              "unit": "dimensionless"
+            },
+            "estimate": {
+              "bounds": [
+                0.8416676245464807,
+                0.9582802440620983
+              ],
+              "unit": "dimensionless",
+              "value": 0.9008770130939989
+            },
+            "reason": "within_required_range",
+            "status": "meets"
+          },
+          {
+            "criterion": {
+              "assembly_id": "tetramer_enriched",
+              "maximum": null,
+              "measure": "shift",
+              "minimum": 0.1,
+              "unit": "dimensionless"
+            },
+            "estimate": {
+              "bounds": [
+                0.1266893686557048,
+                0.6598388150007184
+              ],
+              "unit": "dimensionless",
+              "value": 0.33830598522980926
+            },
+            "reason": "within_required_range",
+            "status": "meets"
+          }
+        ],
+        "evidence_match": {
+          "mismatches": [],
+          "missing": [],
+          "status": "compatible"
+        },
+        "exposures": [
+          "fructose 1,6-bisphosphate at 100 micromolar"
+        ],
+        "status": "meets"
+      },
+      {
+        "candidate_id": "nahs",
+        "criteria": [
+          {
+            "criterion": {
+              "assembly_id": "tetramer_enriched",
+              "maximum": null,
+              "measure": "fraction",
+              "minimum": 0.7,
+              "unit": "dimensionless"
+            },
+            "estimate": {
+              "bounds": [
+                0.14937424988923398,
+                0.6288994661746132
+              ],
+              "unit": "dimensionless",
+              "value": 0.45318260338470956
+            },
+            "reason": "outside_required_range",
+            "status": "fails"
+          },
+          {
+            "criterion": {
+              "assembly_id": "tetramer_enriched",
+              "maximum": null,
+              "measure": "shift",
+              "minimum": 0.1,
+              "unit": "dimensionless"
+            },
+            "estimate": {
+              "bounds": [
+                -0.5656040060015419,
+                0.33045803711323335
+              ],
+              "unit": "dimensionless",
+              "value": -0.1093884244794801
+            },
+            "reason": "overlaps_required_range",
+            "status": "unresolved"
+          }
+        ],
+        "evidence_match": {
+          "mismatches": [],
+          "missing": [],
+          "status": "compatible"
+        },
+        "exposures": [
+          "NaHS at 100 micromolar"
+        ],
+        "status": "fails"
+      },
+      {
+        "candidate_id": "fbp_nahs",
+        "criteria": [
+          {
+            "criterion": {
+              "assembly_id": "tetramer_enriched",
+              "maximum": null,
+              "measure": "fraction",
+              "minimum": 0.7,
+              "unit": "dimensionless"
+            },
+            "estimate": {
+              "bounds": [
+                0.21968843984346859,
+                0.8561161210691012
+              ],
+              "unit": "dimensionless",
+              "value": 0.6010677220968732
+            },
+            "reason": "overlaps_required_range",
+            "status": "unresolved"
+          },
+          {
+            "criterion": {
+              "assembly_id": "tetramer_enriched",
+              "maximum": null,
+              "measure": "shift",
+              "minimum": 0.1,
+              "unit": "dimensionless"
+            },
+            "estimate": {
+              "bounds": [
+                -0.4952898160473073,
+                0.5576746920077214
+              ],
+              "unit": "dimensionless",
+              "value": 0.03849669423268354
+            },
+            "reason": "overlaps_required_range",
+            "status": "unresolved"
+          }
+        ],
+        "evidence_match": {
+          "mismatches": [],
+          "missing": [],
+          "status": "compatible"
+        },
+        "exposures": [
+          "co-exposure: fructose 1,6-bisphosphate and NaHS at 100 micromolar each"
+        ],
+        "status": "unresolved"
+      }
+    ],
+    "selected": [
+      {
+        "candidate_id": "fbp",
+        "exposures": [
+          "fructose 1,6-bisphosphate at 100 micromolar"
+        ]
+      }
+    ]
+  },
+  "joint": {
+    "decisions": [
+      {
+        "candidate_id": "fbp",
+        "criteria": [
+          {
+            "criterion": {
+              "assembly_id": "tetramer_enriched",
+              "maximum": null,
+              "measure": "fraction",
+              "minimum": 0.7,
+              "unit": "dimensionless"
+            },
+            "estimate": {
+              "bounds": [
+                0.8416676245464807,
+                0.9582802440620983
+              ],
+              "unit": "dimensionless",
+              "value": 0.9008770130939989
+            },
+            "reason": "within_required_range",
+            "status": "meets"
+          },
+          {
+            "criterion": {
+              "assembly_id": "tetramer_enriched",
+              "maximum": null,
+              "measure": "shift",
+              "minimum": 0.1,
+              "unit": "dimensionless"
+            },
+            "estimate": {
+              "bounds": [
+                0.1266893686557048,
+                0.6598388150007184
+              ],
+              "unit": "dimensionless",
+              "value": 0.33830598522980926
+            },
+            "reason": "within_required_range",
+            "status": "meets"
+          },
+          {
+            "criterion": {
+              "assembly_id": null,
+              "maximum": null,
+              "measure": "observed_change",
+              "minimum": 0.0,
+              "unit": "1/s"
+            },
+            "estimate": null,
+            "reason": "missing_functional_evidence",
+            "status": "unresolved"
+          }
+        ],
+        "evidence_match": {
+          "mismatches": [],
+          "missing": [],
+          "status": "compatible"
+        },
+        "exposures": [
+          "fructose 1,6-bisphosphate at 100 micromolar"
+        ],
+        "status": "unresolved"
+      },
+      {
+        "candidate_id": "nahs",
+        "criteria": [
+          {
+            "criterion": {
+              "assembly_id": "tetramer_enriched",
+              "maximum": null,
+              "measure": "fraction",
+              "minimum": 0.7,
+              "unit": "dimensionless"
+            },
+            "estimate": {
+              "bounds": [
+                0.14937424988923398,
+                0.6288994661746132
+              ],
+              "unit": "dimensionless",
+              "value": 0.45318260338470956
+            },
+            "reason": "outside_required_range",
+            "status": "fails"
+          },
+          {
+            "criterion": {
+              "assembly_id": "tetramer_enriched",
+              "maximum": null,
+              "measure": "shift",
+              "minimum": 0.1,
+              "unit": "dimensionless"
+            },
+            "estimate": {
+              "bounds": [
+                -0.5656040060015419,
+                0.33045803711323335
+              ],
+              "unit": "dimensionless",
+              "value": -0.1093884244794801
+            },
+            "reason": "overlaps_required_range",
+            "status": "unresolved"
+          },
+          {
+            "criterion": {
+              "assembly_id": null,
+              "maximum": null,
+              "measure": "observed_change",
+              "minimum": 0.0,
+              "unit": "1/s"
+            },
+            "estimate": null,
+            "reason": "missing_functional_evidence",
+            "status": "unresolved"
+          }
+        ],
+        "evidence_match": {
+          "mismatches": [],
+          "missing": [],
+          "status": "compatible"
+        },
+        "exposures": [
+          "NaHS at 100 micromolar"
+        ],
+        "status": "fails"
+      },
+      {
+        "candidate_id": "fbp_nahs",
+        "criteria": [
+          {
+            "criterion": {
+              "assembly_id": "tetramer_enriched",
+              "maximum": null,
+              "measure": "fraction",
+              "minimum": 0.7,
+              "unit": "dimensionless"
+            },
+            "estimate": {
+              "bounds": [
+                0.21968843984346859,
+                0.8561161210691012
+              ],
+              "unit": "dimensionless",
+              "value": 0.6010677220968732
+            },
+            "reason": "overlaps_required_range",
+            "status": "unresolved"
+          },
+          {
+            "criterion": {
+              "assembly_id": "tetramer_enriched",
+              "maximum": null,
+              "measure": "shift",
+              "minimum": 0.1,
+              "unit": "dimensionless"
+            },
+            "estimate": {
+              "bounds": [
+                -0.4952898160473073,
+                0.5576746920077214
+              ],
+              "unit": "dimensionless",
+              "value": 0.03849669423268354
+            },
+            "reason": "overlaps_required_range",
+            "status": "unresolved"
+          },
+          {
+            "criterion": {
+              "assembly_id": null,
+              "maximum": null,
+              "measure": "observed_change",
+              "minimum": 0.0,
+              "unit": "1/s"
+            },
+            "estimate": null,
+            "reason": "missing_functional_evidence",
+            "status": "unresolved"
+          }
+        ],
+        "evidence_match": {
+          "mismatches": [],
+          "missing": [],
+          "status": "compatible"
+        },
+        "exposures": [
+          "co-exposure: fructose 1,6-bisphosphate and NaHS at 100 micromolar each"
+        ],
+        "status": "unresolved"
+      }
+    ],
+    "selected": []
+  },
+  "validation": {
+    "source_workbook_cells": 357,
+    "replicate_profiles": 17,
+    "numeric_oracle": "Independent Decimal arithmetic from the source workbook reproduced all replicate sums, four distribution summaries, criterion intervals and six exposure decisions.",
+    "alternate_pyunitwizard_standard_units": {
+      "units": [
+        "percent",
+        "millisecond",
+        "kcal/mol"
+      ],
+      "report": "byte-identical, application policy preserved"
+    },
+    "pkm2_replay_regressions": "Both prior PKM2 assembly and assembly-function reports remained byte-identical.",
+    "scoped_tests_passed": 193,
+    "test_command": "python -m pytest --receptor=llm tests/test_assembly_selection.py tests/test_assembly_function.py tests/test_assembly_distributions.py tests/test_state_population.py tests/test_state_kinetics.py tests/test_thermodynamic_coupling.py tests/test_functional*.py tests/test_allosteric_selection.py tests/test_conformational_selection.py tests/test_decision_panel.py tests/test_dose*.py tests/test_measurement_planning.py tests/test_mutation_sensitivity.py tests/test_import.py tests/test_reporting_protocol.py",
+    "ruff_check": "passed",
+    "ruff_format": "180 files already formatted",
+    "devguide_index": "passed",
+    "local_policy_structure": "passed with policy-v1.6.0 and --skip-guide-content, matching the hosted structural checker arguments"
+  }
+}

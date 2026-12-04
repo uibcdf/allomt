@@ -84,3 +84,4 @@ FBP meets both illustrative criteria. NaHS fails the fraction requirement.
 The combined exposure remains unresolved because its replicate ranges
 cross the thresholds. Adding a functional criterion leaves the FBP
 exposure unresolved because the input provides no matched activity contrast.
+[Execution receipt](validation/pkm2_assembly_selection_execution.json)

@@ -1,12 +1,12 @@
 ---
 summary: Select exact allosteric exposures against assembly and optional functional objectives.
 issue: uibcdf/allomt#18
-status: active
+status: resolved
 opened: 2026-12-03
-closed:
-verification: asserted
+closed: 2026-12-04
+verification: reproduced
 area: [scientific-design, p09, p05]
-guard:
+guard: tests/test_assembly_selection.py
 normative:
 blocked_by: []
 supersedes: []
@@ -51,3 +51,20 @@ and residual criteria.
 - Preserve exposure identity, measurement basis and original evidence.
 - Distinguish passes, failures, uncertainty and mismatches.
 - Independently reproduce the published replay from the source workbook.
+
+## Technical closeout
+
+Exact source `d78881e` reproduced 17 profiles from 357 source workbook
+cells. FBP satisfies both assembly requirements. NaHS fails the minimum
+fraction requirement. The combined exposure remains unresolved. The
+additional functional requirement withholds selection of FBP pending
+a matched functional result. These decisions concern the declared
+tetramer-enriched signal and the illustrative thresholds.
+
+An independent Decimal implementation reproduced all six exposure
+decisions. The 193 scoped tests passed, including analytic controls for
+matched function, model residual, exposure mismatch and incomplete
+distributions. The alternate-unit replay and both prior PKM2 replays
+matched their reports byte for byte.
+[Execution receipt](../validation/pkm2_assembly_selection_execution.json) ·
+[Regression guard](../../tests/test_assembly_selection.py)
