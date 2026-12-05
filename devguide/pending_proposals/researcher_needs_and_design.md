@@ -176,3 +176,7 @@ decisions.
 - Local report metadata, links and generated indexes remain consistent.
 
 This theme stays active while the design is being negotiated.
+
+On 2026-12-05 Diego chose to resume development with an application pilot
+after publishing the checkpoint. The pilot system and question remain open.
+[Decision record](../DESIGN_DISCUSSION.md#r09--resume-with-an-application-pilot-2026-12-05)

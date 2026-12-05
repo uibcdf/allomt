@@ -1,0 +1,54 @@
+# Implemented capabilities
+
+AlloMT evaluates allosteric sites, mechanisms and design choices from prepared
+structures and supplied numerical or experimental evidence. Its results carry
+the original molecular selections, observed contexts and the bounds or
+diagnostics that support a decision. The
+[case catalogue](COOKBOOK.md) points to executed evidence and runnable
+examples. The [development checkpoint](CHECKPOINT.md) identifies the source
+baseline and the next application phase.
+
+## Structural and mechanistic workflows
+
+| Workflow | Public operations | Inputs and results |
+| --- | --- | --- |
+| Compare candidate sites | `analyze_candidate_sites`, `assess_sites`, `prioritize_sites`, `compare_site_regions` | Prepared receptor, candidate selections, geometry scores, perturbation–response results and functional regions. Returns mapped responses, rankings, model sensitivity and contrasts against controls. |
+| Build structural controls | `prioritize_matched_sites`, `prioritize_residue_matched_sites`, `extract_distal_footprints` | Supplied pockets, residue contacts and spatial or size criteria. Returns matched comparisons and distal, contact-connected footprints linked to their parent pockets. |
+| Compare spectral evidence | `assess_spectral_site_evidence`, `prioritize_apop_size_adjusted`, `combine_site_ranks` | Provider ESSA or mechanical APOP observations. Returns mapped shifts, size-adjusted comparisons and rank combinations on shared candidates. |
+| Compare matched receptor states | `compare_site_states`, `compare_site_motion`, `prioritize_state_selective_sites`, `prioritize_residue_matched_state_sites`, `prioritize_state_design_sites`, `explain_state_design_site` | Matched receptors, perturbation models and explicit functional receivers. Returns state contrasts, aligned motion comparisons, site shortlists and sensitivity to residues or route masks. |
+| Compare communication paths | `compare_communication_routes`, `compare_ensemble_routes`, `compare_ensemble_site_availability`, `select_ensemble_sites` | Mapped contacts, model correlations, fixed paths or route families, weighted frames and site accessibility. Returns path support, redundancy, same-frame pocket and route support, and eligibility under explicit coverage constraints. |
+| Prepare or evaluate a mapped design handoff | `capture_site_features`, `capture_ensemble_site_features`, `generate_site_pharmacophores`, `evaluate_site_poses` | An assessed site or qualifying pocket frame and configured provider calls. Retains the selected atom identities, frame and chemical state through native hypothesis generation and checks supplied poses in receptor coordinates. |
+| Validate sites and structural decisions | `evaluate_site_recovery`, `summarize_recovery_panel`, `evaluate_ensemble_site_panel`, `evaluate_ensemble_site_relay_panel` | Frozen reference sites or outcomes. Compares localization, recovery, rank coverage and paired decisions for accessibility, a relay edge and complete routes. |
+
+[Structural workflow and controls](archive/first_scientific_workflow.md) ·
+[Same-frame pocket selection](ensemble_site_selection.md) ·
+[Complete routes and relay](ensemble_site_relay_panel.md)
+
+## Functional, thermodynamic and design workflows
+
+| Workflow | Public operations | Inputs and results |
+| --- | --- | --- |
+| Interpret measured functional modulation | `assess_functional_modulation`, `assess_paired_functional_modulation`, `assess_functional_dose_profile`, `assess_paired_functional_dose_profile` | Matched probe and intervention conditions, units, normalization and measurements or independent replicate blocks. Returns modulation contrasts, intervention-only effects, dose profiles and coverage. |
+| Select candidates and tested doses | `select_functional_candidates`, `select_functional_candidates_across_contexts`, `select_allosteric_doses` | Measured effects and explicit objectives at declared exposures. Returns selections, rejections and unresolved decisions across probes, assays or receptors. |
+| Interpret thermodynamic and conformational evidence | `assess_thermodynamic_coupling`, `compare_state_populations`, `compare_state_kinetics`, `assemble_conformational_design_evidence`, `attach_state_kinetics` | Supplied binding, population or transition-rate observations. Returns coupling estimates and reciprocal closure, changes in occupancy and kinetics, and compatible linked evidence for a design question. |
+| Combine structural state and functional objectives | `select_conformational_candidates`, `select_allosteric_candidates` | Supplied population, kinetic and functional evidence with matched biological and exposure contexts. Returns decisions that retain incompatibility and missing observations. |
+| Compare mutations and rescue | `compare_mutation_modulation`, `assess_mutation_epistasis`, `assess_mutation_rescue`, `assess_mutation_sensitivity`, `map_mutation_hypothesis` | Matched assay conditions for variants and reference, with mapped substitutions when available. Returns epistasis, rescue, intervention sensitivity and probe-capacity checks. |
+| Compare assemblies and functional effects | `compare_assembly_distributions`, `compare_assembly_responses`, `assess_assembly_function`, `select_assembly_candidates` | Supplied oligomer fractions and their normalization basis, ordered interventions and compatible function. Returns redistribution and conditional effects, a declared mixture-model check and an exposure decision. |
+| Plan measurements and validate decisions | `identify_measurement_gaps`, `plan_measurements`, `evaluate_design_decision_panel`, `evaluate_dose_selectivity_panel` | Unresolved criteria, allowed measurements and costs, or frozen reference cases. Returns prioritized experiments or paired coverage and agreement metrics. |
+
+[Equilibrium coupling](thermodynamic_coupling.md) ·
+[Conformational selection](conformational_selection.md) ·
+[Joint design objectives](allosteric_selection.md) ·
+[Measurement planning](measurement_planning.md)
+
+## Scientific inputs and component boundaries
+
+AlloMT owns the allosteric comparisons, objectives, interpretation and
+evidence trail. TopoMT supplies pocket detection. ElastNetMT supplies elastic
+network models and numerical responses. PharmacophoreMT supplies native
+pharmacophore modeling and screening. BindingMT supplies docking and binding
+predictions and energetics. Molecular representation and structure operations
+come from MolSysMT. General landscape sampling and state estimation are
+coordinated with LandscapeMT. The shipped examples use each provider at its
+declared boundary. Actual compatibility and experimental scope are recorded
+with each case. [Component responsibilities](COMPONENT_RESPONSIBILITIES.md)

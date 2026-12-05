@@ -141,3 +141,15 @@ policy distribution route under AlloMT #1 and the central policy owners.
 [Policy run 90](https://git.uibcdf.org/MolI/allomt/actions/runs/90) ·
 [Forgejo 15 reusable workflow contract](https://forgejo.org/docs/v15.0/user/actions/reference/#jobsjob_iduses) ·
 [AlloMT #1](https://git.uibcdf.org/MolI/allomt/issues/1)
+
+### Pre-pilot checkpoint, 2026-12-05
+
+The scientific baseline's routine CI run was waiting and the reusable
+policy run failed. Forgejo listed no runners at repository or organization
+scope and reported `main` as unprotected. Instance runner availability and
+a supported route for the generated policy are still open with their owners.
+The local checkpoint checks and hosted results have separate records.
+[Baseline CI](https://git.uibcdf.org/MolI/allomt/actions/runs/143) ·
+[Baseline policy](https://git.uibcdf.org/MolI/allomt/actions/runs/144) ·
+[Checkpoint](CHECKPOINT.md) ·
+[Forgejo coordination](https://git.uibcdf.org/MolI/MolI-git/issues/9)

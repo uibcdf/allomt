@@ -69,9 +69,10 @@ when concrete integrations are needed; they do not gate further objective explor
 ## Continuing exploration and later implementation
 
 Keep eliciting goals and exploring different applications and conceptual routes.
-Examples, priorities and a bounded implementation increment can be chosen later
-without shrinking the overall product scope. [AlloMT #2](https://github.com/uibcdf/allomt/issues/2)
-tracks a future first increment, not the definition or closure of AlloMT's objectives.
+The first bounded implementation increment closed under
+[AlloMT #2](https://git.uibcdf.org/MolI/allomt/issues/2). Continue choosing
+examples and increments within the broad product scope. The next application
+pilot will be selected through the ongoing [design issue](https://git.uibcdf.org/MolI/allomt/issues/3).
 
 Keep resource discovery open through the [Discussions catalog process](discussions.md).
 Catalog interest, goal acceptance, provider ownership, tool adoption and executed

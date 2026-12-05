@@ -459,6 +459,15 @@ contact controls separate upstream support from the shared terminal step.
 [Paired route controls](ensemble_site_relay_panel.md) ·
 [AlloMT #25](https://git.uibcdf.org/MolI/allomt/issues/25)
 
+## Next phase after the pause
+
+Resume with a concrete application pilot. Define an allosteric question,
+identify the data and the decision the results should inform, then run the
+relevant existing workflows. Use observed gaps and results to choose the
+next implementation increments under their owning issues.
+[Checkpoint and restart](CHECKPOINT.md#resume-with-a-concrete-study) ·
+[Pilot decision](DESIGN_DISCUSSION.md#r09--resume-with-an-application-pilot-2026-12-05)
+
 ## Later integration and delivery
 
 Assess visualization, additional mechanisms/methods, portable results, scientific

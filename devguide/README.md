@@ -1,5 +1,10 @@
 # AlloMT developer guide
 
+[Development checkpoint](CHECKPOINT.md) records the pre-pilot source,
+verification and remaining follow-ups. [Implemented capabilities](CAPABILITIES.md)
+describes the public operations. [Sample cases](COOKBOOK.md) links the
+runnable examples, tests, benchmarks and their results.
+
 [Issue tracking](ISSUE_TRACKING.md) records the internal tracker,
 GitHub issue mappings and recovery status.
 
@@ -7,7 +12,7 @@ GitHub issue mappings and recovery status.
 contributors can reuse the same verified structures, benchmark inputs and
 retained replay artifacts from any checkout.
 
-## Development checkpoint
+## Implemented workflows and evidence
 
 The installed MVP replay reproduced the 1TCD/1SUX handoff controls and the
 three held-out cases in a fresh Linux x86-64 Conda prefix with Python 3.14.10.

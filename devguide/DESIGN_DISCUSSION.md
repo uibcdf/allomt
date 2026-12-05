@@ -272,6 +272,20 @@ in two receptor states. It uses the same functional region to test whether the
 modeled response changes across those states.
 [State comparison contract](archive/first_scientific_workflow.md#comparing-allosteric-response-across-receptor-states)
 
+## R09 — Resume with an application pilot, 2026-12-05
+
+Diego asked to finish work in progress, publish the checkpoint on Forgejo
+`main` and document what the library does and which cases have been executed.
+After the pause, apply the implemented workflows to at least one concrete
+problem. The application and its results will inform adjustments, missing
+capabilities and which work to commission next.
+
+The pilot system, question, evidence and decision criteria remain open. Choose
+them together when work resumes. The existing case catalogue provides
+reference inputs and recipes, and the accepted scientific scope remains broad.
+[Checkpoint](CHECKPOINT.md) · [Sample cases](COOKBOOK.md) ·
+[AlloMT #3](https://git.uibcdf.org/MolI/allomt/issues/3)
+
 ## Continuing the discussion
 
 For each later round, record its date, the researcher's new or corrected

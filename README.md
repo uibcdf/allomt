@@ -8,6 +8,10 @@
 **Allostery MultiToolkit** — prediction and characterization of allosteric
 mechanisms, being developed as a MolSysSuite scientific component within MolI.
 
+[Implemented capabilities](devguide/CAPABILITIES.md) ·
+[Sample cases and benchmarks](devguide/COOKBOOK.md) ·
+[Development checkpoint](devguide/CHECKPOINT.md)
+
 Use `allomt.analyze_candidate_sites` to compare geometric and mechanical
 rankings, retain the original candidate selections and assess communication
 routes for the leading contrast. `allomt.evaluate_site_recovery` scores their

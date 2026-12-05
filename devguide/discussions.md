@@ -129,3 +129,14 @@ available API/editor. Interim route: live General/Ideas threads and the fields
 above. Remove the pending state once actual UI evidence is recorded there;
 source delivery/API category names alone do not clear it. Catalog curation
 is already available.
+
+### Checkpoint observation, 2026-12-05
+
+GitHub's repository API still reported Discussions enabled. The public
+catalog and Announcements listing responded successfully. Requests for the
+General and Ideas creation pages redirected to sign-in, so their rendered
+forms and UI-only category formats remain to be verified by Diego. The
+existing 2026-12-15 review remains open.
+[Public catalog](https://github.com/uibcdf/allomt/discussions/5) ·
+[Announcements](https://github.com/uibcdf/allomt/discussions/categories/announcements) ·
+[Forgejo follow-up](https://git.uibcdf.org/MolI/allomt/issues/4)

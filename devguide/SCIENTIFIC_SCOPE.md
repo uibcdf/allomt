@@ -3,7 +3,9 @@
 **Status:** broad objective exploration, with N01–N13 and all ten additional
 P01–P10 objective classes accepted in R03. Further objectives and conceptual
 approaches remain open. Implementation architecture, concrete backends and
-delivery commitments are separate decisions. The source provides infrastructure.
+delivery commitments are separate decisions. The
+[capability guide](CAPABILITIES.md) records the available operations and the
+[sample cases](COOKBOOK.md) trace their executed evidence.
 
 ## Researcher vision
 
@@ -99,8 +101,14 @@ preprints and source/model documentation, with a review cutoff of 2026-11-15.
 ## Current implementation boundary
 
 Repository/source receiving remains under
-[AlloMT #1](https://github.com/uibcdf/allomt/issues/1).
+[AlloMT #1](https://git.uibcdf.org/MolI/allomt/issues/1).
 The first public operation assesses modeled site-to-functional-region response
 and preserves the receptor selection for downstream pharmacophore modeling.
 It retains the input evidence and its mechanical interpretation.
 [First increment](archive/first_scientific_workflow.md#using-the-site-assessment)
+
+The subsequent increments extend the available comparisons to functional,
+thermodynamic, conformational, mutation and assembly evidence, alongside
+structural site and route decisions. The next application pilot will exercise
+the operations relevant to one concrete question.
+[Implemented capabilities](CAPABILITIES.md) · [Checkpoint](CHECKPOINT.md)

@@ -4,7 +4,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 
 <!-- generated: devguide_index -->
 
-### Resolved (21)
+### Resolved (22)
 
 - [`allosteric_dose_selectivity.md`](allosteric_dose_selectivity.md) — [#10](https://github.com/uibcdf/allomt/issues/10) — Select tested modulator concentrations against target and comparator receptor objectives. *(resolved, reproduced)*
 - [`allosteric_measurement_planning.md`](allosteric_measurement_planning.md) — [#11](https://github.com/uibcdf/allomt/issues/11) — Plan measurements under a budget to resolve allosteric design decisions. *(resolved, reproduced)*
@@ -24,6 +24,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`mutation_rescue.md`](mutation_rescue.md) — [#14](https://github.com/uibcdf/allomt/issues/14) — Assess functional recovery in an exact double-mutant cycle. *(resolved, reproduced)*
 - [`mutation_sensitivity.md`](mutation_sensitivity.md) — [#15](https://github.com/uibcdf/allomt/issues/15) — Test for reduced allosteric sensitivity with matched probe-function controls. *(resolved, reproduced)*
 - [`occupied_site_route_panel.md`](occupied_site_route_panel.md) — [#24](https://github.com/uibcdf/allomt/issues/24) — Test route discrimination among experimentally occupied allosteric pockets. *(resolved, reproduced)*
+- [`pre_pilot_checkpoint.md`](pre_pilot_checkpoint.md) — [#26](https://github.com/uibcdf/allomt/issues/26) — Document the implemented library and reproducible cases before the pilot pause. *(resolved, reproduced)*
 - [`shared_development_data.md`](shared_development_data.md) — [#21](https://github.com/uibcdf/allomt/issues/21) — Centralize shared development data on Ixtlilton. *(resolved, reproduced)*
 - [`temporary_development_resources.md`](temporary_development_resources.md) — [#22](https://github.com/uibcdf/allomt/issues/22) — Retire disposable caches, build outputs and environments. *(resolved, reproduced)*
 - [`tested_dose_selectivity_panel.md`](tested_dose_selectivity_panel.md) — [#13](https://github.com/uibcdf/allomt/issues/13) — Validate tested-dose selectivity with frozen receptor references and a matched baseline. *(resolved, reproduced)*

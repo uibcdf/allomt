@@ -1,0 +1,98 @@
+# AlloMT sample cases
+
+Use the cases below to start from an executed workflow, inspect its inputs and
+decide whether it addresses your allosteric question. The [capability guide](CAPABILITIES.md)
+maps the workflows to the Python API. For current verification and the next
+development phase, use the [checkpoint](CHECKPOINT.md).
+
+Each execution receipt describes a bounded run. Structural panels use declared
+pockets, reference mappings and scoring criteria. Assay replays use supplied
+observations and report decisions at the tested conditions. Analytic controls
+exercise known changes or gaps in evidence. Read the linked protocol and
+receipt before interpreting any reported agreement as evidence for another system.
+
+## Run two examples
+
+From the repository root in the development environment, first run the BINA
+and MNI-137 example. Its inputs are versioned with the replay and the results
+distinguish tested selective exposure, cross-activity and unresolved evidence.
+The Abl example uses the shared structures and compares accessibility, a
+relay edge and complete routes within the same candidate cohort. The scripts
+accept `--help` to show their input and output arguments.
+
+```bash
+allomt_demo=$(mktemp -d)
+allomt_data_root=/fast_data_2/MolI/allomt/local_data
+
+PYTHONDONTWRITEBYTECODE=1 python examples/replay_mglur2_mglur3_dose_selectivity.py \
+    "$allomt_demo/selectivity.json"
+
+PYTHONDONTWRITEBYTECODE=1 python examples/replay_ensemble_site_relay_panel.py \
+    --structures "$allomt_data_root/structures" \
+    --output "$allomt_demo/relay.json"
+```
+
+The replay reports are in `$allomt_demo`. Remove the
+scratch directory after inspecting the results. On other hosts, use a local
+data root containing the documented files and validate their checksums.
+[Shared inputs and cleanup](shared_development_data.md) ·
+[Abl inputs and checksum manifest](ensemble_site_relay_panel.md#replay)
+
+## Structures, pockets and mechanical routes
+
+| System and inputs | Workflow and evidence | Recipe |
+| --- | --- | --- |
+| Ethylbenzene, analytic provider-boundary control | Receives native pharmacophore features from a prepared chemical input. [Provider check](archive/first_scientific_workflow.md#provider-boundary-checks) | [Site to pharmacophore](../examples/site_to_pharmacophore.py) |
+| *T. cruzi* TIM (TcTIM), 1TCD apo dimer and 1SUX with BTS | Maps the independently located BTS site, compares state-selective evidence, and exports four native hypothesis variants. The deposited-ligand control exposes an incomplete chemical graph. [Prepared handoff](archive/first_scientific_workflow.md#prepared-1tcd-protein-handoff) · [Ranked and empty shortlists](archive/first_scientific_workflow.md#ranked-and-empty-shortlist-handoffs) · [Execution](validation/tctim_protein_handoff_execution.json) · [Ranked execution](validation/tctim_ranked_handoff_execution.json) | [Protein handoff](../examples/replay_tctim_handoff.py) · [State ranking and mechanism](../examples/prioritize_site_states.py) |
+| TcTIM, saved 1TCD ElastNetMT report | Compares pocket hypotheses and the mechanical routes to a declared functional region, including route sensitivity to node or edge changes. [Provider check](archive/first_scientific_workflow.md#provider-boundary-checks) · [Communication route recipe](archive/first_scientific_workflow.md#comparing-communication-routes-and-perturbations) · [State mechanism execution](validation/state_mechanism_execution.json) | [Compare sites](../examples/compare_site_hypotheses.py) · [Compare routes](../examples/compare_communication_routes.py) |
+| TcTIM and villin | Compares fixed-route and route-family support over modeled frames. The TcTIM case also joins site availability and route support within the same frame. [Ensemble routes](archive/first_scientific_workflow.md#measuring-route-support-in-ensembles) · [Route-family execution](validation/route_family_execution.json) · [Availability execution](validation/ensemble_site_availability_execution.json) | [Compare ensemble routes](../examples/compare_ensemble_routes.py) |
+| TcTIM, glucokinase (1V4T/1V4S) and PTP1B (1SUG/1T49) | Compares geometric and mechanical candidate ranking and top-ranked localization against mapped experimental sites. [Primary panel protocol](validation/design_panel.json) · [Execution](validation/design_panel_execution.json) | [Evaluate design panel](../examples/evaluate_design_panel.py) |
+| Held-out recovery on caspase-7 (1K86/1SHJ), PDK2 (2BTZ/2BU7 and reference 2BU2) and SHP2 (2SHP/5EHR) | Applies frozen recovery rules to independent cases with matched background controls. [Held-out panel protocol](validation/heldout_design_panel.json) · [Execution](validation/heldout_panel_execution.json) · [Isolated installed replay](archive/first_scientific_workflow.md#isolated-installed-mvp-replay) | [Evaluate held-out panel](../examples/evaluate_design_panel.py) |
+| LFA-1 (1LFA/1CQP), CDK2 (1HCL/7S7A and reference 1HCK), M2 (4MQS/4MQT) and GluA2 (6GIV/6HCC) | Tests residue-matched mechanical rankings and contact-connected distal footprints. [Residue holdout protocol](validation/residue_holdout_panel.json) · [Matched execution](validation/residue_holdout_execution.json) · [Footprint execution](validation/distal_footprint_execution.json) | [Evaluate design panel](../examples/evaluate_design_panel.py) · [Footprint recipe](archive/first_scientific_workflow.md#distal-footprints-from-detected-pockets) |
+| PTP1B, LFA-1, CDK2 and M2, with APOP size diagnostics on TcTIM, glucokinase and GluA2 | Compares ESSA and mechanical APOP rankings on matched footprints and inspects the dependence of APOP shifts on site size. [Spectral execution](validation/spectral_evidence_execution.json) · [Size execution](validation/apop_size_execution.json) | [Evaluate spectral evidence](../examples/evaluate_spectral_panel.py) · [Evaluate APOP size](../examples/evaluate_apop_size.py) |
+| 3LKF and fixed TopoMT pocket candidates | Optional receiving check for the provider's ESSA and ESSA2 rankings. It uses the ElastNetMT source replay and the versioned TopoMT fixture in sibling repositories. [Setup and expected rankings](METHODS_AND_TOOLS.md#receiving-fixed-3lkf-pocket-rankings) | [3LKF integration test](../tests/test_elastnetmt_3lkf_handoff.py) |
+| PTP1B, apo 1SUG and BB2/BB3-bound 1T49/1T4J | Applies same-frame pocket and route criteria, passes the eligible mapped atoms into PharmacophoreMT and checks an unresolved withheld-contact case. [Workflow](ensemble_site_selection.md) · [Execution](validation/ptp1b_ensemble_site_selection_execution.json) | [Replay PTP1B](../examples/replay_ptp1b_ensemble_sites.py) |
+| Glucokinase (1V4S, 3IMX, 1V4T) and SHP2 (5EHR, 6CRG, 6CRF) | Benchmarks the addition of a structural route criterion to accessibility. The real cases give equal case-level agreement and the paired analytic frames exercise disagreement and uncertainty. [Panel](ensemble_site_panel.md) · [Execution](validation/ensemble_site_panel_execution.json) | [Replay structural site panel](../examples/replay_ensemble_site_panel.py) |
+| Abl, reference 2FO0 and occupied deposits 3K5V, 5MO4, 3PYY, 6NPV and 3MSS | Compares routes at experimentally occupied sites. Complete routes and a shared relay agree on the four resolved deposits. Analytic contact changes exercise distinct decisions and withheld coordinates preserve an unresolved case. [Occupied-site evidence](occupied_site_routes.md) · [Relay benchmark](ensemble_site_relay_panel.md) · [Relay execution](validation/ensemble_site_relay_panel_execution.json) | [Replay occupied sites](../examples/replay_occupied_site_routes.py) · [Replay relay benchmark](../examples/replay_ensemble_site_relay_panel.py) |
+| Human M4, receptor 7TRK, ligand-bound 7TRP and IUE dictionary definition | Replays a mapped site, a fixed-frame deposited pose evaluation and a functional decision. [Design handoff](archive/first_scientific_workflow.md#replaying-an-m4-site-deposited-pose-and-functional-decision) · [Execution](validation/m4_design_handoff_execution.json) | [Replay M4 design handoff](../examples/replay_m4_design_handoff.py) |
+
+TcTIM was also used for the early [tool pilot](archive/first_scientific_workflow.md#1tcd-tool-pilot).
+The [1TCD study plan](research/1tcd_study_plan.md) separates executed observations
+from approaches proposed for future work.
+The state-comparison recipes also use glucokinase and PTP1B. See the
+[state contrasts](validation/state_selectivity_execution.json),
+[motion projections](validation/state_projection_execution.json),
+[residue controls](validation/state_residue_controls_execution.json) and
+[shortlist results](validation/state_design_shortlists_execution.json) for
+the input pairs and acceptance criteria.
+
+## Assays, conformational observations and design decisions
+
+| System and inputs | Workflow and evidence | Recipe |
+| --- | --- | --- |
+| Human M4 with LY2033298 and VU0467154 | Fixed-dose functional contrast, nine measured concentration pairs, comparison against a candidate goal and selection across iperoxo and acetylcholine. The functional-design trace includes 7TRQ. [Functional execution](validation/m4_functional_execution.json) · [Dose execution](validation/m4_functional_dose_execution.json) · [Design execution](validation/m4_functional_design_execution.json) · [Probe selectivity execution](validation/m4_functional_selectivity_execution.json) | [Fixed dose](../examples/replay_m4_functional.py) · [Dose profile](../examples/replay_m4_dose_profile.py) · [Candidate selection](../examples/replay_m4_functional_design.py) · [Probe selectivity](../examples/replay_m4_functional_selectivity.py) |
+| NTSR1 with SBI-553 and mini-G readouts | Keeps paired experiment blocks and distinguishes supported mini-Gq reduction, an unresolved mini-Go criterion and a missing arm. [Paired workflow](archive/first_scientific_workflow.md#independent-ntsr1-mini-g-replay) · [Execution](validation/ntsr1_paired_functional_execution.json) | [Replay paired function](../examples/replay_ntsr1_paired_functional.py) |
+| Human M4 equilibrium binding with LY2033298 | Interprets probe-specific conditional binding and reports available reciprocal closure. The conditions are documented separately from the functional assays. [Workflow](thermodynamic_coupling.md#published-m4-example) · [Execution](validation/m4_thermodynamic_execution.json) | [Replay M4 equilibrium coupling](../examples/replay_m4_thermodynamic_coupling.py) |
+| Aurora A with ADP, TPX2 and phosphorylation comparisons | Interprets conditional equilibrium binding, activation-loop population changes and conformational transition or dwell-time changes using context-specific observations. [Equilibrium](thermodynamic_coupling.md) · [Population](state_populations.md) · [Kinetics](state_kinetics.md) | [Equilibrium coupling](../examples/replay_aurora_a_thermodynamic_coupling.py) · [State populations](../examples/replay_aurora_a_state_populations.py) · [State kinetics](../examples/replay_aurora_a_state_kinetics.py) |
+| mGluR2 with BINA | Selects declared population and kinetic objectives, combines them with functional criteria, and plans measurements for unresolved outcomes. [Conformational selection](conformational_selection.md) · [Joint selection](allosteric_selection.md) · [Measurement planning](measurement_planning.md) | [Conformational selection](../examples/replay_mglur2_conformational_selection.py) · [Joint selection](../examples/replay_mglur2_joint_selection.py) · [Plan measurements](../examples/replay_mglur2_measurement_planning.py) |
+| mGluR2 versus mGluR3 with BINA and MNI-137 | Selects tested doses against explicit target and comparator criteria, with separate records for incomplete comparisons. [Workflow](dose_selectivity.md) · [Execution](validation/mglur2_mglur3_dose_selectivity_execution.json) | [Replay receptor selectivity](../examples/replay_mglur2_mglur3_dose_selectivity.py) |
+| P2X4 and mGluR2, plus analytic or masked controls | Compares joint and functional-only candidate decisions using frozen references for agreement and decision coverage. [Decision panel](decision_panel.md) · [Execution](validation/joint_design_decision_panel_execution.json) | [Replay joint decision panel](../examples/replay_joint_design_decision_panel.py) |
+| GABA-A and mGluR subtype pairs | Benchmarks tested-dose selectivity against target-only decisions. [Dose panel](dose_decision_panel.md) · [Execution](validation/dose_selectivity_panel_execution.json) | [Replay dose decision panel](../examples/replay_dose_selectivity_panel.py) |
+| LacI, IPTG variant cycles | Separates double-mutant epistasis and direct functional improvement from preservation of the probe-only response. [Workflow](mutation_rescue.md) · [Execution](validation/laci_mutation_rescue_execution.json) | [Replay LacI mutation rescue](../examples/replay_laci_mutation_rescue.py) |
+| CaSR with positive and negative modulators | Compares assayed variant sensitivity at matched pEC50 and checks unmodulated capacity separately. [Workflow](mutation_sensitivity.md) · [Execution](validation/casr_mutation_sensitivity_execution.json) | [Replay CaSR mutation sensitivity](../examples/replay_casr_mutation_sensitivity.py) |
+| PKM2 with Phe, FBP and NaHS in separate assays | Compares oligomer distributions while retaining ordered exposures and the original measurement basis. Checks conditional function against a declared mixture model and uses unresolved criteria to plan measurements. The manuals identify the measured and analytic cases. [Distributions](assembly_distributions.md) · [Function](assembly_function.md) · [Exposure selection](assembly_selection.md) · [Measurement planning](measurement_planning.md#plan-measurements-for-assembly-candidates) | [Distributions](../examples/replay_pkm2_assembly_distributions.py) · [Function](../examples/replay_pkm2_assembly_function.py) · [Exposure selection](../examples/replay_pkm2_assembly_selection.py) · [Plan measurements](../examples/replay_pkm2_measurement_planning.py) |
+
+## Regression tests and execution records
+
+- The [regression suite](../tests/) covers stable result identity, control
+  selections, incompatible or missing evidence and provider boundaries.
+  The [mutation tests](../tests/test_functional_mutation.py) exercise synthetic
+  variant contrasts, with structural traces on TcTIM and glucokinase documented
+  in the [execution receipt](validation/functional_mutation_execution.json).
+- The [protocol and receipt directory](validation/) records pinned inputs,
+  historical software revisions and outcomes. Use the protocol and the receipt
+  together when rerunning a benchmark. The [isolated install receipt](validation/mvp_isolated_execution.json)
+  records a specific Linux x86-64 and Python 3.14.10 replay.
+- For a targeted check from the repository root, use
+  `python -m pytest --receptor=llm -p no:cacheprovider tests/test_design_workflow.py tests/test_ensemble_site_relay_panel.py tests/test_dose_selectivity.py`.
+  See the [local test and compute instructions](../AGENTS.md) for broader runs.
