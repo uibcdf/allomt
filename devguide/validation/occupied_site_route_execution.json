@@ -1,0 +1,60 @@
+{
+  "case_id": "occupied_site_route_panel",
+  "execution_date": "2026-12-05",
+  "source_commit": "58d9fb7f02f45d0847897195c1b5e1a3a5b768af",
+  "protocol_sha256": "d545be3c7492264ada4b5c37a06cb3a2e0934ff5136e7ec40183677a5209666b",
+  "example_sha256": "1275e670e3381b9f6a60f29debeb867d75184a2439da073e83838185d323e526",
+  "command": "PYTHONPATH=src python examples/replay_occupied_site_routes.py --structures \"$allomt_data_root/structures\" --output \"$allomt_run_root/report.json\"",
+  "environment": {
+    "platform": "Linux x86_64",
+    "python": "3.14.10",
+    "profile": "MolI_dev@3.14",
+    "import_origin": "AlloMT from the exact Git archive with PYTHONPATH=src; MolSysMT from its recorded sibling checkout.",
+    "providers": {
+      "molsysmt": {
+        "reported_version": "0.23.0+1045.gbe9aadc06",
+        "source_commit": "0853f211408c12ed1bbd59092fb4cd2f82e853af"
+      },
+      "networkx": {
+        "reported_version": "3.7"
+      },
+      "pyunitwizard": {
+        "reported_version": "0.29.5+5.g4b68ca4"
+      }
+    }
+  },
+  "shared_inputs": {
+    "manifest": "structures/occupied-site-routes.SHA256SUMS",
+    "manifest_sha256": "833727f084ce97debf183b06f69dcc2c7764a23a3f532c4f83696f94b2240496",
+    "files": {
+      "structures/2FO0.pdb": "4393d73c30a6684a6db0ee130c8d4a445259739d74eade74e7264004b1207f2b",
+      "structures/3K5V.pdb": "aa5ffd31527b235cff2d70404c6f384f9e671755a1cb496838d5d32ffdf11c18",
+      "structures/5MO4.pdb": "3caef07cc0a7b78a6abe36df591f4da45f34b44c6733731dc1daf459571cf23f",
+      "structures/3PYY.pdb": "063c10b59a586600430d0cdc4bd2fd2ea87d0082dcbf3657df252bfdebd25074",
+      "structures/6NPV.pdb": "ef90e8a7a2c16b81b35968bac43b264681a78bd3aba31b8709c84630768088b1",
+      "structures/3MSS.pdb": "f26cda01311a750e212f9208fac5df7c0d8ae3ec75f36dbfd0c842cffd353bdc"
+    }
+  },
+  "shared_results": {
+    "report": "replays/occupied-site-routes/58d9fb7/report.json",
+    "report_sha256": "1b2fc0872e10f0d446b40e3377c6d61d1ab00e31fe955b14d6c4f9d61ac685b2",
+    "report_bytes": 18293,
+    "manifest_sha256": "1da19f65045ab8cbb62100c6c9bbba9b34bbac266a1698d0a6a0048fe1594727",
+    "repeated_exact_bytes": true
+  },
+  "verification": {
+    "scoped_regression_tests_passed": 47,
+    "report_reproduces_with_topomt_pharmacophoremt_and_elastnetmt_imports_blocked": true,
+    "prior_ensemble_site_panel_byte_identical": true,
+    "prior_tctim_native_hypotheses": 4,
+    "all_five_have_observed_pocket_occupancy": true,
+    "resolved_references": 4,
+    "joint_correct_calls": 4,
+    "accessibility_only_correct_calls": 2,
+    "unknown_relay_support_bounds": [
+      0,
+      1
+    ],
+    "terminal_proximity_reproduces_joint_outcomes": true
+  }
+}

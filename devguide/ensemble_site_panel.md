@@ -61,9 +61,10 @@ therefore made four correct calls with complete coverage in this structural
 subset. The separated-frame control shows where the joint rule adds a
 distinction even when pocket and route both have support on their own. The
 withheld-route control leaves the joint support at `[0, 0.5]` with
-half the frame weight observed. Evidence for added value on experimental
-ensembles requires independently supported references where pocket and
-route coverage vary independently.
+half the frame weight observed. The Abl follow-up keeps experimental
+pocket occupancy fixed and compares a route whose support varies across the
+observed structures.
+[Occupied-site route panel](occupied_site_routes.md)
 
 ## Replay
 

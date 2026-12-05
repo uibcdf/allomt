@@ -139,6 +139,12 @@ noncoincident observations from missing route evidence.
 [Pocket decision panel](../ensemble_site_panel.md) ·
 [AlloMT #23](https://git.uibcdf.org/MolI/allomt/issues/23)
 
+The occupied-site panel tests a published Abl relay geometry within cases
+that meet experimental pocket availability. It compares the same decisions
+against the availability baseline and preserves the missing helix endpoint.
+[Occupied-site route panel](../occupied_site_routes.md) ·
+[AlloMT #24](https://git.uibcdf.org/MolI/allomt/issues/24)
+
 ## What was refuted
 
 No scientific method or architecture was evaluated and rejected in R01. The

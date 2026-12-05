@@ -74,3 +74,9 @@ PYTHONDONTWRITEBYTECODE=1 python examples/replay_occupied_site_routes.py \
 
 [Replay](../examples/replay_occupied_site_routes.py) ·
 [AlloMT #24](https://git.uibcdf.org/MolI/allomt/issues/24)
+
+The shared report and checksum manifest are under
+`replays/occupied-site-routes/58d9fb7/` in the shared data root. A second
+execution from the exact archive reproduced the report bytes with TopoMT,
+PharmacophoreMT and ElastNetMT imports blocked.
+[Execution receipt](validation/occupied_site_route_execution.json)
