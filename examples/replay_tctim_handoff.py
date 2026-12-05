@@ -10,8 +10,6 @@ from pathlib import Path
 import molsysmt as msm
 import numpy as np
 import pyunitwizard as puw
-from pharmacophoremt.io import load_json, to_json
-from pharmacophoremt.modeler import from_receptor_features, get_features
 
 from allomt import (
     ReceptorContext,
@@ -150,6 +148,8 @@ def _assess(system, source_id, sites, functional_atoms):
 
 
 def _capture(system, assessment, site_id):
+    from pharmacophoremt.modeler import get_features
+
     return capture_site_features(
         system,
         assessment,
@@ -291,6 +291,9 @@ def _site_record(site, model_evidence, deposited_atoms, keys):
 
 
 def _export_hypotheses(inventory, output, prefix, *, profile=_PROFILE):
+    from pharmacophoremt.io import load_json, to_json
+    from pharmacophoremt.modeler import from_receptor_features
+
     result = generate_site_pharmacophores(
         inventory, generate=partial(from_receptor_features, **profile)
     )

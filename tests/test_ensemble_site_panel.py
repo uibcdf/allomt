@@ -136,3 +136,42 @@ def test_panel_requires_joint_criteria_and_matches_frozen_candidate_id():
         evaluate_ensemble_site_panel(
             (reference,), observations={"unknown": observation}
         )
+
+
+def test_accessible_summary_excludes_baseline_rejections_and_missing_runs():
+    references = (
+        _reference("accessible", "meets"),
+        _reference("separate", "fails"),
+        _reference("route unknown", "meets"),
+        _reference("reference unknown", "unresolved"),
+        _reference("inaccessible", "fails"),
+        _reference("availability unknown", "fails"),
+        _reference("not evaluated", "meets"),
+    )
+    observations = {
+        "accessible": _observation({2: True, 7: False}),
+        "separate": _observation({2: False, 7: True}),
+        "route unknown": _observation({2: False, 7: True}, missing_route=True),
+        "reference unknown": _observation({2: False, 7: True}, missing_route=True),
+        "inaccessible": _observation({2: False, 7: False}),
+        "availability unknown": _observation({2: None, 7: True}),
+    }
+    panel = evaluate_ensemble_site_panel(references, observations=observations)
+    accessible = panel.accessible_summary
+
+    assert panel.overall.joint.resolved_references == 6
+    assert accessible.joint.resolved_references == 3
+    assert accessible.joint.calls_on_resolved_references == 2
+    assert accessible.joint.resolved_reference_coverage == pytest.approx(2 / 3)
+    assert accessible.joint.agreement_among_calls == 1
+    assert accessible.accessibility_only.false_selections == 1
+    assert accessible.paired.only_joint_correct == 1
+    assert accessible.paired.only_accessibility_called == 1
+    assert accessible.joint.outcomes[-1].reference == "unresolved"
+    assert accessible.joint.outcomes[-1].unresolved == 1
+
+    empty = evaluate_ensemble_site_panel(
+        (_reference("not evaluated", "meets"),), observations={}
+    ).accessible_summary
+    assert empty.joint.resolved_reference_coverage is None
+    assert empty.joint.agreement_among_calls is None

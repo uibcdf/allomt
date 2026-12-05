@@ -107,6 +107,17 @@ class EnsembleSitePanel:
     overall: EnsembleSitePanelSummary
     groups: dict[str, EnsembleSitePanelSummary]
 
+    @property
+    def accessible_summary(self) -> EnsembleSitePanelSummary:
+        """Summarize paired outcomes among cases that meet the accessibility baseline.
+
+        Resolved references in this cohort define coverage and correctness.
+        Cases with unresolved references remain visible in the outcome counts.
+        """
+        return _summarize(
+            tuple(row for row in self.cases if row.accessibility_only == "meets")
+        )
+
 
 def _evaluate_case(reference, observation):
     if observation is None:

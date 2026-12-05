@@ -110,6 +110,11 @@ with or without a same-frame route criterion. Its GCK and SHP2 replay and
 analytic controls report where the decisions agree or diverge.
 [State-dependent pocket decision benchmark](ensemble_site_panel.md)
 
+The occupied-site panel uses matched Abl myristoyl-pocket occupancy and an
+independently described change in helix geometry. It shows where the added
+route requirement separates reference outcomes.
+[Route discrimination among occupied sites](occupied_site_routes.md)
+
 AlloMT #2 delivered an integrated design workflow and a structural evaluation
 panel. `analyze_candidate_sites` compares the same pockets by native geometry,
 functional PRS and contrast against controls, then evaluates communication for

@@ -9,7 +9,6 @@ from pathlib import Path
 
 import molsysmt as msm
 import networkx as nx
-import topomt
 from replay_tctim_handoff import _atom_keys
 
 from allomt import (
@@ -105,6 +104,8 @@ def _paths(system, nodes, spec, protocol):
 
 
 def _geometry(system, footprint, detector):
+    import topomt
+
     pockets = topomt.get_topography(
         system,
         structure_index=0,
@@ -311,6 +312,8 @@ def _summary(summary):
 
 def replay(directory, manifest=_MANIFEST):
     """Compare references and controls using a common observation per paired call."""
+    import topomt
+
     blob = manifest.read_bytes()
     protocol = json.loads(blob)
     cases, templates = {}, {}

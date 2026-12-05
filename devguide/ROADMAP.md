@@ -439,10 +439,17 @@ to PharmacophoreMT. The PTP1B replay checks native export provenance.
 Benchmark the added route criterion against the same accessibility criteria.
 The first independent structural cases use glucokinase and SHP2. Analytic
 controls exercise different frames and uncertainty from withheld contacts.
-An experimental panel in which route and pocket support vary independently
-would test the added criterion's discriminatory value.
 [Panel and executed results](ensemble_site_panel.md) ·
 [AlloMT #23](https://git.uibcdf.org/MolI/allomt/issues/23)
+
+### P01/P07/P08 route discrimination in occupied pockets
+
+Keep experimental pocket occupancy fixed and compare a declared route
+criterion within the accessibility-eligible cohort. The Abl replay
+distinguishes bent and extended helices and reports unresolved terminal
+coordinates. The shared proximity step explains the difference in this case.
+[Occupied-site case](occupied_site_routes.md) ·
+[AlloMT #24](https://git.uibcdf.org/MolI/allomt/issues/24)
 
 ## Later integration and delivery
 

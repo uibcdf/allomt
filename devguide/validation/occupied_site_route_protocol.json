@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "family": "myristoyl pocket to distal alpha-I helix through the C-lobe relay",
+  "template": {
+    "pdb": "2FO0",
+    "sha256": "4393d73c30a6684a6db0ee130c8d4a445259739d74eade74e7264004b1207f2b",
+    "chain": "A",
+    "author_to_reference_offset": 0,
+    "source": "https://www.rcsb.org/structure/2FO0"
+  },
+  "kinase_residue_range": [248, 531],
+  "occupancy": {
+    "anchors": [[363, "ALA"], [448, "LEU"], [487, "VAL"], [512, "PHE"]],
+    "minimum_anchor_contacts": 1,
+    "ligand_contact_angstrom": 4.5,
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13509006/"
+  },
+  "route": {
+    "origin": [512, "PHE"],
+    "relay": [486, "LYS"],
+    "receiver": [527, "LYS"],
+    "maximum_upstream_ca_distance_angstrom": 8.0,
+    "template_relay_tolerance_angstrom": 2.0,
+    "number_of_paths": 2,
+    "anchor_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13509006/"
+  },
+  "criterion": {
+    "minimum_support": 0.5,
+    "minimum_coverage": 1.0
+  },
+  "cases": [
+    {
+      "pdb": "3K5V",
+      "sha256": "aa5ffd31527b235cff2d70404c6f384f9e671755a1cb496838d5d32ffdf11c18",
+      "chain": "A",
+      "author_to_reference_offset": 0,
+      "pocket_ligand": "STJ",
+      "intervention": "GNF-2",
+      "orthosteric_ligand": "imatinib",
+      "expected": "meets",
+      "source": "https://www.rcsb.org/structure/3K5V",
+      "rationale": "Reported bent alpha-I helix in the complex with the allosteric inhibitor GNF-2."
+    },
+    {
+      "pdb": "5MO4",
+      "sha256": "3caef07cc0a7b78a6abe36df591f4da45f34b44c6733731dc1daf459571cf23f",
+      "chain": "A",
+      "author_to_reference_offset": 0,
+      "pocket_ligand": "AY7",
+      "intervention": "asciminib",
+      "orthosteric_ligand": "nilotinib",
+      "expected": "meets",
+      "source": "https://www.rcsb.org/structure/5MO4",
+      "rationale": "Asciminib stabilizes the bent helix associated with the autoinhibited assembly."
+    },
+    {
+      "pdb": "3PYY",
+      "sha256": "063c10b59a586600430d0cdc4bd2fd2ea87d0082dcbf3657df252bfdebd25074",
+      "chain": "B",
+      "author_to_reference_offset": 0,
+      "pocket_ligand": "3YY",
+      "intervention": "DPH",
+      "orthosteric_ligand": "imatinib",
+      "expected": "fails",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/21338916/",
+      "rationale": "The reported activator occupies the pocket and keeps alpha-I extended. Chain B includes the modeled helix endpoint."
+    },
+    {
+      "pdb": "6NPV",
+      "sha256": "ef90e8a7a2c16b81b35968bac43b264681a78bd3aba31b8709c84630768088b1",
+      "chain": "B",
+      "author_to_reference_offset": 0,
+      "pocket_ligand": "KWP",
+      "intervention": "compound 51",
+      "orthosteric_ligand": "imatinib",
+      "expected": "fails",
+      "source": "https://www.rcsb.org/structure/6NPV",
+      "rationale": "The deposited allosteric activator has an extended helix. Chain B includes the modeled helix endpoint."
+    },
+    {
+      "pdb": "3MSS",
+      "sha256": "f26cda01311a750e212f9208fac5df7c0d8ae3ec75f36dbfd0c842cffd353bdc",
+      "chain": "A",
+      "author_to_reference_offset": 19,
+      "pocket_ligand": "MS7",
+      "intervention": "fragment 2",
+      "orthosteric_ligand": "imatinib",
+      "expected": "unresolved",
+      "source": "https://www.rcsb.org/structure/3MSS",
+      "rationale": "The deposited fragment occupies the pocket, and coordinates for the terminal relay endpoint are unavailable."
+    }
+  ]
+}
