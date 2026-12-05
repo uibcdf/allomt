@@ -297,9 +297,9 @@ def _control_cases(criteria):
         )
 
 
-def _summary(summary):
+def _summary(summary, methods=("joint", "accessibility_only")):
     report = asdict(summary)
-    for method in ("joint", "accessibility_only"):
+    for method in methods:
         result = getattr(summary, method)
         report[method].update(
             resolved_references=result.resolved_references,

@@ -115,6 +115,11 @@ independently described change in helix geometry. It shows where the added
 route requirement separates reference outcomes.
 [Route discrimination among occupied sites](occupied_site_routes.md)
 
+The relay panel compares complete routes with their shared terminal edge on
+the same Abl evidence. The contact controls distinguish redundancy, complete
+route loss and missing observations.
+[Complete-route and relay comparison](ensemble_site_relay_panel.md)
+
 AlloMT #2 delivered an integrated design workflow and a structural evaluation
 panel. `analyze_candidate_sites` compares the same pockets by native geometry,
 functional PRS and contrast against controls, then evaluates communication for

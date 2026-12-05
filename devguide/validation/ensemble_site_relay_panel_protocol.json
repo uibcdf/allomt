@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "source_protocol_sha256": "d545be3c7492264ada4b5c37a06cb3a2e0934ff5136e7ec40183677a5209666b",
+  "control_source": "3K5V",
+  "controls": [
+    {
+      "id": "one_branch_removed",
+      "operation": "sever_first_branch_at_origin",
+      "expected": "meets",
+      "rationale": "The origin contact of the first route is removed; the second route and shared relay remain observed."
+    },
+    {
+      "id": "both_branches_removed",
+      "operation": "sever_all_branches_at_origin",
+      "expected": "fails",
+      "rationale": "The origin contacts of all complete routes are removed; the shared relay remains observed."
+    },
+    {
+      "id": "origin_withheld",
+      "operation": "withhold_origin",
+      "expected": "meets",
+      "rationale": "The unchanged source is known to meet the objective. The supplied observations withhold the origin, preserving evidence for occupancy and the relay."
+    }
+  ]
+}

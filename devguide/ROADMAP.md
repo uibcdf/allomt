@@ -451,6 +451,14 @@ coordinates. The shared proximity step explains the difference in this case.
 [Occupied-site case](occupied_site_routes.md) ·
 [AlloMT #24](https://git.uibcdf.org/MolI/allomt/issues/24)
 
+### P07/P08 complete routes versus a shared relay
+
+Quantify whether complete route observations improve decisions over a common
+edge. In the original Abl deposits the two route decisions agree, and paired
+contact controls separate upstream support from the shared terminal step.
+[Paired route controls](ensemble_site_relay_panel.md) ·
+[AlloMT #25](https://git.uibcdf.org/MolI/allomt/issues/25)
+
 ## Later integration and delivery
 
 Assess visualization, additional mechanisms/methods, portable results, scientific

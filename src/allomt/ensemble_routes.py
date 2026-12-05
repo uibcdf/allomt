@@ -82,7 +82,7 @@ class RouteSupportChange:
 
 @dataclass(frozen=True)
 class RouteFamily:
-    """Named routes between the same endpoints and optional intermediate masks."""
+    """One or more named routes with shared endpoints and optional masks."""
 
     route_labels: tuple[str, ...]
     mask_atoms: tuple[int, ...] = ()
@@ -201,11 +201,11 @@ def _prepare_families(families, paths, size):
         names = tuple(family.route_labels)
         if (
             isinstance(family.route_labels, str)
-            or len(names) < 2
+            or not names
             or len(set(names)) != len(names)
             or set(names) - paths.keys()
         ):
-            raise ValueError("a family needs at least two distinct named routes")
+            raise ValueError("a family needs one or more distinct named routes")
         members = {paths[name] for name in names}
         if len(members) != len(names):
             raise ValueError("paths in a family must be distinct")
@@ -416,7 +416,8 @@ def compare_ensemble_routes(
     Frame weights and condition assignments are caller supplied. Fractions
     and bounds summarize the input samples and their coverage.
 
-    Optionally group alternative routes with the same ordered endpoints.
+    Optionally group routes with the same ordered endpoints. A single direct
+    edge can form a family for comparison with its longer routes.
     Evaluate their simultaneous support only where the whole family is
     observed. A mask excludes paths using one nominated intermediate.
     Retained and lost support describe the surviving supplied paths on the

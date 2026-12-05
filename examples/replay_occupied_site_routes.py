@@ -2,7 +2,7 @@
 
 import argparse
 import json
-from dataclasses import asdict
+from dataclasses import asdict, dataclass
 from hashlib import sha256
 from itertools import islice
 from pathlib import Path
@@ -26,6 +26,7 @@ from allomt import (
     EnsembleSiteCandidate,
     EnsembleSitePanelObservation,
     EnsembleSitePanelReference,
+    ReceptorContext,
     RouteContactEnsemble,
     RouteContactFrame,
     RouteFamily,
@@ -39,6 +40,17 @@ _MANIFEST = (
     / "devguide/validation/occupied_site_route_protocol.json"
 )
 _SITE = "Abl myristoyl pocket"
+
+
+@dataclass(frozen=True)
+class _AblReplayInputs:
+    reference: ReceptorContext
+    paths: dict[str, tuple[int, ...]]
+    references: tuple[EnsembleSitePanelReference, ...]
+    ensembles: dict[str, RouteContactEnsemble]
+    candidate: EnsembleSiteCandidate
+    diagnostics: dict
+    metadata: dict
 
 
 def _axes(protein, entry, bounds):
@@ -124,8 +136,7 @@ def _evaluate_frame(protein, native, mapped, route, cutoff):
     return RouteContactFrame(0, contacts), distance
 
 
-def replay(directory, manifest=_MANIFEST):
-    """Evaluate the occupancy and fixed relay geometry on the same deposits."""
+def _prepare_inputs(directory, manifest):
     manifest_bytes = manifest.read_bytes()
     protocol = json.loads(manifest_bytes)
     template = protocol["template"]
@@ -193,25 +204,14 @@ def replay(directory, manifest=_MANIFEST):
             else distance <= cutoff,
         }
 
-    family = protocol["family"]
-    comparison = compare_ensemble_routes(
-        ensembles,
-        reference=reference,
-        routes=paths,
-        route_families={family: RouteFamily(tuple(paths))},
-    )
     candidate = EnsembleSiteCandidate(
         _SITE,
         "deposited ligand with a fixed myristoyl pocket contact",
-        family,
+        protocol["family"],
         availability,
     )
-    observation = EnsembleSitePanelObservation(comparison, candidate)
-    panel = evaluate_ensemble_site_panel(
-        entries, observations={row.case_id: observation for row in entries}
-    )
     identity = {atom: key for key, atom in mapped.items()}
-    return {
+    metadata = {
         "protocol_sha256": sha256(manifest_bytes).hexdigest(),
         "providers": {
             "molsysmt": msm.__version__,
@@ -223,6 +223,28 @@ def replay(directory, manifest=_MANIFEST):
         "routes": {
             name: [identity[atom] for atom in path] for name, path in paths.items()
         },
+    }
+    return _AblReplayInputs(
+        reference, paths, tuple(entries), ensembles, candidate, diagnostics, metadata
+    )
+
+
+def replay(directory, manifest=_MANIFEST):
+    """Evaluate the occupancy and fixed relay geometry on the same deposits."""
+    data = _prepare_inputs(directory, manifest)
+    comparison = compare_ensemble_routes(
+        data.ensembles,
+        reference=data.reference,
+        routes=data.paths,
+        route_families={data.candidate.route_family: RouteFamily(tuple(data.paths))},
+    )
+    observation = EnsembleSitePanelObservation(comparison, data.candidate)
+    panel = evaluate_ensemble_site_panel(
+        data.references,
+        observations={row.case_id: observation for row in data.references},
+    )
+    return {
+        **data.metadata,
         "cases": [
             {
                 "reference": asdict(row.reference),
@@ -235,7 +257,7 @@ def replay(directory, manifest=_MANIFEST):
                         row.reference.case_id
                     ].route_support.items()
                 },
-                **diagnostics[row.reference.case_id],
+                **data.diagnostics[row.reference.case_id],
             }
             for row in panel.cases
         ],
