@@ -62,3 +62,8 @@ PYTHONDONTWRITEBYTECODE=1 python examples/replay_ensemble_site_relay_panel.py \
 [Control protocol](validation/ensemble_site_relay_panel_protocol.json) ·
 [Replay](../examples/replay_ensemble_site_relay_panel.py) ·
 [AlloMT #25](https://git.uibcdf.org/MolI/allomt/issues/25)
+
+The report and checksum manifest are under
+`replays/ensemble-site-relay-panel/ab836c0/` in the shared data root.
+Two executions from the same exact source archive reproduced the report.
+[Execution receipt](validation/ensemble_site_relay_panel_execution.json)

@@ -80,3 +80,8 @@ The shared report and checksum manifest are under
 execution from the exact archive reproduced the report bytes with TopoMT,
 PharmacophoreMT and ElastNetMT imports blocked.
 [Execution receipt](validation/occupied_site_route_execution.json)
+
+The paired follow-up evaluates the terminal edge as a baseline on the
+same frames and uses upstream contact controls to measure the observation
+cost of requiring a complete route.
+[Complete-route and shared-relay comparison](ensemble_site_relay_panel.md)

@@ -1,0 +1,49 @@
+{
+  "case_id": "ensemble_site_relay_panel",
+  "execution_date": "2026-12-05",
+  "source_commit": "ab836c09e32871c90c6f6b15aae0d53ccbf3dde4",
+  "example_sha256": "5954a4de9caf9d76845cdd6f817d8d150202f058f8e658857011560d727ba0d0",
+  "abl_protocol_sha256": "d545be3c7492264ada4b5c37a06cb3a2e0934ff5136e7ec40183677a5209666b",
+  "control_protocol_sha256": "ebae401dccc25a8ee687053f448b76a674ee06e9958f2393fcad7d1ca42ebcde",
+  "command": "PYTHONPATH=src python examples/replay_ensemble_site_relay_panel.py --structures \"$allomt_data_root/structures\" --output \"$allomt_run_root/report.json\"",
+  "environment": {
+    "platform": "Linux x86_64",
+    "python": "3.14.10",
+    "profile": "MolI_dev@3.14",
+    "import_origin": "AlloMT from the exact source archive and MolSysMT from its recorded sibling checkout.",
+    "providers": {
+      "molsysmt": {
+        "reported_version": "0.23.0+1045.gbe9aadc06",
+        "source_commit": "0853f211408c12ed1bbd59092fb4cd2f82e853af"
+      },
+      "networkx": {
+        "reported_version": "3.7"
+      },
+      "pyunitwizard": {
+        "reported_version": "0.29.5+5.g4b68ca4"
+      }
+    }
+  },
+  "shared_inputs": {
+    "manifest": "structures/occupied-site-routes.SHA256SUMS",
+    "manifest_sha256": "833727f084ce97debf183b06f69dcc2c7764a23a3f532c4f83696f94b2240496"
+  },
+  "shared_results": {
+    "report": "replays/ensemble-site-relay-panel/ab836c0/report.json",
+    "report_sha256": "bf29769d7a469919cc0e7f29b9705e3e2df6bb3408288ba423a69b6010df69ab",
+    "report_bytes": 36623,
+    "manifest_sha256": "96f4c38785c7358cf1b1716075a4cb4b4d705657b29fb2ac9fdd671787f6dadd"
+  },
+  "verification": {
+    "scoped_tests_passed": 52,
+    "byte_identical_report_on_repeat": true,
+    "prior_abl_report_byte_identical": true,
+    "prior_gck_shp2_report_byte_identical": true,
+    "resolved_abl_references": 4,
+    "abl_joint_and_relay_agree_on_all_deposits": true,
+    "controls_joint_agreement_among_calls": "2/2",
+    "controls_joint_resolved_reference_coverage": "2/3",
+    "controls_relay_agreement_among_calls": "2/3",
+    "controls_relay_resolved_reference_coverage": "3/3"
+  }
+}

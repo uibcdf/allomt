@@ -13,8 +13,4 @@ Open proposals following [`reporting_protocol.md`](../reporting_protocol.md).
 
 - [`component_bootstrap.md`](component_bootstrap.md) — [#1](https://github.com/uibcdf/allomt/issues/1) — Establish the AlloMT source foundation and complete central member receiving. *(partial, measured)*
 
-### Open (1)
-
-- [`ensemble_site_relay_panel.md`](ensemble_site_relay_panel.md) — [#25](https://github.com/uibcdf/allomt/issues/25) — Compare allosteric route decisions with a shared-relay baseline. *(open, asserted)*
-
 <!-- /generated -->

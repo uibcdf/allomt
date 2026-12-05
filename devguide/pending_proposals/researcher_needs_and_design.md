@@ -145,6 +145,13 @@ against the availability baseline and preserves the missing helix endpoint.
 [Occupied-site route panel](../occupied_site_routes.md) ·
 [AlloMT #24](https://git.uibcdf.org/MolI/allomt/issues/24)
 
+The relay comparison evaluates the complete paths, their shared edge and
+accessibility on the same occupied Abl frames. It keeps the experimental
+cohort separate from contact controls that test upstream coverage and
+disagreement.
+[Complete-route comparison](../ensemble_site_relay_panel.md) ·
+[AlloMT #25](https://git.uibcdf.org/MolI/allomt/issues/25)
+
 ## What was refuted
 
 No scientific method or architecture was evaluated and rejected in R01. The
