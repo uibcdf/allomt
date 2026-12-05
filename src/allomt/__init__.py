@@ -129,6 +129,15 @@ from .ensemble_site_availability import (
     SiteRouteSupport,
     compare_ensemble_site_availability,
 )
+from .ensemble_site_panel import (
+    EnsembleSitePanel,
+    EnsembleSitePanelCase,
+    EnsembleSitePanelObservation,
+    EnsembleSitePanelPairedSummary,
+    EnsembleSitePanelReference,
+    EnsembleSitePanelSummary,
+    evaluate_ensemble_site_panel,
+)
 from .ensemble_site_selection import (
     EnsemblePocketFootprint,
     EnsembleSiteCandidate,
@@ -404,6 +413,12 @@ __all__ = [
     "EnsembleSiteDecision",
     "EnsembleSiteFeatureInventory",
     "EnsembleSiteObjective",
+    "EnsembleSitePanel",
+    "EnsembleSitePanelCase",
+    "EnsembleSitePanelObservation",
+    "EnsembleSitePanelPairedSummary",
+    "EnsembleSitePanelReference",
+    "EnsembleSitePanelSummary",
     "EnsembleSiteRouteComparison",
     "EnsembleSiteSelection",
     "EvidenceMatch",
@@ -556,6 +571,7 @@ __all__ = [
     "compare_state_populations",
     "evaluate_design_decision_panel",
     "evaluate_dose_selectivity_panel",
+    "evaluate_ensemble_site_panel",
     "evaluate_site_poses",
     "evaluate_site_recovery",
     "explain_state_design_site",

@@ -119,6 +119,9 @@ software functions remain distinguished from demonstrated upstream results.
   quality. Missing annotations must not silently become negative examples.
 - Allocation: AlloMT owns allostery-task comparisons/validation; provider results,
   generic developer tooling and scientific knowledge retain their owners.
+- Implemented increment: compare accessibility and same-frame route criteria
+  on frozen structural candidates and analytic controls.
+  [Pocket decision panel](ensemble_site_panel.md)
 
 ## P08 — Dynamic and condition-dependent mechanisms
 

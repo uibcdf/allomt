@@ -426,6 +426,24 @@ conditional outcomes against the native selector.
 [Assembly measurement planning](measurement_planning.md#plan-measurements-for-assembly-candidates) ·
 [AlloMT #19](https://git.uibcdf.org/MolI/allomt/issues/19)
 
+### P01/P08 state-dependent pocket selection
+
+Compare supplied pocket observations with fixed route evidence on original
+frames and preserve incomplete support. Send an eligible receptor footprint
+to PharmacophoreMT. The PTP1B replay checks native export provenance.
+[PTP1B replay](ensemble_site_selection.md) ·
+[AlloMT #20](https://git.uibcdf.org/MolI/allomt/issues/20)
+
+### P01/P07/P08 paired pocket decision panel
+
+Benchmark the added route criterion against the same accessibility criteria.
+The first independent structural cases use glucokinase and SHP2. Analytic
+controls exercise different frames and uncertainty from withheld contacts.
+An experimental panel in which route and pocket support vary independently
+would test the added criterion's discriminatory value.
+[Panel and executed results](ensemble_site_panel.md) ·
+[AlloMT #23](https://git.uibcdf.org/MolI/allomt/issues/23)
+
 ## Later integration and delivery
 
 Assess visualization, additional mechanisms/methods, portable results, scientific

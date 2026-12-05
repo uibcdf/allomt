@@ -105,6 +105,11 @@ allosteric route evidence under explicit coverage and support criteria.
 The PTP1B replay carries an eligible TopoMT footprint into PharmacophoreMT.
 [State-dependent pocket selection](ensemble_site_selection.md)
 
+The paired pocket decision panel compares the same accessibility evidence
+with or without a same-frame route criterion. Its GCK and SHP2 replay and
+analytic controls report where the decisions agree or diverge.
+[State-dependent pocket decision benchmark](ensemble_site_panel.md)
+
 AlloMT #2 delivered an integrated design workflow and a structural evaluation
 panel. `analyze_candidate_sites` compares the same pockets by native geometry,
 functional PRS and contrast against controls, then evaluates communication for

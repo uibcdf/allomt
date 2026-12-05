@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "detector": {
+    "method": "fpocket4",
+    "implementation": "native",
+    "minimum_footprint_overlap": 0.7
+  },
+  "ligand_contact_angstrom": 4,
+  "route_angstrom": 8,
+  "number_of_paths": 2,
+  "criteria": {
+    "minimum_support": 0.5,
+    "minimum_coverage": 1.0
+  },
+  "systems": [
+    {
+      "id": "gck",
+      "chain": "A",
+      "template": {
+        "pdb": "1V4S",
+        "sha256": "adaa363e69977f32d074bcb6d334fd0ebab9d5e5504f1cf47b41c51ecb860d1a"
+      },
+      "ligand": "MRK",
+      "site_residue": "214",
+      "receiver_residue": "256",
+      "cases": [
+        {
+          "pdb": "3IMX",
+          "sha256": "d57a5ea2eae7e01758e3aadf3219ec93a3ef5556af955f3be65ac77a711b00a3",
+          "expected": "meets",
+          "source": "https://www.rcsb.org/structure/3IMX",
+          "rationale": "The independently deposited closed structure contains a different synthetic activator at the GCK allosteric site."
+        },
+        {
+          "pdb": "1V4T",
+          "sha256": "2a0b6c26d27f8791398f816775eb43966a5b23d564a562b74a346496d1b6d664",
+          "expected": "fails",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2682351/",
+          "rationale": "The deposited super-open conformation lacks the closed activator-site arrangement after displacement of the C-terminal helix."
+        }
+      ]
+    },
+    {
+      "id": "shp2",
+      "chain": "A",
+      "template": {
+        "pdb": "5EHR",
+        "sha256": "6b9f1f8ef26ae77b9f44fd686dea22f4042b4b0f8a910f64f54951fcea0cd24f"
+      },
+      "ligand": "5OD",
+      "site_residue": "250",
+      "receiver_residue": "425",
+      "cases": [
+        {
+          "pdb": "6CRG",
+          "sha256": "f0472802500bc68608515dcbbf465e290f9d259d2873784d55c223841996fc57",
+          "expected": "meets",
+          "source": "https://www.rcsb.org/structure/6CRG",
+          "rationale": "SHP099 occupies the interdomain tunnel in this independently deposited closed E76K conformation."
+        },
+        {
+          "pdb": "6CRF",
+          "sha256": "ed7c71ef9e50b38a6048cfe95e47ab74933b6f053c2987f3b083e337cb23108c",
+          "expected": "fails",
+          "source": "https://www.rcsb.org/structure/6CRF",
+          "rationale": "The open conformation of the same E76K variant reorganizes the domain interface that forms the bound tunnel."
+        }
+      ]
+    }
+  ]
+}
