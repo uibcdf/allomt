@@ -1,0 +1,64 @@
+{
+  "case_id": "ensemble_site_panel",
+  "execution_date": "2026-12-05",
+  "source_commit": "102dfbe5de268e54ce108d67d337f048fb042618",
+  "protocol_sha256": "e33397f839933c1dc9bba04f7fdbcf73d8418f5e1494226e2feb728ef0cb84aa",
+  "example_sha256": "2d654a2efcd328f60aed74d5f62bd9151ba4d3e3c7f14c2b10aad16b30139e0c",
+  "command": "PYTHONPATH=src python examples/replay_ensemble_site_panel.py --structures \"$allomt_data_root/structures\" --output \"$allomt_run_root/report.json\"",
+  "environment": {
+    "python": "3.14.10",
+    "platform": "Linux x86_64",
+    "profile": "MolI_dev@3.14",
+    "import_origin": "AlloMT from exact archive with PYTHONPATH=src; MolSysMT and TopoMT from sibling checkout package trees.",
+    "providers": {
+      "molsysmt": {
+        "source_commit": "0853f211408c12ed1bbd59092fb4cd2f82e853af",
+        "reported_version": "0.23.0+1045.gbe9aadc06"
+      },
+      "topomt": {
+        "source_commit": "1cb8423f909849ae3ed9fbe49302b962b6925220",
+        "reported_version": "0.5.0+590.g8567b85.dirty"
+      },
+      "networkx": {
+        "reported_version": "3.7"
+      }
+    }
+  },
+  "shared_inputs": {
+    "manifest": "structures/ensemble-site-panel.SHA256SUMS",
+    "manifest_sha256": "59727ad463f31278c58640de766fa5c72b11ceed05216340c7cb0c24f6420cea",
+    "files": {
+      "structures/1V4S.pdb": "adaa363e69977f32d074bcb6d334fd0ebab9d5e5504f1cf47b41c51ecb860d1a",
+      "structures/3IMX.pdb": "d57a5ea2eae7e01758e3aadf3219ec93a3ef5556af955f3be65ac77a711b00a3",
+      "structures/1V4T.pdb": "2a0b6c26d27f8791398f816775eb43966a5b23d564a562b74a346496d1b6d664",
+      "structures/5EHR.pdb": "6b9f1f8ef26ae77b9f44fd686dea22f4042b4b0f8a910f64f54951fcea0cd24f",
+      "structures/6CRG.pdb": "f0472802500bc68608515dcbbf465e290f9d259d2873784d55c223841996fc57",
+      "structures/6CRF.pdb": "ed7c71ef9e50b38a6048cfe95e47ab74933b6f053c2987f3b083e337cb23108c"
+    }
+  },
+  "shared_results": {
+    "report": "replays/ensemble-site-panel/102dfbe/report.json",
+    "report_sha256": "d33a1acebf18f9976fc6955f4711bae3d7d7199adfbe78fc9617660dbedbae8a",
+    "report_bytes": 29468,
+    "manifest_sha256": "3ee0a587a119b5b4313294abfca21274a0d4b9cabe269bb36eb74991904f26ab",
+    "repeated_exact_bytes": true
+  },
+  "verification": {
+    "scoped_tests_passed": 46,
+    "structural_cases": 4,
+    "both_methods_correct_on_structural_cases": 4,
+    "both_template_routes_supported_in_each_structural_case": true,
+    "separated_frames_control": {
+      "accessibility_only": "meets",
+      "joint": "fails"
+    },
+    "withheld_route_control": {
+      "accessibility_only": "meets",
+      "joint": "unresolved",
+      "joint_bounds": [
+        0,
+        0.5
+      ]
+    }
+  }
+}

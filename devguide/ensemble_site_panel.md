@@ -83,3 +83,8 @@ PYTHONDONTWRITEBYTECODE=1 python examples/replay_ensemble_site_panel.py \
 [Protocol and input pins](validation/ensemble_site_panel_protocol.json) ·
 [Replay](../examples/replay_ensemble_site_panel.py) ·
 [AlloMT #23](https://git.uibcdf.org/MolI/allomt/issues/23)
+
+The shared report and checksum manifest are under
+`replays/ensemble-site-panel/102dfbe/` in the shared data root. The exact
+source archive produced identical reports twice.
+[Execution receipt](validation/ensemble_site_panel_execution.json)

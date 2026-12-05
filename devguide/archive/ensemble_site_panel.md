@@ -1,13 +1,13 @@
 ---
 summary: Compare same-frame route support with a paired pocket-accessibility baseline.
 issue: uibcdf/allomt#23
-status: open
+status: resolved
 opened: 2026-12-05
-closed:
+closed: 2026-12-05
 severity: medium
-verification: asserted
+verification: reproduced
 area: [scientific-design, p01, p07, p08]
-guard:
+guard: tests/test_ensemble_site_panel.py
 normative:
 blocked_by: []
 supersedes: []
@@ -45,3 +45,21 @@ cover deposited conformers. Analytic controls exercise decision behavior.
 Report method agreement, coverage and paired disagreements by cohort.
 Preserve unresolved or failed runs. Reproduce outcomes from pinned
 inputs and preserve the report with its provenance.
+
+## Technical closeout
+
+Both methods made four correct calls with full coverage on the two
+structural systems. Both template routes remained supported in all four
+deposits, so the structural references only discriminated pocket
+availability. The same-frame rule rejected the analytic separated-frame
+case and retained the withheld-route uncertainty at `[0, 0.5]`. The
+baseline accepted both controls. The unresolved reference stays visible
+and outside the correctness denominator.
+
+The declared PDB inputs and report were verified from the shared data
+root. Two executions from the exact source archive produced identical
+report bytes. The 46 scoped tests passed. The next experimental comparison
+needs references for differences in route support among available pocket
+frames.
+[Panel and scope](../ensemble_site_panel.md) ·
+[Execution receipt](../validation/ensemble_site_panel_execution.json)

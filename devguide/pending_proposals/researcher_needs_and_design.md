@@ -132,6 +132,13 @@ The P06 planning extension identifies measurements for unresolved assembly
 exposures and tests their effect on selection with matched controls.
 [Assembly measurement planning](../measurement_planning.md#plan-measurements-for-assembly-candidates)
 
+The P01/P07/P08 panel compares accessibility and same-frame route criteria
+against frozen structural references and analytic controls. The structural
+calls agreed for glucokinase and SHP2. The controls differentiate
+noncoincident observations from missing route evidence.
+[Pocket decision panel](../ensemble_site_panel.md) ·
+[AlloMT #23](https://git.uibcdf.org/MolI/allomt/issues/23)
+
 ## What was refuted
 
 No scientific method or architecture was evaluated and rejected in R01. The
