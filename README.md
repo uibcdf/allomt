@@ -153,7 +153,8 @@ Use `compare_state_populations` to quantify a modulator-induced change in a
 declared conformational population. `assemble_conformational_design_evidence`
 connects the result to supplied binding and functional comparisons and
 reports their context compatibility.
-[Population comparison and Aurora A replay](devguide/state_populations.md)
+[Population comparison and Aurora A replay](devguide/state_populations.md) ·
+[Aurora A pilot with a withheld TPX2 observation](devguide/aurora_a_tpx2_pilot.md)
 
 Use `compare_state_kinetics` for supplied conformational transition rates and
 dwell times. `attach_state_kinetics` adds the comparisons to the design report.

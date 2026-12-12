@@ -109,6 +109,7 @@ It retains the input evidence and its mechanical interpretation.
 
 The subsequent increments extend the available comparisons to functional,
 thermodynamic, conformational, mutation and assembly evidence, alongside
-structural site and route decisions. The next application pilot will exercise
-the operations relevant to one concrete question.
+structural site and route decisions. The [Aurora A pilot](aurora_a_tpx2_pilot.md)
+applies existing operations to the transfer of a conformational population
+shift across two preparations.
 [Implemented capabilities](CAPABILITIES.md) · [Checkpoint](CHECKPOINT.md)

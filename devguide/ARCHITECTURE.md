@@ -1,8 +1,10 @@
 # Architecture discussion notes
 
-These provisional interpretations support future design discussions. See the
-[R07 development direction](DESIGN_DISCUSSION.md#r07--tools-for-pharmacophore-guided-allosteric-design-2026-11-29)
-for the current development status. [AlloMT #3](https://git.uibcdf.org/MolI/allomt/issues/3)
+These provisional interpretations support future design discussions. The
+[Aurora A pilot](aurora_a_tpx2_pilot.md) composes population shifts and
+a four-condition contrast within one example. The choice of a baseline
+and the rule for transferring a shift remain specific to that case.
+[AlloMT #3](https://git.uibcdf.org/MolI/allomt/issues/3)
 
 Read [the researcher's needs](RESEARCHER_NEEDS.md),
 [accepted objectives](OBJECTIVES.md) and [the discussion record](DESIGN_DISCUSSION.md)

@@ -5,6 +5,10 @@ verification and remaining follow-ups. [Implemented capabilities](CAPABILITIES.m
 describes the public operations. [Sample cases](COOKBOOK.md) links the
 runnable examples, tests, benchmarks and their results.
 
+The [Aurora A application pilot](aurora_a_tpx2_pilot.md) compares two
+predictions for a published loop population and shows how to repeat the
+calculation with the observation withheld.
+
 [Issue tracking](ISSUE_TRACKING.md) records the internal tracker,
 GitHub issue mappings and recovery status.
 

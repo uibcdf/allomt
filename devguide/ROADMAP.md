@@ -461,10 +461,11 @@ contact controls separate upstream support from the shared terminal step.
 
 ## Next phase after the pause
 
-Resume with a concrete application pilot. Define an allosteric question,
-identify the data and the decision the results should inform, then run the
-relevant existing workflows. Use observed gaps and results to choose the
-next implementation increments under their owning issues.
+The exploratory [Aurora A pilot](aurora_a_tpx2_pilot.md) compares two
+estimates of a fitted population using the existing operations. For
+the next application, choose a decision-relevant error margin and a
+comparison independent of the data used to select the question.
+Further implementation priorities remain open.
 [Checkpoint and restart](CHECKPOINT.md#resume-with-a-concrete-study) ·
 [Pilot decision](DESIGN_DISCUSSION.md#r09--resume-with-an-application-pilot-2026-12-05)
 

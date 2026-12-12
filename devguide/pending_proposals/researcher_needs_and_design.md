@@ -178,5 +178,11 @@ decisions.
 This theme stays active while the design is being negotiated.
 
 On 2026-12-05 Diego chose to resume development with an application pilot
-after publishing the checkpoint. The pilot system and question remain open.
+after publishing the checkpoint. The pilot system and question were open
+at the checkpoint.
 [Decision record](../DESIGN_DISCUSSION.md#r09--resume-with-an-application-pilot-2026-12-05)
+
+On 2026-12-12 the assistant used [Aurora A](../aurora_a_tpx2_pilot.md)
+as an exploratory case after the request to continue. The researcher
+has yet to select a prediction tolerance or a subsequent system.
+[Pilot scope](https://git.uibcdf.org/MolI/allomt/issues/30)

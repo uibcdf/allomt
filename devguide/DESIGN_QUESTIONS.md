@@ -1,6 +1,6 @@
 # Open design questions
 
-**Status:** updated through R07. P01–P10 and broad objective exploration are
+**Status:** updated through R10. P01–P10 and broad objective exploration are
 accepted; their implementation details remain open. Q12 records that resolution
 and the remaining coordination questions. Q01–Q10 originate in R01; Q11/Q12
 were added in R02.
@@ -53,6 +53,11 @@ measured pathway, and differences between affinity and signaling effects.
 This motivates retaining context in the discussion; it is not an AlloMT method
 or a prediction validated for other target classes.
 [Valant et al., Molecular Pharmacology (2012)](https://pubmed.ncbi.nlm.nih.gov/21989256/).
+
+The [R10 pilot](aurora_a_tpx2_pilot.md) leaves two questions for future
+comparisons. What prediction error would change the intended decision?
+When should a shift in a state reporter require confirmation against a
+matched activity measurement?
 
 ## Q03 — Knowledge retrieval and reported modulators
 

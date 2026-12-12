@@ -1,13 +1,13 @@
 ---
 summary: Test transfer of the TPX2 population shift across Aurora A phosphorylation states.
 issue: MolI/allomt#30
-status: active
+status: resolved
 opened: 2026-12-12
-closed:
+closed: 2026-12-12
 severity: medium
-verification: inspected
+verification: reproduced
 area: [scientific-design, p03, p07]
-guard:
+guard: tests/test_aurora_a_tpx2_pilot.py
 normative:
 blocked_by: []
 supersedes: []
@@ -38,3 +38,13 @@ the original fits. Withholding the fourth condition must leave both
 predictions intact and remove both verdicts. Report the limits of a
 retrospective comparison on one reporter and one TPX2 concentration.
 No new public operation or experimental work is required.
+
+## Outcome
+
+For the active loop, carrying over the shift gave a point error of one
+percentage point, compared with nine points using the apo fraction.
+The transfer residual range spans zero. The guard verifies both sets of
+estimates, removes the comparison row without changing the predictions
+and changes that row to demonstrate a detectable discrepancy.
+[Interpretation and replay](../aurora_a_tpx2_pilot.md) ·
+[Execution receipt](../validation/aurora_a_tpx2_pilot_execution.json)

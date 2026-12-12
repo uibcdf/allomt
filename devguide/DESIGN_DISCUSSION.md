@@ -1,6 +1,6 @@
 # Design discussion history
 
-**Current status:** defining reusable tools for pharmacophore-guided allosteric design.
+**Current status** — Evaluating existing tools on an exploratory application.
 **Owning issue:** [AlloMT #3](https://git.uibcdf.org/MolI/allomt/issues/3).
 
 This is a living record of the negotiation. The current needs are maintained in
@@ -285,6 +285,22 @@ them together when work resumes. The existing case catalogue provides
 reference inputs and recipes, and the accepted scientific scope remains broad.
 [Checkpoint](CHECKPOINT.md) · [Sample cases](COOKBOOK.md) ·
 [AlloMT #3](https://git.uibcdf.org/MolI/allomt/issues/3)
+
+## R10 — Exploratory Aurora A comparison, 2026-12-12
+
+After the audit fixes, Diego requested continuation. The assistant chose
+Aurora A as a provisional application because the repository already has
+a reproducible population comparison and the same reporter has a fourth
+published condition that can be excluded from the forecast. The choice
+and decision criteria are working assumptions. The researcher's preferred
+system and acceptable prediction error remain open.
+
+The [pilot](aurora_a_tpx2_pilot.md) tests a specific Q02 distinction.
+The fitted active-loop population increases in both preparations, while
+the difference between those shifts remains unresolved. Keep the fitted
+fraction distinct from catalytic function. No new scientific objective,
+provider assignment or public interface was agreed.
+[AlloMT #30](https://git.uibcdf.org/MolI/allomt/issues/30)
 
 ## Continuing the discussion
 

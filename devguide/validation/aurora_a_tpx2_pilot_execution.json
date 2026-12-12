@@ -1,0 +1,155 @@
+{
+  "case_id": "aurora_a_tpx2_shift_transfer",
+  "execution_date": "2026-12-12",
+  "source_commit": "32aa55aac1f6df4626b4317058d7d5cb68cd1f0c",
+  "commands": [
+    "PYTHONPATH=src python examples/replay_aurora_a_tpx2_pilot.py masked.json --withhold",
+    "PYTHONPATH=src python examples/replay_aurora_a_tpx2_pilot.py scored.json"
+  ],
+  "environment": {
+    "profile": "MolI_dev@3.14",
+    "platform": "Linux x86_64",
+    "python": "3.14.10",
+    "import_origin": "Git archive of the recorded source on explicit PYTHONPATH",
+    "pyunitwizard_for_session_check": "0.29.5+5.g4b68ca4"
+  },
+  "example_sha256": "a306656dfdf2dad832b2c4d1d33008a8fc6d3e939f50b58ec32424d63c27fb2f",
+  "protocol_sha256": "16802d2e9374bf8c402eb99493f1d8aa1c780e8c998e5ea303a970808d69de95",
+  "unphosphorylated_receipt_sha256": "3ce407ffae4792674d4ae5728fc35d95ec84301407d577da1511ed15a506b920",
+  "report_sha256": "9a07407a1ec48cce08755b0c3e4bd608d8f6ca2a250740e1e788d9dfeea68a57",
+  "masked_report_sha256": "87353f9eba82547f3fc3787be4596a02b84a3f4cc55b88b2adaebc8c1ace41b6",
+  "source": {
+    "doi": "https://doi.org/10.1039/C8SC03669A",
+    "table": "https://pubs.rsc.org/en/content/articlepdf/2019/sc/c8sc03669a#page=4",
+    "credit": "Gilburt, Girvan, Blagg, Ying and Dodson, Chemical Science 10, 4069–4076 (2019). Table 1, K224C/S283C apo and TPX2 rows. Percentages and fitting errors expressed as fractions and bounds.",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "phosphorylated_origin": "https://doi.org/10.1002/anie.201704654",
+    "dependence": "The phosphorylated entries reproduce earlier data from Gilburt et al. (2017), Figure 2a and 2g and Table 1. Count each estimate once."
+  },
+  "role": "Exploratory retrospective comparison of fitted loop fractions. The comparison row was known when the question was chosen.",
+  "sensitivity": "Propagate the published fitting-error ranges as an enclosing rectangle. The zero-margin comparison is descriptive. No joint confidence level or biological equivalence margin is assumed.",
+  "primary": "active loop",
+  "results": {
+    "active loop": {
+      "observation": {
+        "value": 0.86,
+        "unit": "dimensionless",
+        "bounds": [
+          0.84,
+          0.88
+        ]
+      },
+      "apo_only": {
+        "prediction": {
+          "value": 0.77,
+          "unit": "dimensionless",
+          "bounds": [
+            0.76,
+            0.78
+          ]
+        },
+        "observed_minus_predicted": {
+          "value": 0.08999999999999997,
+          "unit": "dimensionless",
+          "bounds": [
+            0.05999999999999994,
+            0.12
+          ]
+        },
+        "residual_direction": "increased"
+      },
+      "transfer": {
+        "prediction": {
+          "value": 0.8700000000000001,
+          "unit": "dimensionless",
+          "bounds": [
+            0.8,
+            0.94
+          ]
+        },
+        "observed_minus_predicted": {
+          "value": -0.010000000000000064,
+          "unit": "dimensionless",
+          "bounds": [
+            -0.10000000000000003,
+            0.07999999999999996
+          ]
+        },
+        "residual_direction": "unresolved"
+      }
+    },
+    "inactive loop": {
+      "observation": {
+        "value": 0.14,
+        "unit": "dimensionless",
+        "bounds": [
+          0.12,
+          0.16
+        ]
+      },
+      "apo_only": {
+        "prediction": {
+          "value": 0.23,
+          "unit": "dimensionless",
+          "bounds": [
+            0.22,
+            0.24
+          ]
+        },
+        "observed_minus_predicted": {
+          "value": -0.09,
+          "unit": "dimensionless",
+          "bounds": [
+            -0.12,
+            -0.06
+          ]
+        },
+        "residual_direction": "decreased"
+      },
+      "transfer": {
+        "prediction": {
+          "value": 0.17,
+          "unit": "dimensionless",
+          "bounds": [
+            0.12999999999999998,
+            0.20999999999999996
+          ]
+        },
+        "observed_minus_predicted": {
+          "value": -0.03,
+          "unit": "dimensionless",
+          "bounds": [
+            -0.08999999999999997,
+            0.030000000000000027
+          ]
+        },
+        "residual_direction": "unresolved"
+      }
+    }
+  },
+  "verification": {
+    "suite": {
+      "command": "ALLOMT_3LKF_WORKSPACE=/path/to/siblings PYTHONPATH=src python -m pytest --receptor=llm",
+      "scope": "Complete suite in the exact source archive, including the optional 3LKF handoff",
+      "passed": 333,
+      "skipped": 0,
+      "failed": 0
+    },
+    "earlier_replay": {
+      "source_commit": "ab8127bf8926fb22c6880affcdfcb519aff3f78c",
+      "command": "python examples/replay_aurora_a_state_populations.py population.json",
+      "report_sha256": "eace0b251699297a196d66d8a8dbfe3460b16ad29185a1cf89460f88f2573b77",
+      "matched_prior_receipt": true
+    },
+    "corner_check": "Enumerated 16 error-range corners per state from the four reported percentages. All central estimates and bounds agreed within 1e-12 percentage points.",
+    "masking": "Both predictions for each state remained identical. Both comparisons reported missing conditions and no residual.",
+    "alternate_standard_units": [
+      "percent",
+      "millimolar",
+      "kcal/mol",
+      "millikelvin"
+    ],
+    "alternate_cli_reports_byte_identical": true,
+    "guard": "tests/test_aurora_a_tpx2_pilot.py"
+  }
+}

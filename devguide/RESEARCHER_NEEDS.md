@@ -1,7 +1,9 @@
 # Researcher needs
 
-**Current phase:** researcher-needs elicitation, with several discussion rounds
-expected. **Source:** Diego's complete thirteen-point statement on 2026-11-15,
+**Current phase** — Exploratory applications and continued needs elicitation.
+The [Aurora A pilot](aurora_a_tpx2_pilot.md) illustrates the distinction
+between conformational preference and functional change in N10.
+**Source:** Diego's complete thirteen-point statement on 2026-11-15,
 recorded as round R01 in [the discussion history](DESIGN_DISCUSSION.md).
 R02 audits coverage and adds research-informed possibilities in separate documents;
 the thirteen researcher-stated needs retain their identities.
