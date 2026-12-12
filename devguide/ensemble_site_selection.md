@@ -21,7 +21,10 @@ This keeps small missing weights in the bounds regardless of frame order.
 Support and coverage comparisons allow a relative rounding error of twice
 machine epsilon. For a difference of fractions, the threshold check also
 allows two units in the last place of the larger input upper bound to
-account for cancellation. These numerical limits apply to ensemble
+account for cancellation. Zero and complete support remain strict. If an
+interior fraction would round to zero or one, it uses the closest interior
+float so that a missing frame cannot give full coverage.
+These numerical limits apply to ensemble
 comparisons only. Specify scientific margins in the objective itself.
 
 For a selected site, the handoff lists supplied pocket footprints in the

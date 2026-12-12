@@ -262,6 +262,32 @@ def test_criteria_keep_incomplete_comparators_and_coverage_gates():
     assert decisions["site"].criteria[0].reason == "insufficient_coverage"
 
 
+@pytest.mark.parametrize("missing", [1e-16, 1e-20])
+def test_small_missing_weight_cannot_satisfy_complete_support_or_coverage(missing):
+    frames = (
+        RouteContactFrame(0, CONTACTS),
+        RouteContactFrame(1, (), missing, observed_atoms=()),
+    )
+    cohort = RouteContactEnsemble(OPEN, (0, 1, 2), frames, "contacts", "relative")
+    comparison = compare_ensemble_routes(
+        {"open": cohort},
+        reference=OPEN,
+        routes={"path": (0, 1, 2)},
+        route_families={"family": RouteFamily(("path",))},
+    )
+    observations = SiteFrameAvailability(OPEN, {0: True, 1: True}, PROVENANCE)
+    candidate = EnsembleSiteCandidate(
+        "site", "present", "family", {"open": observations}
+    )
+    rule = EnsembleSiteCriterion("simultaneous", "open", minimum=1)
+    objective = EnsembleSiteObjective("open", (rule, replace(rule, minimum_coverage=1)))
+    result = select_ensemble_sites(comparison, [candidate], objective=objective)
+    support, coverage = result.decisions["site"].criteria
+    assert support.support_bounds[0] < 1 == support.support_bounds[1]
+    assert support.status == "unresolved"
+    assert coverage.reason == "insufficient_coverage"
+
+
 @pytest.mark.parametrize(
     "footprints,match",
     [

@@ -45,3 +45,8 @@ one weight by 1e-12 in either direction still changes the decision.
 Separate controls retain a missing observation alongside a weight of
 1e16 and test a difference near cancellation.
 [Comparison rules](../ensemble_site_selection.md)
+
+A follow-up control on 2026-12-11 found that applying a rounding allowance
+at unity could admit an incompletely observed site. Exact zero and unit
+limits now stay strict. Missing weights of 1e-16 and 1e-20 beside a unit
+weight both leave complete support unresolved and fail the coverage floor.

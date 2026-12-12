@@ -4,7 +4,7 @@ from collections import defaultdict
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from itertools import pairwise
-from math import fsum, isclose, isfinite, ulp
+from math import fsum, isclose, isfinite, nextafter, ulp
 from numbers import Real
 from typing import Literal
 
@@ -162,6 +162,18 @@ def _weight_units(weight: float) -> int:
     return numerator * (_WEIGHT_SCALE // denominator)
 
 
+def _fraction(part, total):
+    """Reserve zero and one for exact absence and complete weight."""
+    if not total:
+        return None
+    value = part / total
+    if value == 1 and part < total:
+        return nextafter(1.0, 0.0)
+    if value == 0 and part:
+        return nextafter(0.0, 1.0)
+    return value
+
+
 @dataclass
 class _Counts:
     observed_frames: int = 0
@@ -178,10 +190,13 @@ class _Counts:
 
     def summarize(self, total):
         observed, supported = self.observed_weight, self.supporting_weight
-        coverage = observed / total if total else None
-        conditional = supported / observed if observed else None
+        coverage = _fraction(observed, total)
+        conditional = _fraction(supported, observed)
         limits = (
-            (supported / total, (supported + total - observed) / total)
+            (
+                _fraction(supported, total),
+                _fraction(supported + total - observed, total),
+            )
             if total
             else None
         )
@@ -358,10 +373,7 @@ def _measure_ensemble(
             RouteEdgeSupport(pair, counts.summarize(total))
             for pair, counts in edge_counts.items()
         ),
-        {
-            atom: value / total if total else None
-            for atom, value in node_weights.items()
-        },
+        {atom: _fraction(value, total) for atom, value in node_weights.items()},
     )
     return support, {
         label: counts.summarize(total, weights)
@@ -370,8 +382,10 @@ def _measure_ensemble(
 
 
 def _support_difference(left, right, *, abs_tol=0.0):
+    # Exact absence and complete coverage carry categorical meaning.
+    if left in (-1, 0, 1) or right in (-1, 0, 1):
+        return left - right
     # Scaling input floats and rounding the final ratios can each cost a bit.
-    # A relative test keeps a small positive support distinct from zero.
     if isclose(left, right, rel_tol=2 * ulp(1.0), abs_tol=abs_tol):
         return 0.0
     return left - right
