@@ -73,6 +73,28 @@ def test_route_support_requires_simultaneous_contacts_and_tracks_weighted_covera
     assert result.changes["later"]["via 2"].difference_bounds == (-0.5, 0)
 
 
+def test_reordering_keeps_small_missing_and_observed_weights():
+    frames = (
+        RouteContactFrame(0, (), weight=1e16),
+        RouteContactFrame(1, ((0, 1), (1, 3)), weight=1),
+        RouteContactFrame(2, (), weight=1, observed_atoms=()),
+        RouteContactFrame(3, (), weight=0),
+    )
+    result = compare_ensemble_routes(
+        {"forward": _ensemble(frames), "reverse": _ensemble(reversed(frames))},
+        reference=REFERENCE,
+        routes=PATHS,
+        baseline="forward",
+    )
+    for cohort in result.ensembles.values():
+        support = cohort.route_support["via 1"]
+        assert cohort.total_weight == 10**16 + 2
+        assert support.coverage == cohort.node_coverage[1] < 1
+        assert support.support_bounds == (1 / (10**16 + 2), 2 / (10**16 + 2))
+        assert support.observed_frames == 3
+    assert result.changes["reverse"]["via 1"].direction == "unresolved"
+
+
 def test_complete_empty_and_partially_unmapped_ensembles_have_distinct_support():
     complete = (RouteContactFrame(0, ((0, 1), (1, 3)), 3), RouteContactFrame(1, (), 7))
     partially_mapped = _ensemble((RouteContactFrame(0, ()),), node_atoms=(0, 2, 3))
@@ -108,6 +130,10 @@ def test_complete_empty_and_partially_unmapped_ensembles_have_distinct_support()
     [
         ((RouteContactFrame(0, ()), RouteContactFrame(0, ())), "only once"),
         ((RouteContactFrame(0, (), weight=float("nan")),), "finite nonnegative"),
+        (
+            (RouteContactFrame(0, (), 1e308), RouteContactFrame(1, (), 1e308)),
+            "total weight",
+        ),
         (
             (RouteContactFrame(0, ((0, 1),), observed_atoms=(0, 3)),),
             "distinct observed nodes",

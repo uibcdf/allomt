@@ -3,6 +3,7 @@
 from collections.abc import Mapping
 from dataclasses import dataclass
 from math import inf
+from operator import lt
 from typing import Literal
 
 from .functional_dose_profile import (
@@ -180,7 +181,7 @@ def _dose_comparisons(candidate_id, profile, objective):
     return comparisons
 
 
-def _threshold_decision(criterion, change):
+def _threshold_decision(criterion, change, *, less=lt):
     if change.bounds is None:
         return "unresolved", "missing_bounds"
     lower, upper = (_finite(value, "effect bound") for value in change.bounds)
@@ -188,9 +189,9 @@ def _threshold_decision(criterion, change):
         raise ValueError("effect bounds must enclose the reported value")
     minimum = -inf if criterion.minimum is None else criterion.minimum
     maximum = inf if criterion.maximum is None else criterion.maximum
-    if lower >= minimum and upper <= maximum:
+    if not less(lower, minimum) and not less(maximum, upper):
         return "meets", "within_required_range"
-    if upper < minimum or lower > maximum:
+    if less(upper, minimum) or less(maximum, lower):
         return "fails", "outside_required_range"
     return "unresolved", "overlaps_required_range"
 

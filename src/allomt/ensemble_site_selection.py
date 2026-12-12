@@ -2,9 +2,14 @@
 
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, replace
+from math import ulp
 from typing import Literal
 
-from .ensemble_routes import EnsembleRouteComparison, _compare_support
+from .ensemble_routes import (
+    EnsembleRouteComparison,
+    _compare_support,
+    _support_difference,
+)
 from .ensemble_site_availability import (
     EnsembleSiteRouteComparison,
     SiteFrameAvailability,
@@ -148,22 +153,30 @@ def _evaluate_criterion(criterion, evidence):
     current = support(criterion.ensemble)
     coverage = {criterion.ensemble: current.coverage}
     observed, bounds = current.support_in_observed, current.support_bounds
+    roundoff = 0.0
     if criterion.comparator is not None:
         comparator = support(criterion.comparator)
         coverage[criterion.comparator] = comparator.coverage
         change = _compare_support(current, comparator)
         observed, bounds = change.difference_in_observed, change.difference_bounds
+        if bounds is not None:
+            # Near cancellation, the two input fractions set the precision.
+            roundoff = 2 * ulp(
+                max(current.support_bounds[1], comparator.support_bounds[1])
+            )
 
     if observed is None or bounds is None:
         status, reason = "unresolved", "missing_support"
     elif any(
-        value is None or value < criterion.minimum_coverage
+        value is None or _support_difference(value, criterion.minimum_coverage) < 0
         for value in coverage.values()
     ):
         status, reason = "unresolved", "insufficient_coverage"
     else:
         status, reason = _threshold_decision(
-            criterion, FunctionalChange(observed, "dimensionless", bounds)
+            criterion,
+            FunctionalChange(observed, "dimensionless", bounds),
+            less=lambda a, b: _support_difference(a, b, abs_tol=roundoff) < 0,
         )
     return EnsembleSiteCriterionDecision(
         criterion, status, reason, observed, bounds, coverage

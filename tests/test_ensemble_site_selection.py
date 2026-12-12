@@ -74,6 +74,90 @@ def _candidate(label, available, *, footprints=(), closed=False):
     )
 
 
+@pytest.mark.parametrize(
+    "weights,expected",
+    [((1,) * 10, 0.5), ((1, 3), 0.25), ((3, 5), 0.375)],
+)
+def test_weight_scale_and_order_preserve_route_and_site_decisions(weights, expected):
+    def cohort(scale, adjustment=0):
+        frames = [
+            RouteContactFrame(
+                i,
+                CONTACTS if i % 2 == 0 else (),
+                scale * (weight + (adjustment if i == 0 else 0)),
+            )
+            for i, weight in enumerate(weights)
+        ]
+        if scale != 1:
+            frames.reverse()
+        return RouteContactEnsemble(OPEN, (0, 1, 2), frames, "contacts", "relative")
+
+    cohorts = {
+        "base": cohort(1),
+        "scaled": cohort(0.1),
+        "more": cohort(1, 1e-12),
+        "less": cohort(1, -1e-12),
+    }
+    comparison = compare_ensemble_routes(
+        cohorts,
+        reference=OPEN,
+        routes={"path": (0, 1, 2)},
+        baseline="base",
+        route_families={"family": RouteFamily(("path",), (1,))},
+    )
+    observations = SiteFrameAvailability(
+        OPEN, dict.fromkeys(range(len(weights)), True), PROVENANCE
+    )
+    candidate = EnsembleSiteCandidate(
+        "site", "always present", "family", dict.fromkeys(cohorts, observations)
+    )
+    rules = tuple(
+        EnsembleSiteCriterion(
+            "simultaneous",
+            label,
+            minimum=expected,
+            maximum=expected,
+            minimum_coverage=1,
+        )
+        for label in cohorts
+    )
+    decision = select_ensemble_sites(
+        comparison, [candidate], objective=EnsembleSiteObjective("base", rules)
+    ).decisions["site"]
+    assert [row.status for row in decision.criteria] == [
+        "meets",
+        "meets",
+        "fails",
+        "fails",
+    ]
+    family = comparison.route_families["family"]
+    for label, direction in (
+        ("scaled", "unchanged"),
+        ("more", "increased"),
+        ("less", "decreased"),
+    ):
+        change = comparison.changes[label]["path"]
+        assert change.direction == direction
+        assert (
+            family.changes[label].mask_loss[1]
+            == decision.evidence.changes[label]
+            == change
+        )
+    assert comparison.changes["scaled"]["path"].difference_bounds == (0, 0)
+    scaled = comparison.ensembles["scaled"]
+    assert scaled.node_coverage == {0: 1, 1: 1, 2: 1}
+    joint = decision.evidence.ensembles["scaled"]
+    assert (
+        joint.simultaneous
+        == joint.route_when_site_available
+        == scaled.route_support["path"]
+    )
+    assert joint.simultaneous.coverage == 1
+    assert joint.simultaneous.support_bounds == pytest.approx(
+        (expected, expected), abs=1e-16
+    )
+
+
 def test_access_baseline_passes_pockets_with_different_same_frame_route_support():
     together = _candidate(
         "aligned",
@@ -106,6 +190,44 @@ def test_access_baseline_passes_pockets_with_different_same_frame_route_support(
     assert unresolved.criteria[1].support_bounds == (0, 0.5)
     assert unresolved.criteria[1].support_in_observed == 0
     assert unresolved.criteria[1].coverage == {"open": 0.5, "closed": 1.0}
+
+
+def test_rescaling_preserves_inclusive_difference_and_coverage_limits():
+    def cohort(first, second):
+        frames = (
+            RouteContactFrame(0, CONTACTS, first),
+            RouteContactFrame(1, (), second),
+        )
+        return RouteContactEnsemble(OPEN, (0, 1, 2), frames, "contacts", "relative")
+
+    comparison = compare_ensemble_routes(
+        {
+            "base": cohort(1, 1),
+            "open": cohort(15, 12),
+            "scaled": cohort(15 * 0.1, 12 * 0.1),
+        },
+        reference=OPEN,
+        routes={"path": (0, 1, 2)},
+        route_families={"family": RouteFamily(("path",))},
+    )
+    available = SiteFrameAvailability(OPEN, {0: True}, PROVENANCE)
+    site = EnsembleSiteCandidate(
+        "site", "present", "family", dict.fromkeys(comparison.ensembles, available)
+    )
+    rules = tuple(
+        EnsembleSiteCriterion(
+            "simultaneous", label, minimum=1 / 18, maximum=1 / 18, comparator="base"
+        )
+        for label in ("open", "scaled")
+    ) + (
+        EnsembleSiteCriterion(
+            "availability", "scaled", minimum=5 / 9, minimum_coverage=5 / 9
+        ),
+    )
+    result = select_ensemble_sites(
+        comparison, [site], objective=EnsembleSiteObjective("open", rules)
+    )
+    assert result.selected == ("site",)
 
 
 def test_criteria_keep_incomplete_comparators_and_coverage_gates():

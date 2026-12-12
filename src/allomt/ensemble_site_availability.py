@@ -9,6 +9,7 @@ from .ensemble_routes import (
     RouteSupportChange,
     _compare_support,
     _Counts,
+    _weight_units,
 )
 from .site_assessment import ReceptorContext, _index
 
@@ -85,14 +86,15 @@ def _condition_support(ensemble, family, paths, observations, mask_atom):
     route_by_frame = _route_support_by_frame(family, paths, mask_atom)
     site, joint = _Counts(), _Counts()
     conditional = {True: _Counts(), False: _Counts()}
-    known_site_weight = {True: 0.0, False: 0.0}
+    total = 0
     joint_frames = []
-    for index, weight in ensemble.frame_weights.items():
+    for index, frame_weight in ensemble.frame_weights.items():
+        weight = _weight_units(frame_weight)
+        total += weight
         site_available = site_by_frame.get(index)
         route_available = route_by_frame.get(index)
         if site_available is not None:
             site.observe(weight, site_available)
-            known_site_weight[site_available] += weight
             if route_available is not None:
                 conditional[site_available].observe(weight, route_available)
         if site_available is False or route_available is False:
@@ -104,11 +106,11 @@ def _condition_support(ensemble, family, paths, observations, mask_atom):
     return SiteRouteSupport(
         ensemble.receptor,
         observations,
-        site.summarize(ensemble.total_weight),
+        site.summarize(total),
         routes,
-        joint.summarize(ensemble.total_weight),
-        conditional[True].summarize(known_site_weight[True]),
-        conditional[False].summarize(known_site_weight[False]),
+        joint.summarize(total),
+        conditional[True].summarize(site.supporting_weight),
+        conditional[False].summarize(site.observed_weight - site.supporting_weight),
         tuple(joint_frames),
     )
 

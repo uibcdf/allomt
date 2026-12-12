@@ -15,6 +15,15 @@ observation coverage and decision reason. Insufficient observations can leave
 a criterion unresolved. Removing the simultaneous criteria gives an
 accessibility-only control on the same inputs.
 
+Route and site counts accumulate the supplied floating-point weights in
+exact integer units before converting totals and fractions back to floats.
+This keeps small missing weights in the bounds regardless of frame order.
+Support and coverage comparisons allow a relative rounding error of twice
+machine epsilon. For a difference of fractions, the threshold check also
+allows two units in the last place of the larger input upper bound to
+account for cancellation. These numerical limits apply to ensemble
+comparisons only. Specify scientific margins in the objective itself.
+
 For a selected site, the handoff lists supplied pocket footprints in the
 preferred condition where the two observations coexist and the frame has
 positive weight. The caller chooses a source and original frame from that

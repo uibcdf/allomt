@@ -4,7 +4,7 @@ from collections import defaultdict
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from itertools import pairwise
-from math import isfinite
+from math import fsum, isclose, isfinite, ulp
 from numbers import Real
 from typing import Literal
 
@@ -152,12 +152,22 @@ class EnsembleRouteComparison:
     route_families: dict[str, RouteFamilyComparison] = field(default_factory=dict)
 
 
+# Every finite float is an integer multiple of the smallest positive float.
+# Count in those units so one pass suffices even with very uneven weights.
+_WEIGHT_SCALE = ulp(0.0).as_integer_ratio()[1]
+
+
+def _weight_units(weight: float) -> int:
+    numerator, denominator = weight.as_integer_ratio()
+    return numerator * (_WEIGHT_SCALE // denominator)
+
+
 @dataclass
 class _Counts:
     observed_frames: int = 0
     supporting_frames: int = 0
-    observed_weight: float = 0.0
-    supporting_weight: float = 0.0
+    observed_weight: int = 0
+    supporting_weight: int = 0
 
     def observe(self, weight, present):
         self.observed_frames += 1
@@ -171,15 +181,15 @@ class _Counts:
         coverage = observed / total if total else None
         conditional = supported / observed if observed else None
         limits = (
-            (supported / total, min(1.0, (supported + (total - observed)) / total))
+            (supported / total, (supported + total - observed) / total)
             if total
             else None
         )
         return ContactSupport(
             self.observed_frames,
             self.supporting_frames,
-            observed,
-            supported,
+            observed / _WEIGHT_SCALE,
+            supported / _WEIGHT_SCALE,
             coverage,
             conditional,
             limits,
@@ -258,7 +268,7 @@ class _FamilyCounts:
             self.multiple_routes.summarize(total),
             tuple(
                 ActiveRoutePattern(
-                    label, tuple(indices), sum(weights[index] for index in indices)
+                    label, tuple(indices), fsum(weights[index] for index in indices)
                 )
                 for label, indices in sorted(self.patterns.items())
             ),
@@ -298,11 +308,11 @@ def _measure_ensemble(
     native, aligned = _aligned_axis(ensemble, reference)
     correspondence = dict(zip(native, aligned, strict=True))
     size = len(ensemble.receptor.atom_groups)
-    weights, total = {}, 0.0
+    weights, total = {}, 0
     route_counts = {label: _Counts() for label in routes}
     edge_counts = {pair: _Counts() for pair in edges}
     family_counts = {label: _FamilyCounts(family) for label, family in families.items()}
-    node_weights = dict.fromkeys(needed_nodes, 0.0)
+    node_weights = dict.fromkeys(needed_nodes, 0)
     for frame in ensemble.frames:
         index = _index(frame.structure_index, "structure index")
         if index in weights:
@@ -315,8 +325,8 @@ def _measure_ensemble(
             or weight < 0
         ):
             raise ValueError("frame weights must be finite nonnegative numbers")
-        weight = float(weight)
-        weights[index] = weight
+        weights[index] = float(weight)
+        weight = _weight_units(weights[index])
         total += weight
         observed, contacts = _frame_contacts(frame, correspondence, size)
         for atom in needed_nodes & observed:
@@ -333,13 +343,15 @@ def _measure_ensemble(
                     active.add(label)
         for counts in family_counts.values():
             counts.observe(index, observed, active, weight)
-    if not isfinite(total):
-        raise ValueError("ensemble total weight must be finite")
+    try:
+        total_weight = total / _WEIGHT_SCALE
+    except OverflowError as exc:
+        raise ValueError("ensemble total weight must be finite") from exc
     support = EnsembleRouteSupport(
         ensemble.receptor,
         dict(zip(aligned, native, strict=True)),
         weights,
-        total,
+        total_weight,
         ensemble.weight_provenance,
         {label: counts.summarize(total) for label, counts in route_counts.items()},
         tuple(
@@ -357,22 +369,36 @@ def _measure_ensemble(
     }
 
 
+def _support_difference(left, right, *, abs_tol=0.0):
+    # Scaling input floats and rounding the final ratios can each cost a bit.
+    # A relative test keeps a small positive support distinct from zero.
+    if isclose(left, right, rel_tol=2 * ulp(1.0), abs_tol=abs_tol):
+        return 0.0
+    return left - right
+
+
 def _compare_support(current, baseline):
     conditional = None
     if (
         current.support_in_observed is not None
         and baseline.support_in_observed is not None
     ):
-        conditional = current.support_in_observed - baseline.support_in_observed
+        conditional = _support_difference(
+            current.support_in_observed, baseline.support_in_observed
+        )
     if current.support_bounds is None or baseline.support_bounds is None:
         return RouteSupportChange(conditional, None, "unavailable")
-    low = current.support_bounds[0] - baseline.support_bounds[1]
-    high = current.support_bounds[1] - baseline.support_bounds[0]
+    low = _support_difference(current.support_bounds[0], baseline.support_bounds[1])
+    high = _support_difference(current.support_bounds[1], baseline.support_bounds[0])
     if low > 0:
         direction = "increased"
     elif high < 0:
         direction = "decreased"
-    elif low == high == 0:
+    elif (
+        low == high == 0
+        and current.support_bounds[0] == current.support_bounds[1]
+        and baseline.support_bounds[0] == baseline.support_bounds[1]
+    ):
         direction = "unchanged"
     else:
         direction = "unresolved"

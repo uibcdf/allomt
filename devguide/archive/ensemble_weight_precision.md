@@ -1,13 +1,13 @@
 ---
 summary: Keep weighted route and pocket decisions stable under common rescaling.
 issue: MolI/allomt#27
-status: active
+status: resolved
 opened: 2026-12-11
-closed:
+closed: 2026-12-11
 severity: high
 verification: reproduced
 area: [ensemble-routes, site-selection]
-guard:
+guard: tests/test_ensemble_site_selection.py::test_weight_scale_and_order_preserve_route_and_site_decisions
 normative:
 blocked_by: []
 supersedes: []
@@ -35,3 +35,13 @@ shortlist. Changing the biological threshold would mask the error.
 Preserve decisions and coverage under reordering and common scaling,
 distinguish genuine increases and decreases, and retain the bounds from
 missing observations and the semantics of zero weights.
+
+## Outcome
+
+Route and site summaries now accumulate the supplied weights exactly and
+compare fractions at floating-point precision. The guard checks the
+direction, inclusive decision and route mask after rescaling. Perturbing
+one weight by 1e-12 in either direction still changes the decision.
+Separate controls retain a missing observation alongside a weight of
+1e16 and test a difference near cancellation.
+[Comparison rules](../ensemble_site_selection.md)
