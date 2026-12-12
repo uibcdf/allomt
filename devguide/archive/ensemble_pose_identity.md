@@ -1,13 +1,13 @@
 ---
 summary: Carry the original ensemble frame and scientific site through pose evaluation.
 issue: MolI/allomt#28
-status: active
+status: resolved
 opened: 2026-12-11
-closed:
+closed: 2026-12-11
 severity: medium
 verification: reproduced
 area: [ensemble-sites, pharmacophores]
-guard:
+guard: tests/test_ensemble_site_selection.py::test_ensemble_poses_retain_the_frame_and_match_the_common_site
 normative:
 blocked_by: []
 supersedes: []
@@ -36,3 +36,14 @@ pocket identifier can differ from that common ID.
 Follow a nonzero frame through capture, generation, evaluation and joint
 selection. Reject mismatched sources or frames before evaluation and keep
 site and compound diagnostics, including existing mechanical coverage.
+
+## Outcome
+
+The guard exercises both consumers, distinguishes receptor frame 2 from
+ligand frame 7, and checks the site and compound mismatches separately.
+The native PTP1B replay retained the earlier route and site decisions.
+Its BB site and pocket key `POC-17` were distinct. Four hypotheses
+round-tripped with updated MolSysMT version metadata and yielded eight
+pose evaluations using the two synthetic placements from the mechanical
+example. These placements test the provider interface only.
+[Using the site identity](../ensemble_site_selection.md)

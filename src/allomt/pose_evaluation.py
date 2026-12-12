@@ -93,9 +93,10 @@ def evaluate_site_poses(
     Provider errors propagate with their native diagnostics. Native assignments
     and unit-bearing distances remain attached to each pair. The hypothesis
     index locates the receptor interaction metadata for each assignment's site
-    index, and the assessment retains the original candidate site.
+    index. The feature inventory retains the original assessment or the
+    selected ensemble pocket and its frame.
     """
-    receptor = pharmacophores.features.assessment.receptor
+    receptor = pharmacophores.receptor
     frame = _index(receptor_structure_index, "receptor_structure_index")
     if receptor_source_id != receptor.source_id or frame != receptor.structure_index:
         raise ValueError("poses must use the assessed receptor source and frame")

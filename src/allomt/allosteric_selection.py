@@ -216,7 +216,7 @@ def _site_pose_match(compound, evidence, functional_match):
         else None
     )
     expected = site if site is not None else assay_site
-    observed = poses.pharmacophores.features.site.site_id
+    observed = poses.pharmacophores.site_id
     wrong_site = expected is not None and (
         observed != expected or (assay_site is not None and assay_site != expected)
     )

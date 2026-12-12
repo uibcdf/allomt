@@ -9,7 +9,13 @@ from .ensemble_site_selection import (
     EnsembleSiteDecision,
     EnsembleSiteSelection,
 )
-from .site_assessment import SiteAssessment, SiteResponse, _atoms, _index
+from .site_assessment import (
+    ReceptorContext,
+    SiteAssessment,
+    SiteResponse,
+    _atoms,
+    _index,
+)
 
 
 @dataclass(frozen=True)
@@ -30,6 +36,12 @@ class EnsembleSiteFeatureInventory:
     inventory: Mapping[str, Any]
 
 
+def _feature_receptor(features):
+    if isinstance(features, EnsembleSiteFeatureInventory):
+        return features.footprint.receptor
+    return features.assessment.receptor
+
+
 @dataclass(frozen=True)
 class SitePharmacophores:
     """Provider hypotheses and their mapped receptor and site evidence."""
@@ -38,6 +50,18 @@ class SitePharmacophores:
     models: tuple[Any, ...]
     report: Mapping[str, Any]
     complete: bool
+
+    @property
+    def receptor(self) -> ReceptorContext:
+        """Prepared receptor and original frame used to capture the features."""
+        return _feature_receptor(self.features)
+
+    @property
+    def site_id(self) -> str:
+        """Scientific site identity shared across observations of a pocket."""
+        if isinstance(self.features, EnsembleSiteFeatureInventory):
+            return self.features.decision.evidence.site_id
+        return self.features.site.site_id
 
 
 def _validate_context(record, receptor, description):
@@ -152,11 +176,10 @@ def generate_site_pharmacophores(
     report and its completeness, including empty and truncated enumerations.
     """
     inventory = features.inventory
+    receptor = _feature_receptor(features)
     if isinstance(features, EnsembleSiteFeatureInventory):
-        receptor = features.footprint.receptor
         site_atoms = features.footprint.atom_indices
     else:
-        receptor = features.assessment.receptor
         site_atoms = features.site.site_atoms
     _validate_inventory(inventory, receptor, site_atoms)
     generation = generate(inventory)

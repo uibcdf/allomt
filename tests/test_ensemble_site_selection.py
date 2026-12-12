@@ -4,18 +4,28 @@ from types import SimpleNamespace
 import pytest
 
 from allomt import (
+    AllostericCandidateEvidence,
+    AllostericDesignObjective,
+    CandidatePose,
+    ConformationalDesignCriterion,
+    ConformationalDesignObjective,
     EnsemblePocketFootprint,
     EnsembleSiteCandidate,
     EnsembleSiteCriterion,
     EnsembleSiteObjective,
+    FunctionalDesignCriterion,
+    FunctionalDesignObjective,
     ReceptorContext,
     RouteContactEnsemble,
     RouteContactFrame,
     RouteFamily,
     SiteFrameAvailability,
+    StatePopulationContext,
     capture_ensemble_site_features,
     compare_ensemble_routes,
+    evaluate_site_poses,
     generate_site_pharmacophores,
+    select_allosteric_candidates,
     select_ensemble_sites,
 )
 
@@ -268,7 +278,8 @@ def test_rejects_unobserved_mismatched_or_duplicate_footprints(footprints, match
         )
 
 
-def test_provider_handoff_uses_observed_frame_and_original_non_model_atom():
+@pytest.fixture
+def ensemble_features():
     site = _candidate(
         "site", {2: True, 5: True}, footprints=(_footprint(2), _footprint(5))
     )
@@ -315,7 +326,10 @@ def test_provider_handoff_uses_observed_frame_and_original_non_model_atom():
     ]
     assert features.footprint == _footprint(2)
     assert features.decision is result.decisions["site"]
+    return features
 
+
+def _generate(features):
     interaction = SimpleNamespace(
         feature_name="aromatic",
         metadata={
@@ -325,14 +339,104 @@ def test_provider_handoff_uses_observed_frame_and_original_non_model_atom():
             "source_feature_index": 0,
         },
     )
-    native_model = SimpleNamespace(interaction_sites=[interaction])
+    key = {"hypothesis_id": "first"}
+    native_model = SimpleNamespace(
+        interaction_sites=[interaction], metadata={"generation": key}
+    )
 
     def generate(inventory):
         assert inventory is features.inventory
-        return {"models": [native_model], "report": {}, "complete": True}
+        return {
+            "models": [native_model],
+            "report": {"hypotheses": [key]},
+            "complete": True,
+        }
 
+    return generate, native_model
+
+
+def test_provider_handoff_uses_observed_frame_and_original_non_model_atom(
+    ensemble_features,
+):
+    features = ensemble_features
+    generate, native_model = _generate(features)
     hypotheses = generate_site_pharmacophores(features, generate=generate)
     assert hypotheses.models == (native_model,)
-    interaction.metadata["structure_index"] = 5
+    native_model.interaction_sites[0].metadata["structure_index"] = 5
     with pytest.raises(ValueError, match="assessed frame"):
         generate_site_pharmacophores(features, generate=generate)
+
+
+def test_ensemble_poses_retain_the_frame_and_match_the_common_site(ensemble_features):
+    generate, model = _generate(ensemble_features)
+    hypotheses = generate_site_pharmacophores(ensemble_features, generate=generate)
+    pose = CandidatePose(
+        "compound", "p1", object(), structure_index=7, chemical_state="ligand"
+    )
+    calls = []
+
+    def evaluator(query):
+        calls.append(query)
+
+        def evaluate(system, **kwargs):
+            assert system is pose.molecular_system
+            return dict(kwargs, model_metadata=query.metadata)
+
+        return SimpleNamespace(evaluate=evaluate)
+
+    def evaluate(source, frame):
+        return evaluate_site_poses(
+            hypotheses,
+            [pose],
+            receptor_source_id=source,
+            receptor_structure_index=frame,
+            evaluator=evaluator,
+        )
+
+    for source, frame in ((CLOSED.source_id, 2), (OPEN.source_id, 5)):
+        with pytest.raises(ValueError, match="receptor source and frame"):
+            evaluate(source, frame)
+    assert not calls
+    poses = evaluate(OPEN.source_id, 2)
+    assert calls == [model]
+    assert poses.pharmacophores.features.footprint == _footprint(2)
+    (pair,) = poses.evaluations
+    assert pair.hypothesis_id == "first"
+    assert (pair.result["structure_index"], pair.result["chemical_state"]) == (
+        7,
+        "ligand",
+    )
+
+    objective = AllostericDesignObjective(
+        FunctionalDesignObjective(
+            "target",
+            "response",
+            "probe",
+            "assay",
+            "AU",
+            "uM",
+            (
+                FunctionalDesignCriterion(
+                    "intervention_at_fixed_probe", 1, 2, minimum=1
+                ),
+            ),
+        ),
+        ConformationalDesignObjective(
+            StatePopulationContext(
+                "target", "open", "selected state", "assay", probe="probe at 1.0 uM"
+            ),
+            (ConformationalDesignCriterion("dimensionless", minimum=0.1),),
+        ),
+    )
+
+    def match(compound, site_id):
+        evidence = AllostericCandidateEvidence(site_id=site_id, site_poses=poses)
+        (row,) = select_allosteric_candidates(
+            {compound: evidence}, objective=objective
+        ).decisions
+        assert row.status == "unresolved"
+        return row.site_pose_match
+
+    assert match("compound", "site").status == "compatible"
+    assert match("compound", "native-key").mismatches == ("site_id",)
+    assert match("other", "site").mismatches == ("candidate_id",)

@@ -34,6 +34,15 @@ against those atoms and the provider's source features. TopoMT detects
 pockets. PharmacophoreMT generates hypotheses. BindingMT owns affinity and
 binding-energy methods.
 
+Use the resulting `SitePharmacophores.receptor` to identify the source and
+original frame for `evaluate_site_poses`. Each ligand pose carries its own
+structure index and chemical state. For `select_allosteric_candidates`,
+match the compound and `SitePharmacophores.site_id`, the scientific site
+shared across observations. The provider's frame-specific pocket key
+remains available on `features.footprint.pocket_id`. A matching pose
+supplies supporting evidence. Eligibility still requires functional and
+conformational evidence.
+
 ## PTP1B replay
 
 Wiesmann et al. deposited the PTP1B allosteric inhibitor structures used
