@@ -1,0 +1,159 @@
+{
+  "case_id": "aurora_a_transfer_validation",
+  "execution_date": "2026-12-12",
+  "forecast_commit": "3de2c446d92264d227e3681b6db6aaf555d50a20",
+  "source_commit": "e90f2a644889b40534eb033f48c379df950cad8b",
+  "commands": [
+    "PYTHONPATH=src python examples/replay_aurora_a_transfer_validation.py forecast.json",
+    "PYTHONPATH=src python examples/replay_aurora_a_transfer_validation.py scored.json --score"
+  ],
+  "environment": {
+    "profile": "MolI_dev@3.14",
+    "platform": "Linux x86_64",
+    "python": "3.14.10",
+    "import_origin": "Git archive of the recorded source on explicit PYTHONPATH",
+    "pyunitwizard_for_session_check": "0.29.5+5.g4b68ca4"
+  },
+  "example_sha256": "026a783f9b6b002a9b38bf547da0faf3267870c854a101747b359d53040f10a1",
+  "forecast_report_sha256": "1c31ec5492dd24360f6e1cd98ea3d323ea4a1a696018b3cb62dd1c9de60fb6a6",
+  "scored_report_sha256": "7d9e2574f68394e316de17e6886e9395fc2ba7d242efb5558a8bfee0bf7d6a97",
+  "exposure": "Published secondary data. Screening showed a qualitative preference for DFG-in with ADP and TPX2. Previous work used binding constants from Ruff et al. Figure 2c. The two papers share investigators. Neither reserved numerical label was read before fixing these forecasts.",
+  "issue": "MolI/allomt#31",
+  "target": "Aurora A kinase",
+  "decision": "Require strictly smaller absolute point error than C and absolute point error at most the stated limit. Require both comparisons to pass. An unavailable observation cannot pass. No pooling or refitting.",
+  "sensitivity": "Allow each printed label to vary by half a displayed increment. Propagate the ranges by interval arithmetic. The point decision stays fixed. These ranges describe rounding only.",
+  "protocol_sha256": "f9ecee90b76e30c3663c6bf841293c7fb5c4a8f076004e6bbc627433349a7d67",
+  "forecasts": {
+    "ir": {
+      "source": "https://doi.org/10.1038/nchembio.2296",
+      "endpoint": "DFG-in fraction by infrared spectroscopy",
+      "reserved": "ADP plus TPX2, DFG-in",
+      "baseline": {
+        "value": 0.4,
+        "unit": "dimensionless"
+      },
+      "transfer": {
+        "value": 0.74,
+        "unit": "dimensionless"
+      },
+      "limit": {
+        "value": 0.05,
+        "unit": "dimensionless"
+      }
+    },
+    "fret": {
+      "source": "https://doi.org/10.7554/eLife.32766",
+      "endpoint": "Time-resolved FRET distance center without nucleotide",
+      "reserved": "Phosphorylated plus TPX2, no nucleotide",
+      "baseline": {
+        "value": 34,
+        "unit": "angstrom"
+      },
+      "transfer": {
+        "value": 52.0,
+        "unit": "angstrom"
+      },
+      "limit": {
+        "value": 1,
+        "unit": "angstrom"
+      }
+    }
+  },
+  "scores": {
+    "ir": {
+      "observation": {
+        "value": 0.85,
+        "unit": "dimensionless",
+        "provenance": "https://doi.org/10.1038/nchembio.2296 | Figure 1d, fourth row, ADP plus TPX2, DFG-in label 85% divided by 100",
+        "bounds": [
+          0.845,
+          0.855
+        ]
+      },
+      "baseline_residual": {
+        "value": 0.44999999999999996,
+        "unit": "dimensionless",
+        "bounds": [
+          0.43999999999999995,
+          0.45999999999999996
+        ]
+      },
+      "transfer_residual": {
+        "value": 0.10999999999999999,
+        "unit": "dimensionless",
+        "bounds": [
+          0.08999999999999997,
+          0.13
+        ]
+      },
+      "baseline_absolute_error": {
+        "value": 0.45,
+        "unit": "dimensionless"
+      },
+      "transfer_absolute_error": {
+        "value": 0.11,
+        "unit": "dimensionless"
+      },
+      "improves": true,
+      "within_limit": false,
+      "passes": false
+    },
+    "fret": {
+      "observation": {
+        "value": 54.0,
+        "unit": "angstrom",
+        "provenance": "https://doi.org/10.7554/eLife.32766 | Figure 2b, lower right, phosphorylated, orange TPX2 label without AMPPNP",
+        "bounds": [
+          53.5,
+          54.5
+        ]
+      },
+      "baseline_residual": {
+        "value": 20.0,
+        "unit": "angstrom",
+        "bounds": [
+          19.0,
+          21.0
+        ]
+      },
+      "transfer_residual": {
+        "value": 2.0,
+        "unit": "angstrom",
+        "bounds": [
+          0.0,
+          4.0
+        ]
+      },
+      "baseline_absolute_error": {
+        "value": 20.0,
+        "unit": "angstrom"
+      },
+      "transfer_absolute_error": {
+        "value": 2.0,
+        "unit": "angstrom"
+      },
+      "improves": true,
+      "within_limit": false,
+      "passes": false
+    }
+  },
+  "passes_both": false,
+  "observations_sha256": "4d3260bdd766f6410be5bdd360ecf1e15ba9a84fcee661e396867b3d52bc7264",
+  "verification": {
+    "suite": {
+      "command": "ALLOMT_3LKF_WORKSPACE=/path/to/siblings PYTHONPATH=src python -m pytest --receptor=llm",
+      "scope": "Complete suite in the exact source archive, including the optional 3LKF handoff",
+      "passed": 347,
+      "skipped": 0,
+      "failed": 0
+    },
+    "guard": "tests/test_aurora_a_transfer_validation.py",
+    "forecast_only": "No observation file access. Forecasts matched the scored report.",
+    "rounding": "Enumerated 16 corners per comparison using integer figure labels and half-increment offsets. Both residual ranges agreed with interval subtraction.",
+    "alternate_standard_units": [
+      "percent",
+      "nanometer"
+    ],
+    "alternate_cli_reports_byte_identical": true
+  }
+}

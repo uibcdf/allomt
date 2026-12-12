@@ -2,7 +2,9 @@
 
 **Current phase** — Exploratory applications and continued needs elicitation.
 The [Aurora A pilot](aurora_a_tpx2_pilot.md) illustrates the distinction
-between conformational preference and functional change in N10.
+between conformational preference and functional change in N10. The
+[follow-up limits](aurora_a_transfer_validation.md) are exploratory choices
+by the assistant. The researcher has yet to specify acceptable errors.
 **Source:** Diego's complete thirteen-point statement on 2026-11-15,
 recorded as round R01 in [the discussion history](DESIGN_DISCUSSION.md).
 R02 audits coverage and adds research-informed possibilities in separate documents;

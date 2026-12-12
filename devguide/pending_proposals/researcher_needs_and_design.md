@@ -186,3 +186,9 @@ On 2026-12-12 the assistant used [Aurora A](../aurora_a_tpx2_pilot.md)
 as an exploratory case after the request to continue. The researcher
 has yet to select a prediction tolerance or a subsequent system.
 [Pilot scope](https://git.uibcdf.org/MolI/allomt/issues/30)
+
+In the [follow-up](../aurora_a_transfer_validation.md), both predictions
+improved over baseline and missed the assistant's exploratory accuracy
+limits. Q02 remains open for a decision-specific margin and independent
+confirmation with a matched reporter.
+[Comparison scope](https://git.uibcdf.org/MolI/allomt/issues/31)

@@ -85,8 +85,7 @@ apo baseline means that this baseline underestimates the observation.
 [Tests](../tests/test_aurora_a_tpx2_pilot.py) ·
 [Execution](validation/aurora_a_tpx2_pilot_execution.json)
 
-**Proposed next check.** Before applying this rule elsewhere, choose an
-independent matched comparison and specify the largest acceptable
-prediction error in percentage points before reading the outcome. If
-the question concerns catalytic output, require a matched activity
-measurement. The reporter alone cannot answer it.
+**Follow-up.** The [two additional comparisons](aurora_a_transfer_validation.md)
+improved on their baselines but missed the prespecified error limits.
+Independent confirmation with this same reporter remains open. A question
+about catalytic output requires a matched activity measurement.

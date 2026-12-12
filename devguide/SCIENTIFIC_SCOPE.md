@@ -111,5 +111,6 @@ The subsequent increments extend the available comparisons to functional,
 thermodynamic, conformational, mutation and assembly evidence, alongside
 structural site and route decisions. The [Aurora A pilot](aurora_a_tpx2_pilot.md)
 applies existing operations to the transfer of a conformational population
-shift across two preparations.
+shift across two preparations. The [additional forecasts](aurora_a_transfer_validation.md)
+test the rule separately on a DFG-in fraction and a distance center.
 [Implemented capabilities](CAPABILITIES.md) · [Checkpoint](CHECKPOINT.md)

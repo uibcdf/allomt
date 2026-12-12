@@ -302,6 +302,18 @@ fraction distinct from catalytic function. No new scientific objective,
 provider assignment or public interface was agreed.
 [AlloMT #30](https://git.uibcdf.org/MolI/allomt/issues/30)
 
+## R11 — Two Aurora A forecasts, 2026-12-12
+
+Diego asked to continue. The assistant chose two published comparisons and
+fixed numerical predictions and exploratory limits before reading the two
+reserved values. The [results](aurora_a_transfer_validation.md) separate
+improvement over a baseline from accuracy adequate for a decision. Both
+comparisons improved on the baseline and exceeded the point error limits.
+Keep the shift as a comparator for Q02. The acceptable error for a real
+decision and the need for matched activity data remain open. No change to
+the agreed objectives, provider roles or public interface follows.
+[AlloMT #31](https://git.uibcdf.org/MolI/allomt/issues/31)
+
 ## Continuing the discussion
 
 For each later round, record its date, the researcher's new or corrected

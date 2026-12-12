@@ -7,7 +7,8 @@ runnable examples, tests, benchmarks and their results.
 
 The [Aurora A application pilot](aurora_a_tpx2_pilot.md) compares two
 predictions for a published loop population and shows how to repeat the
-calculation with the observation withheld.
+calculation with the observation withheld. The [follow-up](aurora_a_transfer_validation.md)
+checks fixed predictions against two additional reporters.
 
 [Issue tracking](ISSUE_TRACKING.md) records the internal tracker,
 GitHub issue mappings and recovery status.
