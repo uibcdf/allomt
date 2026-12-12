@@ -18,6 +18,8 @@ _DATA = Path(__file__).resolve().parents[1] / "devguide/validation"
 _PROTOCOL = _DATA / "aurora_a_scales_protocol.json"
 _PIN = "e11dfe01ee5058e1b60afb7b6e38fbf20319ec57816874f36b9c1ce0addb3248"
 _OBSERVATIONS = _DATA / "aurora_a_scales_observations.json"
+_ORIGINAL_RATES = "9811cbf32cde9f6cef76e2d0e859e62236d7ae2ef4becf2dd2c8de83d552e9f7"
+_ATP_PIN = "1ddead421688e725fbb4d3ab26a5fcb14c0c265ec10e806fb557795f6225952b"
 _UNITS = {"ap": "1/s", "apparent": "1/min"}
 _ONE = "dimensionless"
 
@@ -195,6 +197,30 @@ def _development(protocol):
     return comparisons
 
 
+def _atp_context(rate_ratios):
+    """Decompose the apparent efficiency change only after scoring Table 1."""
+    evidence = _pinned(_DATA / "aurora_a_atp_context.json", _ATP_PIN)
+    km = {
+        k: _read(evidence["atp_km"][k], "micromolar", f"ATP Km {k.upper()}")
+        for k in "abcd"
+    }
+    for group, before, after in (("source", "a", "b"), ("target", "c", "d")):
+        rate = rate_ratios[group]
+        # (turnover_after / Km_after) / (turnover_before / Km_before)
+        inverse_km = _relative_effect(km[after], km[before])
+        bounds = tuple(
+            r * k for r, k in zip(rate["bounds"], inverse_km["bounds"], strict=True)
+        )
+        evidence[f"{group}_pair"] = {
+            "turnover_ratio": rate,
+            "inverse_km_ratio": inverse_km,
+            "apparent_efficiency_ratio": asdict(
+                ThermodynamicQuantity(rate["value"] * inverse_km["value"], _ONE, bounds)
+            ),
+        }
+    return evidence
+
+
 def run(*, score=False, observations_path=_OBSERVATIONS):
     """Compute both rate forecasts first. Only --score reads outcome data."""
     protocol = _pinned(_PROTOCOL, _PIN)
@@ -252,6 +278,9 @@ def run(*, score=False, observations_path=_OBSERVATIONS):
     ):
         report["common_qualifier"] = scores["ap"]["qualifier"]
     report["retrospective_fractions"] = _development(protocol)
+    if report["observations_sha256"] == _ORIGINAL_RATES:
+        # Pair the published Km data only with the original turnover observations.
+        report["post_hoc_atp"] = _atp_context(scores["apparent"]["rate_ratios"])
     return report
 
 

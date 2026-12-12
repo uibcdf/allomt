@@ -143,6 +143,7 @@ def test_no_observation_access_or_change_to_forecasts(tmp_path):
         (1, 1.1, None),
     ):
         changed = _alternative(tmp_path, ap, apparent)
+        assert "post_hoc_atp" not in changed
         assert changed["forecasts"] == masked["forecasts"]
         assert changed["common_qualifier"] == winner
         assert changed["complete"] is (apparent is not None)
@@ -182,3 +183,29 @@ def test_no_silent_changes_to_historical_inputs(tmp_path):
     path.write_bytes(_REPLAY["_PROTOCOL"].read_bytes() + b" ")
     with pytest.raises(ValueError, match="changed input"):
         _REPLAY["_pinned"](path, _REPLAY["_PIN"])
+
+
+@pytest.mark.parametrize(
+    "pair,rate,km",
+    [
+        ("source_pair", ((0.0016, 0.0002), (0.028, 0.004)), ((157, 12), (76, 6))),
+        ("target_pair", ((1.1, 0.2), (1.9, 0.3)), ((53, 1), (2.2, 0.2))),
+    ],
+)
+def test_post_hoc_efficiency_from_the_two_apparent_turnovers_and_atp_km(pair, rate, km):
+    assert "post_hoc_atp" not in _RUN()
+    evidence = _RUN(score=True)["post_hoc_atp"]
+    assert all(q["unit"] == "micromolar" for q in evidence["atp_km"].values())
+    (r0, _), (r1, _) = rate
+    (k0, _), (k1, _) = km
+    result = evidence[pair]
+    assert result["inverse_km_ratio"]["value"] == pytest.approx(k0 / k1)
+    intervals = [(p - e, p + e) for p, e in (*rate, *km)]
+    folds = [(y / v) / (x / u) for x, y, u, v in product(*intervals)]
+    _check(
+        result["apparent_efficiency_ratio"],
+        "dimensionless",
+        (r1 / k1) / (r0 / k0),
+        min(folds),
+        max(folds),
+    )

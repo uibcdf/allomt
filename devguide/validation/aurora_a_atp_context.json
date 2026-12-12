@@ -1,0 +1,12 @@
+{
+  "role": "Post hoc explanation of the apparent turnover result. All ATP Km values and the paper's interpretation were known. Excluded from forecasts and decisions.",
+  "source": "https://doi.org/10.1074/jbc.M111.312090",
+  "location": "Dodson and Bayliss (2012), Table 1, Km for ATP rows and fitting errors. Equations 1 and 8 motivate the apparent turnover to Km ratio.",
+  "pairing": "Use the apparent rate row only. A and B are T287A/T288A without and with TPX2. C and D are T287A without and with TPX2.",
+  "atp_km": {
+    "a": {"value": 157, "unit": "micromolar", "bounds": [145, 169]},
+    "b": {"value": 76, "unit": "micromolar", "bounds": [70, 82]},
+    "c": {"value": 53, "unit": "micromolar", "bounds": [52, 54]},
+    "d": {"value": 2.2, "unit": "micromolar", "bounds": [2.0, 2.4]}
+  }
+}
