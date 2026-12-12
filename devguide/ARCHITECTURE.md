@@ -4,7 +4,9 @@ These provisional interpretations support future design discussions. The
 [Aurora A pilot](aurora_a_tpx2_pilot.md) composes population shifts and
 a four-condition contrast within one example. The [follow-up](aurora_a_transfer_validation.md)
 keeps the three forecasting inputs separate from the fourth observation.
-The choice of baseline and transfer rule remains local to these examples.
+The [rate comparison](aurora_a_response_scales.md) separates the
+registered scores from the later explanation using ATP Km. The choice
+of baseline and transfer rule remains local to these examples.
 [AlloMT #3](https://git.uibcdf.org/MolI/allomt/issues/3)
 
 Read [the researcher's needs](RESEARCHER_NEEDS.md),

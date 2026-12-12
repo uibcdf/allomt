@@ -192,3 +192,9 @@ improved over baseline and missed the assistant's exploratory accuracy
 limits. Q02 remains open for a decision-specific margin and independent
 confirmation with a matched reporter.
 [Comparison scope](https://git.uibcdf.org/MolI/allomt/issues/31)
+
+The [R12 comparison](../aurora_a_response_scales.md) found different
+answers for absolute and relative changes in activity. Record the endpoint
+and the scale for future Q02 decisions. The choice of assay and acceptable
+prediction error remains open.
+[Rate comparisons](https://git.uibcdf.org/MolI/allomt/issues/32)

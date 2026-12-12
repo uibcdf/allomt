@@ -1,6 +1,6 @@
 # Open design questions
 
-**Status:** updated through R11. P01–P10 and broad objective exploration are
+**Status:** updated through R12. P01–P10 and broad objective exploration are
 accepted; their implementation details remain open. Q12 records that resolution
 and the remaining coordination questions. Q01–Q10 originate in R01; Q11/Q12
 were added in R02.
@@ -60,6 +60,10 @@ comparisons. The two forecasts improved on baseline but exceeded the
 exploratory limits. What prediction error would change the intended decision?
 When should a shift in a state reporter require confirmation against a
 matched activity measurement?
+
+The [R12 rate comparison](aurora_a_response_scales.md) also asks which
+quantity governs a decision. How should the researcher specify a change
+in absolute rate, a fold response or an apparent catalytic efficiency?
 
 ## Q03 — Knowledge retrieval and reported modulators
 

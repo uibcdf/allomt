@@ -73,8 +73,10 @@ The first bounded implementation increment closed under
 [AlloMT #2](https://git.uibcdf.org/MolI/allomt/issues/2). Continue choosing
 examples and increments within the broad product scope. The exploratory
 [Aurora A pilot](aurora_a_tpx2_pilot.md) and its
-[two additional comparisons](aurora_a_transfer_validation.md) exercise P03 and P07. Further
-priorities remain open in the [design issue](https://git.uibcdf.org/MolI/allomt/issues/3).
+[two additional comparisons](aurora_a_transfer_validation.md) exercise P03 and P07.
+The [rate comparison](aurora_a_response_scales.md) extends this exercise
+to catalytic outcomes. Further priorities remain open in the
+[design issue](https://git.uibcdf.org/MolI/allomt/issues/3).
 
 Keep resource discovery open through the [Discussions catalog process](discussions.md).
 Catalog interest, goal acceptance, provider ownership, tool adoption and executed

@@ -464,9 +464,11 @@ contact controls separate upstream support from the shared terminal step.
 The exploratory [Aurora A pilot](aurora_a_tpx2_pilot.md) compares two
 estimates of a fitted population using the existing operations. The
 [infrared and FRET comparisons](aurora_a_transfer_validation.md)
-missed both exploratory accuracy targets. For a new predictive check,
-prioritize an independent comparison with the same reporter, uncertainty
-from repeated measurements and an error margin tied to the intended decision.
+missed both exploratory accuracy targets. The [catalytic comparison](aurora_a_response_scales.md)
+shows the sensitivity of a relative effect to the starting rate and ATP Km.
+Prioritize paired activity and conformational data on the same reporter
+with replicate uncertainty. Specify which rate or efficiency the decision
+uses and its acceptable error before scoring.
 Further implementation priorities remain open.
 [Checkpoint and restart](CHECKPOINT.md#resume-with-a-concrete-study) ·
 [Pilot decision](DESIGN_DISCUSSION.md#r09--resume-with-an-application-pilot-2026-12-05)

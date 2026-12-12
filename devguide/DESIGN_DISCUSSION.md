@@ -314,6 +314,19 @@ decision and the need for matched activity data remain open. No change to
 the agreed objectives, provider roles or public interface follows.
 [AlloMT #31](https://git.uibcdf.org/MolI/allomt/issues/31)
 
+## R12 — Catalytic response scales, 2026-12-12
+
+Diego asked to proceed with competing hypotheses and the search for
+paired activity evidence. The assistant selected two published rate
+comparisons, a 1.5-fold limit and a retrospective check on population
+odds. The [results](aurora_a_response_scales.md) support recording the
+quantity, baseline and scale together for Q02. A separate calculation
+after scoring found much closer TPX2 factors for apparent efficiency
+than for turnover in one study. The assays do not isolate a molecular
+cause. The intended decision, its acceptable error and a matched series
+remain open. The examples leave the public API and provider roles intact.
+[AlloMT #32](https://git.uibcdf.org/MolI/allomt/issues/32)
+
 ## Continuing the discussion
 
 For each later round, record its date, the researcher's new or corrected

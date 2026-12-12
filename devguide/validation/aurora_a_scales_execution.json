@@ -1,0 +1,222 @@
+{
+  "issue": "MolI/allomt#32",
+  "execution_date": "2026-12-12",
+  "forecast_commit": "b4d93b4a9bf9ab7a06fcf1da2a3cea2d40919f18",
+  "first_scoring_commit": "142a76b82adc7b6183c46f4d91ab70efc20f6459",
+  "source_commit": "b0f08ed3b9222157eddd191ad7ac6c60f0563e94",
+  "commands": [
+    "PYTHONPATH=src python examples/replay_aurora_a_response_scales.py forecast.json",
+    "PYTHONPATH=src python examples/replay_aurora_a_response_scales.py scored.json --score"
+  ],
+  "environment": {
+    "profile": "MolI_dev@3.14",
+    "platform": "Linux x86_64",
+    "python": "3.14.10",
+    "import_origin": "Git archives of the two recorded source commits on explicit PYTHONPATH",
+    "pyunitwizard_for_session_check": "0.29.5+5.g4b68ca4"
+  },
+  "example_sha256": "5441daf462979240f7fd8dd3c8ac05f19dedfa776fe6a4a2d4a12513a5fbf308",
+  "protocol_sha256": "e11dfe01ee5058e1b60afb7b6e38fbf20319ec57816874f36b9c1ce0addb3248",
+  "observations_sha256": "9811cbf32cde9f6cef76e2d0e859e62236d7ae2ef4becf2dd2c8de83d552e9f7",
+  "post_hoc_input_sha256": "1ddead421688e725fbb4d3ab26a5fcb14c0c265ec10e806fb557795f6225952b",
+  "forecast_report_sha256": "64fd4066a8d8f67d5daaae01e8b9b0c34c8673e2716d974976029c9b4faa9e60",
+  "first_scored_report_sha256": "50721d63510287968df60774f5379cc82b7640d75d2abf079142cee69c157746",
+  "scored_report_sha256": "6c9d294b447b750eb46c1534d48f18771cce86532586fffad944a6d41a8508f1",
+  "limit": {
+    "value": 1.5,
+    "unit": "dimensionless"
+  },
+  "complete": true,
+  "common_qualifier": null,
+  "rates": {
+    "ap": {
+      "observation": {
+        "value": 2.3,
+        "unit": "1/s",
+        "provenance": "https://doi.org/10.7554/eLife.02667.003 | Zorba et al. Figure 1B caption, phosphorylated plus TPX2, AP rate and quoted error",
+        "bounds": [
+          2.1,
+          2.5
+        ]
+      },
+      "fold_errors": {
+        "baseline": {
+          "value": 2.3,
+          "unit": "dimensionless",
+          "bounds": [
+            1.75,
+            3.125
+          ]
+        },
+        "additive": {
+          "value": 1.5436241610738255,
+          "unit": "dimensionless",
+          "bounds": [
+            1.16991643454039,
+            2.109704641350211
+          ]
+        },
+        "multiplicative": {
+          "value": 21.73913043478261,
+          "unit": "dimensionless",
+          "bounds": [
+            8.533333333333333,
+            68.57142857142857
+          ]
+        }
+      },
+      "increment_difference": {
+        "value": 0.8099999999999998,
+        "unit": "1/s",
+        "bounds": [
+          0.30500000000000016,
+          1.315
+        ]
+      },
+      "qualifier": null
+    },
+    "apparent": {
+      "observation": {
+        "value": 1.9,
+        "unit": "1/min",
+        "provenance": "https://doi.org/10.1074/jbc.M111.312090 | Dodson and Bayliss Table 1, T287A enzyme plus TPX2, pseudo-kcat and fitting error",
+        "bounds": [
+          1.6,
+          2.2
+        ]
+      },
+      "fold_errors": {
+        "baseline": {
+          "value": 1.7272727272727273,
+          "unit": "dimensionless",
+          "bounds": [
+            1.2307692307692308,
+            2.4444444444444446
+          ]
+        },
+        "additive": {
+          "value": 1.6867897727272727,
+          "unit": "dimensionless",
+          "bounds": [
+            1.2024650533593868,
+            2.3855996530036867
+          ]
+        },
+        "multiplicative": {
+          "value": 10.131578947368421,
+          "unit": "dimensionless",
+          "bounds": [
+            5.454545454545454,
+            18.571428571428573
+          ]
+        }
+      },
+      "increment_difference": {
+        "value": 0.7735999999999998,
+        "unit": "1/min",
+        "bounds": [
+          0.26940000000000003,
+          1.2778000000000003
+        ]
+      },
+      "qualifier": null
+    }
+  },
+  "retrospective_fraction_errors": {
+    "tmr": {
+      "baseline": {
+        "value": 0.09,
+        "unit": "dimensionless",
+        "bounds": [
+          0.06,
+          0.12
+        ]
+      },
+      "additive": {
+        "value": 0.01,
+        "unit": "dimensionless",
+        "bounds": [
+          0.0,
+          0.1
+        ]
+      },
+      "odds": {
+        "value": 0.0266141732283465,
+        "unit": "dimensionless",
+        "bounds": [
+          0.0,
+          0.0920245398773006
+        ]
+      }
+    },
+    "ir": {
+      "baseline": {
+        "value": 0.45,
+        "unit": "dimensionless",
+        "bounds": [
+          0.44,
+          0.46
+        ]
+      },
+      "additive": {
+        "value": 0.11,
+        "unit": "dimensionless",
+        "bounds": [
+          0.09,
+          0.13
+        ]
+      },
+      "odds": {
+        "value": 0.1078616352201258,
+        "unit": "dimensionless",
+        "bounds": [
+          0.09,
+          0.1260876468720229
+        ]
+      }
+    }
+  },
+  "post_hoc_apparent_efficiency_ratios": {
+    "source_pair": {
+      "value": 36.151315789473685,
+      "unit": "dimensionless",
+      "bounds": [
+        23.577235772357724,
+        55.183673469387756
+      ]
+    },
+    "target_pair": {
+      "value": 41.611570247933884,
+      "unit": "dimensionless",
+      "bounds": [
+        26.666666666666668,
+        66.0
+      ]
+    }
+  },
+  "verification": {
+    "first_scoring_commit": {
+      "command": "ALLOMT_3LKF_WORKSPACE=/path/to/siblings PYTHONPATH=src python -m pytest --receptor=llm",
+      "passed": 361,
+      "skipped": 0,
+      "failed": 0
+    },
+    "source_commit": {
+      "command": "PYTHONPATH=src python -m pytest --receptor=llm",
+      "passed": 362,
+      "skipped": 1,
+      "failed": 0,
+      "skipped_scope": "Optional 3LKF test already executed on first_scoring_commit. The post hoc change touches only this example, its data and tests."
+    },
+    "guard": "tests/test_aurora_a_response_scales.py",
+    "forecast_only": "Both forecast reports matched. Neither needed the observations file.",
+    "sensitivity": "Tested the published labels and all sixteen corners for each rate row and each ATP decomposition. Compared the odds predictions with logit addition.",
+    "alternate_standard_units": [
+      "percent",
+      "millisecond",
+      "nanometer"
+    ],
+    "alternate_cli_reports_byte_identical": true,
+    "first_scoring_report_unchanged_after_excluding_post_hoc_atp": true
+  }
+}

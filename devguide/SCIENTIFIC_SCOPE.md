@@ -113,4 +113,6 @@ structural site and route decisions. The [Aurora A pilot](aurora_a_tpx2_pilot.md
 applies existing operations to the transfer of a conformational population
 shift across two preparations. The [additional forecasts](aurora_a_transfer_validation.md)
 test the rule separately on a DFG-in fraction and a distance center.
+The [catalytic comparisons](aurora_a_response_scales.md) use separate
+rate observations and distinguish apparent turnover from efficiency.
 [Implemented capabilities](CAPABILITIES.md) · [Checkpoint](CHECKPOINT.md)

@@ -4,7 +4,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 
 <!-- generated: devguide_index -->
 
-### Resolved (27)
+### Resolved (28)
 
 - [`allosteric_dose_selectivity.md`](allosteric_dose_selectivity.md) — [#10](https://github.com/uibcdf/allomt/issues/10) — Select tested modulator concentrations against target and comparator receptor objectives. *(resolved, reproduced)*
 - [`allosteric_measurement_planning.md`](allosteric_measurement_planning.md) — [#11](https://github.com/uibcdf/allomt/issues/11) — Plan measurements under a budget to resolve allosteric design decisions. *(resolved, reproduced)*
@@ -12,6 +12,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`assembly_function.md`](assembly_function.md) — [#17](https://github.com/uibcdf/allomt/issues/17) — Test whether assembly redistribution accounts for an observed functional contrast. *(resolved, reproduced)*
 - [`assembly_measurement_planning.md`](assembly_measurement_planning.md) — [#19](https://github.com/uibcdf/allomt/issues/19) — Plan measurements for unresolved assembly and matched functional decisions. *(resolved, reproduced)*
 - [`assembly_selection.md`](assembly_selection.md) — [#18](https://github.com/uibcdf/allomt/issues/18) — Select exact allosteric exposures against assembly and optional functional objectives. *(resolved, reproduced)*
+- [`aurora_a_response_scales.md`](aurora_a_response_scales.md) — [#32](https://git.uibcdf.org/MolI/allomt/issues/32) — Compare TPX2 effect scales for Aurora A fractions and two catalytic readouts. *(resolved, reproduced)*
 - [`aurora_a_tpx2_pilot.md`](aurora_a_tpx2_pilot.md) — [#30](https://git.uibcdf.org/MolI/allomt/issues/30) — Test transfer of the TPX2 population shift across Aurora A phosphorylation states. *(resolved, reproduced)*
 - [`aurora_a_transfer_validation.md`](aurora_a_transfer_validation.md) — [#31](https://git.uibcdf.org/MolI/allomt/issues/31) — Evaluate two reserved Aurora A observations against fixed TPX2 forecasts. *(resolved, reproduced)*
 - [`conformational_candidate_selection.md`](conformational_candidate_selection.md) — [#8](https://github.com/uibcdf/allomt/issues/8) — Select candidates against declared conformational population and kinetic goals. *(resolved, reproduced)*

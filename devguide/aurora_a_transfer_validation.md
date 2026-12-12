@@ -89,7 +89,7 @@ unit mismatches, ties and the exact limits.
 [Execution receipt](validation/aurora_a_transfer_execution.json) ·
 [Shared source access](shared_development_data.md)
 
-**Next study.** Seek independent data with the same reporter, contrast
-and exposure, including unrounded estimates and replicate uncertainty.
-Choose the error that would change a real decision before scoring that
-study. Keep these two comparisons as development evidence if a model changes.
+**Follow-up.** The [response scale comparison](aurora_a_response_scales.md)
+reuses these data as development evidence and tests separate catalytic
+forecasts. Independent confirmation still requires the same reporter,
+contrast and exposure, including unrounded estimates and replicate uncertainty.

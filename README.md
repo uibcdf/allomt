@@ -155,7 +155,8 @@ connects the result to supplied binding and functional comparisons and
 reports their context compatibility.
 [Population comparison and Aurora A replay](devguide/state_populations.md) ·
 [Aurora A pilot with a withheld TPX2 observation](devguide/aurora_a_tpx2_pilot.md) ·
-[Two forecasts tested against published IR and FRET data](devguide/aurora_a_transfer_validation.md)
+[Two forecasts tested against published IR and FRET data](devguide/aurora_a_transfer_validation.md) ·
+[Catalytic rates and the effect of ATP Km](devguide/aurora_a_response_scales.md)
 
 Use `compare_state_kinetics` for supplied conformational transition rates and
 dwell times. `attach_state_kinetics` adds the comparisons to the design report.
