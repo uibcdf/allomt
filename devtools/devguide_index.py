@@ -7,7 +7,14 @@ import os
 import sys
 from pathlib import Path
 
-from devguide_reports import CLOSED_STATUSES, OPEN_STATUSES, ROOT, Report, validate_all
+from devguide_reports import (
+    CLOSED_STATUSES,
+    ISSUE_TRACKERS,
+    OPEN_STATUSES,
+    ROOT,
+    Report,
+    validate_all,
+)
 
 BEGIN = "<!-- generated: devguide_index -->"
 END = "<!-- /generated -->"
@@ -20,7 +27,7 @@ INDEXES = {
 
 def _issue_link(reference: str) -> str:
     repository, number = reference.rsplit("#", 1)
-    return f"[#{number}](https://github.com/{repository}/issues/{number})"
+    return f"[#{number}]({ISSUE_TRACKERS[repository]}/{number})"
 
 
 def _line(report: Report, base: Path) -> str:

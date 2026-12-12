@@ -8,12 +8,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DEVGUIDE = ROOT / "devguide"
-REPOSITORY = "uibcdf/allomt"
+ISSUE_TRACKERS = {
+    "MolI/allomt": "https://git.uibcdf.org/MolI/allomt/issues",
+    "uibcdf/allomt": "https://github.com/uibcdf/allomt/issues",
+}
 OPEN_STATUSES = ("active", "partial", "blocked", "open")
 CLOSED_STATUSES = ("resolved", "withdrawn", "superseded")
 VERIFICATIONS = {"reproduced", "measured", "inspected", "upstream", "asserted"}
 SEVERITIES = {"critical", "high", "medium", "low"}
-OWN_ISSUE = re.compile(rf"^{re.escape(REPOSITORY)}#[1-9]\d*$")
 ISSUE = re.compile(r"^[\w.-]+/[\w.-]+#[1-9]\d*$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 LOCATIONS = (
@@ -83,8 +85,11 @@ def validate_report(report: Report) -> list[str]:
         for key in ("summary", "issue", "status", "opened", "verification", "area")
         if not fields.get(key)
     ]
-    if not OWN_ISSUE.fullmatch(str(fields.get("issue", ""))):
-        errors.append(f"{prefix}: issue must be {REPOSITORY}#<positive integer>")
+    issue = str(fields.get("issue", ""))
+    if not ISSUE.fullmatch(issue) or issue.partition("#")[0] not in ISSUE_TRACKERS:
+        errors.append(
+            f"{prefix}: issue must identify an AlloMT issue on Forgejo or GitHub"
+        )
     if not DATE.fullmatch(str(fields.get("opened", ""))):
         errors.append(f"{prefix}: opened must be an ISO date")
 

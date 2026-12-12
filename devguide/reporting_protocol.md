@@ -5,7 +5,9 @@ This repository implements the common issue-backed lifecycle defined by
 
 ## Identity and ownership
 
-Component-local work uses `uibcdf/allomt#<number>`. Suite-wide rules and coordinated
+New internal reports use `MolI/allomt#<number>`. Keep `uibcdf/allomt#<number>`
+for GitHub records as described in [issue tracking](ISSUE_TRACKING.md).
+Suite-wide rules and coordinated
 changes use `uibcdf/molsyssuite`. Open the owning issue before creating a queued record.
 Every queued document has an issue, although an incoming issue may await triage without
 a document.

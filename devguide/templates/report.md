@@ -1,6 +1,6 @@
 ---
 summary: One line describing the independently closable theme.
-issue: uibcdf/allomt#1
+issue: MolI/allomt#1
 status: open
 opened: 2026-01-01
 closed:
