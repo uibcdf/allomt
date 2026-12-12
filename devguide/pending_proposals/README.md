@@ -4,8 +4,9 @@ Open proposals following [`reporting_protocol.md`](../reporting_protocol.md).
 
 <!-- generated: devguide_index -->
 
-### Active (2)
+### Active (3)
 
+- [`aurora_a_tpx2_pilot.md`](aurora_a_tpx2_pilot.md) — [#30](https://git.uibcdf.org/MolI/allomt/issues/30) — Test transfer of the TPX2 population shift across Aurora A phosphorylation states. *(active, inspected)*
 - [`discussions_resource_catalog.md`](discussions_resource_catalog.md) — [#4](https://github.com/uibcdf/allomt/issues/4) — Establish and maintain a Discussions catalog of scientific resources and functions. *(active, inspected)*
 - [`researcher_needs_and_design.md`](researcher_needs_and_design.md) — [#3](https://github.com/uibcdf/allomt/issues/3) — Maintain researcher needs and the negotiated AlloMT design across discussion rounds. *(active, inspected)*
 

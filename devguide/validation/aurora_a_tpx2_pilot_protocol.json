@@ -1,0 +1,28 @@
+{
+  "case_id": "aurora_a_tpx2_shift_transfer",
+  "role": "Exploratory retrospective comparison of fitted loop fractions. The comparison row was known when the question was chosen.",
+  "source": {
+    "doi": "https://doi.org/10.1039/C8SC03669A",
+    "table": "https://pubs.rsc.org/en/content/articlepdf/2019/sc/c8sc03669a#page=4",
+    "credit": "Gilburt, Girvan, Blagg, Ying and Dodson, Chemical Science 10, 4069–4076 (2019). Table 1, K224C/S283C apo and TPX2 rows. Percentages and fitting errors expressed as fractions and bounds.",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "phosphorylated_origin": "https://doi.org/10.1002/anie.201704654",
+    "dependence": "The phosphorylated entries reproduce earlier data from Gilburt et al. (2017), Figure 2a and 2g and Table 1. Count each estimate once."
+  },
+  "target": "Human Aurora A kinase domain, K224C/S283C TMR reporter",
+  "conditions": "Single-molecule fluorescence fits, apo versus 5 micromolar TPX2. Use the same reporter and loop assignments across preparations.",
+  "probe": "TPX2(1-43) at 5 micromolar",
+  "primary": "active loop",
+  "sensitivity": "Propagate the published fitting-error ranges as an enclosing rectangle. The zero-margin comparison is descriptive. No joint confidence level or biological equivalence margin is assumed.",
+  "unphosphorylated_receipt_sha256": "3ce407ffae4792674d4ae5728fc35d95ec84301407d577da1511ed15a506b920",
+  "phosphorylated": {
+    "active loop": {
+      "apo": {"value": 0.77, "unit": "dimensionless", "bounds": [0.76, 0.78]},
+      "tpx2": {"value": 0.86, "unit": "dimensionless", "bounds": [0.84, 0.88]}
+    },
+    "inactive loop": {
+      "apo": {"value": 0.23, "unit": "dimensionless", "bounds": [0.22, 0.24]},
+      "tpx2": {"value": 0.14, "unit": "dimensionless", "bounds": [0.12, 0.16]}
+    }
+  }
+}
