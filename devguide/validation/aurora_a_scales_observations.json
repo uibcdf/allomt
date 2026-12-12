@@ -1,0 +1,13 @@
+{
+  "forecast_commit": "b4d93b4a9bf9ab7a06fcf1da2a3cea2d40919f18",
+  "rates": {
+    "ap": {
+      "value": 2.3, "unit": "1/s", "bounds": [2.1, 2.5],
+      "provenance": "https://doi.org/10.7554/eLife.02667.003 | Zorba et al. Figure 1B caption, phosphorylated plus TPX2, AP rate and quoted error"
+    },
+    "apparent": {
+      "value": 1.9, "unit": "1/min", "bounds": [1.6, 2.2],
+      "provenance": "https://doi.org/10.1074/jbc.M111.312090 | Dodson and Bayliss Table 1, T287A enzyme plus TPX2, pseudo-kcat and fitting error"
+    }
+  }
+}
