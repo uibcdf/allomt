@@ -1,0 +1,48 @@
+{
+  "issue": "MolI/allomt#31",
+  "target": "Aurora A kinase",
+  "question": "Does adding the source TPX2 shift to the target baseline improve prediction in both published comparisons?",
+  "exposure": "Published secondary data. Screening showed a qualitative preference for DFG-in with ADP and TPX2. Previous work used binding constants from Ruff et al. Figure 2c. The two papers share investigators. Neither reserved numerical label was read before fixing these forecasts.",
+  "rule": "For each endpoint, A and B are the source without and with TPX2. C is the target without TPX2. Predict the target with TPX2 as C+B-A without clipping. The baseline is C.",
+  "decision": "Require strictly smaller absolute point error than C and absolute point error at most the stated limit. Require both comparisons to pass. An unavailable observation cannot pass. No pooling or refitting.",
+  "limits": "Exploratory choices by the assistant. Five percentage points equal half the pilot source shift. One angstrom equals one displayed increment. Neither threshold is a measured experimental precision.",
+  "sensitivity": "Allow each printed label to vary by half a displayed increment. Propagate the ranges by interval arithmetic. The point decision stays fixed. These ranges describe rounding only.",
+  "comparisons": {
+    "ir": {
+      "credit": "Cyphers et al., Nature Chemical Biology (2017), Figure 1d, DFG-in labels",
+      "doi": "https://doi.org/10.1038/nchembio.2296",
+      "pdf": "https://static1.squarespace.com/static/530562f9e4b06fd3c041e221/t/589919fbb8a79b6ede18b136/1486428669579/nchembio.2296.pdf",
+      "pdf_sha256": "10acddb1f6bb3012e0abff9f54afa6dfe8c2613e2a4bc343a63aeb20ccebeb1a",
+      "endpoint": "DFG-in fraction by infrared spectroscopy",
+      "source": "No nucleotide",
+      "target": "ADP",
+      "reserved": "ADP plus TPX2, DFG-in",
+      "extraction": "Read rows 1, 3 and 2 for A, B and C. Divide integer percentages by 100. Reserve row 4.",
+      "a": {"value": 0.25, "unit": "dimensionless"},
+      "b": {"value": 0.59, "unit": "dimensionless"},
+      "c": {"value": 0.40, "unit": "dimensionless"},
+      "half_increment": {"value": 0.005, "unit": "dimensionless"},
+      "limit": {"value": 0.05, "unit": "dimensionless"},
+      "forecast": {"value": 0.74, "unit": "dimensionless"}
+    },
+    "fret": {
+      "credit": "Ruff et al., eLife 7:e32766 (2018), Figure 2b, distance distribution centers",
+      "doi": "https://doi.org/10.7554/eLife.32766",
+      "pdf": "https://cdn.elifesciences.org/articles/32766/elife-32766-v2.pdf#page=5",
+      "pdf_sha256": "4955104a24e07f26dee9e79e23f75945907e96fc3a8ead423ca404aceebdcba7",
+      "shared_path": "references/aurora_a_thermodynamic/elife-32766-v2.pdf",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "endpoint": "Time-resolved FRET distance center without nucleotide",
+      "source": "Unphosphorylated",
+      "target": "Phosphorylated",
+      "reserved": "Phosphorylated plus TPX2, no nucleotide",
+      "extraction": "Read the printed black and orange labels on the left for A and B. Isolate the black apo label on the right for C. Reserve the right orange label. Exclude both AMPPNP curves.",
+      "a": {"value": 32, "unit": "angstrom"},
+      "b": {"value": 50, "unit": "angstrom"},
+      "c": {"value": 34, "unit": "angstrom"},
+      "half_increment": {"value": 0.5, "unit": "angstrom"},
+      "limit": {"value": 1, "unit": "angstrom"},
+      "forecast": {"value": 52, "unit": "angstrom"}
+    }
+  }
+}
