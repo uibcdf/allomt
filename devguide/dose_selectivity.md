@@ -40,6 +40,12 @@ report = select_allosteric_doses(
 eligible = {row.candidate_id: row.eligible_concentrations for row in report.candidates}
 ```
 
+The objective takes read-only snapshots of `contexts` and `target_states`.
+To change a criterion, construct a new objective with
+`dataclasses.replace(objective, contexts={**objective.contexts, "comparison": new_goal})`
+and score the profiles again. The panel rejects earlier results when the
+reference uses different criteria.
+
 Use `target_states` to add a conformational objective at each dose that requires
 it. Supply the corresponding evidence by compound and concentration in
 `target_conformational`. At those doses the target uses the shared construct,

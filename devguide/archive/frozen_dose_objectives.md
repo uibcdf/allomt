@@ -1,13 +1,13 @@
 ---
 summary: Keep scored dose objectives fixed across reports and panel references.
 issue: MolI/allomt#29
-status: active
+status: resolved
 opened: 2026-12-11
-closed:
+closed: 2026-12-11
 severity: high
 verification: reproduced
 area: [dose-selectivity, decision-panel]
-guard:
+guard: tests/test_dose_decision_panel.py::test_frozen_contexts_prevent_rescoring_a_stale_decision
 normative:
 blocked_by: []
 supersedes: []
@@ -35,3 +35,12 @@ compares the retained objectives when pairing reports with references.
 Prevent edits to both context and target-state mappings. Reject a report
 scored under the old threshold when evaluating the tighter reference.
 Retain replacement of whole objectives and JSON export.
+
+## Outcome
+
+Both mappings now reject edits through the objective, report and panel
+reference. The guard checks that a new objective with a maximum of 0.25
+requires a fresh score and returns `fails`. The target-state control
+also checks deletion and JSON export. Replaying the dose panel and the
+mGluR2/mGluR3 example reproduced both recorded JSON hashes.
+[Changing an objective](../dose_selectivity.md)

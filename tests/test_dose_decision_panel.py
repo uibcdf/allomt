@@ -1,4 +1,5 @@
-from dataclasses import replace
+import json
+from dataclasses import asdict, replace
 
 import pytest
 
@@ -73,6 +74,32 @@ def _reference(objective, case_id, dose, expected, group="source"):
         "reference record",
         "criterion evidence",
     )
+
+
+def test_frozen_contexts_prevent_rescoring_a_stale_decision(study):
+    objective, profiles = study
+    report = select_allosteric_doses({"ligand": profiles}, objective=objective)
+    original = _reference(objective, "original", 1, "meets")
+    stricter = replace(objective.contexts["comparator"], maximum=0.25)
+    with pytest.raises(TypeError):
+        objective.contexts["comparator"] = stricter
+    with pytest.raises(TypeError):
+        report.objective.contexts.update(comparator=stricter)
+    with pytest.raises(TypeError):
+        original.objective.contexts |= {"comparator": stricter}
+
+    assert report.objective.contexts["comparator"].maximum == 1
+    assert report.candidates[0].doses[0].status == "meets"
+    changed = replace(objective, contexts=dict(objective.contexts, comparator=stricter))
+    reference = _reference(changed, "tight", 1, "fails")
+    with pytest.raises(ValueError, match="frozen dose objective"):
+        evaluate_dose_selectivity_panel((reference,), reports={"tight": report})
+    fresh = select_allosteric_doses({"ligand": profiles}, objective=changed)
+    panel = evaluate_dose_selectivity_panel((reference,), reports={"tight": fresh})
+    assert panel.cases[0].selectivity == "fails"
+    payload = json.loads(json.dumps(asdict(panel)))
+    exported = payload["cases"][0]["reference"]["objective"]
+    assert exported["contexts"]["comparator"]["maximum"] == 0.25
 
 
 def test_panel_uses_exact_exposures_and_keeps_uncertain_references_out_of_accuracy(
@@ -210,6 +237,14 @@ def test_baseline_retains_target_conformation_when_required():
     assert row.decision.contexts["target"].status == "meets"
     assert row.decision.joint_target.conformational is None
     assert (row.selectivity, row.target_only) == ("unresolved", "unresolved")
+    with pytest.raises(TypeError):
+        del objective.target_states[2]
+    with pytest.raises(TypeError):
+        selection.objective.target_states.clear()
+    assert row.reference.objective.target_states == {2: state}
+    assert replace(objective, target_states={}) != objective
+    exported = json.loads(json.dumps(asdict(row.reference)))["objective"]
+    assert exported["target_states"]["2.0"]["context"]["state"] == "active"
 
 
 def test_rejects_objective_candidate_and_concentration_mismatches(study):

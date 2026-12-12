@@ -109,9 +109,31 @@ def _at_dose(context, dose):
     return replace(context, objective=replace(objective, criteria=criteria))
 
 
+class _ObjectiveMap(dict):
+    """Read-only snapshot that dataclasses.asdict can traverse for JSON replay."""
+
+    __slots__ = ()
+
+    def _read_only(self, *args, **kwargs):
+        raise TypeError(
+            "dose objective mappings are read-only, replace the objective instead"
+        )
+
+    __setitem__ = __delitem__ = __ior__ = _read_only
+    clear = pop = popitem = setdefault = update = _read_only
+
+    def __reduce__(self):
+        # Copies reconstruct from the entries in one step without item assignment.
+        return type(self), (dict(self),)
+
+
 @dataclass(frozen=True)
 class AllostericDoseObjective:
-    """Declared concentrations and required target and comparator contexts."""
+    """Declared concentrations and required target and comparator contexts.
+
+    Contexts and target states are read-only snapshots. Use dataclasses.replace
+    to define a new objective and rescore the profiles after any change.
+    """
 
     target_context: str
     concentrations: tuple[float, ...]
@@ -129,7 +151,7 @@ class AllostericDoseObjective:
         if not doses or len(doses) != len(set(doses)):
             raise ValueError("declare one or more unique modulator concentrations")
 
-        contexts = dict(self.contexts)
+        contexts = _ObjectiveMap(self.contexts)
         if self.target_context not in contexts or len(contexts) < 2:
             raise ValueError("declare a target and at least one comparator context")
         functional_contexts = {}
@@ -188,7 +210,7 @@ class AllostericDoseObjective:
         object.__setattr__(self, "concentrations", doses)
         object.__setattr__(self, "contexts", contexts)
         object.__setattr__(self, "selectivity_criteria", contrasts)
-        object.__setattr__(self, "target_states", target_states)
+        object.__setattr__(self, "target_states", _ObjectiveMap(target_states))
 
 
 @dataclass(frozen=True)

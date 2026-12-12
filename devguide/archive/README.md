@@ -4,7 +4,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 
 <!-- generated: devguide_index -->
 
-### Resolved (23)
+### Resolved (24)
 
 - [`allosteric_dose_selectivity.md`](allosteric_dose_selectivity.md) — [#10](https://github.com/uibcdf/allomt/issues/10) — Select tested modulator concentrations against target and comparator receptor objectives. *(resolved, reproduced)*
 - [`allosteric_measurement_planning.md`](allosteric_measurement_planning.md) — [#11](https://github.com/uibcdf/allomt/issues/11) — Plan measurements under a budget to resolve allosteric design decisions. *(resolved, reproduced)*
@@ -20,6 +20,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`ensemble_site_selection.md`](ensemble_site_selection.md) — [#20](https://github.com/uibcdf/allomt/issues/20) — State-dependent pocket selection with same-frame route support. *(resolved, reproduced)*
 - [`ensemble_weight_precision.md`](ensemble_weight_precision.md) — [#27](https://git.uibcdf.org/MolI/allomt/issues/27) — Keep weighted route and pocket decisions stable under common rescaling. *(resolved, reproduced)*
 - [`first_scientific_workflow.md`](first_scientific_workflow.md) — [#2](https://github.com/uibcdf/allomt/issues/2) — Deliver reusable allosteric site assessment for pharmacophore-guided design. *(resolved, reproduced)*
+- [`frozen_dose_objectives.md`](frozen_dose_objectives.md) — [#29](https://git.uibcdf.org/MolI/allomt/issues/29) — Keep scored dose objectives fixed across reports and panel references. *(resolved, reproduced)*
 - [`joint_allosteric_candidate_selection.md`](joint_allosteric_candidate_selection.md) — [#9](https://github.com/uibcdf/allomt/issues/9) — Select candidate exposures against joint functional and conformational goals. *(resolved, reproduced)*
 - [`joint_design_decision_panel.md`](joint_design_decision_panel.md) — [#12](https://github.com/uibcdf/allomt/issues/12) — Validate joint design decisions on a reference panel with an explicit baseline. *(resolved, reproduced)*
 - [`mutation_rescue.md`](mutation_rescue.md) — [#14](https://github.com/uibcdf/allomt/issues/14) — Assess functional recovery in an exact double-mutant cycle. *(resolved, reproduced)*
