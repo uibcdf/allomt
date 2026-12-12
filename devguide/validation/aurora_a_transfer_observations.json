@@ -1,0 +1,15 @@
+{
+  "forecast_commit": "3de2c446d92264d227e3681b6db6aaf555d50a20",
+  "observations": {
+    "ir": {
+      "value": 0.85,
+      "unit": "dimensionless",
+      "provenance": "https://doi.org/10.1038/nchembio.2296 | Figure 1d, fourth row, ADP plus TPX2, DFG-in label 85% divided by 100"
+    },
+    "fret": {
+      "value": 54,
+      "unit": "angstrom",
+      "provenance": "https://doi.org/10.7554/eLife.32766 | Figure 2b, lower right, phosphorylated, orange TPX2 label without AMPPNP"
+    }
+  }
+}
