@@ -1,0 +1,109 @@
+{
+  "issue": "MolI/allomt#34",
+  "design": "A and B are the source without and with the fixed probe. C is the target without it. Reserve D with the same probe. Each case names its A, B and C records in order. Forecasts use the assay unit.",
+  "exposure": "Published summaries, controls, adjacent doses and qualitative effects were available. Reserve the seven numerical D entries for this replay only. Rows share controls. No pooling, refitting, substitution or independence claim.",
+  "point_rule": "For each transfer separately, require a valid prediction, strictly smaller point error than baseline C and error at most the limit. Use absolute differences or symmetric fold errors. Invalid predictions have no score. Never clip predictions.",
+  "limits": "Illustrative assistant choices from the earlier M4 margin, Aurora A fraction limit (#31) and fold limit (#32). No biological or experimental precision claim.",
+  "sensitivity": "Repeat separately using each mean plus or minus one stated spread. Intersect measured fractions with [0, 1]. Propagate the rectangular ranges. Report agreement with the limit independently of point improvement. No confidence level or joint coverage claim.",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "studies": {
+    "m4": {
+      "credit": "Vuckovic, Wang, Pham et al., eLife 12:e83477 (2023), Figure 1 – figure supplement 1B, first iperoxo and LY2033298 block. Each named cell starts a mean, SEM and N triplet.",
+      "url": "https://cdn.elifesciences.org/articles/83477/elife-83477-fig1-figsupp1-data1-v1.xlsx",
+      "workbook_sha256": "d1c1277952534f697e4835cc5529192470c25ab6a52a58d9e971838e6c4646b1",
+      "target": "Human wild-type CHRM4",
+      "endpoint": "TruPath Gαi1 activation from normalized BRET area under the curve",
+      "conditions": "HEK293A cells expressing M4 and the Gαi1 TruPath sensor, same 30 minute trace summary",
+      "normalization": "Iperoxo maximum in the LY2033298 series",
+      "source": "0 nM LY2033298",
+      "kind": "additive",
+      "unit": "% of iperoxo maximum",
+      "metric": "absolute",
+      "limit": {"value": 5, "unit": "% of iperoxo maximum"},
+      "spread": "SEM",
+      "controls": {
+        "C4": {"mean": -12.2575323602185, "spread": 3.75290298556317, "n": 4},
+        "C8": {"mean": 49.5880420127648, "spread": 3.05509203454357, "n": 4},
+        "I4": {"mean": 26.5444649361772, "spread": 6.28557302268967, "n": 4},
+        "O4": {"mean": 66.3626357543403, "spread": 6.4096047464117, "n": 4}
+      }
+    },
+    "mglur2": {
+      "credit": "Liauw et al., eLife 11:e78982 (2022), Table 3, state 4. Rows identify modulator and glutamate in micromolar.",
+      "url": "https://elifesciences.org/articles/78982/figures#table3",
+      "target": "Mouse mGluR2 azi-CRD reporter",
+      "endpoint": "Fitted state 4 occupancy",
+      "conditions": "SiMPull single-molecule FRET of the azi-CRD reporter using the same fitted states",
+      "normalization": "State 4 peak area divided by total fitted peak area",
+      "source": "1000 µM glutamate",
+      "kind": "fraction",
+      "unit": "dimensionless",
+      "metric": "absolute",
+      "limit": {"value": 0.05, "unit": "dimensionless"},
+      "spread": "SEM",
+      "controls": {
+        "None/1000": {"mean": 0.60386, "spread": 0.01743},
+        "BINA/1000": {"mean": 0.74162, "spread": 0.01093},
+        "MNI-137/1000": {"mean": 0.10725, "spread": 0.00734},
+        "None/15": {"mean": 0.4047, "spread": 0.09147},
+        "None/0": {"mean": 0.00792, "spread": 0.00792}
+      }
+    },
+    "pkm2": {
+      "credit": "Macpherson et al., eLife 8:e45068 (2019), Table 3, kcat column and Figure 3B. The apo label permits residual FBP.",
+      "url": "https://doi.org/10.7554/eLife.45068.011",
+      "target": "Human PKM2",
+      "endpoint": "Reported steady-state kcat from the PEP titration",
+      "conditions": "5 nM PKM2, 5 mM ADP, pH 7.5 and 37 °C in the same kinetic assay",
+      "normalization": "Catalytic turnover per reported enzyme active-site pool",
+      "source": "Preincubated with 2 µM FBP",
+      "kind": "positive",
+      "unit": "1/s",
+      "metric": "fold",
+      "limit": {"value": 1.5, "unit": "dimensionless"},
+      "spread": "Reported plus/minus value",
+      "controls": {
+        "FBP": {"mean": 356.7, "spread": 25.7},
+        "FBP + Phe": {"mean": 222.3, "spread": 6.3},
+        "apo": {"mean": 349.3, "spread": 40.9}
+      }
+    }
+  },
+  "cases": {
+    "m4_300": {
+      "study": "m4", "probe": "1 nM iperoxo", "background": "300 nM LY2033298",
+      "abc": ["C4", "C8", "I4"], "reserved": "I8",
+      "forecast": {"baseline": 26.5444649361772, "additive": 88.3900393091605}
+    },
+    "m4_3000": {
+      "study": "m4", "probe": "1 nM iperoxo", "background": "3000 nM LY2033298",
+      "abc": ["C4", "C8", "O4"], "reserved": "O8",
+      "forecast": {"baseline": 66.3626357543403, "additive": 128.2082101273236}
+    },
+    "bina_15": {
+      "study": "mglur2", "probe": "10 µM BINA", "background": "15 µM glutamate",
+      "abc": ["None/1000", "BINA/1000", "None/15"], "reserved": "BINA/15",
+      "forecast": {"baseline": 0.4047, "additive": 0.54246, "odds": 0.561416166904666}
+    },
+    "bina_0": {
+      "study": "mglur2", "probe": "10 µM BINA", "background": "0 µM glutamate",
+      "abc": ["None/1000", "BINA/1000", "None/0"], "reserved": "BINA/0",
+      "forecast": {"baseline": 0.00792, "additive": 0.14568, "odds": 0.01480927425654072}
+    },
+    "mni_15": {
+      "study": "mglur2", "probe": "5 µM MNI-137", "background": "15 µM glutamate",
+      "abc": ["None/1000", "MNI-137/1000", "None/15"], "reserved": "MNI-137/15",
+      "forecast": {"baseline": 0.4047, "additive": -0.09191, "odds": 0.05085234419587806}
+    },
+    "mni_0": {
+      "study": "mglur2", "probe": "5 µM MNI-137", "background": "0 µM glutamate",
+      "abc": ["None/1000", "MNI-137/1000", "None/0"], "reserved": "MNI-137/0",
+      "forecast": {"baseline": 0.00792, "additive": -0.48869, "odds": 0.0006287604420282647}
+    },
+    "pkm2_phe": {
+      "study": "pkm2", "probe": "400 µM L-phenylalanine", "background": "No added FBP",
+      "abc": ["FBP", "FBP + Phe", "apo"], "reserved": "Phe",
+      "forecast": {"baseline": 349.3, "additive": 214.9, "multiplicative": 217.68822539949537}
+    }
+  }
+}
