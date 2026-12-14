@@ -8,6 +8,9 @@ by the assistant. The [rate comparisons](aurora_a_response_scales.md)
 illustrate how the choice of functional endpoint matters for N01.
 The [response scale comparison](response_scales.md) lets a researcher
 specify acceptable errors for each study. No general tolerance is agreed.
+The [seven comparisons](response_transfer_panel.md) illustrate why N01
+can also require a reference prediction for judging improvement.
+
 **Source:** Diego's complete thirteen-point statement on 2026-11-15,
 recorded as round R01 in [the discussion history](DESIGN_DISCUSSION.md).
 R02 audits coverage and adds research-informed possibilities in separate documents;

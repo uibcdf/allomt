@@ -98,7 +98,8 @@ Use `compare_response_scales` to test whether a probe effect transfers
 between preparations. Compare a fixed increment, a factor for positive
 measurements or an odds ratio for fractions. The result separates assay
 matching from agreement within your error tolerance.
-[Worked example and uncertainty](devguide/response_scales.md)
+[Worked example and uncertainty](devguide/response_scales.md) ·
+[Seven comparisons in M4, mGluR2 and PKM2](devguide/response_transfer_panel.md)
 
 Use `select_functional_candidates` to apply a declared modulation and
 intervention-only objective to measured profiles and check the contributing

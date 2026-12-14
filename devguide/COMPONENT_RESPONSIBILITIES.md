@@ -24,6 +24,9 @@ contracts or the central member registry.
 
 ## Distinctions that prevent accidental overlap
 
+- In the [mGluR2 transfer example](response_transfer_panel.md), AlloMT
+  compares the authors' reported occupancies. The example consumes fitted
+  state fractions and leaves state inference with its existing owners.
 - **Binding energy and FEL:** BindingMT owns binding-specific energetic endpoints.
   LandscapeMT's intended general conformational free-energy/state analyses are
   a different operation domain. AlloMT defines the allosteric comparison and

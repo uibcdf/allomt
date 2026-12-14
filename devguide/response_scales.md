@@ -146,6 +146,14 @@ unrepresentable factors raise errors. Convert values and bounds to a
 common explicit unit before building the readouts. The operation performs
 no unit conversion or session configuration.
 
+## Compare published backgrounds
+
+The [M4, mGluR2 and PKM2 replay](response_transfer_panel.md) illustrates
+three reasons to inspect the target control. A transferred increment can
+improve a prediction while missing the limit. A finite point estimate
+for odds can lose its interval when a control range reaches zero. A
+turnover prediction can meet the limit while the control does better.
+
 ## Aurora A regression
 
 The [Aurora A example](../examples/replay_aurora_a_response_scales.py)

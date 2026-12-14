@@ -1,6 +1,6 @@
 # Open design questions
 
-**Status:** updated through R13. P01–P10 and broad objective exploration are
+**Status:** updated through R14. P01–P10 and broad objective exploration are
 accepted; their implementation details remain open. Q12 records that resolution
 and the remaining coordination questions. Q01–Q10 originate in R01; Q11/Q12
 were added in R02.
@@ -66,7 +66,10 @@ quantity governs a decision. How should the researcher specify a change
 in absolute rate, a fold response or an apparent catalytic efficiency?
 The [R13 operation](response_scales.md) accepts absolute and fold limits.
 Choosing a scientifically meaningful limit and justifying common
-calibration remain study decisions.
+calibration remain study decisions. In the [R14 PKM2 example](response_transfer_panel.md),
+the transferred factor meets the point limit and the target control
+performs better. What improvement over the control would change the
+decision, and what paired data would establish it?
 
 ## Q03 — Knowledge retrieval and reported modulators
 

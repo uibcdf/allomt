@@ -203,3 +203,8 @@ The [R13 operation](../response_scales.md) provides a reusable check
 of assay compatibility and response predictions across preparations.
 The assay, calibration and tolerance for a new study remain open.
 [Implementation scope](https://git.uibcdf.org/MolI/allomt/issues/33)
+
+The [R14 panel](../response_transfer_panel.md) distinguishes meeting an
+accuracy limit from improving on the target control. Q02 remains open
+on a decision-specific improvement and its uncertainty.
+[Study scope](https://git.uibcdf.org/MolI/allomt/issues/34)

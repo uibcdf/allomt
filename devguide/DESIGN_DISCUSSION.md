@@ -339,6 +339,18 @@ remains open for the scientific choice of reference and acceptable error.
 The existing provider responsibilities remain unchanged.
 [AlloMT #33](https://git.uibcdf.org/MolI/allomt/issues/33)
 
+## R14 — Effects across assay backgrounds, 2026-12-14
+
+After Diego asked to continue, the assistant chose seven [published
+comparisons](response_transfer_panel.md) across M4, mGluR2 and PKM2.
+Five transferred point predictions across four cases improved on
+their control and met the exploratory limits. Each either crossed the
+limit under the stated sensitivity analysis or lost its odds interval.
+Q02 remains open on the required gain over a reference and the paired
+evidence needed to establish it. This application adds no new API,
+provider role or agreed threshold.
+[AlloMT #34](https://git.uibcdf.org/MolI/allomt/issues/34)
+
 ## Continuing the discussion
 
 For each later round, record its date, the researcher's new or corrected

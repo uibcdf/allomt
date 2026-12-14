@@ -1,0 +1,107 @@
+{
+  "issue": "MolI/allomt#34",
+  "execution_date": "2026-12-14",
+  "forecast_commit": "0838d16bb4f08dd52bfd35ef4513d7a4d04a24a9",
+  "source_commit": "5415a3ff356b71366bcd00cc56a83e63a8bd892a",
+  "protocol_sha256": "b3e3a51c8001da81d07993be33aabb4f0a3a9f4cd8dd0b2807e2f62ca20bc297",
+  "observations_sha256": "352241ae10053a4ef7c67ae9d710addb464f9aaa93f406b1164f1848135f9b29",
+  "example_sha256": "4fb130bdda45465d34e50a2a7d6b545e23f8ca97f3c5fbcc5345e13a88f5a090",
+  "module_sha256": "77998985ac4b519e17ae2fb4e3aea8b361b25d505e9af760944215b5eaa35c7e",
+  "source_checks": {
+    "M4": "Checked means, SEMs and N against the six workbook triplets in the pinned sheet.",
+    "mGluR2": "Checked the nine state 4 means and SEMs against Liauw et al. Table 3.",
+    "PKM2": "Checked the four kcat means and spreads against Macpherson et al. Table 3.",
+    "reused_controls": "The seven distinct A and B means and spreads match the earlier protocols."
+  },
+  "environment": {
+    "profile": "MolI_dev@3.14",
+    "python": "3.14.10",
+    "platform": "Linux x86_64"
+  },
+  "reports": {
+    "forecast_sha256": "50acd743acbcc70607c6d803d2358482faf951fffeefd58379b55cc8d06be041",
+    "scored_sha256": "bc38162cf655bd0f2b0f96c6da3d2ece7219a69944b602f173a8c22c72f9ab38",
+    "point_passes": {
+      "m4_300": [
+        "additive"
+      ],
+      "m4_3000": [],
+      "bina_15": [
+        "additive",
+        "odds"
+      ],
+      "bina_0": [
+        "odds"
+      ],
+      "mni_15": [
+        "odds"
+      ],
+      "mni_0": [],
+      "pkm2_phe": []
+    },
+    "sensitivity_status_by_scale": {
+      "m4_300": {
+        "baseline": "outside_tolerance",
+        "additive": "unresolved"
+      },
+      "m4_3000": {
+        "baseline": "outside_tolerance",
+        "additive": "outside_tolerance"
+      },
+      "bina_15": {
+        "baseline": "unresolved",
+        "additive": "unresolved",
+        "odds": "unresolved"
+      },
+      "bina_0": {
+        "baseline": "within_tolerance",
+        "additive": "outside_tolerance",
+        "odds": "undefined_odds"
+      },
+      "mni_15": {
+        "baseline": "outside_tolerance",
+        "additive": "outside_domain",
+        "odds": "unresolved"
+      },
+      "mni_0": {
+        "baseline": "within_tolerance",
+        "additive": "outside_domain",
+        "odds": "undefined_odds"
+      },
+      "pkm2_phe": {
+        "baseline": "within_tolerance",
+        "additive": "unresolved",
+        "multiplicative": "unresolved"
+      }
+    }
+  },
+  "installed_check": {
+    "build": "python -m pip install --no-index --no-deps --no-build-isolation --target <scratch>/installed <source-archive>",
+    "origin": "Temporary install first on sys.path in an isolated interpreter outside the checkout. The installed response_scales.py matched the source archive.",
+    "tests": [
+      "tests/test_response_transfer_panel.py",
+      "tests/test_response_scales.py"
+    ],
+    "passed": 43,
+    "pyunitwizard_standard_units": [
+      "millisecond",
+      "nanometer",
+      "percent"
+    ],
+    "policy_preserved": true,
+    "both_reports_byte_identical_with_alternate_units": true,
+    "existing_output_refused": true
+  },
+  "suite": {
+    "source": "Git archives of the scoring revision and the two provider source trees, with the existing ElastNetMT native extension. Other imports follow the shared development environment.",
+    "command": "ALLOMT_3LKF_WORKSPACE=<providers> PYTHONPATH=src:<providers>/elastnetmt:<providers>/topomt python -m pytest --receptor=llm",
+    "entry_point": "pytest.main with the same options after checking import origins. OMP, OpenBLAS, MKL and Numba thread limits set to one.",
+    "elastnetmt_commit": "cd0d9835b3fc5c63bda22c1f21fb4eea04637cf7",
+    "elastnetmt_rust_sha256": "239331ab70f7ac84202a39e3cac33e216be2fdc68ea6f0225404f57a05fc7e87",
+    "topomt_commit": "a70d7c71d6f56390110bc910b46a84d626f2dab1",
+    "3lkf_pdb_sha256": "a93ea31a4001fcd66bf4f3ada9b4038a7d8ac9d944c2b4f2f3ec9398eaa6403c",
+    "passed": 408,
+    "skipped": 0,
+    "failed": 0
+  }
+}

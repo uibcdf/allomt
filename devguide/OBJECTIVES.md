@@ -77,7 +77,8 @@ examples and increments within the broad product scope. The exploratory
 The [rate comparison](aurora_a_response_scales.md) extends this exercise
 to catalytic outcomes. The [response scale operation](response_scales.md)
 generalizes the comparison while leaving the choice of tolerance to the
-study. Further priorities remain open in the
+study. The [M4, mGluR2 and PKM2 comparison](response_transfer_panel.md)
+tests that approach on three more endpoints. Further priorities remain open in the
 [design issue](https://git.uibcdf.org/MolI/allomt/issues/3).
 
 Keep resource discovery open through the [Discussions catalog process](discussions.md).

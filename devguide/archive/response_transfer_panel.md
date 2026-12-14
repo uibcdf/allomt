@@ -1,13 +1,13 @@
 ---
 summary: Test probe response transfer across published M4, mGluR2 and PKM2 backgrounds.
 issue: MolI/allomt#34
-status: active
+status: resolved
 opened: 2026-12-14
-closed:
+closed: 2026-12-14
 severity: medium
-verification: inspected
+verification: reproduced
 area: [functional, scientific-design]
-guard:
+guard: tests/test_response_transfer_panel.py
 normative:
 blocked_by: []
 supersedes: []
@@ -39,3 +39,17 @@ Reproduce predictions without the outcomes. Score the separate observations
 offline. Check the unchanged-control comparator, point decisions, sensitivity
 to the reported spreads, boundary behavior and provenance in durable tests.
 Retain misses and unscorable predictions.
+
+## Outcome
+
+The [published comparisons](../response_transfer_panel.md) reproduce all
+seven registered cases. Four cases have at least one transfer that improves
+on the control and meets the point limit. None of those transfers stays
+within the limit throughout the stated sensitivity analysis. The raw
+negative MNI-137 predictions remain unscored. A control range reaching
+zero blocks two odds intervals while still allowing point forecasts.
+
+The [replay](../../examples/replay_response_transfer_panel.py) runs the
+same public operation with and without ranges. The [execution record](../validation/response_transfer_panel_execution.json)
+identifies the forecast and scoring revisions, data checks and environment.
+The original studies and public interface are unchanged.

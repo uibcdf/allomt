@@ -12,7 +12,8 @@ checks fixed predictions against two additional reporters. The
 [rate comparison](aurora_a_response_scales.md) explains why the absolute
 and relative changes in activity can lead to different conclusions.
 Use [response scales](response_scales.md) to compare those hypotheses
-on another pair of preparations.
+on another pair of preparations. The [M4, mGluR2 and PKM2 replay](response_transfer_panel.md)
+shows when a small prediction error still loses to the target control.
 
 [Issue tracking](ISSUE_TRACKING.md) records the internal tracker,
 GitHub issue mappings and recovery status.

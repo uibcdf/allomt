@@ -9,6 +9,9 @@ registered scores from the later explanation using ATP Km. The
 [response scale operation](response_scales.md) now owns comparison
 of supplied probe responses and error ranges. The example retains
 the study-specific ranking, point decisions and ATP analysis.
+The [seven-case replay](response_transfer_panel.md) calls the same
+operation twice so a boundary in a sensitivity range preserves the
+separate point estimate.
 [AlloMT #3](https://git.uibcdf.org/MolI/allomt/issues/3)
 
 Read [the researcher's needs](RESEARCHER_NEEDS.md),
