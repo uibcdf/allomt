@@ -2,16 +2,16 @@
 
 import argparse
 import json
-from dataclasses import asdict
-from fractions import Fraction
+from dataclasses import asdict, replace
 from hashlib import sha256
 from pathlib import Path
 
 from allomt import (
     FunctionalAssay,
     FunctionalReadout,
+    ProbeResponse,
     ThermodynamicQuantity,
-    assess_functional_modulation,
+    compare_response_scales,
 )
 
 _DATA = Path(__file__).resolve().parents[1] / "devguide/validation"
@@ -42,60 +42,24 @@ def _read(record, unit, label):
     return q
 
 
-def _odds(p):
-    return p / (1 - p)
+def _rate_pairs(case, unit):
+    a, b, c = [_read(case[k], unit, case["doi"]) for k in "abc"]
+    assay = FunctionalAssay(
+        "Aurora A",
+        case["endpoint"],
+        "TPX2",
+        f"{case['source']} to {case['target']}",
+        case["doi"],
+        unit,
+    )
+    return (
+        ProbeResponse(assay, case["source"], case["credit"], "positive", a, b),
+        ProbeResponse(assay, case["target"], case["credit"], "positive", c, None),
+    )
 
 
-def _odds_forecast(a, b, c):
-    odds = _odds(c) * _odds(b) / _odds(a)
-    return odds / (1 + odds)
-
-
-def _numbers(q):
-    # Keep the printed decimals exact for fold thresholds and strict ties.
-    return tuple(Fraction(str(x)) for x in (q.value, *q.bounds))
-
-
-def _relative_effect(before, after):
-    x, low, high = _numbers(before)
-    y, left, right = _numbers(after)
-    if before.unit == _ONE:
-        x, low, high, y, left, right = map(_odds, (x, low, high, y, left, right))
-    return asdict(ThermodynamicQuantity(y / x, _ONE, (left / high, right / low)))
-
-
-def _predict(a, b, c):
-    """Both transfer rules decrease in A and increase in B and C."""
-    av, al, ah = _numbers(a)
-    bv, bl, bh = _numbers(b)
-    cv, cl, ch = _numbers(c)
-    rules = {"baseline": lambda x, y, z: z, "additive": lambda x, y, z: z + y - x}
-    if a.unit == _ONE:
-        rules["odds"] = _odds_forecast
-    else:
-        rules["multiplicative"] = lambda x, y, z: z * y / x
-    predictions = {}
-    for name, rule in rules.items():
-        point = rule(av, bv, cv)
-        low = rule(ah, bl, cl)
-        high = rule(al, bh, ch)
-        if low <= 0 or (a.unit == _ONE and high >= 1):
-            raise ValueError(f"{name} forecast range outside this comparison's domain")
-        predictions[name] = ThermodynamicQuantity(point, a.unit, (low, high))
-    return predictions
-
-
-def _error(prediction, observation):
-    """A range spanning equality has minimum fold error one or absolute error zero."""
-    p, lo, hi = _numbers(prediction)
-    d, left, right = _numbers(observation)
-    if prediction.unit == _ONE:
-        point = abs(p - d)
-        bounds = max(0, lo - right, left - hi), max(hi - left, right - lo)
-    else:
-        point = max(p / d, d / p)
-        bounds = max(1, lo / right, left / hi), max(hi / left, right / lo)
-    return point, asdict(ThermodynamicQuantity(point, _ONE, bounds))
+def _predictions(comparison):
+    return {name: asdict(row.prediction) for name, row in comparison.results.items()}
 
 
 def _qualifier(errors, limit):
@@ -107,36 +71,28 @@ def _qualifier(errors, limit):
     return None
 
 
-def _score(controls, forecasts, d, endpoint, intervention, limit=None):
-    a, b, c = controls
-    contrast = assess_functional_modulation(
-        FunctionalAssay(
-            "Aurora A", endpoint, "TPX2", intervention, a.provenance, a.unit
-        ),
-        basal=a,
-        probe_only=b,
-        intervention_only=c,
-        combined=d,
-        neutral_margin=0,
-    )
+def _score(comparison):
+    # Preserve the registered point-error rule and the original report shape.
+    contrast = comparison.contrast
+    rates = comparison.error_metric == "fold"
+    relative = comparison.results["multiplicative" if rates else "odds"]
+    errors = {name: asdict(result.error) for name, result in comparison.results.items()}
     row = {
         "assay": asdict(contrast.assay),
-        "observation": asdict(d),
+        "observation": asdict(contrast.combined),
         "source_increment": asdict(contrast.probe_effect),
         "target_increment": asdict(contrast.probe_effect_with_intervention),
         "increment_difference": asdict(contrast.modulation),
-        "odds_ratios" if a.unit == _ONE else "rate_ratios": {
-            "source": _relative_effect(a, b),
-            "target": _relative_effect(c, d),
+        "rate_ratios" if rates else "odds_ratios": {
+            "source": asdict(relative.source_effect),
+            "target": asdict(relative.target_effect),
         },
+        "fold_errors" if rates else "absolute_errors": errors,
     }
-    errors = {name: _error(pred, d) for name, pred in forecasts.items()}
-    if limit is None:
-        row["absolute_errors"] = {name: e[1] for name, e in errors.items()}
-    else:
-        row["fold_errors"] = {name: e[1] for name, e in errors.items()}
+    if rates:
         row["qualifier"] = _qualifier(
-            {name: e[0] for name, e in errors.items()}, Fraction(str(limit))
+            {name: error["value"] for name, error in errors.items()},
+            comparison.tolerance.value,
         )
     return row
 
@@ -181,18 +137,28 @@ def _known_fractions(protocol):
 def _development(protocol):
     comparisons = {}
     for key, source, records in _known_fractions(protocol):
-        controls = [_read(q, _ONE, source) for q in records[:3]]
-        predictions = _predict(*controls)
-        d = _read(records[3], _ONE, source)
+        a, b, c, d = [_read(q, _ONE, source) for q in records]
+        first, second = (
+            ("unphosphorylated", "phosphorylated")
+            if key == "tmr"
+            else ("no nucleotide", "ADP")
+        )
+        assay = FunctionalAssay(
+            "Aurora A",
+            key,
+            "TPX2",
+            "phosphorylation" if key == "tmr" else "ADP",
+            source,
+            _ONE,
+        )
+        comparison = compare_response_scales(
+            ProbeResponse(assay, first, source, "fraction", a, b),
+            ProbeResponse(assay, second, source, "fraction", c, d),
+            tolerance=ThermodynamicQuantity(0, _ONE),
+        )
         comparisons[key] = {
-            "predictions": {name: asdict(p) for name, p in predictions.items()},
-            **_score(
-                controls,
-                predictions,
-                d,
-                key,
-                "phosphorylation" if key == "tmr" else "ADP",
-            ),
+            "predictions": _predictions(comparison),
+            **_score(comparison),
         }
     return comparisons
 
@@ -204,10 +170,24 @@ def _atp_context(rate_ratios):
         k: _read(evidence["atp_km"][k], "micromolar", f"ATP Km {k.upper()}")
         for k in "abcd"
     }
-    for group, before, after in (("source", "a", "b"), ("target", "c", "d")):
+    assay = FunctionalAssay(
+        "Aurora A",
+        "ATP Km",
+        "TPX2",
+        "T287A/T288A to T287A",
+        evidence["source"],
+        "micromolar",
+    )
+    for group, preparation, before, after in (
+        ("source", "T287A/T288A", "a", "b"),
+        ("target", "T287A", "c", "d"),
+    ):
         rate = rate_ratios[group]
         # (turnover_after / Km_after) / (turnover_before / Km_before)
-        inverse_km = _relative_effect(km[after], km[before])
+        pair = ProbeResponse(
+            assay, preparation, evidence["location"], "positive", km[before], km[after]
+        )
+        inverse_km = asdict(pair.factor(inverse=True))
         bounds = tuple(
             r * k for r, k in zip(rate["bounds"], inverse_km["bounds"], strict=True)
         )
@@ -227,13 +207,17 @@ def run(*, score=False, observations_path=_OBSERVATIONS):
     limit = protocol["limit"]
     if limit["unit"] != _ONE or limit["value"] < 1:
         raise ValueError("expected a dimensionless fold limit of at least one")
-    controls, forecasts = {}, {}
+    tolerance = ThermodynamicQuantity(**limit)
+    pairs, forecasts = {}, {}
     for key, unit in _UNITS.items():
         case = protocol["rates"][key]
-        controls[key] = [_read(case[k], unit, case["doi"]) for k in "abc"]
-        forecasts[key] = _predict(*controls[key])
+        pairs[key] = _rate_pairs(case, unit)
+        comparison = compare_response_scales(
+            *pairs[key], tolerance=tolerance, error_metric="fold"
+        )
+        forecasts[key] = _predictions(comparison)
         for name in ("additive", "multiplicative"):
-            q = forecasts[key][name]
+            q = comparison.results[name].prediction
             if case[name] != {"value": q.value, "unit": q.unit}:
                 raise ValueError(f"{key} differs from registered {name} forecast")
     report = {
@@ -242,10 +226,7 @@ def run(*, score=False, observations_path=_OBSERVATIONS):
         "score": protocol["score"],
         "protocol_sha256": _PIN,
         "limit": limit,
-        "forecasts": {
-            key: {name: asdict(q) for name, q in group.items()}
-            for key, group in forecasts.items()
-        },
+        "forecasts": forecasts,
     }
     if not score:
         return report
@@ -259,15 +240,15 @@ def run(*, score=False, observations_path=_OBSERVATIONS):
         if record is None:
             scores[key] = None
             continue
-        case = protocol["rates"][key]
         d = _read(record, unit, record["provenance"])
+        source, target = pairs[key]
         scores[key] = _score(
-            controls[key],
-            forecasts[key],
-            d,
-            case["endpoint"],
-            f"{case['source']} to {case['target']}",
-            limit["value"],
+            compare_response_scales(
+                source,
+                replace(target, with_probe=d),
+                tolerance=tolerance,
+                error_metric="fold",
+            )
         )
     report["rates"] = scores
     report["complete"] = None not in scores.values()

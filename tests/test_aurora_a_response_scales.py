@@ -1,4 +1,5 @@
 import json
+from dataclasses import replace
 from itertools import product
 from math import exp, log
 from pathlib import Path
@@ -6,9 +7,29 @@ from runpy import run_path
 
 import pytest
 
+from allomt import ThermodynamicQuantity, compare_response_scales
+
 _ROOT = Path(__file__).resolve().parents[1]
 _REPLAY = run_path(str(_ROOT / "examples/replay_aurora_a_response_scales.py"))
 _RUN = _REPLAY["run"]
+
+
+@pytest.mark.parametrize("key", ["ap", "apparent"])
+def test_range_decisions_stay_separate_from_the_registered_point_test(key):
+    protocol = json.loads(_REPLAY["_PROTOCOL"].read_bytes())
+    observation = json.loads(_REPLAY["_OBSERVATIONS"].read_bytes())["rates"][key]
+    unit = _REPLAY["_UNITS"][key]
+    source, target = _REPLAY["_rate_pairs"](protocol["rates"][key], unit)
+    d = _REPLAY["_read"](observation, unit, observation["provenance"])
+    report = compare_response_scales(
+        source,
+        replace(target, with_probe=d),
+        tolerance=ThermodynamicQuantity(**protocol["limit"]),
+        error_metric="fold",
+    )
+    assert report.results["additive"].status == "unresolved"
+    assert report.results["multiplicative"].status == "outside_tolerance"
+    assert _RUN(score=True)["rates"][key]["qualifier"] is None
 
 
 def _check(q, unit, point, lo, hi):
