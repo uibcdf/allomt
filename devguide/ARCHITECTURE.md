@@ -5,8 +5,10 @@ These provisional interpretations support future design discussions. The
 a four-condition contrast within one example. The [follow-up](aurora_a_transfer_validation.md)
 keeps the three forecasting inputs separate from the fourth observation.
 The [rate comparison](aurora_a_response_scales.md) separates the
-registered scores from the later explanation using ATP Km. The choice
-of baseline and transfer rule remains local to these examples.
+registered scores from the later explanation using ATP Km. The
+[response scale operation](response_scales.md) now owns comparison
+of supplied probe responses and error ranges. The example retains
+the study-specific ranking, point decisions and ATP analysis.
 [AlloMT #3](https://git.uibcdf.org/MolI/allomt/issues/3)
 
 Read [the researcher's needs](RESEARCHER_NEEDS.md),

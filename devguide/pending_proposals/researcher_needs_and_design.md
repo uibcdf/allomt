@@ -198,3 +198,8 @@ answers for absolute and relative changes in activity. Record the endpoint
 and the scale for future Q02 decisions. The choice of assay and acceptable
 prediction error remains open.
 [Rate comparisons](https://git.uibcdf.org/MolI/allomt/issues/32)
+
+The [R13 operation](../response_scales.md) provides a reusable check
+of assay compatibility and response predictions across preparations.
+The assay, calibration and tolerance for a new study remain open.
+[Implementation scope](https://git.uibcdf.org/MolI/allomt/issues/33)

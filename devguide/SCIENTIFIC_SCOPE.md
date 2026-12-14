@@ -115,4 +115,7 @@ shift across two preparations. The [additional forecasts](aurora_a_transfer_vali
 test the rule separately on a DFG-in fraction and a distance center.
 The [catalytic comparisons](aurora_a_response_scales.md) use separate
 rate observations and distinguish apparent turnover from efficiency.
+The [response scale comparison](response_scales.md) applies to declared
+readout pairs. Its interval verdict concerns agreement with an observation
+under the caller's assumptions. It does not establish a molecular mechanism.
 [Implemented capabilities](CAPABILITIES.md) · [Checkpoint](CHECKPOINT.md)

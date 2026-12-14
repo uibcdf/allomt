@@ -1,0 +1,63 @@
+{
+  "issue": "MolI/allomt#33",
+  "execution_date": "2026-12-14",
+  "source_commit": "9fdb9c9fb803ec41ffbd4e15a814c950e8dd7753",
+  "module_sha256": "77998985ac4b519e17ae2fb4e3aea8b361b25d505e9af760944215b5eaa35c7e",
+  "example_sha256": "1320359fcf2dcb5cce9d86e886c50db842d33eedbb01318f17a04728c4efb5c6",
+  "environment": {
+    "profile": "MolI_dev@3.14",
+    "platform": "Linux x86_64",
+    "python": "3.14.10"
+  },
+  "suite": {
+    "source": "Git archive of the tested source commit",
+    "command": "ALLOMT_3LKF_WORKSPACE=/path/to/siblings PYTHONPATH=src python -m pytest --receptor=llm",
+    "passed": 394,
+    "skipped": 0,
+    "failed": 0,
+    "elastnetmt_commit": "cd0d9835b3fc5c63bda22c1f21fb4eea04637cf7",
+    "topomt_commit": "a70d7c71d6f56390110bc910b46a84d626f2dab1",
+    "3lkf_pdb_sha256": "a93ea31a4001fcd66bf4f3ada9b4038a7d8ac9d944c2b4f2f3ec9398eaa6403c"
+  },
+  "installed_check": {
+    "build": "python -m pip install --no-index --no-deps --no-build-isolation --target <scratch>/installed <source-archive>",
+    "origin": "Temporary install first on sys.path in an isolated Python interpreter outside the checkout. All package Python files matched the source archive.",
+    "tests": [
+      "tests/test_response_scales.py",
+      "tests/test_aurora_a_response_scales.py"
+    ],
+    "passed": 47,
+    "pyunitwizard_standard_units": [
+      "millisecond",
+      "nanometer",
+      "percent"
+    ],
+    "policy_preserved": true,
+    "installed_smoke": "devtools/smoke_installed.py passed",
+    "worked_example": "devguide/response_scales.md passed. Only the multiplicative prediction was within the full error tolerance."
+  },
+  "aurora_a": {
+    "previous_commit": "20ba894a8ccb1bbca5501e7f04ae340f5348ed4d",
+    "protocol_sha256": "e11dfe01ee5058e1b60afb7b6e38fbf20319ec57816874f36b9c1ce0addb3248",
+    "observations_sha256": "9811cbf32cde9f6cef76e2d0e859e62236d7ae2ef4becf2dd2c8de83d552e9f7",
+    "commands": [
+      "PYTHONPATH=src python examples/replay_aurora_a_response_scales.py forecast.json",
+      "PYTHONPATH=src python examples/replay_aurora_a_response_scales.py scored.json --score"
+    ],
+    "forecast_report_sha256": "64fd4066a8d8f67d5daaae01e8b9b0c34c8673e2716d974976029c9b4faa9e60",
+    "previous_scored_report_sha256": "6c9d294b447b750eb46c1534d48f18771cce86532586fffad944a6d41a8508f1",
+    "scored_report_sha256": "b03e18c24ec74bb7ce60778b600dfcae5001ebfaea850305d22b183342c9e1ef",
+    "alternate_cli_reports_byte_identical": true,
+    "comparison": "All forecasts, rate scores, decisions and the ATP analysis matched. Keeping rational predictions through error calculation changed the point and upper error bound of each retrospective odds transfer. The largest absolute difference was 4.17e-17 or less.",
+    "rate_interval_verdicts": {
+      "ap": {
+        "additive": "unresolved",
+        "multiplicative": "outside_tolerance"
+      },
+      "apparent": {
+        "additive": "unresolved",
+        "multiplicative": "outside_tolerance"
+      }
+    }
+  }
+}

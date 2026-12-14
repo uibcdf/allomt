@@ -75,7 +75,9 @@ examples and increments within the broad product scope. The exploratory
 [Aurora A pilot](aurora_a_tpx2_pilot.md) and its
 [two additional comparisons](aurora_a_transfer_validation.md) exercise P03 and P07.
 The [rate comparison](aurora_a_response_scales.md) extends this exercise
-to catalytic outcomes. Further priorities remain open in the
+to catalytic outcomes. The [response scale operation](response_scales.md)
+generalizes the comparison while leaving the choice of tolerance to the
+study. Further priorities remain open in the
 [design issue](https://git.uibcdf.org/MolI/allomt/issues/3).
 
 Keep resource discovery open through the [Discussions catalog process](discussions.md).

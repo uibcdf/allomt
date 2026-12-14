@@ -327,6 +327,18 @@ cause. The intended decision, its acceptable error and a matched series
 remain open. The examples leave the public API and provider roles intact.
 [AlloMT #32](https://git.uibcdf.org/MolI/allomt/issues/32)
 
+## R13 — Comparing probe responses across scales, 2026-12-14
+
+Diego authorized a reusable comparison of effects, uncertainty and
+compatibility. The assistant chose matched pairs of probe observations
+and separate assessments for context and prediction error. The
+[operation](response_scales.md) supports additive changes, factors and
+fraction odds. The caller declares which endpoint and tolerance apply.
+The Aurora A application still uses its original point ranking. Q02
+remains open for the scientific choice of reference and acceptable error.
+The existing provider responsibilities remain unchanged.
+[AlloMT #33](https://git.uibcdf.org/MolI/allomt/issues/33)
+
 ## Continuing the discussion
 
 For each later round, record its date, the researcher's new or corrected

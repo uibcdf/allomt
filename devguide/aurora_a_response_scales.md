@@ -157,3 +157,10 @@ python -m pytest --receptor=llm tests/test_aurora_a_response_scales.py
 [Replay](../examples/replay_aurora_a_response_scales.py) ·
 [Tests](../tests/test_aurora_a_response_scales.py) ·
 [Execution receipt](validation/aurora_a_scales_execution.json)
+
+The replay now uses [`compare_response_scales`](response_scales.md).
+The historical receipt refers to its original source. Keeping the
+predictions unrounded through error calculation changes four values
+in the retrospective odds errors by less than 5 × 10⁻¹⁷ each. The
+forecasts, registered rate scores and ATP calculation are unchanged.
+[Replay comparison](validation/response_scales_execution.json)

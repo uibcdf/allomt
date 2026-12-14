@@ -94,6 +94,12 @@ Use `assess_functional_dose_profile` for measured concentration pairs with
 shared controls and explicit coverage.
 [Functional dose profiles](devguide/archive/first_scientific_workflow.md#assessing-a-measured-concentration-series)
 
+Use `compare_response_scales` to test whether a probe effect transfers
+between preparations. Compare a fixed increment, a factor for positive
+measurements or an odds ratio for fractions. The result separates assay
+matching from agreement within your error tolerance.
+[Worked example and uncertainty](devguide/response_scales.md)
+
 Use `select_functional_candidates` to apply a declared modulation and
 intervention-only objective to measured profiles and check the contributing
 evidence for each decision.

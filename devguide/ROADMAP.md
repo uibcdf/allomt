@@ -466,6 +466,8 @@ estimates of a fitted population using the existing operations. The
 [infrared and FRET comparisons](aurora_a_transfer_validation.md)
 missed both exploratory accuracy targets. The [catalytic comparison](aurora_a_response_scales.md)
 shows the sensitivity of a relative effect to the starting rate and ATP Km.
+The [response scale operation](response_scales.md) can compare predictions
+under explicit assay and uncertainty assumptions.
 Prioritize paired activity and conformational data on the same reporter
 with replicate uncertainty. Specify which rate or efficiency the decision
 uses and its acceptable error before scoring.

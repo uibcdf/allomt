@@ -1,6 +1,6 @@
 # Open design questions
 
-**Status:** updated through R12. P01–P10 and broad objective exploration are
+**Status:** updated through R13. P01–P10 and broad objective exploration are
 accepted; their implementation details remain open. Q12 records that resolution
 and the remaining coordination questions. Q01–Q10 originate in R01; Q11/Q12
 were added in R02.
@@ -64,6 +64,9 @@ matched activity measurement?
 The [R12 rate comparison](aurora_a_response_scales.md) also asks which
 quantity governs a decision. How should the researcher specify a change
 in absolute rate, a fold response or an apparent catalytic efficiency?
+The [R13 operation](response_scales.md) accepts absolute and fold limits.
+Choosing a scientifically meaningful limit and justifying common
+calibration remain study decisions.
 
 ## Q03 — Knowledge retrieval and reported modulators
 
