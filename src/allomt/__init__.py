@@ -252,6 +252,12 @@ from .residue_matched_sites import (
     ResidueMatchedResponse,
     prioritize_residue_matched_sites,
 )
+from .response_scales import (
+    ProbeResponse,
+    ResponseScaleComparison,
+    ResponseScaleResult,
+    compare_response_scales,
+)
 from .site_assessment import (
     ReceiverResponse,
     ReceptorContext,
@@ -479,6 +485,7 @@ __all__ = [
     "PocketFootprints",
     "PoseEvaluation",
     "ProbeCapacityCheck",
+    "ProbeResponse",
     "RankingRecovery",
     "ReceiverChange",
     "ReceiverMotion",
@@ -497,6 +504,8 @@ __all__ = [
     "ResidueMatchedStateSite",
     "ResidueSourceContrast",
     "ResidueSubstitution",
+    "ResponseScaleComparison",
+    "ResponseScaleResult",
     "RouteContactEnsemble",
     "RouteContactFrame",
     "RouteEdgeSupport",
@@ -575,6 +584,7 @@ __all__ = [
     "compare_ensemble_routes",
     "compare_ensemble_site_availability",
     "compare_mutation_modulation",
+    "compare_response_scales",
     "compare_site_motion",
     "compare_site_regions",
     "compare_site_states",
