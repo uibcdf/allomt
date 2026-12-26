@@ -1,14 +1,14 @@
 ---
 summary: Compare minimum mapped recall per subunit on four additional families.
 issue: MolI/allomt#38
-status: active
+status: resolved
 opened: 2026-12-26
-closed:
+closed: 2026-12-26
 severity: medium
-verification: inspected
+verification: reproduced
 area: [site-recovery, validation]
-guard:
-normative:
+guard: tests/test_subunit_recall_panel.py
+normative: devguide/subunit_recall.md
 blocked_by: []
 supersedes: []
 ---
@@ -63,3 +63,21 @@ Preserve both existing behaviors. Guard threshold boundaries, partial
 mapping, alternative correspondences, ties and mixed panel criteria.
 Supply an offline replay, coordinate verification, input provenance and
 a report of the paired changes and limitations.
+
+## Outcome
+
+The [paired comparison](../subunit_recall.md) supports keeping the
+one-hit rule when checking interfaces. Of 130 pockets, 14 passed that
+rule, eight passed 25% and six passed 50%. All three rules recovered
+the same three of four families among the first three geometry ranks.
+At 75% the weaker side improved in transthyretin, but the winner moved
+to rank four. Full recall retained only the tryptophan repressor.
+Hemoglobin had one-sided hits throughout. No threshold met the three
+conditions for follow-up. The sample cannot establish specificity.
+
+The [execution receipt](../validation/subunit_recall_execution.json)
+records identical portable and structural reports. Both earlier reports
+also reproduced. The [API tests](../../tests/test_interface_site_recovery.py)
+protect the two denominators and selection order. The
+[panel tests](../../tests/test_subunit_recall_panel.py) check original
+indices, misses, ties, controls and the paired decision.

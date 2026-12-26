@@ -4,11 +4,10 @@ Open proposals following [`reporting_protocol.md`](../reporting_protocol.md).
 
 <!-- generated: devguide_index -->
 
-### Active (3)
+### Active (2)
 
 - [`discussions_resource_catalog.md`](discussions_resource_catalog.md) — [#4](https://github.com/uibcdf/allomt/issues/4) — Establish and maintain a Discussions catalog of scientific resources and functions. *(active, inspected)*
 - [`researcher_needs_and_design.md`](researcher_needs_and_design.md) — [#3](https://github.com/uibcdf/allomt/issues/3) — Maintain researcher needs and the negotiated AlloMT design across discussion rounds. *(active, inspected)*
-- [`subunit_recall.md`](subunit_recall.md) — [#38](https://git.uibcdf.org/MolI/allomt/issues/38) — Compare minimum mapped recall per subunit on four additional families. *(active, inspected)*
 
 ### Partial (1)
 

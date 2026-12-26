@@ -66,8 +66,10 @@ source definitions of the site.
   this mapping unresolved even though both chains have coordinates.
 - **Mapped recall** divides shared groups by mapped groups. Each subunit
   must have positive recall within the same pocket and mapping. Hitting
-  one of nine residues is sufficient for that side. A 50% mapping floor
-  does not require recovering half the contacts.
+  one of nine residues is sufficient for that side by default. A 50%
+  mapping floor does not require recovering half the contacts. The
+  optional [`min_subunit_recall`](subunit_recall.md#set-the-criterion)
+  controls how many mapped residues a pocket must recover on each side.
 - **Jaccard** divides shared groups by the union of the pocket and
   mapped reference. Pocket size counts distinct receptor groups.
   Keep all eligible pairs tied at the largest positive Jaccard meeting

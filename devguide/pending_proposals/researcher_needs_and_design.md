@@ -214,5 +214,7 @@ identifies the missing paired measurements for Q02. The separate
 [1SUX review](../site_recovery_references.md) found that allowing
 subunit exchange changed the winning pocket under both reference
 definitions. The [dimer comparison](../interface_site_recovery.md)
-now makes a hit on each subunit an optional criterion. The appropriate
-amount of coverage depends on the scientific question.
+now makes a hit on each subunit an optional criterion. In the
+[four-family follow-up](../subunit_recall.md) no higher minimum
+improved the weaker side while retaining all top-three matches.
+The appropriate amount of coverage depends on the scientific question.

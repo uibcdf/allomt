@@ -17,8 +17,10 @@ rankings, retain the original candidate selections and assess communication
 routes for the leading contrast. `allomt.evaluate_site_recovery` scores their
 structural recovery against independently mapped reference sites. For
 interfaces, supply `required_subunits` to require one pocket to hit
-each side under the same correspondence.
+each side under the same correspondence. Set `min_subunit_recall`
+to require a chosen fraction of the mapped contacts on each side.
 [Interface recovery and dimer comparison](devguide/interface_site_recovery.md) ·
+[Four-family threshold study](devguide/subunit_recall.md) ·
 [MVP workflow and replay](devguide/archive/first_scientific_workflow.md#mvp-workflow-and-structural-evaluation)
 
 `allomt.prioritize_matched_sites` ranks candidates with disjoint functional

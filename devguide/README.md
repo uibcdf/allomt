@@ -10,6 +10,8 @@ The [interface recovery guide](interface_site_recovery.md) shows
 how to require a pocket to cover every subunit and compare the result
 with whole-site Jaccard. The [offline replay](interface_site_recovery.md#reproduce)
 includes two new dimers, GluA2 and both [TcTIM definitions](site_recovery_references.md).
+The [four-family study](subunit_recall.md) compares five minimum
+recall rules on the same pockets and keeps the one-hit default.
 The separate [paired-replicate proposal](ROADMAP.md#next-scientific-questions)
 concerns uncertainty in the improvement over a control.
 [Pending proposals](pending_proposals/README.md) · [Pending bugs](pending_bugs/README.md)
