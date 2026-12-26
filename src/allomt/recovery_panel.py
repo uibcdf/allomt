@@ -4,7 +4,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
 from .site_assessment import _index
-from .site_recovery import SiteRecovery
+from .site_recovery import InterfaceSiteRecovery, SiteRecovery
 
 _OUTCOMES = (
     "recovered",
@@ -115,7 +115,8 @@ def summarize_recovery_panel(
     """Aggregate comparable recovery outcomes and expose rank availability.
 
     All supplied case results must use the declared methods and the same
-    recovery criteria. Use ``None`` for a case that failed before recovery
+    recovery criteria, including whether every subunit is required.
+    Use ``None`` for a case that failed before recovery
     evaluation. The overall recovery fraction uses every resolved reference,
     including detection misses and unranked matches. The conditional fraction
     uses cases with an available rank. Both are None with a zero denominator.
@@ -143,7 +144,14 @@ def summarize_recovery_panel(
         if result is None:
             records[case] = None
             continue
-        criteria.add((result.top_k, result.min_reference_coverage, result.min_jaccard))
+        criteria.add(
+            (
+                result.top_k,
+                result.min_reference_coverage,
+                result.min_jaccard,
+                isinstance(result, InterfaceSiteRecovery),
+            )
+        )
         if result.top_k != cutoff or len(criteria) > 1:
             raise ValueError("all cases must use the same recovery criteria")
         ranks = {row.method: row for row in result.rankings}

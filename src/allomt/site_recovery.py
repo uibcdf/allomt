@@ -1,6 +1,6 @@
 """Evaluate candidate rankings against independently mapped reference sites."""
 
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Literal
 
@@ -35,6 +35,19 @@ class CandidateOverlap:
 
 
 @dataclass(frozen=True)
+class InterfaceOverlap(CandidateOverlap):
+    """One pocket against one correspondence, including one-sided hits."""
+
+    candidate_size: int
+    mapped_recall_by_subunit: dict[str, float]
+
+    @property
+    def covers_all_subunits(self) -> bool:
+        """Whether this pocket hits at least one mapped group on every side."""
+        return all(self.mapped_recall_by_subunit.values())
+
+
+@dataclass(frozen=True)
 class RankingRecovery:
     """Recovery of the independently selected best-overlap candidates."""
 
@@ -57,6 +70,56 @@ class SiteRecovery:
     top_k: int
     min_reference_coverage: float
     min_jaccard: float
+
+
+@dataclass(frozen=True)
+class InterfaceSiteRecovery(SiteRecovery):
+    """Recovery requiring every subunit, retaining even unresolved mappings."""
+
+    overlaps: tuple[InterfaceOverlap, ...]
+    required_subunits: dict[str, dict[str, tuple[int | None, ...]]]
+    coverage_by_subunit: dict[str, dict[str, float]]
+
+
+def _check_subunits(references, required):
+    if not isinstance(required, Mapping) or required.keys() != {
+        ref.label for ref in references
+    }:
+        raise ValueError("required_subunits must cover exactly the reference mappings")
+    checked = {}
+    coverage = {}
+    for ref in references:
+        parts = required[ref.label]
+        if not isinstance(parts, Mapping) or len(parts) < 2:
+            raise ValueError("each interface mapping requires at least two subunits")
+        subunits = {}
+        for label, positions in parts.items():
+            if not isinstance(label, str) or not label.strip():
+                raise ValueError("each subunit must have a nonempty label")
+            if (
+                not isinstance(positions, Sequence)
+                or not positions
+                or isinstance(positions, (str, bytes))
+            ):
+                raise ValueError("each subunit needs a nonempty sequence of positions")
+            subunits[label] = tuple(
+                None if g is None else _index(g, "subunit group") for g in positions
+            )
+        groups = [g for values in subunits.values() for g in values if g is not None]
+        if (
+            sum(map(len, subunits.values())) != ref.expected_groups
+            or len(groups) != len(ref.mapped_groups)
+            or set(groups) != set(ref.mapped_groups)
+        ):
+            raise ValueError(
+                "subunits must partition all reference positions, including unmapped ones"
+            )
+        checked[ref.label] = subunits
+        coverage[ref.label] = {
+            label: sum(g is not None for g in positions) / len(positions)
+            for label, positions in subunits.items()
+        }
+    return checked, coverage
 
 
 def _check_references(references, group_axis):
@@ -133,6 +196,7 @@ def evaluate_site_recovery(
     min_reference_coverage: float = 0.5,
     min_jaccard: float = 0.0,
     additional_rankings: Mapping[str, Mapping[str, int | None]] | None = None,
+    required_subunits: Mapping[str, Mapping[str, Sequence[int | None]]] | None = None,
 ) -> SiteRecovery:
     """Measure localization and rank with one or more equivalent reference mappings.
 
@@ -149,6 +213,18 @@ def evaluate_site_recovery(
     more than ``top_k`` candidates. Unlabeled pockets remain unlabeled. Optional
     additional methods must report the same candidate IDs, including explicit
     ``None`` entries for unranked or excluded candidates.
+
+    For an interface, pass ``required_subunits`` keyed by mapping label, then
+    by subunit label. Each sequence contains one original receptor group
+    index or ``None`` per expected position, e.g. ``{"direct": {"A": (4, None),
+    "B": (9,)}}``. The subunits must partition each reference. Every subunit
+    must map at least one group and meet ``min_reference_coverage``. Restrict
+    the maximum to pockets hitting every subunit in one eligible mapping.
+    Callers establish subunit identity. A group index alone carries no chain
+    information. Subunit recall uses mapped groups as its denominator.
+    Return an InterfaceSiteRecovery with per-subunit mapping coverage and
+    InterfaceOverlap rows, including rejected pockets. Without this option
+    the original SiteRecovery result and whole-reference criteria apply.
     """
     cutoff = _index(top_k, "top_k")
     if not cutoff:
@@ -157,33 +233,55 @@ def evaluate_site_recovery(
         raise ValueError("coverage and Jaccard thresholds must lie within [0, 1]")
     group_axis = set(analysis.receptor.atom_groups) - {None}
     references = _check_references(references, group_axis)
+    subunits, coverage = {}, {}
+    if required_subunits is not None:
+        subunits, coverage = _check_subunits(references, required_subunits)
     eligible = tuple(
         reference
         for reference in references
-        if reference.mapped_groups and reference.coverage >= min_reference_coverage
+        if reference.mapped_groups
+        and reference.coverage >= min_reference_coverage
+        and all(
+            fraction > 0 and fraction >= min_reference_coverage
+            for fraction in coverage.get(reference.label, {}).values()
+        )
     )
 
     overlaps = []
     for reference in eligible:
         groups = set(reference.mapped_groups)
+        parts = {
+            label: set(positions) - {None}
+            for label, positions in subunits.get(reference.label, {}).items()
+        }
         for site in analysis.candidates:
-            intersection = groups.intersection(site.groups)
-            overlaps.append(
-                CandidateOverlap(
-                    site.site_id,
-                    reference.label,
-                    tuple(sorted(intersection)),
-                    len(intersection) / len(groups),
-                    len(intersection) / len(groups.union(site.groups)),
-                )
+            pocket = set(site.groups)
+            intersection = groups & pocket
+            values = (
+                site.site_id,
+                reference.label,
+                tuple(sorted(intersection)),
+                len(intersection) / len(groups),
+                len(intersection) / len(groups | pocket),
             )
-    best = max((row.jaccard for row in overlaps), default=0.0)
+            if parts:
+                recalls = {
+                    label: len(part & pocket) / len(part)
+                    for label, part in parts.items()
+                }
+                overlaps.append(InterfaceOverlap(*values, len(pocket), recalls))
+            else:
+                overlaps.append(CandidateOverlap(*values))
+    qualifying = [
+        row
+        for row in overlaps
+        if row.jaccard > 0
+        and row.jaccard >= min_jaccard
+        and (not isinstance(row, InterfaceOverlap) or row.covers_all_subunits)
+    ]
+    best = max((row.jaccard for row in qualifying), default=0.0)
     matches = tuple(
-        dict.fromkeys(
-            row.site_id
-            for row in overlaps
-            if row.jaccard == best and best > 0.0 and best >= min_jaccard
-        )
+        dict.fromkeys(row.site_id for row in qualifying if row.jaccard == best)
     )
     methods = analysis.ranks
     if additional_rankings is not None:
@@ -192,7 +290,7 @@ def evaluate_site_recovery(
         _recovery(method, ranks, matches, eligible, cutoff)
         for method, ranks in methods.items()
     )
-    return SiteRecovery(
+    result = (
         references,
         tuple(reference.label for reference in eligible),
         tuple(overlaps),
@@ -202,3 +300,6 @@ def evaluate_site_recovery(
         min_reference_coverage,
         min_jaccard,
     )
+    if required_subunits is not None:
+        return InterfaceSiteRecovery(*result, subunits, coverage)
+    return SiteRecovery(*result)

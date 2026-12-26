@@ -284,6 +284,8 @@ from .site_prioritization import (
 )
 from .site_recovery import (
     CandidateOverlap,
+    InterfaceOverlap,
+    InterfaceSiteRecovery,
     RankingRecovery,
     ReferenceMapping,
     SiteRecovery,
@@ -462,6 +464,8 @@ __all__ = [
     "FunctionalSelectivityDecision",
     "FunctionalSelectivitySelection",
     "FunctionalVariant",
+    "InterfaceOverlap",
+    "InterfaceSiteRecovery",
     "KineticDesignEvidence",
     "MatchedPocket",
     "MatchedPocketResponse",
