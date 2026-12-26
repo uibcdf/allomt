@@ -56,8 +56,9 @@ by the Jaccard fraction. The final columns give the winning ranks.
   Glu54 and Thr106 on source chain A. Each pocket ties under two
   assembly correspondences. Each counts once.
 
-Only the ligand instance 3MI C 128, alternate A with occupancy 0.25,
-was used. The subsets refer to this particular pose and its mappings.
+This study used 3MI C 128, alternate A with occupancy 0.25.
+The [follow-up across all four positions](tafamidis_poses.md) found
+the same winners even though the difference in Jaccard varied.
 The rank change reflects the contact definition and the selected rule.
 The detector and ranking stayed fixed.
 

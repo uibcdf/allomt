@@ -461,15 +461,16 @@ contact controls separate upstream support from the shared terminal step.
 
 ## Next scientific questions
 
-**Interface recovery after [#39](https://git.uibcdf.org/MolI/allomt/issues/39).**
+**Interface recovery after [#40](https://git.uibcdf.org/MolI/allomt/issues/40).**
 The [dimer comparison](interface_site_recovery.md) introduced the one-hit
 rule. The [four-family comparison](subunit_recall.md) found no support
 for raising its default. The [distance comparison](interface_distance.md)
 found a persistent hemoglobin miss. The transthyretin rank switch
-appeared only at 4 Å with a single partial-occupancy pose. Does it
-persist across the deposited tafamidis poses in 3TCT? First distinguish
-alternate locations from symmetry copies. Score each distinct pose
-on the same 1F41 pockets and keep the family count at one. Retain the
+appeared only at 4 Å across [four tafamidis positions](tafamidis_poses.md).
+How much do alternate protein coordinates affect this decision?
+Inspect the deposited alternatives near the ligand, including Met13
+and Ser117. Vary one source of uncertainty at a time and avoid
+assuming that matching alternate labels imply a coupled state. Retain the
 [#35 expansion criteria](site_recovery_references.md#when-to-expand).
 
 **Proposed follow-up under [Q02](DESIGN_QUESTIONS.md#q02--functional-reference-and-modulation-direction).**

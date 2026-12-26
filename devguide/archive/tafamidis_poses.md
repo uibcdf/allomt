@@ -1,14 +1,14 @@
 ---
 summary: Test interface recovery across the deposited tafamidis positions in 3TCT.
 issue: MolI/allomt#40
-status: active
+status: resolved
 opened: 2026-12-26
-closed:
+closed: 2026-12-26
 severity: medium
-verification: inspected
+verification: reproduced
 area: [site-recovery, validation]
-guard:
-normative:
+guard: tests/test_tafamidis_poses.py
+normative: devguide/tafamidis_poses.md
 blocked_by: []
 supersedes: []
 ---
@@ -62,3 +62,19 @@ distance. Provide a portable replay, coordinate verification, source
 identities and regression tests. These are structural sensitivity checks
 within one system. They cannot establish independent replication,
 relative pose probabilities, binding energies or functional effects.
+
+## Outcome
+
+The [comparison](../tafamidis_poses.md) found the same winning
+pockets in all four positions at each distance and recall floor.
+The switch from rank three to four persisted only at 4 Å. The
+Jaccard difference at that distance fell from 0.208 in C to 0.047
+in D. POC-4 recovered both additional contacts in D, POC-3 neither.
+Protein alternate locations were held fixed. The two environments
+and two orientations in each remain paired observations in one family.
+
+The [tests](../../tests/test_tafamidis_poses.py) cover coordinate
+identity, symmetry, residue attribution, ties and the rank decision.
+The [receipt](../validation/tafamidis_poses_execution.json) records
+the offline and coordinate runs, unit checks and reproduction of
+the earlier reports.

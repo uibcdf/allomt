@@ -1,14 +1,15 @@
 # AlloMT development checkpoint
 
-**2026-12-26 · After the contact distance study.** Keep one hit per
+**2026-12-26 · After the tafamidis comparison.** Keep one hit per
 side as the default when [interface recovery](interface_site_recovery.md)
 is requested. Across [three contact distances](interface_distance.md)
 no hemoglobin pocket recovered both sides. In transthyretin, the
-[75% recall rule](subunit_recall.md) changed the winner only at 4 Å.
+[75% recall rule](subunit_recall.md) changed the winner only at 4 Å
+for [all four deposited ligand positions](tafamidis_poses.md).
 The proposed study of paired replicates still needs a suitable dataset
 and a decision criterion.
 
-The [#39 receipt](validation/interface_distance_execution.json)
+The [#40 receipt](validation/tafamidis_poses_execution.json)
 identifies the replay source, assemblies and checks. The earlier
 [#36 checkpoint](archive/post_pilot_checkpoint.md) tested
 [`a2af8ce`](https://git.uibcdf.org/MolI/allomt/src/commit/a2af8ce93809be37d9e2e95414d2c06001748395).
@@ -21,7 +22,7 @@ Compare the [pending proposals](pending_proposals/README.md) and
 
 | Work and status | First action | Decision to record |
 | --- | --- | --- |
-| [#39 · Distance comparison complete](archive/interface_distance.md) | [Replay the contact distances](interface_distance.md#reproduce) on fixed candidates. | For a pose comparison, distinguish the deposited tafamidis alternatives in 3TCT from their assembly copies before scoring. |
+| [#40 · Tafamidis comparison complete](archive/tafamidis_poses.md) | [Replay the four positions](tafamidis_poses.md#reproduce) on fixed candidates. | Assess whether alternate protein coordinates near the ligand could change the decision. Keep ligand and protein choices separate unless there is evidence of coupling. |
 | [#3 · Continuing design discussion](https://git.uibcdf.org/MolI/allomt/issues/3) | For the proposed uncertainty study, look for experiment identifiers linking the four observations within each independent replicate. | Specify the endpoint, the acceptable error and the smallest useful gain over the control before scoring. [Open question Q02](DESIGN_QUESTIONS.md#q02--functional-reference-and-modulation-direction) |
 | [#4 · UI review overdue](https://git.uibcdf.org/MolI/allomt/issues/4) | Diego's December 15 review date has passed. Check Announcements and Ideas formats and the General and Ideas forms while signed in. | Record what rendered in #4 and update the [catalog follow-up](discussions.md#observation-limits-and-remaining-receiving). |
 | [#1 · Partial](https://git.uibcdf.org/MolI/allomt/issues/1) | Maintainers and hosting owners follow the [admission record](ADMISSION.md) and [MolI-git #9](https://git.uibcdf.org/MolI/MolI-git/issues/9). | Verify runner availability, policy execution, protection and shared environment evidence separately. |
@@ -48,7 +49,7 @@ minimum gain and method for estimating uncertainty remain open.
 ## What changed since December 5
 
 The [capability guide](CAPABILITIES.md) maps 56 public functions to their
-inputs and outputs. The [cookbook](COOKBOOK.md) covers 43 runnable examples.
+inputs and outputs. The [cookbook](COOKBOOK.md) covers 44 runnable examples.
 Start with the [component boundaries](COMPONENT_RESPONSIBILITIES.md) when a
 case needs structural, binding or state data from another package.
 

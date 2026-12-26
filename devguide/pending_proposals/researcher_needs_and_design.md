@@ -219,4 +219,6 @@ now makes a hit on each subunit an optional criterion. In the
 improved the weaker side while retaining all top-three matches.
 In the [distance comparison](../interface_distance.md), the hemoglobin
 miss persisted while the transthyretin decision depended on the
-contact definition. The appropriate coverage depends on the question.
+contact definition. The [tafamidis comparison](../tafamidis_poses.md)
+reproduced the rank decisions across four ligand positions with fixed
+protein coordinates. The appropriate coverage depends on the question.
