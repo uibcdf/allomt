@@ -1,0 +1,22 @@
+{
+  "issue": "MolI/allomt#39",
+  "anchor_commit": "1ae3452c2db919e9406a2635274894a23ac646ae",
+  "anchor_report_sha256": "ca3e8ae3104669937fd343820506e5e3be29806ec7a237efe6b2b5de080adc26",
+  "contact_distances": {"unit": "angstrom", "values": [3.5, 4.0, 4.5]},
+  "anchor_index": 1,
+  "primary_cases": ["trpr", "cap", "hb", "ttr"],
+  "controls": ["gpb", "glun1_glun2a", "glua2", "tctim"],
+  "tctim": {"ligand_chain": "B", "ligand_number": "401", "anchor_control": "ROAD 1SUX_B401BTS"},
+  "thresholds": {"top_k": 3, "min_reference_coverage": 0.5, "min_jaccard": 0.0},
+  "min_subunit_recall": [0.0, 0.25, 0.5, 0.75, 1.0],
+  "missing_anchor_subunit": "reference_unresolved",
+  "additional_contacting_subunits": "require_all",
+  "inputs": {
+    "subunit_recall_protocol.json": "337ba6723cb156d19c0bc797cdda5fbc0fb20d2c7fe3e73f312ff6d772dbe0f4",
+    "subunit_recall_candidates.json": "a727bddd8251cbc9eede81175daefb7aa0f9e39e9552717498ac0f4f2f5cb224",
+    "interface_site_protocol.json": "d67de6a1cea3794b2c6bf5c5df867a21b8b28e54327c611c786fb414a9cca95a",
+    "interface_site_candidates.json": "985e05dfa00e0ff03b5954c20c9a3423af2cbaa55775e9d3cff6141c460f60fe",
+    "design_panel.json": "2a8f87e0c452b36d04b29302c172d9bad6de34101a198b2ca02b6cfcb4faab32",
+    "site_recovery_candidates.json": "9350bd37ffceaa42007f89818e4293aa55daffcec8dbd0633a7395d9e8cd2be4"
+  }
+}
