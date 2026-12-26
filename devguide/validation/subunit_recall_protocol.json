@@ -1,0 +1,118 @@
+{
+  "issue": "MolI/allomt#38",
+  "source": "https://files.rcsb.org/download/",
+  "assembly": 1,
+  "structure_index": 0,
+  "contact_threshold": {"value": 4, "unit": "angstrom"},
+  "detector": "fpocket4",
+  "implementation": "native",
+  "thresholds": {"top_k": 3, "min_reference_coverage": 0.5, "min_jaccard": 0.0},
+  "cases": [
+    {
+      "id": "trpr",
+      "family": "tryptophan repressor",
+      "apo": {"pdb": "3SSW", "file": "3SSW-assembly1.cif", "sha256": "0eb388f7a17e2b183590b3841ac4627df44e5b744493ceef6ae6aee768a2e730"},
+      "bound": {"pdb": "2OZ9", "file": "2OZ9-assembly1.cif", "sha256": "e0f8b0c223efbf70066211ca1c90588227d8c34fc446a2587a59e41757bb7665"},
+      "ligand": "TRP",
+      "ligand_author_chain": "R",
+      "ligand_chain": "D",
+      "ligand_number": "1",
+      "number_offsets": {},
+      "chain_maps": {"direct": {"A": "A", "A-2": "B"}, "exchanged": {"A": "B", "A-2": "A"}},
+      "reference_groups": [
+        ["A", "54", "ARG"],
+        ["A", "58", "VAL"],
+        ["A", "81", "THR"],
+        ["A", "84", "ARG"],
+        ["A", "85", "GLY"],
+        ["A", "88", "SER"],
+        ["A-2", "40", "ASN"],
+        ["A-2", "41", "LEU"],
+        ["A-2", "42", "MET"],
+        ["A-2", "43", "LEU"],
+        ["A-2", "44", "THR"],
+        ["A-2", "45", "PRO"]
+      ]
+    },
+    {
+      "id": "cap",
+      "family": "catabolite activator protein",
+      "apo": {"pdb": "3HIF", "file": "3HIF-assembly1.cif", "sha256": "3b5a2fa15485ecc12d09a6e57e7f292d6d08502ed8f104637e1b532e7b0de50d"},
+      "bound": {"pdb": "1G6N", "file": "1G6N-assembly1.cif", "sha256": "296175b5a702dd9ba1924fc4a9343e1c8b4ff8ffe005b7138a013d5d11e57fdc"},
+      "ligand": "CMP",
+      "ligand_author_chain": "A",
+      "ligand_chain": "C",
+      "ligand_number": "621",
+      "number_offsets": {"B": -300},
+      "chain_maps": {"direct": {"A": "A", "B": "B"}, "exchanged": {"A": "B", "B": "A"}},
+      "reference_groups": [
+        ["A", "49", "VAL"],
+        ["A", "61", "LEU"],
+        ["A", "62", "SER"],
+        ["A", "64", "LEU"],
+        ["A", "70", "ILE"],
+        ["A", "71", "GLY"],
+        ["A", "72", "GLU"],
+        ["A", "73", "LEU"],
+        ["A", "74", "GLY"],
+        ["A", "82", "ARG"],
+        ["A", "83", "SER"],
+        ["A", "84", "ALA"],
+        ["A", "86", "VAL"],
+        ["A", "123", "ARG"],
+        ["A", "127", "THR"],
+        ["B", "424", "LEU"],
+        ["B", "428", "SER"]
+      ]
+    },
+    {
+      "id": "hb",
+      "family": "hemoglobin",
+      "apo": {"pdb": "2HHB", "file": "2HHB-assembly1.cif", "sha256": "26a222dd010569333e0000c8bb5d19bcc93d79a88049d601aa1f9fa486ca9f8e"},
+      "bound": {"pdb": "1B86", "file": "1B86-assembly1.cif", "sha256": "053c7fe12daa1ec24630d08a8c57689f644a7dcf845e0e979e1046fa5bde9df4"},
+      "ligand": "DG2",
+      "ligand_author_chain": "D",
+      "ligand_chain": "K",
+      "ligand_number": "701",
+      "number_offsets": {"B": -143, "C": -400, "D": -543},
+      "chain_maps": {
+        "direct": {"A": "A", "B": "B", "C": "C", "D": "D"},
+        "exchanged_dimers": {"A": "C", "B": "D", "C": "A", "D": "B"}
+      },
+      "reference_groups": [["B", "145", "HIS"], ["B", "225", "LYS"], ["D", "545", "HIS"], ["D", "625", "LYS"]]
+    },
+    {
+      "id": "ttr",
+      "family": "transthyretin",
+      "apo": {"pdb": "1F41", "file": "1F41-assembly1.cif", "sha256": "53efaa4aafe8ac4475249c4c02048f9bde03d68d1612edeb6f737b2bccbbbc64"},
+      "bound": {"pdb": "3TCT", "file": "3TCT-assembly1.cif", "sha256": "50230e81d2333bbd330b64a3d7b87b0f833f9fb950cc6a78b9a58f4580b05162"},
+      "ligand": "3MI",
+      "ligand_author_chain": "A",
+      "ligand_chain": "C",
+      "ligand_number": "128",
+      "number_offsets": {},
+      "chain_maps": {
+        "direct": {"A": "A", "B": "B", "A-2": "A-2", "B-2": "B-2"},
+        "exchange_ab": {"A": "B", "B": "A", "A-2": "B-2", "B-2": "A-2"},
+        "exchange_copies": {"A": "A-2", "B": "B-2", "A-2": "A", "B-2": "B"},
+        "exchange_both": {"A": "B-2", "B": "A-2", "A-2": "B", "B-2": "A"}
+      },
+      "reference_groups": [
+        ["A", "17", "LEU"],
+        ["A", "108", "ALA"],
+        ["A", "110", "LEU"],
+        ["A", "117", "SER"],
+        ["A", "118", "THR"],
+        ["A", "119", "THR"],
+        ["A-2", "15", "LYS"],
+        ["A-2", "17", "LEU"],
+        ["A-2", "108", "ALA"],
+        ["A-2", "110", "LEU"],
+        ["A-2", "117", "SER"],
+        ["A-2", "118", "THR"],
+        ["A-2", "119", "THR"]
+      ]
+    }
+  ],
+  "min_subunit_recall": [0.0, 0.25, 0.5, 0.75, 1.0]
+}
