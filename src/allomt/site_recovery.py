@@ -2,6 +2,7 @@
 
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
+from numbers import Real
 from typing import Literal
 
 from .design_workflow import DesignAnalysis
@@ -42,6 +43,11 @@ class InterfaceOverlap(CandidateOverlap):
     mapped_recall_by_subunit: dict[str, float]
 
     @property
+    def weakest_subunit_recall(self) -> float:
+        """Smallest fraction of mapped groups recovered on any required subunit."""
+        return min(self.mapped_recall_by_subunit.values())
+
+    @property
     def covers_all_subunits(self) -> bool:
         """Whether this pocket hits at least one mapped group on every side."""
         return all(self.mapped_recall_by_subunit.values())
@@ -79,6 +85,30 @@ class InterfaceSiteRecovery(SiteRecovery):
     overlaps: tuple[InterfaceOverlap, ...]
     required_subunits: dict[str, dict[str, tuple[int | None, ...]]]
     coverage_by_subunit: dict[str, dict[str, float]]
+    min_subunit_recall: float = 0.0
+
+    @property
+    def qualifying_overlaps(self) -> tuple[InterfaceOverlap, ...]:
+        """Candidate and mapping pairs passing all filters before maximization."""
+        return _qualifying_overlaps(
+            self.overlaps, self.min_jaccard, self.min_subunit_recall
+        )
+
+
+def _qualifying_overlaps(overlaps, min_jaccard, min_subunit_recall):
+    return tuple(
+        row
+        for row in overlaps
+        if row.jaccard > 0
+        and row.jaccard >= min_jaccard
+        and (
+            not isinstance(row, InterfaceOverlap)
+            or (
+                row.covers_all_subunits
+                and row.weakest_subunit_recall >= min_subunit_recall
+            )
+        )
+    )
 
 
 def _check_subunits(references, required):
@@ -197,6 +227,7 @@ def evaluate_site_recovery(
     min_jaccard: float = 0.0,
     additional_rankings: Mapping[str, Mapping[str, int | None]] | None = None,
     required_subunits: Mapping[str, Mapping[str, Sequence[int | None]]] | None = None,
+    min_subunit_recall: float = 0.0,
 ) -> SiteRecovery:
     """Measure localization and rank with one or more equivalent reference mappings.
 
@@ -222,6 +253,10 @@ def evaluate_site_recovery(
     the maximum to pockets hitting every subunit in one eligible mapping.
     Callers establish subunit identity. A group index alone carries no chain
     information. Subunit recall uses mapped groups as its denominator.
+    Each subunit must also reach the inclusive ``min_subunit_recall``
+    fraction in [0, 1]. Zero retains the one-hit rule. A positive fraction
+    requires ``required_subunits``. Insufficient recall rejects a pocket
+    without changing whether the reference could be mapped.
     Return an InterfaceSiteRecovery with per-subunit mapping coverage and
     InterfaceOverlap rows, including rejected pockets. Without this option
     the original SiteRecovery result and whole-reference criteria apply.
@@ -231,6 +266,15 @@ def evaluate_site_recovery(
         raise ValueError("top_k must be positive")
     if not 0.0 <= min_reference_coverage <= 1.0 or not 0.0 <= min_jaccard <= 1.0:
         raise ValueError("coverage and Jaccard thresholds must lie within [0, 1]")
+    if (
+        isinstance(min_subunit_recall, bool)
+        or not isinstance(min_subunit_recall, Real)
+        or not 0.0 <= min_subunit_recall <= 1.0
+    ):
+        raise ValueError("min_subunit_recall must be a fraction in [0, 1]")
+    if min_subunit_recall > 0 and required_subunits is None:
+        raise ValueError("positive min_subunit_recall requires required_subunits")
+    min_subunit_recall = float(min_subunit_recall)
     group_axis = set(analysis.receptor.atom_groups) - {None}
     references = _check_references(references, group_axis)
     subunits, coverage = {}, {}
@@ -272,13 +316,7 @@ def evaluate_site_recovery(
                 overlaps.append(InterfaceOverlap(*values, len(pocket), recalls))
             else:
                 overlaps.append(CandidateOverlap(*values))
-    qualifying = [
-        row
-        for row in overlaps
-        if row.jaccard > 0
-        and row.jaccard >= min_jaccard
-        and (not isinstance(row, InterfaceOverlap) or row.covers_all_subunits)
-    ]
+    qualifying = _qualifying_overlaps(overlaps, min_jaccard, min_subunit_recall)
     best = max((row.jaccard for row in qualifying), default=0.0)
     matches = tuple(
         dict.fromkeys(row.site_id for row in qualifying if row.jaccard == best)
@@ -301,5 +339,5 @@ def evaluate_site_recovery(
         min_jaccard,
     )
     if required_subunits is not None:
-        return InterfaceSiteRecovery(*result, subunits, coverage)
+        return InterfaceSiteRecovery(*result, subunits, coverage, min_subunit_recall)
     return SiteRecovery(*result)

@@ -24,6 +24,12 @@ def _read_structure(directory, record):
     return system, fields, keys, bts._ca_groups(fields, keys)
 
 
+def _target_number(case, source, number):
+    """Apply a declared author-number offset before looking up receptor groups."""
+    offset = case.get("number_offsets", {}).get(source, 0)
+    return str(int(number) + offset) if offset else number
+
+
 def _correspondence(source_groups, target_groups, case):
     """Keep the denominators for each pair of chains under each correspondence."""
     result = {}
@@ -32,7 +38,11 @@ def _correspondence(source_groups, target_groups, case):
         for source, target in mapping.items():
             bound = {(n, r) for c, n, r in source_groups if c == source}
             receptor = {(n, r) for c, n, r in target_groups if c == target}
-            shared = bound & receptor
+            shared = {
+                (n, r)
+                for n, r in bound
+                if (_target_number(case, source, n), r) in receptor
+            }
             if not shared:
                 raise ValueError(f"unverified correspondence from {source} to {target}")
             chains[source] = {
@@ -73,7 +83,7 @@ def _rebuild(case, protocol, directory):
         raise ValueError(f"bound contacts changed for {case['id']}")
     correspondence = _correspondence(source, target, case)
     positions = {
-        (mapping[c], n, r)
+        (mapping[c], _target_number(case, c, n), r)
         for mapping in case["chain_maps"].values()
         for c, n, r in observed
     }
@@ -139,21 +149,32 @@ def _outcome(result):
     }
 
 
-def _compare(data, case, residues, source, thresholds):
-    analysis = bts._recorded_analysis(data)
+def _reference_mappings(data, case, residues, source):
+    """Keep only contacting subunits in each full assembly correspondence."""
     groups = {(c, n, r): group for c, n, r, group in data["target_groups"]}
+    contacting = {c for c, _, _ in residues}
     references, parts = [], {}
     for label, mapping in case["chain_maps"].items():
         subunits = {
-            chain: tuple(groups[target, n, r] for c, n, r in residues if c == chain)
+            chain: tuple(
+                groups[target, _target_number(case, c, n), r]
+                for c, n, r in residues
+                if c == chain
+            )
             for chain, target in mapping.items()
+            if chain in contacting
         }
         parts[label] = subunits
         mapped = tuple(
             sorted(g for sub in subunits.values() for g in sub if g is not None)
         )
         references.append(ReferenceMapping(label, source, len(residues), mapped))
+    return references, parts
 
+
+def _compare(data, case, residues, source, thresholds):
+    analysis = bts._recorded_analysis(data)
+    references, parts = _reference_mappings(data, case, residues, source)
     whole = evaluate_site_recovery(analysis, references, **thresholds)
     interface = evaluate_site_recovery(
         analysis, references, required_subunits=parts, **thresholds
@@ -202,13 +223,7 @@ def _compare(data, case, residues, source, thresholds):
     )
 
 
-def run(*, structures=None):
-    """Replay two new cases and earlier controls, keeping the denominators separate."""
-    protocol = bts._pinned(_DATA / "interface_site_protocol.json", _PROTOCOL_SHA)
-    recorded = bts._pinned(_DATA / "interface_site_candidates.json", _CANDIDATES_SHA)
-    thresholds = protocol["thresholds"]
-    cases = {}
-    new = {"whole_site": {}, "every_subunit": {}}
+def _cases(protocol, recorded, structures=None):
     for case in protocol["cases"]:
         name = case["id"]
         data = recorded[name]
@@ -216,6 +231,26 @@ def run(*, structures=None):
             rebuilt = _rebuild(case, protocol, structures)
             if json.loads(json.dumps(rebuilt, allow_nan=False)) != data:
                 raise ValueError(f"correspondence, pockets or ranks changed for {name}")
+        yield case, data
+
+
+def _bts_controls():
+    panel = bts._pinned(_DATA / "design_panel.json", bts._PANEL_SHA)
+    (tim,) = (row for row in panel["cases"] if row["id"] == "tctim")
+    data = bts._pinned(_DATA / "site_recovery_candidates.json", bts._CANDIDATES_SHA)
+    for source, (_, residues) in bts._definitions(tim, None).items():
+        yield tim, data, source, residues
+
+
+def run(*, structures=None):
+    """Replay two new cases and earlier controls, keeping the denominators separate."""
+    protocol = bts._pinned(_DATA / "interface_site_protocol.json", _PROTOCOL_SHA)
+    recorded = bts._pinned(_DATA / "interface_site_candidates.json", _CANDIDATES_SHA)
+    thresholds = protocol["thresholds"]
+    cases = {}
+    new = {"whole_site": {}, "every_subunit": {}}
+    for case, data in _cases(protocol, recorded, structures):
+        name = case["id"]
         report, whole, interface = _compare(
             data, case, case["reference_groups"], case["bound"]["pdb"], thresholds
         )
@@ -224,11 +259,8 @@ def run(*, structures=None):
             new["whole_site"][name] = whole
             new["every_subunit"][name] = interface
 
-    panel = bts._pinned(_DATA / "design_panel.json", bts._PANEL_SHA)
-    (tim,) = (row for row in panel["cases"] if row["id"] == "tctim")
-    data = bts._pinned(_DATA / "site_recovery_candidates.json", bts._CANDIDATES_SHA)
     controls = {}
-    for source, (_, residues) in bts._definitions(tim, None).items():
+    for tim, data, source, residues in _bts_controls():
         controls[source], _, _ = _compare(data, tim, residues, source, thresholds)
 
     return {

@@ -115,7 +115,7 @@ def summarize_recovery_panel(
     """Aggregate comparable recovery outcomes and expose rank availability.
 
     All supplied case results must use the declared methods and the same
-    recovery criteria, including whether every subunit is required.
+    recovery criteria, including the per-subunit rule and its recall floor.
     Use ``None`` for a case that failed before recovery
     evaluation. The overall recovery fraction uses every resolved reference,
     including detection misses and unranked matches. The conditional fraction
@@ -149,7 +149,9 @@ def summarize_recovery_panel(
                 result.top_k,
                 result.min_reference_coverage,
                 result.min_jaccard,
-                isinstance(result, InterfaceSiteRecovery),
+                result.min_subunit_recall
+                if isinstance(result, InterfaceSiteRecovery)
+                else None,
             )
         )
         if result.top_k != cutoff or len(criteria) > 1:

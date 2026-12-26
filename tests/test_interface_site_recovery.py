@@ -172,3 +172,95 @@ def test_panel_keeps_failures_and_cannot_mix_interface_and_whole_site_rules():
     assert result.methods[0].cases_by_outcome["reference_unresolved"] == ("empty",)
     with pytest.raises(ValueError, match="same recovery criteria"):
         summarize_recovery_panel({"direct": direct, "strict": strict}, **options)
+
+
+def test_recall_floor_filters_before_maximizing_jaccard_and_preserves_ties():
+    analysis = _analysis(
+        {"uneven": (0, 1, 2, 3), "first": (0, 1, 3, 4, 6), "second": (0, 2, 4, 5, 7)}
+    )
+    reference = ReferenceMapping("pair", "control", 6, tuple(range(6)))
+    parts = {"pair": {"A": (0, 1, 2), "B": (3, 4, 5)}}
+
+    def score(**options):
+        return evaluate_site_recovery(
+            analysis, [reference], required_subunits=parts, top_k=1, **options
+        )
+
+    baseline = score()
+    assert score(min_subunit_recall=0) == baseline
+    assert baseline.matched_sites == ("uneven",)
+    assert score(min_subunit_recall=1 / 3).matched_sites == ("uneven",)
+    result = score(min_subunit_recall=2 / 3)
+    uneven, first, second = result.overlaps
+    assert uneven.covers_all_subunits
+    assert uneven.weakest_subunit_recall == 1 / 3
+    assert uneven.jaccard > first.jaccard == second.jaccard
+    assert result.qualifying_overlaps == (first, second)
+    assert result.matched_sites == ("first", "second")
+    assert result.rankings[0].outcome == "rank_miss"
+    assert result.rankings[0].best_rank == 2
+    assert not score(min_subunit_recall=2 / 3, min_jaccard=0.6).qualifying_overlaps
+    miss = score(min_subunit_recall=0.75)
+    assert miss.eligible_mappings == ("pair",)
+    assert miss.overlaps == result.overlaps
+    assert miss.rankings[0].outcome == "not_detected"
+
+
+def test_full_recall_uses_mapped_positions_after_the_coverage_check():
+    ref = ReferenceMapping("partial", "control", 5, (0, 1, 2, 3))
+    parts = {"partial": {"A": [0, 1], "B": [2, None], "C": [3]}}
+    analysis = _analysis({"single": (0, 1, 2), "complete": (0, 1, 2, 3)})
+    options = dict(required_subunits=parts, min_subunit_recall=1)
+    result = evaluate_site_recovery(analysis, [ref], **options)
+    assert result.matched_sites == ("complete",)
+    assert result.coverage_by_subunit["partial"]["B"] == 0.5
+    assert result.qualifying_overlaps[0].weakest_subunit_recall == 1.0
+    unresolved = evaluate_site_recovery(
+        analysis, [ref], min_reference_coverage=0.6, **options
+    )
+    assert unresolved.rankings[0].outcome == "reference_unresolved"
+    assert not unresolved.qualifying_overlaps
+
+
+def test_hits_cannot_satisfy_a_recall_floor_across_equivalent_mappings():
+    refs = [
+        ReferenceMapping(name, "control", 4, (0, 1, 2, 3)) for name in ("one", "two")
+    ]
+    parts = {
+        "one": {"A": (0, 1), "B": (2, 3)},
+        "two": {"A": (2, 3), "B": (0, 1)},
+    }
+    analysis = _analysis({"pocket": (0, 1, 2)})
+    result = evaluate_site_recovery(
+        analysis, refs, required_subunits=parts, min_subunit_recall=0.75
+    )
+    assert [r.mapped_reference_recall for r in result.overlaps] == [0.75, 0.75]
+    assert [r.weakest_subunit_recall for r in result.overlaps] == [0.5, 0.5]
+    assert result.matched_sites == ()
+    looser = evaluate_site_recovery(
+        analysis, refs, required_subunits=parts, min_subunit_recall=0.5
+    )
+    assert len(looser.qualifying_overlaps) == 2
+    assert looser.matched_sites == ("pocket",)
+    with pytest.raises(ValueError, match="same recovery criteria"):
+        summarize_recovery_panel(
+            {"a": result, "b": looser},
+            methods=tuple(analysis.ranks),
+            baseline="geometry",
+            top_k=3,
+        )
+
+
+@pytest.mark.parametrize(
+    "bad", [-0.01, 1.01, float("nan"), float("inf"), True, False, "0.5", None]
+)
+def test_reject_invalid_recall_floor(bad):
+    with pytest.raises(ValueError, match="min_subunit_recall"):
+        evaluate_site_recovery(
+            _analysis(), [_REF], required_subunits=_PARTS, min_subunit_recall=bad
+        )
+
+
+def test_positive_recall_floor_requires_an_interface():
+    with pytest.raises(ValueError, match="required_subunits"):
+        evaluate_site_recovery(_analysis(), [_REF], min_subunit_recall=0.1)
