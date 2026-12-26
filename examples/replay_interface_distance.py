@@ -34,10 +34,8 @@ def _inputs(protocol):
     return cases
 
 
-def _measure(case, data, protocol, structures):
-    """Read the pair once and retain only the differences from the 4 Å input."""
-    import evaluate_design_panel as panel
-
+def _read_pair(case, data, structures):
+    """Check the frozen receptor axis and the bound-to-receptor correspondence."""
     _, fields, _, target = interface._read_structure(structures, case["apo"])
     receptor = bts._recorded_analysis(data).receptor
     if (
@@ -52,7 +50,16 @@ def _measure(case, data, protocol, structures):
     observed = correspondence(source, target, case)
     if json.loads(json.dumps(observed)) != data["correspondence"]:
         raise ValueError(f"correspondence changed for {case['id']}")
+    if any(target.get((c, n, r)) != group for c, n, r, group in data["target_groups"]):
+        raise ValueError(f"receptor positions changed for {case['id']}")
+    return target, bound, bf, bk, source
 
+
+def _measure(case, data, protocol, structures):
+    """Read the pair once and retain only the differences from the 4 Å input."""
+    import evaluate_design_panel as panel
+
+    target, bound, bf, bk, source = _read_pair(case, data, structures)
     distances = protocol["contact_distances"]
     if distances["unit"] != "angstrom":
         raise ValueError("contact distances must be in angstroms")
@@ -75,9 +82,7 @@ def _measure(case, data, protocol, structures):
     ):
         raise ValueError(f"unexpected contact sets for {case['id']}")
 
-    original = {(c, n, r): g for c, n, r, g in data["target_groups"]}
-    if any(target.get(key) != group for key, group in original.items()):
-        raise ValueError(f"receptor positions changed for {case['id']}")
+    original = {(c, n, r) for c, n, r, _ in data["target_groups"]}
     positions = {
         (mapping[c], interface._target_number(case, c, n), r)
         for mapping in case["chain_maps"].values()
@@ -86,9 +91,7 @@ def _measure(case, data, protocol, structures):
     return {
         "removed": sorted(anchor - inner),
         "added": sorted(outer - anchor),
-        "new_targets": [
-            (*k, target.get(k)) for k in sorted(positions - original.keys())
-        ],
+        "new_targets": [(*k, target.get(k)) for k in sorted(positions - original)],
     }
 
 
@@ -100,8 +103,12 @@ def _references(case, delta):
     return inner, anchor, outer
 
 
-def _score(case, data, residues, protocol, source):
-    expected = {c for c, _, _ in case["reference_groups"]}
+def _score(case, data, residues, protocol, source, *, expected_subunits=None):
+    expected = (
+        {c for c, _, _ in case["reference_groups"]}
+        if expected_subunits is None
+        else set(expected_subunits)
+    )
     observed = {c for c, _, _ in residues}
     missing = sorted(expected - observed)
     # With a missing side no correspondence represents the original interface.
