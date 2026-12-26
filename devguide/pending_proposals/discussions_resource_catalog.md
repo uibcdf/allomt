@@ -87,3 +87,7 @@ under uibcdf/allomt#3. Missing provider capabilities retain their own issues.
   unobserved settings are never marked verified.
 
 This record stays active for remaining UI receiving and catalog refinement.
+
+The [December 26 review](../discussions.md#checkpoint-observation-2026-12-26)
+found the December 15 UI check still outstanding. Track the separate
+site-recovery resource review in [#35](site_recovery_references.md).

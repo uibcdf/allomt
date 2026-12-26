@@ -7,8 +7,9 @@ under [MolSysSuite #202](https://github.com/uibcdf/molsyssuite/issues/202).
 R03 independently verified that commit and the current registry. The official post-admission
 generator now succeeds with published `policy-v1.6.0`; its exact automatic caller
 and identity badges are integrated without replacing the existing source.
-[AlloMT #1](https://github.com/uibcdf/allomt/issues/1) retains executed receiving
-and the separately pending owner-local gates.
+[AlloMT #1](https://git.uibcdf.org/MolI/allomt/issues/1) tracks the
+remaining checks. See the [December 26 status](#post-pilot-check-2026-12-26)
+for the latest hosted observations on the scientific source.
 
 The earlier source-candidate observations below retain their original scope.
 They must not be read as a current claim that registration is absent.
@@ -151,5 +152,17 @@ a supported route for the generated policy are still open with their owners.
 The local checkpoint checks and hosted results have separate records.
 [Baseline CI](https://git.uibcdf.org/MolI/allomt/actions/runs/143) ·
 [Baseline policy](https://git.uibcdf.org/MolI/allomt/actions/runs/144) ·
-[Checkpoint](CHECKPOINT.md) ·
+[December 5 checkpoint](https://git.uibcdf.org/MolI/allomt/src/commit/474b39fa7881d54bdcf1b893df214565247c3edc/devguide/CHECKPOINT.md) ·
 [Forgejo coordination](https://git.uibcdf.org/MolI/MolI-git/issues/9)
+
+### Post-pilot check, 2026-12-26
+
+For the [tested source](https://git.uibcdf.org/MolI/allomt/src/commit/a2af8ce93809be37d9e2e95414d2c06001748395),
+Forgejo reported the original [CI run](https://git.uibcdf.org/MolI/allomt/actions/runs/164)
+and subsequent [run 166](https://git.uibcdf.org/MolI/allomt/actions/runs/166)
+and [run 167](https://git.uibcdf.org/MolI/allomt/actions/runs/167) as cancelled.
+The [policy run](https://git.uibcdf.org/MolI/allomt/actions/runs/165) failed.
+The December 14 observation of waiting CI was an earlier state.
+The [local verification](archive/post_pilot_checkpoint.md) covers the
+development environment. Hosted execution and the remaining member
+checks stay open under [AlloMT #1](https://git.uibcdf.org/MolI/allomt/issues/1).

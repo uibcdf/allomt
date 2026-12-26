@@ -1,9 +1,16 @@
 # AlloMT developer guide
 
-[Development checkpoint](CHECKPOINT.md) records the pre-pilot source,
-verification and remaining follow-ups. [Implemented capabilities](CAPABILITIES.md)
-describes the public operations. [Sample cases](COOKBOOK.md) links the
-runnable examples, tests, benchmarks and their results.
+**[Resume from the development checkpoint](CHECKPOINT.md)** for the
+tested source, study conclusions and open work. The [offline check](CHECKPOINT.md#offline-restart-check)
+reproduces the last comparison using only Python and the checkout.
+Use [implemented capabilities](CAPABILITIES.md) to find a public operation
+and [sample cases](COOKBOOK.md) for runnable examples and evidence.
+
+The [open 1SUX review](pending_proposals/site_recovery_references.md)
+concerns the effect of the reference definition on site recovery.
+The separate [paired-replicate proposal](ROADMAP.md#next-scientific-questions)
+concerns uncertainty in the improvement over a control.
+[Pending proposals](pending_proposals/README.md) · [Pending bugs](pending_bugs/README.md)
 
 The [Aurora A application pilot](aurora_a_tpx2_pilot.md) compares two
 predictions for a published loop population and shows how to repeat the
@@ -214,10 +221,9 @@ admission. The first scientific increment closed under AlloMT #2.
 [MolSysSuite #202](https://github.com/uibcdf/molsyssuite/issues/202) ·
 [AlloMT #2](https://git.uibcdf.org/MolI/allomt/issues/2)
 
-The source candidate contains contributor instructions, the
-[reporting protocol](reporting_protocol.md), [pending bugs](pending_bugs/README.md),
-[pending proposals](pending_proposals/README.md), [archive](archive/README.md)
-and [report template](templates/report.md), derived from the official starter.
+The [reporting protocol](reporting_protocol.md) connects the
+[pending bugs](pending_bugs/README.md), [pending proposals](pending_proposals/README.md),
+[archive](archive/README.md) and [report template](templates/report.md).
 Run `python devtools/devguide_index.py --check` to validate the offline lifecycle.
 Read [admission and bootstrap status](ADMISSION.md) for source provenance,
 executed qualification and outstanding gates. Source preparation, accepted member

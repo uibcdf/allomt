@@ -8,9 +8,9 @@
 **Allostery MultiToolkit** — prediction and characterization of allosteric
 mechanisms, being developed as a MolSysSuite scientific component within MolI.
 
+[Resume development](devguide/CHECKPOINT.md) ·
 [Implemented capabilities](devguide/CAPABILITIES.md) ·
-[Sample cases and benchmarks](devguide/COOKBOOK.md) ·
-[Development checkpoint](devguide/CHECKPOINT.md)
+[Sample cases and benchmarks](devguide/COOKBOOK.md)
 
 Use `allomt.analyze_candidate_sites` to compare geometric and mechanical
 rankings, retain the original candidate selections and assess communication
@@ -197,7 +197,7 @@ The design discussion spans several rounds. [The developer guide](devguide/READM
 maintains the thirteen stated
 needs, accepted objectives, component responsibilities, discussion history, open
 questions and provisional architecture under
-[AlloMT #3](https://github.com/uibcdf/allomt/issues/3). Objective exploration stays
+[AlloMT #3](https://git.uibcdf.org/MolI/allomt/issues/3). Objective exploration stays
 broad and open to multiple allostery approaches and applications. The
 [Discussions catalog](devguide/discussions.md) curates tools, functions, databases,
 benchmarks and research without implying adoption or duplicating provider work.
@@ -208,16 +208,21 @@ under [MolSysSuite #202](https://github.com/uibcdf/molsyssuite/issues/202).
 The initial source used official starter sources and `policy-v1.5.12`;
 the official post-admission generator now succeeds and the automatic caller
 selects published `policy-v1.6.0`. Executed source/policy gates and remaining
-owner receiving are tracked in [AlloMT #1](https://github.com/uibcdf/allomt/issues/1). See
+owner receiving are tracked in [AlloMT #1](https://git.uibcdf.org/MolI/allomt/issues/1). See
 [admission and bootstrap status](devguide/ADMISSION.md) for the separate evidence.
 
 ## Development
+
+Start with the [offline restart check](devguide/CHECKPOINT.md#offline-restart-check)
+to reproduce the latest response comparison from a clean checkout.
+The [checkpoint](devguide/CHECKPOINT.md) links the open reviews and the
+evidence behind each follow-up.
 
 Use Python 3.14 for routine work. The compatibility target is Python 3.11–3.14;
 actual qualification is recorded in [the developer guide](devguide/README.md).
 The committed Conda YAMLs are bootstrap/CI fixtures with `uibcdf` and
 `conda-forge` providers. Shared-workspace receiving remains tracked in
-[AlloMT #1](https://github.com/uibcdf/allomt/issues/1).
+[AlloMT #1](https://git.uibcdf.org/MolI/allomt/issues/1).
 
 With the compatible development environment activated:
 

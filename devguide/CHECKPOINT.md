@@ -1,77 +1,121 @@
-# Development checkpoint before the application pilot
+# AlloMT development checkpoint
 
-**Date** 2026-12-05.
-**Phase** Close the current development increment on Forgejo `main` and pause.
-Resume with a concrete study and use its results to decide the next changes.
-[Closing report](archive/pre_pilot_checkpoint.md) ·
-[AlloMT #26](https://git.uibcdf.org/MolI/allomt/issues/26)
+**2026-12-26 · After the application pilot.** The audit fixes and studies
+through [#34](https://git.uibcdf.org/MolI/allomt/issues/34) are on Forgejo
+`main`. The last study used M4, mGluR2 and PKM2. The open
+[site-recovery review](pending_proposals/site_recovery_references.md)
+is ready for triage. The proposed study of paired replicates still needs
+a suitable dataset and a decision criterion.
 
-## Source, scope and working records
-
-The verified scientific source is
-[`638f33337c0372f34dad0d151e5327c7d7c51826`](https://git.uibcdf.org/MolI/allomt/src/commit/638f33337c0372f34dad0d151e5327c7d7c51826).
-The checkpoint updates documentation and retains the earlier dated pause
-snapshot in Git history. The earlier snapshot documents the GitHub account
-suspension and the conditions in force in November.
-[Historical November snapshot](https://git.uibcdf.org/MolI/allomt/src/commit/0689a9f1a00bf57fbe646d15fa4556d530686cee/devguide/CHECKPOINT.md)
-
-- [Implemented capabilities](CAPABILITIES.md) maps the callable workflows
-  to their inputs, outputs and component owners.
-- [Sample cases](COOKBOOK.md) covers the runnable examples, structural and
-  assay benchmarks, analytic controls and optional provider receiving test.
-- [Shared data](shared_development_data.md) records the reusable inputs,
-  retained outputs and scratch cleanup procedure on Ixtlilton.
-- [Design discussion](DESIGN_DISCUSSION.md) preserves the accepted objectives
-  and the shift to a case-led development phase. The [roadmap](ROADMAP.md)
-  records delivered increments and the next stage.
-
-## Local closeout evidence
-
-Runs used the exact source archive on Ixtlilton in `MolI_dev@3.14` with
-Python 3.14.10. The selected suite passed **152 tests** across 18 files,
-including structural handoff, ensembles and routes, functional and dose
-decisions, mutations, conformational and equilibrium evidence, assembly
-selection, measurement planning and the report lifecycle.
-
-| Replay | Observed result |
-| --- | --- |
-| mGluR2 versus mGluR3, BINA and MNI-137 | Output matched the prior report's SHA-256. [Receipt](validation/mglur2_mglur3_dose_selectivity_execution.json) |
-| CaSR mutation sensitivity | Output matched the prior report's SHA-256. [Receipt](validation/casr_mutation_sensitivity_execution.json) |
-| PKM2 assembly selection | Output matched the prior report's SHA-256. [Receipt](validation/pkm2_assembly_selection_execution.json) |
-| Abl occupancy, complete routes and relay | Shared structural inputs passed their checksum manifest. The JSON reproduced the retained results, with a difference in the reported MolSysMT version string from the active editable environment. [Receipt](validation/ensemble_site_relay_panel_execution.json) |
-| Prepared TcTIM, 1TCD and 1SUX | Produced four native BTS pharmacophore hypotheses and reproduced the expected incomplete-connectivity diagnostic in the deposited-ligand control. [Receipt](validation/tctim_protein_handoff_execution.json) |
-
-The [cookbook](COOKBOOK.md) links the earlier installed runs and individual
-scientific receipts at their own source revisions. The current checks are
-local and targeted. Hosted checks for the scientific baseline were
-[CI waiting](https://git.uibcdf.org/MolI/allomt/actions/runs/143) and
-[suite policy failed](https://git.uibcdf.org/MolI/allomt/actions/runs/144).
-The [closeout issue](https://git.uibcdf.org/MolI/allomt/issues/26) records
-the hosted results for the published checkpoint.
-
-## Open follow-ups
-
-The tracker review found no open pull requests and no commissioned scientific
-increment left in progress. The latest structural benchmark is archived under
-[AlloMT #25](https://git.uibcdf.org/MolI/allomt/issues/25).
-
-| Issue | Next action and owner |
-| --- | --- |
-| [AlloMT #1](https://git.uibcdf.org/MolI/allomt/issues/1) | Component maintainers and the hosting owners must establish runner availability, a supported reusable-policy route and the remaining admission checks. [Admission evidence](ADMISSION.md) · [Forgejo coordination](https://git.uibcdf.org/MolI/MolI-git/issues/9) |
-| [AlloMT #3](https://git.uibcdf.org/MolI/allomt/issues/3) | Researcher and maintainers select the application pilot when work resumes. The issue tracks the continuing design discussion. [Decision record](DESIGN_DISCUSSION.md#r09--resume-with-an-application-pilot-2026-12-05) |
-| [AlloMT #4](https://git.uibcdf.org/MolI/allomt/issues/4) | Diego records the remaining signed-in Discussions UI checks under the existing review date, 2026-12-15. [Current observations](discussions.md#checkpoint-observation-2026-12-05) |
-
-The source tag `0.1.0` has its own prior delivery record.
-[AlloMT #5](https://git.uibcdf.org/MolI/allomt/issues/5)
+We tested [`a2af8ce`](https://git.uibcdf.org/MolI/allomt/src/commit/a2af8ce93809be37d9e2e95414d2c06001748395)
+before this documentation update. [#36](https://git.uibcdf.org/MolI/allomt/issues/36)
+records publication and hosted checks for the update. To see later
+commits in a full checkout, run `git log --oneline a2af8ce..HEAD`.
+Compare the [pending proposals](pending_proposals/README.md) and
+[bug queue](pending_bugs/README.md) with the
+[internal tracker](https://git.uibcdf.org/MolI/allomt/issues) for new work.
 
 ## Resume with a concrete study
 
-1. In the design discussion, choose the biological system, allosteric
-   question and a result that would inform a decision. Identify the available
-   structures, observations and experimental context.
-2. Choose the existing workflows applicable to that question and replay a
-   nearby cookbook case for a reference before running the pilot. Keep the
-   pilot inputs, criteria, results and evidence gaps traceable.
-3. Use the observed strengths and limitations to prioritize further work.
-   Route allostery-specific changes through AlloMT and provider work through
-   the owning component. [Component responsibilities](COMPONENT_RESPONSIBILITIES.md)
+| Work and status | First action | Decision to record |
+| --- | --- | --- |
+| [#35 · Open review](https://git.uibcdf.org/MolI/allomt/issues/35) | Read the [1SUX reference question](pending_proposals/site_recovery_references.md). Check both chain mappings and reuse conditions. Fix one candidate set independently of the scoring labels. | Can the existing API compare recovery under the two site definitions? Identify which resources to use, defer or exclude. |
+| [#3 · Continuing design discussion](https://git.uibcdf.org/MolI/allomt/issues/3) | For the proposed uncertainty study, look for experiment identifiers linking the four observations within each independent replicate. | Specify the endpoint, the acceptable error and the smallest useful gain over the control before scoring. [Open question Q02](DESIGN_QUESTIONS.md#q02--functional-reference-and-modulation-direction) |
+| [#4 · UI review overdue](https://git.uibcdf.org/MolI/allomt/issues/4) | Diego's December 15 review date has passed. Check Announcements and Ideas formats and the General and Ideas forms while signed in. | Record what rendered in #4 and update the [catalog follow-up](discussions.md#observation-limits-and-remaining-receiving). |
+| [#1 · Partial](https://git.uibcdf.org/MolI/allomt/issues/1) | Maintainers and hosting owners follow the [admission record](ADMISSION.md) and [MolI-git #9](https://git.uibcdf.org/MolI/MolI-git/issues/9). | Verify runner availability, policy execution, protection and shared environment evidence separately. |
+
+For **site recovery**, call [`evaluate_site_recovery`](../src/allomt/site_recovery.py)
+separately for ROAD and Q-BioLiP. A single call treats its mappings as
+equivalent. Keep the same candidates, ranking and thresholds in both
+calls. Report coverage and unmapped residues with each score. No resource
+selection, remote submission or integration has been made under #35.
+
+For **paired replicates**, each experiment needs observations with and
+without the probe in both the source and target preparations. The
+[NTSR1 example](../examples/replay_ntsr1_paired_functional.py) shows how
+to keep experiment identifiers, but has only three arms.
+The [seven comparisons](response_transfer_panel.md) contain summary
+statistics. Neither supplies the complete paired observations needed to
+estimate the uncertainty of the gain. A candidate measure is the control
+error minus the transfer error on the same observations. The study design,
+minimum gain and method for estimating uncertainty remain open.
+
+## What changed since December 5
+
+The [capability guide](CAPABILITIES.md) maps 56 public functions to their
+inputs and outputs. The [cookbook](COOKBOOK.md) covers 39 runnable examples.
+Start with the [component boundaries](COMPONENT_RESPONSIBILITIES.md) when a
+case needs structural, binding or state data from another package.
+
+| Evidence | What to carry forward |
+| --- | --- |
+| Audit fixes [#27](archive/ensemble_weight_precision.md), [#28](archive/ensemble_pose_identity.md), [#29](archive/frozen_dose_objectives.md) | Weight rescaling preserves route and site decisions. Full coverage remains strict. Pose evidence keeps its frame and site. Dose objectives stay frozen after scoring. |
+| [Aurora A pilot](aurora_a_tpx2_pilot.md) | The TPX2 shift predicted 87% active loop against 86% observed and 77% for the control. This result concerns one reporter. |
+| [Two further forecasts](aurora_a_transfer_validation.md) | Both improved on their controls. The DFG-in error was 11 percentage points against a limit of 5. The FRET distance error was 2 Å against a limit of 1 Å. |
+| [Catalytic rates](aurora_a_response_scales.md) and [response scales](response_scales.md) | The additive rule came closest in both rate assays and exceeded the 1.5-fold error limit in each. The later ATP analysis was exploratory. Use `compare_response_scales` to distinguish assay compatibility, prediction error and sensitivity to input ranges. |
+| [M4, mGluR2 and PKM2](response_transfer_panel.md) | Four of seven cases had at least one transfer that beat the control and met its point limit. Of the five passing predictions, four had error ranges crossing the limit and one had undefined odds over its input range. |
+
+The studies used published observations and exploratory tolerances.
+Shared controls limit independence. These comparisons do not establish a
+general predictor, a molecular mechanism or a confidence level for the gain.
+[Design discussion through R14](DESIGN_DISCUSSION.md#r14--effects-across-assay-backgrounds-2026-12-14)
+
+## Offline restart check
+
+Run from the repository root in Bash with Python 3.14. The check uses
+the checkout's `src` and the versioned summaries. It disables site packages,
+writes reports to a temporary directory and checks the [recorded hashes](validation/response_transfer_panel_execution.json).
+Expect `forecast OK` and `scored OK`.
+
+```bash
+PYTHONPATH=src python -B -S - <<'PY'
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+receipt = Path("devguide/validation/response_transfer_panel_execution.json")
+expected = json.loads(receipt.read_bytes())["reports"]
+script = "examples/replay_response_transfer_panel.py"
+with TemporaryDirectory() as work:
+    for name, flags in [("forecast", []), ("scored", ["--score"])]:
+        report = Path(work) / f"{name}.json"
+        subprocess.run([sys.executable, "-B", "-S", script, report, *flags], check=True)
+        digest = hashlib.sha256(report.read_bytes()).hexdigest()
+        if digest != expected[f"{name}_sha256"]:
+            raise SystemExit(f"{name} differs from the recorded report")
+        print(name, "OK")
+PY
+```
+
+For development checks, use the [development environment](../README.md#development).
+On Ixtlilton the local runs used Linux x86-64, `MolI_dev@3.14` and Python 3.14.10.
+
+```bash
+python devtools/devguide_index.py --check
+ruff check .
+ruff format --check .
+python -m pytest --receptor=llm
+```
+
+The ordinary run passed 407 tests and skipped the [3LKF integration test](../tests/test_elastnetmt_3lkf_handoff.py).
+That check needs [provider sources and fixtures](METHODS_AND_TOOLS.md#receiving-fixed-3lkf-pocket-rankings).
+See the [verification record](archive/post_pilot_checkpoint.md) for the
+separate provider run and the eight reproduced reports. For structural
+examples, check the [shared input inventory](shared_development_data.md)
+before interpreting differences between machines.
+
+## Publication and earlier checkpoints
+
+On December 26, Forgejo reported [CI cancelled](https://git.uibcdf.org/MolI/allomt/actions/runs/164)
+and [policy failed](https://git.uibcdf.org/MolI/allomt/actions/runs/165)
+for `a2af8ce`. Local tests leave those gates open. The source tag
+[`0.1.0`](https://git.uibcdf.org/MolI/allomt/issues/5) predates the pilot.
+
+The [December 5 checkpoint](https://git.uibcdf.org/MolI/allomt/src/commit/474b39fa7881d54bdcf1b893df214565247c3edc/devguide/CHECKPOINT.md)
+and its [closing report](archive/pre_pilot_checkpoint.md) preserve the
+pre-pilot evidence. To read the snapshot offline in a full clone, run
+`git show 474b39f:devguide/CHECKPOINT.md`. The [November pause](https://git.uibcdf.org/MolI/allomt/src/commit/0689a9f1a00bf57fbe646d15fa4556d530686cee/devguide/CHECKPOINT.md)
+also remains in the history of `main`.

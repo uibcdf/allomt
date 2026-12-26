@@ -459,7 +459,17 @@ contact controls separate upstream support from the shared terminal step.
 [Paired route controls](ensemble_site_relay_panel.md) ·
 [AlloMT #25](https://git.uibcdf.org/MolI/allomt/issues/25)
 
-## Next phase after the pause
+## Next scientific questions
+
+**Requested review under [#35](https://git.uibcdf.org/MolI/allomt/issues/35).**
+Assess whether the choice of reference changes two-chain site recovery
+in 1SUX. Scope the smallest comparison with the existing API before
+considering a larger benchmark. The [review record](pending_proposals/site_recovery_references.md)
+lists the candidate sources and the evidence to check.
+
+**Proposed follow-up under [Q02](DESIGN_QUESTIONS.md#q02--functional-reference-and-modulation-direction).**
+Can paired observations establish how much a transferred response
+improves on the target control?
 
 The exploratory [Aurora A pilot](aurora_a_tpx2_pilot.md) compares two
 estimates of a fitted population using the existing operations. The
@@ -472,10 +482,11 @@ under explicit assay and uncertainty assumptions. In the
 best point gains remained sensitive to the reported spreads. A useful
 next check would keep paired control and exposure replicates together
 to estimate the uncertainty in the gain over baseline.
-Prioritize paired activity and conformational data on the same reporter
-with replicate uncertainty. Specify which rate or efficiency the decision
-uses and its acceptable error before scoring.
-Further implementation priorities remain open.
+For a study relating activity and conformation, seek matched measurements
+on the same reporter. Specify which rate or efficiency the decision uses,
+the acceptable error and the minimum useful gain before scoring.
+The two questions have separate evidence requirements. Their relative
+priority remains open.
 [Checkpoint and restart](CHECKPOINT.md#resume-with-a-concrete-study) ·
 [Pilot decision](DESIGN_DISCUSSION.md#r09--resume-with-an-application-pilot-2026-12-05)
 

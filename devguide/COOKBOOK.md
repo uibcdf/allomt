@@ -2,8 +2,9 @@
 
 Use the cases below to start from an executed workflow, inspect its inputs and
 decide whether it addresses your allosteric question. The [capability guide](CAPABILITIES.md)
-maps the workflows to the Python API. For current verification and the next
-development phase, use the [checkpoint](CHECKPOINT.md).
+maps the workflows to the Python API. Start with the
+[offline restart check](CHECKPOINT.md#offline-restart-check) to verify the
+response panel before running examples that need shared structures.
 
 Each execution receipt describes a bounded run. Structural panels use declared
 pockets, reference mappings and scoring criteria. Assay replays use supplied

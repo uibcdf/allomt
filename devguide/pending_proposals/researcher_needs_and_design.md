@@ -208,3 +208,9 @@ The [R14 panel](../response_transfer_panel.md) distinguishes meeting an
 accuracy limit from improving on the target control. Q02 remains open
 on a decision-specific improvement and its uncertainty.
 [Study scope](https://git.uibcdf.org/MolI/allomt/issues/34)
+
+The [December 26 checkpoint](../CHECKPOINT.md#resume-with-a-concrete-study)
+identifies the missing paired measurements for Q02. The separate
+[1SUX review](site_recovery_references.md) asks how two reference
+definitions affect the same site-recovery comparison. The checkpoint
+records both paths without assigning a new scientific priority.

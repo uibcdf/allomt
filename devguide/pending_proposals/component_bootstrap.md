@@ -40,8 +40,11 @@ public availability.
 gates. The original official bootstrap stopped at missing central membership.
 The initial PR in MolSysSuite was withdrawn under Diego's issue-first route;
 uibcdf/molsyssuite#202 retained the proposed registration. This agent did not
-merge it; the central owner subsequently published admission. The first
-scientific method remains unselected under uibcdf/allomt#2.
+merge it. The central owner subsequently published admission. The
+[first scientific increment](../archive/first_scientific_workflow.md)
+closed under [AlloMT #2](https://git.uibcdf.org/MolI/allomt/issues/2).
+The [post-pilot checks](../ADMISSION.md#post-pilot-check-2026-12-26)
+leave hosted qualification open.
 
 Local source receiving on 2026-11-15 used the isolated Conda fixture described in
 `ADMISSION.md`: Python 3.14.10, published PytestReceptor 1.1.0 and Ruff 0.16.5.

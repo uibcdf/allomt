@@ -5,8 +5,8 @@ structures and supplied numerical or experimental evidence. Its results carry
 the original molecular selections, observed contexts and the bounds or
 diagnostics that support a decision. The
 [case catalogue](COOKBOOK.md) points to executed evidence and runnable
-examples. The [development checkpoint](CHECKPOINT.md) identifies the source
-baseline and the next application phase.
+examples. The [development checkpoint](CHECKPOINT.md) identifies the tested
+source, the limits of the latest applications and open questions.
 
 ## Structural and mechanistic workflows
 

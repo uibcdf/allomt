@@ -283,7 +283,7 @@ capabilities and which work to commission next.
 The pilot system, question, evidence and decision criteria remain open. Choose
 them together when work resumes. The existing case catalogue provides
 reference inputs and recipes, and the accepted scientific scope remains broad.
-[Checkpoint](CHECKPOINT.md) · [Sample cases](COOKBOOK.md) ·
+[December 5 checkpoint](https://git.uibcdf.org/MolI/allomt/src/commit/474b39fa7881d54bdcf1b893df214565247c3edc/devguide/CHECKPOINT.md) · [Sample cases](COOKBOOK.md) ·
 [AlloMT #3](https://git.uibcdf.org/MolI/allomt/issues/3)
 
 ## R10 — Exploratory Aurora A comparison, 2026-12-12
