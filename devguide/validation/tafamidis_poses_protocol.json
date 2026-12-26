@@ -1,0 +1,28 @@
+{
+  "issue": "MolI/allomt#40",
+  "case": "ttr",
+  "anchor_commit": "99113563f8dc76197b1725f1f6064cf65883a037",
+  "distance_protocol_sha256": "b80393500e68f53a6ec2de4aa317e544dcb5ed388121d1b3a87d2c9266423cd9",
+  "distance_report_sha256": "2a2525132addc820d9c657cfb6604db08576d18ea428822261877e6d43551f71",
+  "anchor_pose": "C_A",
+  "ligand": "3MI",
+  "ligand_number": "128",
+  "occupancy": 0.25,
+  "heavy_atoms": [
+    "CAE", "CAF", "CAG", "CAH", "CAI", "CAJ", "CAM", "CAN", "CAO", "CAP",
+    "CAQ", "CAR", "CAS", "CAT", "CLC", "CLD", "NAK", "OAA", "OAB", "OAL"
+  ],
+  "coordinate_tolerance": {"value": 0.00001, "unit": "angstrom"},
+  "assembly_operation": {"id": "2", "axis_signs": [-1, -1, 1]},
+  "records_by_position": {
+    "C_A": [["C", "A"], ["C-2", "B"]],
+    "C_B": [["C", "B"], ["C-2", "A"]],
+    "D_A": [["D", "A"], ["D-2", "B"]],
+    "D_B": [["D", "B"], ["D-2", "A"]]
+  },
+  "symmetry_pairs": [["C_A", "C_B"], ["D_A", "D_B"]],
+  "source_subunits": {"C": ["A", "A-2"], "D": ["B", "B-2"]},
+  "contact_distances": {"unit": "angstrom", "values": [3.5, 4.0, 4.5]},
+  "min_subunit_recall": [0.0, 0.25, 0.5, 0.75, 1.0],
+  "switch": {"baseline": 0.0, "stricter": 0.75, "ranks": [3, 4]}
+}
