@@ -2,12 +2,14 @@
 
 **[Resume from the development checkpoint](CHECKPOINT.md)** for the
 tested source, study conclusions and open work. The [offline check](CHECKPOINT.md#offline-restart-check)
-reproduces the last comparison using only Python and the checkout.
+reproduces the response panel using only Python and the checkout.
 Use [implemented capabilities](CAPABILITIES.md) to find a public operation
 and [sample cases](COOKBOOK.md) for runnable examples and evidence.
 
-The [open 1SUX review](pending_proposals/site_recovery_references.md)
-concerns the effect of the reference definition on site recovery.
+The [1SUX comparison](site_recovery_references.md) shows why a match
+on one chain can outrank a pocket that covers both subunits. Its
+[offline replay](site_recovery_references.md#reproduce) uses the
+same 23 apo candidates for two reference definitions.
 The separate [paired-replicate proposal](ROADMAP.md#next-scientific-questions)
 concerns uncertainty in the improvement over a control.
 [Pending proposals](pending_proposals/README.md) · [Pending bugs](pending_bugs/README.md)

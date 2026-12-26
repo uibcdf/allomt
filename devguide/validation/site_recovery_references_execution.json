@@ -1,0 +1,125 @@
+{
+  "issue": "MolI/allomt#35",
+  "execution_date": "2026-12-26",
+  "source_commit": "a46b4f7508f861aecddf9273141980088938eb6f",
+  "example_sha256": "42e8eb4a95a68859d401b8f4ce7e3b0f2206c1b830210d3c61a95cd0c4522cb0",
+  "panel_example_sha256": "392f249bae8355f2f15640b5842b81ee79b9be013e420ece5c86716a987bbc4d",
+  "module_sha256": "2ca210ae9411676aaafa230cdca6d912a8983a94a248a6bc6b596eecb5e15812",
+  "design_panel_sha256": "2a8f87e0c452b36d04b29302c172d9bad6de34101a198b2ca02b6cfcb4faab32",
+  "candidates_sha256": "9350bd37ffceaa42007f89818e4293aa55daffcec8dbd0633a7395d9e8cd2be4",
+  "report_sha256": "3d01a92024f9bdc962e8ff29cabe261fa6c86bea4946e9014c3af3328e6d58d6",
+  "shared_inputs": {
+    "allomt": {
+      "source": "RCSB PDB archive, assembly 1, chains A and B, frame 0",
+      "root": "/fast_data_2/MolI/allomt/local_data",
+      "sha256": {
+        "structures/1TCD.pdb": "6a67597ad4d07d36fad72c7059a80b2297dc1218291b06261cae1f072e3c204d",
+        "structures/1SUX.pdb": "2c9eb1c4eb24d65d8f50c9d2a975847a66f1d6c11ca7ed184eaf73623ab85a30"
+      }
+    },
+    "sabueso": {
+      "source": "https://git.uibcdf.org/MolI/sabueso/src/commit/c75be3c192bcb3e2682813fc16fe95f311549909/devtools/compare_1sux_sites.py",
+      "script_sha256": "9c6cb4ae24bc1bc55ee27aaf683e3413082c3a7e20329d1dcd10d5c1b14d2832",
+      "root": "/fast_data_2/MolI/sabueso/local_data",
+      "directory": "validation/road-1sux-2026-12-14",
+      "sha256": {
+        "SHA256SUMS": "a295520ad42541fd998b82b0d404169d9759e933f9dff24fff5e1c758ee3d487",
+        "comparison.json": "f93910031088ea6000e31423f3e3510de9eb2b031fb73bc6c7e65aa9aa3eb404"
+      },
+      "verified": "All checksums passed. The Sabueso offline comparison on a temporary copy reproduced the archived bytes."
+    }
+  },
+  "access_notices_sha256": {
+    "https://mdl.shsmu.edu.cn/ASD/module/download/js/download.js": "f21a720e2654e191273972fd0c0262aac14570ab069d6140a841221df8139d6d",
+    "https://mdl.shsmu.edu.cn/asbench/module/download/download.js": "213c69e1b2314e1502f01e54000af26f88668b403015ea8da10d14315eecc655"
+  },
+  "correspondence_check": {
+    "method": "MolSysMT get_least_rmsd on 497 shared C-alpha pairs, dimer fit in bound residue order, frame 0. Separate check outside the replay.",
+    "as_deposited": {
+      "value": 0.397395,
+      "unit": "angstrom"
+    },
+    "exchanged_subunits": {
+      "value": 0.940737,
+      "unit": "angstrom"
+    }
+  },
+  "environment": {
+    "profile": "MolI_dev@3.14",
+    "python": "3.14.10",
+    "platform": "Linux x86_64",
+    "native_threads": 1,
+    "providers": {
+      "molsysmt": {
+        "git_head": "942c8483cfcd63ad5dc864c6caf76323359f27c1",
+        "runtime_version": "0.23.0+1045.gbe9aadc06",
+        "rust_sha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce"
+      },
+      "topomt": {
+        "git_head": "5710bf79bab10a1f8607a8f24efdcd889004d45a",
+        "runtime_version": "0.5.0+590.g8567b85.dirty"
+      },
+      "elastnetmt": {
+        "git_head": "ef376ef07f1d6bdc6edf22191d323d86a8744622",
+        "runtime_version": "0.3.1",
+        "rust_sha256": "0af3a8168f86540a06598e55db39ca2360256bee46c46f4c4cb2293f000cf449"
+      },
+      "pyunitwizard": {
+        "git_head": "e26492d6eace02d64307b99e214d533be41fffe6",
+        "runtime_version": "0.29.5+5.g4b68ca4"
+      }
+    },
+    "networkx": "3.7",
+    "source_note": "The final coordinate checks used a Git archive of ElastNetMT with its existing native extension and shared imports for the other providers. Runtime version strings and source HEADs are recorded separately. No package compatibility claim."
+  },
+  "verification": {
+    "portable": "Python -B -S with PYTHONPATH=src from the checkout and a Git archive",
+    "structural": "Both --structures and --comparison, all 23 pockets and six mechanical settings present",
+    "alternative_units": [
+      "angstrom",
+      "fs"
+    ],
+    "units_preserved": true,
+    "reports_byte_identical": true,
+    "existing_output_refused": true,
+    "pytest": "9.2.0",
+    "pytest_receptor": "1.2.2",
+    "focused_command": "python -B -m pytest --receptor=llm -p no:cacheprovider tests/test_site_recovery_references.py tests/test_design_workflow.py tests/test_matched_sites.py tests/test_site_assessment.py tests/test_recovery_panel.py tests/test_site_regions.py tests/test_site_prioritization.py tests/test_reporting_protocol.py",
+    "passed": 40,
+    "scope": "Shared development checks with the locally available published PytestReceptor. Full suite, clean CI fixture and admission gates outside this check."
+  },
+  "results": {
+    "ROAD 1SUX_B401BTS": {
+      "as_deposited": [
+        "POC-1"
+      ],
+      "as_deposited_jaccard": 0.13636363636363635,
+      "equivalent_mappings": [
+        "POC-5"
+      ],
+      "equivalent_jaccard": 0.2222222222222222,
+      "both_chain_sites": {
+        "as_deposited": [
+          "POC-1"
+        ],
+        "exchanged_subunits": []
+      }
+    },
+    "Q-BioLiP BL554375": {
+      "as_deposited": [
+        "POC-1"
+      ],
+      "as_deposited_jaccard": 0.09090909090909091,
+      "equivalent_mappings": [
+        "POC-5"
+      ],
+      "equivalent_jaccard": 0.1111111111111111,
+      "both_chain_sites": {
+        "as_deposited": [
+          "POC-1"
+        ],
+        "exchanged_subunits": []
+      }
+    }
+  }
+}

@@ -1,16 +1,16 @@
 # AlloMT development checkpoint
 
-**2026-12-26 · After the application pilot.** The audit fixes and studies
-through [#34](https://git.uibcdf.org/MolI/allomt/issues/34) are on Forgejo
-`main`. The last study used M4, mGluR2 and PKM2. The open
-[site-recovery review](pending_proposals/site_recovery_references.md)
-is ready for triage. The proposed study of paired replicates still needs
-a suitable dataset and a decision criterion.
+**2026-12-26 · After the BTS reference comparison.** The
+[1SUX study](site_recovery_references.md) traced the change in top-three
+recovery to the treatment of chain exchange. Both source definitions
+give the same decision under each mapping rule. The proposed study of
+paired replicates still needs a suitable dataset and a decision criterion.
 
-We tested [`a2af8ce`](https://git.uibcdf.org/MolI/allomt/src/commit/a2af8ce93809be37d9e2e95414d2c06001748395)
-before this documentation update. [#36](https://git.uibcdf.org/MolI/allomt/issues/36)
-records publication and hosted checks for the update. To see later
-commits in a full checkout, run `git log --oneline a2af8ce..HEAD`.
+The [#35 receipt](validation/site_recovery_references_execution.json)
+identifies the replay source and checks. The earlier
+[#36 checkpoint](archive/post_pilot_checkpoint.md) tested
+[`a2af8ce`](https://git.uibcdf.org/MolI/allomt/src/commit/a2af8ce93809be37d9e2e95414d2c06001748395).
+To see later commits in a full checkout, run `git log --oneline a2af8ce..HEAD`.
 Compare the [pending proposals](pending_proposals/README.md) and
 [bug queue](pending_bugs/README.md) with the
 [internal tracker](https://git.uibcdf.org/MolI/allomt/issues) for new work.
@@ -19,16 +19,18 @@ Compare the [pending proposals](pending_proposals/README.md) and
 
 | Work and status | First action | Decision to record |
 | --- | --- | --- |
-| [#35 · Open review](https://git.uibcdf.org/MolI/allomt/issues/35) | Read the [1SUX reference question](pending_proposals/site_recovery_references.md). Check both chain mappings and reuse conditions. Fix one candidate set independently of the scoring labels. | Can the existing API compare recovery under the two site definitions? Identify which resources to use, defer or exclude. |
+| [#35 · Comparison complete](archive/site_recovery_references.md) | [Replay the two BTS definitions](site_recovery_references.md#reproduce) with the same 23 apo pockets. | Before extending the panel, specify whether a match must cover both chains and which subunit exchanges count. [Expansion criteria](site_recovery_references.md#when-to-expand) |
 | [#3 · Continuing design discussion](https://git.uibcdf.org/MolI/allomt/issues/3) | For the proposed uncertainty study, look for experiment identifiers linking the four observations within each independent replicate. | Specify the endpoint, the acceptable error and the smallest useful gain over the control before scoring. [Open question Q02](DESIGN_QUESTIONS.md#q02--functional-reference-and-modulation-direction) |
 | [#4 · UI review overdue](https://git.uibcdf.org/MolI/allomt/issues/4) | Diego's December 15 review date has passed. Check Announcements and Ideas formats and the General and Ideas forms while signed in. | Record what rendered in #4 and update the [catalog follow-up](discussions.md#observation-limits-and-remaining-receiving). |
 | [#1 · Partial](https://git.uibcdf.org/MolI/allomt/issues/1) | Maintainers and hosting owners follow the [admission record](ADMISSION.md) and [MolI-git #9](https://git.uibcdf.org/MolI/MolI-git/issues/9). | Verify runner availability, policy execution, protection and shared environment evidence separately. |
 
-For **site recovery**, call [`evaluate_site_recovery`](../src/allomt/site_recovery.py)
-separately for ROAD and Q-BioLiP. A single call treats its mappings as
-equivalent. Keep the same candidates, ranking and thresholds in both
-calls. Report coverage and unmapped residues with each score. No resource
-selection, remote submission or integration has been made under #35.
+For **site recovery**, score ROAD and Q-BioLiP separately.
+[`evaluate_site_recovery`](../src/allomt/site_recovery.py) treats mappings
+supplied together as equivalent. POC-1 covers both sides as deposited
+and ranks first by geometry. Allowing exchange gives the best Jaccard to
+POC-5, third by functional PRS, with reference overlap on just one side.
+The [resource review](site_recovery_references.md#resource-decisions)
+records access and training overlap constraints.
 
 For **paired replicates**, each experiment needs observations with and
 without the probe in both the source and target preparations. The
@@ -43,7 +45,7 @@ minimum gain and method for estimating uncertainty remain open.
 ## What changed since December 5
 
 The [capability guide](CAPABILITIES.md) maps 56 public functions to their
-inputs and outputs. The [cookbook](COOKBOOK.md) covers 39 runnable examples.
+inputs and outputs. The [cookbook](COOKBOOK.md) covers 40 runnable examples.
 Start with the [component boundaries](COMPONENT_RESPONSIBILITIES.md) when a
 case needs structural, binding or state data from another package.
 
@@ -100,7 +102,7 @@ ruff format --check .
 python -m pytest --receptor=llm
 ```
 
-The ordinary run passed 407 tests and skipped the [3LKF integration test](../tests/test_elastnetmt_3lkf_handoff.py).
+The earlier ordinary run at `a2af8ce` passed 407 tests and skipped the [3LKF integration test](../tests/test_elastnetmt_3lkf_handoff.py).
 That check needs [provider sources and fixtures](METHODS_AND_TOOLS.md#receiving-fixed-3lkf-pocket-rankings).
 See the [verification record](archive/post_pilot_checkpoint.md) for the
 separate provider run and the eight reproduced reports. For structural

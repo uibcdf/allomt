@@ -145,5 +145,5 @@ existing 2026-12-15 review remains open.
 
 The December 15 review date has passed. [Forgejo #4](https://git.uibcdf.org/MolI/allomt/issues/4)
 remains open without a recorded signed-in UI check. Diego retains the
-follow-up above. The [resource review requested in #35](pending_proposals/site_recovery_references.md)
-has a separate scope and acceptance criteria.
+follow-up above. The [#35 resource decisions](site_recovery_references.md#resource-decisions)
+cover the BTS comparison independently of the UI review.

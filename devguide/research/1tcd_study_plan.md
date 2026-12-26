@@ -66,8 +66,10 @@ The local MolSysMT 1SUX fixture has SHA-256
 With a 4 Å heavy-atom contact check, the deposited BTS instance contacted
 three amino acid groups across chains A and B. All three deposited chain,
 residue number and name combinations also appeared in the apo fixture.
-The evaluation still requires the recorded assembly and sequence/structure
-correspondence and a declared rule for equivalent chain mappings.
+The [BTS comparison](../site_recovery_references.md) used the PDB files
+in the [design panel](../validation/design_panel.json). It verified the
+assembly and residue correspondence for those files and compared the
+deposited mapping with and without subunit exchange.
 [Proposed MVP acceptance](../ROADMAP.md#proposed-mvp-acceptance-milestone)
 
 The proposed first question is whether elastic-network scores improve the

@@ -461,11 +461,12 @@ contact controls separate upstream support from the shared terminal step.
 
 ## Next scientific questions
 
-**Requested review under [#35](https://git.uibcdf.org/MolI/allomt/issues/35).**
-Assess whether the choice of reference changes two-chain site recovery
-in 1SUX. Scope the smallest comparison with the existing API before
-considering a larger benchmark. The [review record](pending_proposals/site_recovery_references.md)
-lists the candidate sources and the evidence to check.
+**Two-chain recovery after [#35](https://git.uibcdf.org/MolI/allomt/issues/35).**
+The [1SUX comparison](site_recovery_references.md) reproduced both
+reference definitions on the same 1TCD candidates. Should the next
+study require overlap on each subunit? Fix that decision and allowed
+chain exchanges before ranking new cases. Check access, family separation
+and training membership against the [expansion criteria](site_recovery_references.md#when-to-expand).
 
 **Proposed follow-up under [Q02](DESIGN_QUESTIONS.md#q02--functional-reference-and-modulation-direction).**
 Can paired observations establish how much a transferred response

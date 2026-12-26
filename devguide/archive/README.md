@@ -4,7 +4,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 
 <!-- generated: devguide_index -->
 
-### Resolved (31)
+### Resolved (32)
 
 - [`allosteric_dose_selectivity.md`](allosteric_dose_selectivity.md) — [#10](https://github.com/uibcdf/allomt/issues/10) — Select tested modulator concentrations against target and comparator receptor objectives. *(resolved, reproduced)*
 - [`allosteric_measurement_planning.md`](allosteric_measurement_planning.md) — [#11](https://github.com/uibcdf/allomt/issues/11) — Plan measurements under a budget to resolve allosteric design decisions. *(resolved, reproduced)*
@@ -35,6 +35,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`response_scales.md`](response_scales.md) — [#33](https://git.uibcdf.org/MolI/allomt/issues/33) — Compare probe responses across scales with explicit assay matching and uncertainty. *(resolved, reproduced)*
 - [`response_transfer_panel.md`](response_transfer_panel.md) — [#34](https://git.uibcdf.org/MolI/allomt/issues/34) — Test probe response transfer across published M4, mGluR2 and PKM2 backgrounds. *(resolved, reproduced)*
 - [`shared_development_data.md`](shared_development_data.md) — [#21](https://github.com/uibcdf/allomt/issues/21) — Centralize shared development data on Ixtlilton. *(resolved, reproduced)*
+- [`site_recovery_references.md`](site_recovery_references.md) — [#35](https://git.uibcdf.org/MolI/allomt/issues/35) — Assess how the reference site affects two-chain recovery in 1SUX. *(resolved, reproduced)*
 - [`temporary_development_resources.md`](temporary_development_resources.md) — [#22](https://github.com/uibcdf/allomt/issues/22) — Retire disposable caches, build outputs and environments. *(resolved, reproduced)*
 - [`tested_dose_selectivity_panel.md`](tested_dose_selectivity_panel.md) — [#13](https://github.com/uibcdf/allomt/issues/13) — Validate tested-dose selectivity with frozen receptor references and a matched baseline. *(resolved, reproduced)*
 

@@ -13,8 +13,4 @@ Open proposals following [`reporting_protocol.md`](../reporting_protocol.md).
 
 - [`component_bootstrap.md`](component_bootstrap.md) — [#1](https://github.com/uibcdf/allomt/issues/1) — Establish the AlloMT source foundation and complete central member receiving. *(partial, measured)*
 
-### Open (1)
-
-- [`site_recovery_references.md`](site_recovery_references.md) — [#35](https://git.uibcdf.org/MolI/allomt/issues/35) — Assess how the reference site affects two-chain recovery in 1SUX. *(open, inspected)*
-
 <!-- /generated -->

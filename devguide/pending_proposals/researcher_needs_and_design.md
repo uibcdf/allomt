@@ -211,6 +211,7 @@ on a decision-specific improvement and its uncertainty.
 
 The [December 26 checkpoint](../CHECKPOINT.md#resume-with-a-concrete-study)
 identifies the missing paired measurements for Q02. The separate
-[1SUX review](site_recovery_references.md) asks how two reference
-definitions affect the same site-recovery comparison. The checkpoint
-records both paths without assigning a new scientific priority.
+[1SUX review](../site_recovery_references.md) found that allowing
+subunit exchange changed the winning pocket under both reference
+definitions. A two-chain requirement for future cases remains a design
+question.

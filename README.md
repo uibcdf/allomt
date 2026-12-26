@@ -148,6 +148,7 @@ residue routes and test a route-specific perturbation in the model.
 [Usage and validation](devguide/archive/first_scientific_workflow.md#using-the-site-assessment) ·
 [Site prioritization](devguide/archive/first_scientific_workflow.md#prioritizing-sites-for-a-functional-region) ·
 [Candidate comparison workflow](devguide/archive/first_scientific_workflow.md#comparing-candidate-sites-against-control-regions) ·
+[BTS site recovery across two chains](devguide/site_recovery_references.md) ·
 [Receptor-state comparison](devguide/archive/first_scientific_workflow.md#comparing-allosteric-response-across-receptor-states) ·
 [Pharmacophore handoff](devguide/archive/first_scientific_workflow.md#generating-pharmacophores-from-an-assessed-site) ·
 [Pose evaluation](devguide/archive/first_scientific_workflow.md#evaluating-placed-candidate-poses) ·
