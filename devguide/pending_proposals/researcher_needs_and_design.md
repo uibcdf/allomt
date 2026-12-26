@@ -217,4 +217,6 @@ definitions. The [dimer comparison](../interface_site_recovery.md)
 now makes a hit on each subunit an optional criterion. In the
 [four-family follow-up](../subunit_recall.md) no higher minimum
 improved the weaker side while retaining all top-three matches.
-The appropriate amount of coverage depends on the scientific question.
+In the [distance comparison](../interface_distance.md), the hemoglobin
+miss persisted while the transthyretin decision depended on the
+contact definition. The appropriate coverage depends on the question.

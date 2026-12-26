@@ -12,6 +12,8 @@ with whole-site Jaccard. The [offline replay](interface_site_recovery.md#reprodu
 includes two new dimers, GluA2 and both [TcTIM definitions](site_recovery_references.md).
 The [four-family study](subunit_recall.md) compares five minimum
 recall rules on the same pockets and keeps the one-hit default.
+The [contact distance study](interface_distance.md) explains why the
+transthyretin decision changes between 3.5 and 4.5 Å.
 The separate [paired-replicate proposal](ROADMAP.md#next-scientific-questions)
 concerns uncertainty in the improvement over a control.
 [Pending proposals](pending_proposals/README.md) · [Pending bugs](pending_bugs/README.md)

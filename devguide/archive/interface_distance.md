@@ -1,14 +1,14 @@
 ---
 summary: Measure how the bound contact distance changes interface recovery on fixed pockets.
 issue: MolI/allomt#39
-status: active
+status: resolved
 opened: 2026-12-26
-closed:
+closed: 2026-12-26
 severity: medium
-verification: inspected
+verification: reproduced
 area: [site-recovery, validation]
-guard:
-normative:
+guard: tests/test_interface_distance.py
+normative: devguide/interface_distance.md
 blocked_by: []
 supersedes: []
 ---
@@ -66,3 +66,22 @@ Supply a portable replay, coordinate verification and regression tests
 including an absent side. Record contact changes and interpretation
 limits. These paired comparisons cannot select an optimal cutoff or
 establish functional effects.
+
+## Outcome
+
+The [comparison](../interface_distance.md) reproduced the 4 Å results.
+All eight references retained both sides at all three distances. The
+hemoglobin miss persisted. In transthyretin the 75% rule changed the
+winner only at 4 Å. At the shorter distance POC-3 and POC-4 recovered
+the same four contacts under their respective mappings. At the larger
+distance POC-4 hit all six contacts added beyond 4 Å and POC-3 hit two.
+The one-hit rule and the 25% and 50% floors selected the same pockets
+within each distance in the four primary families.
+
+The [receipt](../validation/interface_distance_execution.json)
+records the coordinate and offline checks. The
+[regressions](../../tests/test_interface_distance.py) protect the
+paired outcomes, mapping and rank distinctions, contact attribution
+and the unresolved status for a synthetic missing side. Keep the
+previous interface default. The partial-occupancy ligand pose limits
+how far the transthyretin result can be generalized.

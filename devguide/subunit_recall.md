@@ -1,11 +1,13 @@
 # How much of each subunit must a pocket recover?
 
-**Keep the one-hit rule when using interface recovery by default.**
-In four additional families, requiring 25% or 50% of the mapped residues
+**Keep the one-hit rule as the default for interface recovery.**
+At 4 Å in four additional families, requiring 25% or 50% of the mapped residues
 on each side kept the same winning pockets. A 75% minimum improved one
 side in transthyretin but moved the best match from rank three to four.
 Full recall left just one family with a match. A stricter rule is useful
 when the application specifies a minimum in advance.
+The [distance comparison](interface_distance.md) found that the
+transthyretin switch occurred only at 4 Å among the three distances tested.
 
 [AlloMT #38](https://git.uibcdf.org/MolI/allomt/issues/38) ·
 [Plan fixed before detection](https://git.uibcdf.org/MolI/allomt/src/commit/a1bb89f87a81a671ca058370d01acbdb0f7794c2/devguide/pending_proposals/subunit_recall.md) ·

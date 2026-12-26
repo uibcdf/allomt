@@ -1,0 +1,147 @@
+{
+  "issue": "MolI/allomt#39",
+  "execution_date": "2026-12-26",
+  "protocol_commit": "7dbf3e3532a18740c7dc0a9912771535c0329f18",
+  "source_commit": "09f2f6cc9a2777fc3839ce29a6f1c8cbcb9e2f9f",
+  "sha256": {
+    "examples/replay_interface_distance.py": "5aa2eb0cdc46eff118f30b8bcaa0612ae74e759348625ac1c8f22a0c68165467",
+    "tests/test_interface_distance.py": "5903ae701ae32e84e6905231ea98ec041ac72c6a954dd723db02cea8353315bc",
+    "devguide/validation/interface_distance_protocol.json": "b80393500e68f53a6ec2de4aa317e544dcb5ed388121d1b3a87d2c9266423cd9",
+    "devguide/validation/interface_distance_contacts.json": "676d5dd864bfbe7bc74e97f5fd3ff7e0e91244e1eee629e4ff5e89cc7fc9872f",
+    "src/allomt/site_recovery.py": "4cf86fea468f3facbe8ac2b065366299ddd3dc154f273ad6a9e01005a5a48e5f",
+    "src/allomt/recovery_panel.py": "7ebf6321f8d56aeaa607c37453dece01c99c82c1619b9590e8bdce368b6a582c",
+    "examples/replay_subunit_recall.py": "9c4cf9cf02cceba6d043a36d08d6f9c4e8fdfad38002d6b4d7571c8580809202",
+    "examples/replay_interface_site_recovery.py": "8a678835c8c921fcbf6a9d7ff997224cb25e360ef90cb4c1292e87f61fb08ef2",
+    "examples/evaluate_design_panel.py": "392f249bae8355f2f15640b5842b81ee79b9be013e420ece5c86716a987bbc4d",
+    "examples/replay_site_recovery_references.py": "42e8eb4a95a68859d401b8f4ce7e3b0f2206c1b830210d3c61a95cd0c4522cb0",
+    "devguide/validation/subunit_recall_protocol.json": "337ba6723cb156d19c0bc797cdda5fbc0fb20d2c7fe3e73f312ff6d772dbe0f4",
+    "devguide/validation/subunit_recall_candidates.json": "a727bddd8251cbc9eede81175daefb7aa0f9e39e9552717498ac0f4f2f5cb224",
+    "devguide/validation/interface_site_protocol.json": "d67de6a1cea3794b2c6bf5c5df867a21b8b28e54327c611c786fb414a9cca95a",
+    "devguide/validation/interface_site_candidates.json": "985e05dfa00e0ff03b5954c20c9a3423af2cbaa55775e9d3cff6141c460f60fe",
+    "devguide/validation/design_panel.json": "2a8f87e0c452b36d04b29302c172d9bad6de34101a198b2ca02b6cfcb4faab32",
+    "devguide/validation/site_recovery_candidates.json": "9350bd37ffceaa42007f89818e4293aa55daffcec8dbd0633a7395d9e8cd2be4"
+  },
+  "report_sha256": "2a2525132addc820d9c657cfb6604db08576d18ea428822261877e6d43551f71",
+  "anchor_report_sha256": "ca3e8ae3104669937fd343820506e5e3be29806ec7a237efe6b2b5de080adc26",
+  "unchanged_interface_report_sha256": "de4ce91220772ba0727d23f41fc664f0a015c7ccfd3d2fc99a9167c315060b72",
+  "unchanged_bts_report_sha256": "3d01a92024f9bdc962e8ff29cabe261fa6c86bea4946e9014c3af3328e6d58d6",
+  "shared_inputs": {
+    "root": "/fast_data_2/MolI/allomt/local_data",
+    "source": "RCSB PDB archive via https://files.rcsb.org/download/ with the filenames below. Reused from AlloMT #35, #37 and #38.",
+    "sha256": {
+      "structures/3SSW-assembly1.cif": "0eb388f7a17e2b183590b3841ac4627df44e5b744493ceef6ae6aee768a2e730",
+      "structures/2OZ9-assembly1.cif": "e0f8b0c223efbf70066211ca1c90588227d8c34fc446a2587a59e41757bb7665",
+      "structures/3HIF-assembly1.cif": "3b5a2fa15485ecc12d09a6e57e7f292d6d08502ed8f104637e1b532e7b0de50d",
+      "structures/1G6N-assembly1.cif": "296175b5a702dd9ba1924fc4a9343e1c8b4ff8ffe005b7138a013d5d11e57fdc",
+      "structures/2HHB-assembly1.cif": "26a222dd010569333e0000c8bb5d19bcc93d79a88049d601aa1f9fa486ca9f8e",
+      "structures/1B86-assembly1.cif": "053c7fe12daa1ec24630d08a8c57689f644a7dcf845e0e979e1046fa5bde9df4",
+      "structures/1F41-assembly1.cif": "53efaa4aafe8ac4475249c4c02048f9bde03d68d1612edeb6f737b2bccbbbc64",
+      "structures/3TCT-assembly1.cif": "50230e81d2333bbd330b64a3d7b87b0f833f9fb950cc6a78b9a58f4580b05162",
+      "structures/2GPN-assembly1.cif": "c73823983ef63d553d3c8f127ddef470ca58ba06fc2be9844356aae79b6ff825",
+      "structures/1C50-assembly1.cif": "f1d92069743140cfe749cac3fcdd29097dd93bb7b26b2707a11af87991549b94",
+      "structures/5H8F-assembly1.cif": "343c03aa3a8200feb0ebfc65c9d268c53fcaee543d9a2934d29ada0980885f9c",
+      "structures/5KCJ-assembly1.cif": "f156cefebf6a79efe5ae11367312b41ed732aa879b468b446862dbe8f4852b00",
+      "structures/6GIV-assembly1.cif": "5a71e7ebd77efce0f2e327dc1be1775a1a503428580152dc48b320768a93c526",
+      "structures/6HCC-assembly1.cif": "a98f1d1d5eb3d12597b3ba318abec8d79b44791f0cb5dfe757daf0d0bfd4a1f2",
+      "structures/1TCD.pdb": "6a67597ad4d07d36fad72c7059a80b2297dc1218291b06261cae1f072e3c204d",
+      "structures/1SUX.pdb": "2c9eb1c4eb24d65d8f50c9d2a975847a66f1d6c11ca7ed184eaf73623ab85a30"
+    },
+    "retention": "AlloMT maintainers retain these inputs under the originating studies. Review on protocol replacement, PDB revision or provider change. No new shared files."
+  },
+  "environment": {
+    "profile": "MolI_dev@3.14",
+    "python": "3.14.10",
+    "platform": "Linux x86_64",
+    "topomt_archive": "5710bf79bab10a1f8607a8f24efdcd889004d45a",
+    "topomt_runtime_version": "0.5.0+590.g8567b85.dirty",
+    "molsysmt_commit": "942c8483cfcd63ad5dc864c6caf76323359f27c1",
+    "molsysmt_runtime_version": "0.23.0+1045.gbe9aadc06",
+    "molsysmt_rust_sha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce",
+    "pyunitwizard_commit": "e26492d6eace02d64307b99e214d533be41fffe6",
+    "pyunitwizard_runtime_version": "0.29.5+5.g4b68ca4",
+    "elastnetmt_archive": "ef376ef07f1d6bdc6edf22191d323d86a8744622",
+    "elastnetmt_rust_sha256": "0af3a8168f86540a06598e55db39ca2360256bee46c46f4c4cb2293f000cf449",
+    "native_threads": 1,
+    "note": "Structural verification used shared MolSysMT and PyUnitWizard. The existing panel helper also imports the archived TopoMT and ElastNetMT revisions. The tracked TopoMT version string differs from its archive revision. No new pockets or ranks were computed."
+  },
+  "verification": {
+    "portable": "Git archive of the source commit with PYTHONPATH=src, python -B -S examples/replay_interface_distance.py <new output>",
+    "coordinate_check": "All eight pairs with --structures, in the default units and under the alternate standard units. Verified input hashes, receptor axes, chain maps, nested contact sets and projected positions.",
+    "alternate_standard_units": ["angstrom", "fs"],
+    "policy_preserved": true,
+    "byte_identical_reports": true,
+    "existing_output_refused": true,
+    "cross_check": "Minimum heavy-atom pair distances from MolSysMT get_distances without PBC, converted to angstroms by PyUnitWizard, reproduced all 24 get_contacts lists. Recomputed overlaps using exact fractions on all 295 pockets across three distances, all chain maps and five floors. All 9195 decisions, per-residue gains, ties and ranking outcomes agreed.",
+    "warnings": "MolSysMT warned about templates for LLP, GLY and GLU and inferred bonds for unknown groups, as in #37. The study uses the original amino acid selection. All 4 angstrom results reproduced.",
+    "checks": [
+      "ruff check --no-cache .",
+      "ruff format --check --no-cache .",
+      "python -B devtools/devguide_index.py --check"
+    ],
+    "test_command": "python -B -m pytest --receptor=llm -p no:cacheprovider tests/test_import.py tests/test_interface_site_recovery.py tests/test_interface_site_panel.py tests/test_subunit_recall_panel.py tests/test_interface_distance.py tests/test_site_recovery_references.py tests/test_design_workflow.py tests/test_matched_sites.py tests/test_site_assessment.py tests/test_recovery_panel.py tests/test_site_regions.py tests/test_site_prioritization.py tests/test_reporting_protocol.py",
+    "pytest": "9.2.0",
+    "pytest_receptor": "1.2.2",
+    "passed": 88,
+    "scope": "Focused source checks using a locally available published reporter. Full suite, hosted CI and package qualification remain separate."
+  },
+  "minimum_distance_check": {
+    "unit": "angstrom",
+    "columns": ["bound_chain", "author_number", "residue", "minimum_heavy_atom_distance"],
+    "display_precision": "Rounded to six decimal places after classification. Includes all contacts through 4.5 angstroms in the three cases discussed by residue.",
+    "cases": {
+      "hb": [
+        ["B", "145", "HIS", 2.854822],
+        ["B", "225", "LYS", 3.237737],
+        ["B", "286", "HIS", 4.008275],
+        ["D", "545", "HIS", 2.634938],
+        ["D", "625", "LYS", 3.043026]
+      ],
+      "ttr": [
+        ["A", "106", "THR", 4.034442],
+        ["A", "108", "ALA", 3.438538],
+        ["A", "109", "ALA", 4.3679],
+        ["A", "110", "LEU", 3.804153],
+        ["A", "117", "SER", 3.229342],
+        ["A", "118", "THR", 3.676268],
+        ["A", "119", "THR", 3.814955],
+        ["A", "13", "MET", 4.006647],
+        ["A", "15", "LYS", 4.115179],
+        ["A", "17", "LEU", 3.603882],
+        ["A", "54", "GLU", 4.236588],
+        ["A-2", "108", "ALA", 3.561119],
+        ["A-2", "109", "ALA", 4.494224],
+        ["A-2", "110", "LEU", 3.931895],
+        ["A-2", "117", "SER", 3.266423],
+        ["A-2", "118", "THR", 3.676886],
+        ["A-2", "119", "THR", 3.758909],
+        ["A-2", "15", "LYS", 3.788865],
+        ["A-2", "17", "LEU", 3.467064]
+      ],
+      "tctim": [["A", "71", "ARG", 3.351174], ["A", "75", "PHE", 3.975552], ["B", "102", "TYR", 3.127479]]
+    }
+  },
+  "primary_cases": ["trpr", "cap", "hb", "ttr"],
+  "controls": ["gpb", "glun1_glun2a", "glua2", "tctim"],
+  "min_subunit_recall": [0.0, 0.25, 0.5, 0.75, 1.0],
+  "primary_only": [
+    {
+      "distance_angstrom": 3.5,
+      "resolved": [4, 4, 4, 4, 4],
+      "top_three": [3, 3, 3, 3, 2],
+      "qualifying_pockets": [11, 11, 8, 6, 5]
+    },
+    {
+      "distance_angstrom": 4.0,
+      "resolved": [4, 4, 4, 4, 4],
+      "top_three": [3, 3, 3, 2, 1],
+      "qualifying_pockets": [14, 8, 6, 4, 2]
+    },
+    {
+      "distance_angstrom": 4.5,
+      "resolved": [4, 4, 4, 4, 4],
+      "top_three": [2, 2, 2, 2, 1],
+      "qualifying_pockets": [14, 9, 6, 4, 2]
+    }
+  ],
+  "decision": "The hemoglobin miss persisted. The transthyretin change from rank three to four at 75% occurred only at 4 angstroms. Retain the one-hit interface default."
+}

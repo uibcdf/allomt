@@ -461,14 +461,15 @@ contact controls separate upstream support from the shared terminal step.
 
 ## Next scientific questions
 
-**Interface recovery after [#38](https://git.uibcdf.org/MolI/allomt/issues/38).**
+**Interface recovery after [#39](https://git.uibcdf.org/MolI/allomt/issues/39).**
 The [dimer comparison](interface_site_recovery.md) introduced the one-hit
 rule. The [four-family comparison](subunit_recall.md) found no support
-for raising its default. How sensitive are the hemoglobin miss and
-transthyretin rank change to the 4 Å contact definition? One follow-up
-could vary the reference distance while holding the candidates and
-rankings fixed. Declare the distances and how to handle the loss of a
-contacting side before scoring. Retain the
+for raising its default. The [distance comparison](interface_distance.md)
+found a persistent hemoglobin miss. The transthyretin rank switch
+appeared only at 4 Å with a single partial-occupancy pose. Does it
+persist across the deposited tafamidis poses in 3TCT? First distinguish
+alternate locations from symmetry copies. Score each distinct pose
+on the same 1F41 pockets and keep the family count at one. Retain the
 [#35 expansion criteria](site_recovery_references.md#when-to-expand).
 
 **Proposed follow-up under [Q02](DESIGN_QUESTIONS.md#q02--functional-reference-and-modulation-direction).**

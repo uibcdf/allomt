@@ -4,7 +4,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 
 <!-- generated: devguide_index -->
 
-### Resolved (34)
+### Resolved (35)
 
 - [`allosteric_dose_selectivity.md`](allosteric_dose_selectivity.md) — [#10](https://github.com/uibcdf/allomt/issues/10) — Select tested modulator concentrations against target and comparator receptor objectives. *(resolved, reproduced)*
 - [`allosteric_measurement_planning.md`](allosteric_measurement_planning.md) — [#11](https://github.com/uibcdf/allomt/issues/11) — Plan measurements under a budget to resolve allosteric design decisions. *(resolved, reproduced)*
@@ -25,6 +25,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`ensemble_weight_precision.md`](ensemble_weight_precision.md) — [#27](https://git.uibcdf.org/MolI/allomt/issues/27) — Keep weighted route and pocket decisions stable under common rescaling. *(resolved, reproduced)*
 - [`first_scientific_workflow.md`](first_scientific_workflow.md) — [#2](https://github.com/uibcdf/allomt/issues/2) — Deliver reusable allosteric site assessment for pharmacophore-guided design. *(resolved, reproduced)*
 - [`frozen_dose_objectives.md`](frozen_dose_objectives.md) — [#29](https://git.uibcdf.org/MolI/allomt/issues/29) — Keep scored dose objectives fixed across reports and panel references. *(resolved, reproduced)*
+- [`interface_distance.md`](interface_distance.md) — [#39](https://git.uibcdf.org/MolI/allomt/issues/39) — Measure how the bound contact distance changes interface recovery on fixed pockets. *(resolved, reproduced)*
 - [`interface_site_recovery.md`](interface_site_recovery.md) — [#37](https://git.uibcdf.org/MolI/allomt/issues/37) — Evaluate interface pockets with optional coverage of every reference subunit. *(resolved, reproduced)*
 - [`joint_allosteric_candidate_selection.md`](joint_allosteric_candidate_selection.md) — [#9](https://github.com/uibcdf/allomt/issues/9) — Select candidate exposures against joint functional and conformational goals. *(resolved, reproduced)*
 - [`joint_design_decision_panel.md`](joint_design_decision_panel.md) — [#12](https://github.com/uibcdf/allomt/issues/12) — Validate joint design decisions on a reference panel with an explicit baseline. *(resolved, reproduced)*

@@ -4,10 +4,9 @@ Open proposals following [`reporting_protocol.md`](../reporting_protocol.md).
 
 <!-- generated: devguide_index -->
 
-### Active (3)
+### Active (2)
 
 - [`discussions_resource_catalog.md`](discussions_resource_catalog.md) — [#4](https://github.com/uibcdf/allomt/issues/4) — Establish and maintain a Discussions catalog of scientific resources and functions. *(active, inspected)*
-- [`interface_distance.md`](interface_distance.md) — [#39](https://git.uibcdf.org/MolI/allomt/issues/39) — Measure how the bound contact distance changes interface recovery on fixed pockets. *(active, inspected)*
 - [`researcher_needs_and_design.md`](researcher_needs_and_design.md) — [#3](https://github.com/uibcdf/allomt/issues/3) — Maintain researcher needs and the negotiated AlloMT design across discussion rounds. *(active, inspected)*
 
 ### Partial (1)
