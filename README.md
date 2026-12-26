@@ -15,7 +15,10 @@ mechanisms, being developed as a MolSysSuite scientific component within MolI.
 Use `allomt.analyze_candidate_sites` to compare geometric and mechanical
 rankings, retain the original candidate selections and assess communication
 routes for the leading contrast. `allomt.evaluate_site_recovery` scores their
-structural recovery against independently mapped reference sites.
+structural recovery against independently mapped reference sites. For
+interfaces, supply `required_subunits` to require one pocket to hit
+each side under the same correspondence.
+[Interface recovery and dimer comparison](devguide/interface_site_recovery.md) ·
 [MVP workflow and replay](devguide/archive/first_scientific_workflow.md#mvp-workflow-and-structural-evaluation)
 
 `allomt.prioritize_matched_sites` ranks candidates with disjoint functional

@@ -461,12 +461,13 @@ contact controls separate upstream support from the shared terminal step.
 
 ## Next scientific questions
 
-**Two-chain recovery after [#35](https://git.uibcdf.org/MolI/allomt/issues/35).**
-The [1SUX comparison](site_recovery_references.md) reproduced both
-reference definitions on the same 1TCD candidates. Should the next
-study require overlap on each subunit? Fix that decision and allowed
-chain exchanges before ranking new cases. Check access, family separation
-and training membership against the [expansion criteria](site_recovery_references.md#when-to-expand).
+**Interface recovery after [#37](https://git.uibcdf.org/MolI/allomt/issues/37).**
+The [dimer comparison](interface_site_recovery.md) implements optional
+overlap on every subunit. The first two new cases give similar Jaccard
+scores at different recall and pocket sizes. Would a minimum fraction
+of contacts per subunit improve localization over one hit per side?
+Define the intended use and test the threshold on separate families
+before adopting it. Retain the [#35 expansion criteria](site_recovery_references.md#when-to-expand).
 
 **Proposed follow-up under [Q02](DESIGN_QUESTIONS.md#q02--functional-reference-and-modulation-direction).**
 Can paired observations establish how much a transferred response

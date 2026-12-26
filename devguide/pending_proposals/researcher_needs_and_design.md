@@ -213,5 +213,6 @@ The [December 26 checkpoint](../CHECKPOINT.md#resume-with-a-concrete-study)
 identifies the missing paired measurements for Q02. The separate
 [1SUX review](../site_recovery_references.md) found that allowing
 subunit exchange changed the winning pocket under both reference
-definitions. A two-chain requirement for future cases remains a design
-question.
+definitions. The [dimer comparison](../interface_site_recovery.md)
+now makes a hit on each subunit an optional criterion. The appropriate
+amount of coverage depends on the scientific question.

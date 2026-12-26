@@ -1,13 +1,13 @@
 # AlloMT development checkpoint
 
-**2026-12-26 · After the BTS reference comparison.** The
-[1SUX study](site_recovery_references.md) traced the change in top-three
-recovery to the treatment of chain exchange. Both source definitions
-give the same decision under each mapping rule. The proposed study of
-paired replicates still needs a suitable dataset and a decision criterion.
+**2026-12-26 · After the dimer comparison.** The
+[interface criterion](interface_site_recovery.md) requires a hit
+on each declared subunit when requested. It changes the best pocket
+in TcTIM and preserves both new dimer decisions. The proposed study
+of paired replicates still needs a suitable dataset and a decision criterion.
 
-The [#35 receipt](validation/site_recovery_references_execution.json)
-identifies the replay source and checks. The earlier
+The [#37 receipt](validation/interface_site_execution.json)
+identifies the replay source, assemblies and checks. The earlier
 [#36 checkpoint](archive/post_pilot_checkpoint.md) tested
 [`a2af8ce`](https://git.uibcdf.org/MolI/allomt/src/commit/a2af8ce93809be37d9e2e95414d2c06001748395).
 To see later commits in a full checkout, run `git log --oneline a2af8ce..HEAD`.
@@ -19,16 +19,17 @@ Compare the [pending proposals](pending_proposals/README.md) and
 
 | Work and status | First action | Decision to record |
 | --- | --- | --- |
-| [#35 · Comparison complete](archive/site_recovery_references.md) | [Replay the two BTS definitions](site_recovery_references.md#reproduce) with the same 23 apo pockets. | Before extending the panel, specify whether a match must cover both chains and which subunit exchanges count. [Expansion criteria](site_recovery_references.md#when-to-expand) |
+| [#37 · Comparison complete](archive/interface_site_recovery.md) | [Replay the dimer panel](interface_site_recovery.md#reproduce) with fixed candidates. | For future cases decide whether a single hit on each side is adequate. The best phosphorylase match recovers 2/9 residues on one side and 7/9 on the other. |
 | [#3 · Continuing design discussion](https://git.uibcdf.org/MolI/allomt/issues/3) | For the proposed uncertainty study, look for experiment identifiers linking the four observations within each independent replicate. | Specify the endpoint, the acceptable error and the smallest useful gain over the control before scoring. [Open question Q02](DESIGN_QUESTIONS.md#q02--functional-reference-and-modulation-direction) |
 | [#4 · UI review overdue](https://git.uibcdf.org/MolI/allomt/issues/4) | Diego's December 15 review date has passed. Check Announcements and Ideas formats and the General and Ideas forms while signed in. | Record what rendered in #4 and update the [catalog follow-up](discussions.md#observation-limits-and-remaining-receiving). |
 | [#1 · Partial](https://git.uibcdf.org/MolI/allomt/issues/1) | Maintainers and hosting owners follow the [admission record](ADMISSION.md) and [MolI-git #9](https://git.uibcdf.org/MolI/MolI-git/issues/9). | Verify runner availability, policy execution, protection and shared environment evidence separately. |
 
 For **site recovery**, score ROAD and Q-BioLiP separately.
 [`evaluate_site_recovery`](../src/allomt/site_recovery.py) treats mappings
-supplied together as equivalent. POC-1 covers both sides as deposited
-and ranks first by geometry. Allowing exchange gives the best Jaccard to
-POC-5, third by functional PRS, with reference overlap on just one side.
+supplied together as equivalent. With subunit exchange permitted on
+TcTIM, whole-site Jaccard selects POC-5, third by functional PRS.
+Supplying `required_subunits` selects POC-1, first by geometry. Keep
+the two criteria in separate panel summaries.
 The [resource review](site_recovery_references.md#resource-decisions)
 records access and training overlap constraints.
 
@@ -45,7 +46,7 @@ minimum gain and method for estimating uncertainty remain open.
 ## What changed since December 5
 
 The [capability guide](CAPABILITIES.md) maps 56 public functions to their
-inputs and outputs. The [cookbook](COOKBOOK.md) covers 40 runnable examples.
+inputs and outputs. The [cookbook](COOKBOOK.md) covers 41 runnable examples.
 Start with the [component boundaries](COMPONENT_RESPONSIBILITIES.md) when a
 case needs structural, binding or state data from another package.
 

@@ -1,14 +1,14 @@
 ---
 summary: Evaluate interface pockets with optional coverage of every reference subunit.
 issue: MolI/allomt#37
-status: active
+status: resolved
 opened: 2026-12-26
-closed:
+closed: 2026-12-26
 severity: medium
-verification: inspected
+verification: reproduced
 area: [site-recovery, validation]
-guard:
-normative:
+guard: tests/test_interface_site_recovery.py
+normative: devguide/interface_site_recovery.md
 blocked_by: []
 supersedes: []
 ---
@@ -64,3 +64,20 @@ Protect the original API and serialized results. Exercise mapping
 gaps, mixed subunits, alternative mappings, ties, thresholds and
 failed cases. Test panel compatibility. Provide an offline replay
 and a structural verification route with input identities and results.
+
+## Outcome
+
+The [criterion and dimer results](../interface_site_recovery.md)
+and [execution receipt](../validation/interface_site_execution.json)
+record the comparison. The [API tests](../../tests/test_interface_site_recovery.py)
+guard filtering before selecting the maximum, unresolved subunits,
+separate correspondences, ties and panel compatibility. The
+[panel tests](../../tests/test_interface_site_panel.py) protect the
+observed results and keep prior controls outside the new-case count.
+
+Requiring every subunit changed the best TcTIM match under both
+definitions. Neither new case changed its best match. Their respective
+50.0% and 70.6% mapped recall at Jaccard 0.310 and 0.308 show why
+the sizes and denominators matter. One new case recovered in the
+top three. The result supports reporting both criteria separately.
+It leaves the practical value of a stricter recall floor open.

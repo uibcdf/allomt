@@ -1,0 +1,268 @@
+{
+  "issue": "MolI/allomt#37",
+  "execution_date": "2026-12-26",
+  "protocol_commit": "cad03d89711c7c7105a8d6329ed18ce5c9b443f0",
+  "source_commit": "be8e964d36736bfc55eafcd397e49f95b9246f95",
+  "sha256": {
+    "src/allomt/site_recovery.py": "5c7b5705d35875890c2d57d87aebcd70b5c504823a5da54344acf33f1b8c5a8d",
+    "src/allomt/recovery_panel.py": "2fe4b2b785f6e159c0507a76204c4449778b127b8e964a7a36e002d89e211f2b",
+    "examples/replay_interface_site_recovery.py": "afa118ddef2f98c9d89e2d84e667be8e48eacce6e50fa5f7d637174d6f3769fe",
+    "examples/evaluate_design_panel.py": "392f249bae8355f2f15640b5842b81ee79b9be013e420ece5c86716a987bbc4d",
+    "examples/replay_site_recovery_references.py": "42e8eb4a95a68859d401b8f4ce7e3b0f2206c1b830210d3c61a95cd0c4522cb0",
+    "devguide/validation/interface_site_protocol.json": "d67de6a1cea3794b2c6bf5c5df867a21b8b28e54327c611c786fb414a9cca95a",
+    "devguide/validation/interface_site_candidates.json": "985e05dfa00e0ff03b5954c20c9a3423af2cbaa55775e9d3cff6141c460f60fe",
+    "devguide/validation/design_panel.json": "2a8f87e0c452b36d04b29302c172d9bad6de34101a198b2ca02b6cfcb4faab32",
+    "devguide/validation/site_recovery_candidates.json": "9350bd37ffceaa42007f89818e4293aa55daffcec8dbd0633a7395d9e8cd2be4"
+  },
+  "report_sha256": "de4ce91220772ba0727d23f41fc664f0a015c7ccfd3d2fc99a9167c315060b72",
+  "unchanged_bts_report_sha256": "3d01a92024f9bdc962e8ff29cabe261fa6c86bea4946e9014c3af3328e6d58d6",
+  "shared_inputs": {
+    "root": "/fast_data_2/MolI/allomt/local_data",
+    "source": "https://files.rcsb.org/download/",
+    "sha256": {
+      "structures/2GPN-assembly1.cif": "c73823983ef63d553d3c8f127ddef470ca58ba06fc2be9844356aae79b6ff825",
+      "structures/1C50-assembly1.cif": "f1d92069743140cfe749cac3fcdd29097dd93bb7b26b2707a11af87991549b94",
+      "structures/5H8F-assembly1.cif": "343c03aa3a8200feb0ebfc65c9d268c53fcaee543d9a2934d29ada0980885f9c",
+      "structures/5KCJ-assembly1.cif": "f156cefebf6a79efe5ae11367312b41ed732aa879b468b446862dbe8f4852b00",
+      "structures/6GIV-assembly1.cif": "5a71e7ebd77efce0f2e327dc1be1775a1a503428580152dc48b320768a93c526",
+      "structures/6HCC-assembly1.cif": "a98f1d1d5eb3d12597b3ba318abec8d79b44791f0cb5dfe757daf0d0bfd4a1f2"
+    },
+    "retention": "AlloMT #37. The AlloMT maintainers review on protocol replacement, PDB revision or provider change. Preserve cited bytes."
+  },
+  "environment": {
+    "profile": "MolI_dev@3.14",
+    "python": "3.14.10",
+    "platform": "Linux x86_64",
+    "topomt_archive": "5710bf79bab10a1f8607a8f24efdcd889004d45a",
+    "topomt_runtime_version": "0.5.0+590.g8567b85.dirty",
+    "molsysmt_commit": "942c8483cfcd63ad5dc864c6caf76323359f27c1",
+    "molsysmt_runtime_version": "0.23.0+1045.gbe9aadc06",
+    "molsysmt_rust_sha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce",
+    "pyunitwizard_commit": "e26492d6eace02d64307b99e214d533be41fffe6",
+    "pyunitwizard_runtime_version": "0.29.5+5.g4b68ca4",
+    "elastnetmt_archive": "ef376ef07f1d6bdc6edf22191d323d86a8744622",
+    "elastnetmt_rust_sha256": "0af3a8168f86540a06598e55db39ca2360256bee46c46f4c4cb2293f000cf449",
+    "native_threads": 1,
+    "note": "Structural checks loaded Git archives of TopoMT and ElastNetMT with shared MolSysMT and PyUnitWizard. TopoMT version text comes from the tracked _version.py. The panel helper imports ElastNetMT. Only TcTIM has archived mechanical ranks."
+  },
+  "verification": {
+    "portable": "Git archive with PYTHONPATH=src, python -B -S examples/replay_interface_site_recovery.py <new output>",
+    "coordinate_check": "All six assemblies with --structures. The archived script and the alternate unit run both reproduced mappings, pocket memberships and ranks.",
+    "alternate_standard_units": [
+      "angstrom",
+      "fs"
+    ],
+    "policy_preserved": true,
+    "byte_identical_reports": true,
+    "existing_output_refused": true,
+    "warnings": "MolSysMT reported missing templates for LLP, GLU and GLY, and bond inference for unknown groups. The two 2GPN LLP680 groups (646 and 1449) were classified as unknown and appear in zero candidate pockets.",
+    "checks": [
+      "ruff check --no-cache .",
+      "ruff format --check --no-cache .",
+      "python -B devtools/devguide_index.py --check"
+    ],
+    "test_command": "python -B -m pytest --receptor=llm -p no:cacheprovider tests/test_import.py tests/test_interface_site_recovery.py tests/test_interface_site_panel.py tests/test_site_recovery_references.py tests/test_design_workflow.py tests/test_matched_sites.py tests/test_site_assessment.py tests/test_recovery_panel.py tests/test_site_regions.py tests/test_site_prioritization.py tests/test_reporting_protocol.py",
+    "pytest": "9.2.0",
+    "pytest_receptor": "1.2.2",
+    "passed": 65,
+    "scope": "Focused source checks with a locally available published test reporter. Full suite, hosted policy and package compatibility are separate."
+  },
+  "new_cases_only": {
+    "whole_site": {
+      "top_k": 3,
+      "cases": [
+        "gpb",
+        "glun1_glun2a"
+      ],
+      "methods": [
+        {
+          "method": "geometry",
+          "cases_by_outcome": {
+            "recovered": [
+              "glun1_glun2a"
+            ],
+            "rank_miss": [
+              "gpb"
+            ],
+            "unranked": [],
+            "not_detected": [],
+            "reference_unresolved": [],
+            "failed": []
+          },
+          "resolved_references": 2,
+          "available_ranks": 2,
+          "recovered": 1,
+          "recovery_fraction": 0.5,
+          "recovery_among_ranked": 0.5
+        }
+      ],
+      "paired": []
+    },
+    "every_subunit": {
+      "top_k": 3,
+      "cases": [
+        "gpb",
+        "glun1_glun2a"
+      ],
+      "methods": [
+        {
+          "method": "geometry",
+          "cases_by_outcome": {
+            "recovered": [
+              "glun1_glun2a"
+            ],
+            "rank_miss": [
+              "gpb"
+            ],
+            "unranked": [],
+            "not_detected": [],
+            "reference_unresolved": [],
+            "failed": []
+          },
+          "resolved_references": 2,
+          "available_ranks": 2,
+          "recovered": 1,
+          "recovery_fraction": 0.5,
+          "recovery_among_ranked": 0.5
+        }
+      ],
+      "paired": []
+    }
+  },
+  "results": {
+    "gpb": {
+      "role": "new_homodimer",
+      "candidates": 83,
+      "whole_site": [
+        "POC-14",
+        "POC-15"
+      ],
+      "every_subunit": [
+        "POC-14",
+        "POC-15"
+      ],
+      "geometry_rank": 14,
+      "highest_recall": [
+        [
+          "as_deposited",
+          "POC-14"
+        ],
+        [
+          "exchanged_subunits",
+          "POC-15"
+        ]
+      ],
+      "best_interface_jaccard": 0.3103448275862069,
+      "pocket_sizes": [
+        20,
+        20
+      ],
+      "mapped_recalls": [
+        0.5,
+        0.5
+      ]
+    },
+    "glun1_glun2a": {
+      "role": "new_heterodimer",
+      "candidates": 37,
+      "whole_site": [
+        "POC-1"
+      ],
+      "every_subunit": [
+        "POC-1"
+      ],
+      "geometry_rank": 1,
+      "highest_recall": [
+        [
+          "as_deposited",
+          "POC-1"
+        ]
+      ],
+      "best_interface_jaccard": 0.3076923076923077,
+      "pocket_sizes": [
+        34
+      ],
+      "mapped_recalls": [
+        0.7058823529411765
+      ]
+    },
+    "glua2": {
+      "role": "previous_homodimer",
+      "candidates": 22,
+      "whole_site": [
+        "POC-1"
+      ],
+      "every_subunit": [
+        "POC-1"
+      ],
+      "geometry_rank": 1,
+      "highest_recall": [
+        [
+          "aligned_subunits",
+          "POC-1"
+        ],
+        [
+          "exchanged_subunits",
+          "POC-1"
+        ]
+      ],
+      "best_interface_jaccard": 0.3194444444444444,
+      "pocket_sizes": [
+        72,
+        72
+      ],
+      "mapped_recalls": [
+        1.0,
+        1.0
+      ]
+    },
+    "ROAD 1SUX_B401BTS": {
+      "role": "development",
+      "candidates": 23,
+      "whole_site": [
+        "POC-5"
+      ],
+      "every_subunit": [
+        "POC-1"
+      ],
+      "geometry_rank": 1,
+      "highest_recall": [
+        [
+          "as_deposited",
+          "POC-1"
+        ]
+      ],
+      "best_interface_jaccard": 0.13636363636363635,
+      "pocket_sizes": [
+        22
+      ],
+      "mapped_recalls": [
+        1.0
+      ]
+    },
+    "Q-BioLiP BL554375": {
+      "role": "development",
+      "candidates": 23,
+      "whole_site": [
+        "POC-5"
+      ],
+      "every_subunit": [
+        "POC-1"
+      ],
+      "geometry_rank": 1,
+      "highest_recall": [
+        [
+          "as_deposited",
+          "POC-1"
+        ]
+      ],
+      "best_interface_jaccard": 0.09090909090909091,
+      "pocket_sizes": [
+        22
+      ],
+      "mapped_recalls": [
+        1.0
+      ]
+    }
+  }
+}
