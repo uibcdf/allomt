@@ -27,6 +27,10 @@ The [Aurora A peptide comparison](aurora_a_partner.md) separates the
 effect of the bound kinase coordinates from the mechanical effect of
 adding TPX2. See the [six provider checks](ECOSYSTEM.md#aurora-a-and-tpx2)
 for molecular identities, interfaces, networks, chemistry and inspection.
+The [PDZ3 comparison](pdz3_partner.md) separates the measured binding
+preferences of four variants from the effects of adding a peptide,
+matching atom coverage and changing loop coordinates.
+
 The [Aurora A application pilot](aurora_a_tpx2_pilot.md) compares two
 predictions for a published loop population and shows how to repeat the
 calculation with the observation withheld. The [follow-up](aurora_a_transfer_validation.md)

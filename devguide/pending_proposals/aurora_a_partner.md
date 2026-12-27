@@ -91,3 +91,15 @@ retain this negative example when extending the comparison. Specify the
 maps, controls and observables separately for a small ligand and a protein
 partner. A change in reporter, resolution or protocol on these structures
 would be exploratory.
+
+## PDZ3 mutation comparison on 26 December 2026
+
+The [#43 calibration](../pdz3_partner.md) separates double-mutant
+contrasts for two measured peptide affinities from a mechanical cycle
+available for T-2F. The sign in the complex survived the two loop and
+four coverage choices. The sign after subtracting the receptor alone
+depended on those choices. Both substituted sites overlap the readout
+and residue 372 contacts the peptide in every observed complex. Require
+independent remote evidence before drawing a functional conclusion.
+The [archived record](../archive/pdz3_partner.md) closes the calibration.
+The other partner classes and independent testing remain open here.

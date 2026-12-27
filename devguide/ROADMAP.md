@@ -483,6 +483,14 @@ Keep any new analysis on these observations exploratory. Seek independent
 data with matched phosphorylation, construct and nucleotide. Small
 molecules and protein partners need their own maps and controls.
 
+In [PDZ3](pdz3_partner.md), only T-2F has structures for both singles,
+the double and WT. Peptide atom coverage accounts for the sensitivity
+of the complex contrast to matching maps. The incremental effect of the
+peptide also depends on the WT loop choice. For a future mutation
+comparison, select a reporter away from both substitutions and the
+interface. Check coordinate alternatives alongside common and observed
+atom sets. Keep affinity and mechanical evidence on separate scales.
+
 **Proposed follow-up under [Q02](DESIGN_QUESTIONS.md#q02--functional-reference-and-modulation-direction).**
 Can paired observations establish how much a transferred response
 improves on the target control?

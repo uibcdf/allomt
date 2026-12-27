@@ -1,14 +1,14 @@
 ---
 summary: Separate atom coverage from the mobile peptide effect in the PSD-95 PDZ3 mutation panel.
 issue: MolI/allomt#43
-status: open
+status: resolved
 opened: 2026-12-26
-closed:
+closed: 2026-12-26
 severity: medium
-verification: asserted
+verification: reproduced
 area: [mechanics, validation]
-guard:
-normative:
+guard: tests/test_pdz3_partner.py
+normative: devguide/pdz3_partner.md
 blocked_by: []
 supersedes: []
 ---
@@ -79,3 +79,20 @@ the provider controls within tolerance, independently recompute cycles and
 protect the interpretation with an offline replay and tests. Record the
 actual provider versions and evidence limits. Leave the broader partner
 comparison open in #41.
+
+## Outcome on 26 December 2026
+
+The [study](../pdz3_partner.md) and [receipt](../validation/pdz3_partner_execution.json)
+cover the nine structures and eight affinity estimates. Peptide coverage
+accounts for the entire change in D(C) within tolerance at either loop
+choice. Only the complex contrast retains its direction across all eight
+comparisons. Subtracting the receptor baseline reverses the sign in one
+of the four combinations of loop and peptide coverage for either receptor
+map. The measured preference switches between WT and the double. Neither
+this switch nor the direct contacts resolve a remote response.
+
+The [tests](../../tests/test_pdz3_partner.py) check the exact substitutions,
+missing structures, all 256 assay perturbations, separate effects of matching
+each chain, the sign reversal and tolerance. They prevent interpreting
+the sign of D(C) alone as evidence for a peptide contribution. Keep
+the provider quartet as a separate reference on its original two maps.

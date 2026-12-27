@@ -1,0 +1,240 @@
+{
+  "issue": "MolI/allomt#43",
+  "execution_date": "2026-12-26",
+  "protocol_commit": "e49db7da920790aff39d3b26cf86513bca2829fd",
+  "source_commit": "83d3464350990630a4bfa6d02e1b22dd10e0eb90",
+  "sha256": {
+    "examples/replay_pdz3_partner.py": "4a75e770904aadc3b0ba5c9a83c1166a23d28179ce9d7a7ca36dba22205369a9",
+    "examples/_pdz3_partner.py": "e4de7419c31ca1ca07526b173b20d1ca28a8b29df5b6bf48b40b76d8021f3a2b",
+    "tests/test_pdz3_partner.py": "41eee7878f62c1effee64361d669cdb100d9bab56aadc0fd1deed729e4b03b45",
+    "devguide/validation/pdz3_partner_protocol.json": "ada31b81b6eab309a07e5288b0d1e04adb2fe2a4c8880f45d619020c468a1eb6",
+    "devguide/validation/pdz3_partner_observations.json": "be0b32757feb484e6fa6c6bea74c6255ff90b85418b962157da2f8e830c6dfed"
+  },
+  "report_sha256": "a079e47f659db1e6ddb2ab990ce732351ac92bb909eb49e5b33b81a6eb1783b9",
+  "shared_inputs": {
+    "root": "/fast_data_2/MolI/allomt/local_data",
+    "source_url": "https://files.rcsb.org/download/{code}.pdb",
+    "sha256": {
+      "structures/1BFE.pdb": "005ee1e638355efb31902a8a40a0ad81c70a87494aaa7df4e1df71de6dc5f76d",
+      "structures/5HET.pdb": "c604e3924088891d345bac1d141393b75b92c282e92153d0ea527d7fe08e3d00",
+      "structures/5HEB.pdb": "fb61aabae020b978ce01d4150b7995f37302541015a4082274f41e745780021b",
+      "structures/5HED.pdb": "220e53ca1860cc715a2628e1acf76b8d0fc7e5e899a5fdcdad75a3bafc215b66",
+      "structures/5HEY.pdb": "134c4f0ce0e652a31921256ba0f191acdfdb82d27d6e7dd61753ba57995542a2",
+      "structures/5HF1.pdb": "075409b888b4ca538f4d22bc519fe782e6f375e0c948e17535b6b186c41b5e19",
+      "structures/5HFB.pdb": "199e745a8197c57fbf92071049dd166c9d68a8e2dd5979e7fe5a728e111915bc",
+      "structures/5HFC.pdb": "cff15eabbe266c285bef38a23064d53ce67e2bc4522fa63f93597cefad6333da",
+      "structures/5HFF.pdb": "06aa43d451e99c9e5fb832aa944d86510ec0f48c2a89ba74716633e37cb4c3db"
+    },
+    "retention": "AlloMT maintainers retain these nine verified PDB files for #43. Review on a structure revision or a change to the provider or study protocol."
+  },
+  "environment": {
+    "profile": "MolI_dev@3.14",
+    "python": "3.14.10",
+    "platform": "Linux x86_64",
+    "molsysmt_commit": "942c8483cfcd63ad5dc864c6caf76323359f27c1",
+    "molsysmt_runtime_version": "0.23.0+1045.gbe9aadc06",
+    "molsysmt_rust_sha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce",
+    "pyunitwizard_commit": "e26492d6eace02d64307b99e214d533be41fffe6",
+    "pyunitwizard_runtime_version": "0.29.5+5.g4b68ca4",
+    "elastnetmt_archive": "ef376ef07f1d6bdc6edf22191d323d86a8744622",
+    "elastnetmt_rust_sha256": "0af3a8168f86540a06598e55db39ca2360256bee46c46f4c4cb2293f000cf449",
+    "native_threads": 1,
+    "elastnetmt_runtime_version": "0.3.1",
+    "bindingmt_commit": "7ce7f4df2ddae63b019d176553ba12b4cdde02c9",
+    "bindingmt_runtime_version": "0.4.0+106.gdca11bff",
+    "ackredit_commit": "a95a95beece69748e1d5c5d936a7d4e58a1e786a",
+    "ackredit_runtime_version": "0.12.2+6.g7b4814d",
+    "numpy": "2.5.5",
+    "note": "Source receiving in MolI_dev. Used an archive of the committed ElastNetMT package and its local native extension. Existing sibling working trees were preserved. Runtime versions are separate from source revisions."
+  },
+  "provider_check": {
+    "origin": "https://git.uibcdf.org/MolI/allomt/issues/41#issuecomment-16901",
+    "developer_script": "devtools/pdz3_partner_check.py",
+    "script_sha256": "80dc58bd814dff814bf043543a147bd4b9084166e1781d7bfa2aaf2b2ccdb985",
+    "record": "devguide/validation/2026-12-26-pdz3-partners.json",
+    "record_sha256": "15c8477b44a0fc4e43865b60600c703467d797ef35a21be750d637e4a2d9456c",
+    "status": "Local developer script and validation record from ElastNetMT, outside its pinned package commit. The script reproduced the record byte for byte with the archived package. Neither is needed to run the AlloMT example.",
+    "reference": "AlloMT independently requested R from the public provider. All 24 comparable observations agreed within 4.9e-11 after rounding. The eight quartet B and C pairs are a frozen numerical extract of the provider record. Only their contrasts are recalculated in AlloMT.",
+    "settings": "https://github.com/fatmasenguler/laplacian-minor-hierarchy/blob/990c1cbdee23cf979dcf32204037f672f51dcc7e/FOURTHS.ipynb",
+    "max_quartet_minor_abs_error": 1.0350054147068022e-13
+  },
+  "verification": {
+    "portable": "python -B -S examples/replay_pdz3_partner.py <new file>",
+    "coordinate_check": "Same executable with --structures from the source archive. Exact maps and contact counts, absolute tolerance 1e-8 for R. One zero mode per network. Reversed the retained indices and checked all receptor pair values against the full complex.",
+    "alternate_standard_units": ["angstrom", "fs"],
+    "policy_preserved": true,
+    "byte_identical_reports": true,
+    "existing_output_refused": true,
+    "cross_check": "Direct Cartesian distances in the original PDB records verified all 206 endpoint atom contacts and 36 in the additional 5HED loop choice. Decimal arithmetic verified all 24 pair contrasts and eight peptide coverage shifts. Compared all six quartet contrasts to the provider. Recomputed the two affinity cycles and their difference at all 256 combinations of the printed extrema.",
+    "checks": [
+      "ruff check --no-cache .",
+      "ruff format --check --no-cache .",
+      "python -B devtools/devguide_index.py --check"
+    ],
+    "test_command": "python -B -m pytest --receptor=llm -p no:cacheprovider tests/test_pdz3_partner.py tests/test_aurora_a_partner.py tests/test_functional_mutation.py tests/test_thermodynamic_coupling.py tests/test_mutation_sensitivity.py tests/test_functional_modulation.py tests/test_response_transfer_panel.py tests/test_site_assessment.py tests/test_import.py tests/test_reporting_protocol.py",
+    "pytest": "9.2.0",
+    "pytest_receptor": "1.2.2",
+    "passed": 84,
+    "scope": "Focused tests in the shared source environment with the locally available published reporter. Hosted gates, full suite and package qualification are separate."
+  },
+  "affinity": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3991786/",
+    "Kd_T2F_over_CRIPT": {
+      "WT": 45.0,
+      "G330T": 0.8181818181818181,
+      "H372A": 0.07063197026022305,
+      "G330T/H372A": 0.02262443438914027
+    },
+    "columns": ["estimate", "sensitivity_min", "sensitivity_max"],
+    "D_ln_Kd": {
+      "CRIPT": [-1.208149589762566, -1.8028450220389467, -0.5609600792840507],
+      "T-2F": [1.6607312068216509, 1.1803279780830291, 2.1871112513406548]
+    },
+    "D_ln_ratio": [2.868880796584217, 1.74128805736708, 3.9899562733796015],
+    "uncertainty": "Move all estimates to the extremes of their printed plus/minus ranges. Report the resulting sensitivity envelope without any coverage probability."
+  },
+  "T2F_equal_coverage": [
+    {
+      "5HED": "loop_A",
+      "coverage": "observed",
+      "D(B)": 34.9149326847,
+      "D(C)": -2.2966627906,
+      "D(C-B)": -37.2115954753
+    },
+    {
+      "5HED": "loop_A",
+      "coverage": "shared",
+      "D(B)": 34.9149326847,
+      "D(C)": -0.1264123975,
+      "D(C-B)": -35.0413450822
+    },
+    {
+      "5HED": "loop_B",
+      "coverage": "observed",
+      "D(B)": -2.2457190535,
+      "D(C)": -2.3247923682,
+      "D(C-B)": -0.0790733147
+    },
+    {
+      "5HED": "loop_B",
+      "coverage": "shared",
+      "D(B)": -2.2457190535,
+      "D(C)": -1.5256211521,
+      "D(C-B)": 0.7200979014
+    }
+  ],
+  "direction_across_all_choices": {"D(B)": "unresolved", "D(C)": "negative", "D(C-B)": "unresolved"},
+  "independent_remote_support": null,
+  "capture": {
+    "schema": "ackredit.attribution@1",
+    "name": "PSD-95 PDZ3 mutation cycles",
+    "context": {},
+    "items": [
+      {
+        "id": "doi:10.1016/S1359-0278(97)00024-2",
+        "type": "article",
+        "title": "Direct evaluation of thermal fluctuations in proteins using a single-parameter harmonic potential",
+        "year": 1997,
+        "doi": "10.1016/S1359-0278(97)00024-2",
+        "authors": ["Bahar, Ivet", "Atilgan, Ali Rana", "Erman, Burak"]
+      },
+      {
+        "id": "doi:10.1063/1.4936132",
+        "type": "article",
+        "title": "Multiscale Gaussian network model (mGNM) and multiscale anisotropic network model (mANM)",
+        "year": 2015,
+        "doi": "10.1063/1.4936132",
+        "authors": ["Xia, Kelin", "Opron, Kristopher", "Wei, Guo-Wei"]
+      },
+      {
+        "id": "doi:10.1063/1.3013558",
+        "type": "article",
+        "title": "Vibrational subsystem analysis: A method for probing free energies and correlations in the harmonic limit",
+        "year": 2008,
+        "doi": "10.1063/1.3013558",
+        "authors": [
+          "Woodcock, H. Lee",
+          "Zheng, Wenjun",
+          "Ghysels, An",
+          "Shao, Yihan",
+          "Kong, Jing",
+          "Brooks, Bernard R."
+        ]
+      }
+    ],
+    "uses": [
+      {
+        "item_id": "doi:10.1016/S1359-0278(97)00024-2",
+        "used_by": "solve",
+        "roles": ["scientific_criterion"],
+        "context": {}
+      },
+      {
+        "item_id": "doi:10.1063/1.4936132",
+        "used_by": "solve",
+        "roles": ["scientific_criterion"],
+        "context": {}
+      },
+      {
+        "item_id": "doi:10.1016/S1359-0278(97)00024-2",
+        "used_by": "get_relative_fluctuations",
+        "roles": ["scientific_criterion"],
+        "context": {}
+      },
+      {
+        "item_id": "doi:10.1063/1.4936132",
+        "used_by": "get_relative_fluctuations",
+        "roles": ["scientific_criterion"],
+        "context": {}
+      },
+      {
+        "item_id": "doi:10.1016/S1359-0278(97)00024-2",
+        "used_by": "get_force_constant_matrix",
+        "roles": ["scientific_criterion"],
+        "context": {}
+      },
+      {
+        "item_id": "doi:10.1063/1.4936132",
+        "used_by": "get_force_constant_matrix",
+        "roles": ["scientific_criterion"],
+        "context": {}
+      },
+      {
+        "item_id": "doi:10.1016/S1359-0278(97)00024-2",
+        "used_by": "reduce",
+        "roles": ["scientific_criterion"],
+        "context": {}
+      },
+      {
+        "item_id": "doi:10.1063/1.4936132",
+        "used_by": "reduce",
+        "roles": ["scientific_criterion"],
+        "context": {}
+      },
+      {
+        "item_id": "doi:10.1063/1.3013558",
+        "used_by": "reduce",
+        "roles": ["scientific_criterion"],
+        "context": {}
+      },
+      {
+        "item_id": "doi:10.1063/1.3013558",
+        "used_by": "get_relative_fluctuations",
+        "roles": ["scientific_criterion"],
+        "context": {}
+      }
+    ],
+    "usage_tree": {
+      "solve": {"items": ["doi:10.1016/S1359-0278(97)00024-2", "doi:10.1063/1.4936132"], "children": []},
+      "get_relative_fluctuations": {
+        "items": ["doi:10.1016/S1359-0278(97)00024-2", "doi:10.1063/1.3013558", "doi:10.1063/1.4936132"],
+        "children": []
+      },
+      "get_force_constant_matrix": {"items": ["doi:10.1016/S1359-0278(97)00024-2", "doi:10.1063/1.4936132"], "children": []},
+      "reduce": {
+        "items": ["doi:10.1016/S1359-0278(97)00024-2", "doi:10.1063/1.3013558", "doi:10.1063/1.4936132"],
+        "children": []
+      }
+    }
+  }
+}

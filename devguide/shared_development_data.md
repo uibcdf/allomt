@@ -24,7 +24,7 @@ new group-accessible files.
 
 | Relative path | Contents |
 | --- | --- |
-| `structures/` | Pinned PDB and mmCIF files for the 1TCD/1SUX and PTP1B cases, design and holdout panels, [interface panel](validation/interface_site_protocol.json), [subunit recall study](validation/subunit_recall_protocol.json), [Aurora A and TPX2](validation/aurora_a_partner_execution.json) and M4 replay, including the IUE component dictionary. |
+| `structures/` | Pinned PDB and mmCIF files for the 1TCD/1SUX and PTP1B cases, design and holdout panels, [interface panel](validation/interface_site_protocol.json), [subunit recall study](validation/subunit_recall_protocol.json), [Aurora A and TPX2](validation/aurora_a_partner_execution.json), [PDZ3 mutations](validation/pdz3_partner_execution.json) and M4 replay, including the IUE component dictionary. |
 | `replays/` | Exact retained reports and artifacts, including the M4 installed design handoff runs and the wheels identified by execution receipts. |
 | `references/` | Pinned primary-source PDFs for the equilibrium coupling replays. |
 | `SHA256SUMS` | Integrity inventory for the retained snapshot, using paths relative to the data root. |
