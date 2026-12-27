@@ -1,4 +1,4 @@
-"""Verify MBP widths and optional mean distances from the two pinned image streams."""
+"""Read pinned MBP figure streams and verify the plotted distance measurements."""
 
 import re
 import zlib
@@ -34,8 +34,8 @@ def _centres(pixels, width, rows, columns, threshold, length, *, vertical=False)
     return [(a + b) / 2 for a, b in spans]
 
 
-def _locate(raw, panel, threshold, horizontal=None):
-    # The exact PDF hash protects these two fixed object numbers and layouts.
+def _pixels(raw, panel):
+    # The caller checks the exact PDF hash before using fixed object numbers.
     width, height = panel["pixels"]
     header = rb"\b%d 0 obj\s*<<(.*?)>>\s*stream\r?\n" % panel["object"]
     match = re.search(header, raw, re.DOTALL)
@@ -45,6 +45,12 @@ def _locate(raw, panel, threshold, horizontal=None):
     pixels = zlib.decompress(raw[match.end() : match.end() + size])
     if len(pixels) != 3 * width * height:
         raise ValueError("wrong panel dimensions")
+    return pixels
+
+
+def _locate(raw, panel, threshold, horizontal=None):
+    width = panel["pixels"][0]
+    pixels = _pixels(raw, panel)
     ticks = _centres(pixels, width, panel["rows"], panel["ticks"], threshold, 20)
     markers = []
     for columns in panel["markers"]:
