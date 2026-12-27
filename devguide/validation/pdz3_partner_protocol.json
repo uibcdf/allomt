@@ -1,0 +1,80 @@
+{
+  "issue": "MolI/allomt#43",
+  "parent": "MolI/allomt#41",
+  "target": "PSD-95 PDZ3",
+  "scope": "Calibration. Published affinities, alternate locations and the two provider complex contrasts were inspected before the crossed coverage and loop comparisons.",
+  "variants": ["WT", "G330T", "H372A", "G330T/H372A"],
+  "panel": {
+    "free": ["1BFE", "5HET", null, null],
+    "CRIPT": ["5HEB", "5HEY", "5HFB", null],
+    "T-2F": ["5HED", "5HF1", "5HFC", "5HFF"]
+  },
+  "source_url": "https://files.rcsb.org/download/{code}.pdb",
+  "sha256": {
+    "1BFE": "005ee1e638355efb31902a8a40a0ad81c70a87494aaa7df4e1df71de6dc5f76d",
+    "5HET": "c604e3924088891d345bac1d141393b75b92c282e92153d0ea527d7fe08e3d00",
+    "5HEB": "fb61aabae020b978ce01d4150b7995f37302541015a4082274f41e745780021b",
+    "5HED": "220e53ca1860cc715a2628e1acf76b8d0fc7e5e899a5fdcdad75a3bafc215b66",
+    "5HEY": "134c4f0ce0e652a31921256ba0f191acdfdb82d27d6e7dd61753ba57995542a2",
+    "5HF1": "075409b888b4ca538f4d22bc519fe782e6f375e0c948e17535b6b186c41b5e19",
+    "5HFB": "199e745a8197c57fbf92071049dd166c9d68a8e2dd5979e7fe5a728e111915bc",
+    "5HFC": "cff15eabbe266c285bef38a23064d53ce67e2bc4522fa63f93597cefad6333da",
+    "5HFF": "06aa43d451e99c9e5fb832aa944d86510ec0f48c2a89ba74716633e37cb4c3db"
+  },
+  "coordinate_sources": ["10.1016/S0092-8674(00)81307-0", "10.1016/j.cell.2016.05.047"],
+  "provider": {
+    "source": "https://git.uibcdf.org/MolI/allomt/issues/41#issuecomment-16901",
+    "record": "devguide/validation/2026-12-26-pdz3-partners.json",
+    "sha256": "15c8477b44a0fc4e43865b60600c703467d797ef35a21be750d637e4a2d9456c",
+    "reference_only": "Normalized quartet at 320,330,372,332 from ElastNetMT. Compare on observed and shared nodes only."
+  },
+  "assay": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3991786/",
+    "doi": "10.1038/nature11500",
+    "figure": "4f",
+    "cross_check": "https://ranganathanlab.org/wp-content/uploads/2018/03/Raman_Ranganathan_Cell2016.pdf#page=23",
+    "method": "Fluorescence polarization, purified PSD-95 PDZ3, labelled peptides",
+    "unit": "micromolar",
+    "columns": ["variant", "peptide", "Kd", "reported_plus_minus"],
+    "rows": [
+      ["WT", "CRIPT", 0.8, 0.09],
+      ["G330T", "CRIPT", 2.2, 0.33],
+      ["H372A", "CRIPT", 26.9, 6.3],
+      ["G330T/H372A", "CRIPT", 22.1, 2.6],
+      ["WT", "T-2F", 36, 2.1],
+      ["G330T", "T-2F", 1.8, 0.33],
+      ["H372A", "T-2F", 1.9, 0.3],
+      ["G330T/H372A", "T-2F", 0.5, 0.05]
+    ],
+    "contrast": "ln(Kd_double * Kd_WT / (Kd_G330T * Kd_H372A)) per peptide. T-2F minus CRIPT for the change in specificity.",
+    "uncertainty": "Move all estimates to the extremes of their printed plus/minus ranges. Report the resulting sensitivity envelope without any coverage probability."
+  },
+  "selection": {
+    "structure_index": 0,
+    "receptor": "chain A amino acid CA",
+    "peptide": "chain B amino acid heavy atoms",
+    "alternate": "Blank or A. Exclude positions without these locations.",
+    "loop_check": {"code": "5HED", "chain": "A", "positions": [329, 330, 331, 332, 333, 334], "location": "B"},
+    "shared": "Intersect (author residue number, atom name) separately on A and B across the four T-2F structures only.",
+    "shared_sizes": [117, 58]
+  },
+  "model": {
+    "provider": "ElastNetMT GaussianNetworkModel",
+    "cutoff_angstrom": 7.8,
+    "decay_angstrom": 1,
+    "exponent": 1,
+    "weight": 1,
+    "modes": "all",
+    "pbc": false,
+    "environment_motion": "relaxed",
+    "pair": [330, 372],
+    "unit": "dimensionless",
+    "absolute_tolerance": 1e-08
+  },
+  "contact": {
+    "provider": "BindingMT",
+    "cutoff_angstrom": 4.5,
+    "atoms": "All retained amino acid heavy atoms, observed partners only."
+  },
+  "interpretation": "Report D(B), D(C), D(C-B) separately for R(330,372). For each compare sign and magnitude across both coverage choices and the local loop alternative. No independent remote reporter is available."
+}
