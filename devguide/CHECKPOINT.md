@@ -1,6 +1,13 @@
 # AlloMT development checkpoint
 
-**2026-12-27 · After the SthK eligibility check.**
+**2026-12-27 · After the HiSiaP and SBD2 comparison.**
+Three [distant reporters](remote_reporters.md) respond more strongly
+than their matched controls at the median. Explicit ligand and local
+reinforcement predictions are too close to reach the required gain
+for any observation. The [#50 receipt](validation/remote_reporters_execution.json)
+records both coordinate choices, the controls and the checks.
+Experimental outcomes remain masked.
+
 The [SthK screen](sthk.md) found direct springs from Ser361 to
 cAMP in all 30 observed copies. The unoccupied references also
 lack Val416. The backup adenylate kinase pair has a direct edge
@@ -83,7 +90,7 @@ Compare the [pending proposals](pending_proposals/README.md) and
 
 | Work and status | First action | Decision to record |
 | --- | --- | --- |
-| [#41 · SthK screen complete](pending_proposals/aurora_a_partner.md) | [Replay the exclusions](sthk.md#reproduction). Look for another protein with observed anchors in both states and independently fitted widths. | Verify clearance against every ligand copy and check which fit parameters are shared before committing a forecast. Keep outcome values masked. |
+| [#41 · HiSiaP and SBD2 comparison complete](pending_proposals/aurora_a_partner.md) | [Replay the gain bounds](remote_reporters.md#reproduction). Check how often any remote pair on these structures could reach the required gain at both cutoffs. | Decide whether changing reporter positions could distinguish the models. Retain the six decisions and keep assay outcomes masked. |
 | [#42 · Protein comparison complete](archive/ttr_protein_alternates.md) | [Replay the 24 changes](ttr_protein_alternates.md#reproduce) against the four ligand positions. | For interface recovery, report the reference size per side and any tie spanning the rank cutoff. |
 | [#3 · Continuing design discussion](https://git.uibcdf.org/MolI/allomt/issues/3) | For the proposed uncertainty study, look for experiment identifiers linking the four observations within each independent replicate. | Specify the endpoint, the acceptable error and the smallest useful gain over the control before scoring. [Open question Q02](DESIGN_QUESTIONS.md#q02--functional-reference-and-modulation-direction) |
 | [#4 · UI review overdue](https://git.uibcdf.org/MolI/allomt/issues/4) | Diego's December 15 review date has passed. Check Announcements and Ideas formats and the General and Ideas forms while signed in. | Record what rendered in #4 and update the [catalog follow-up](discussions.md#observation-limits-and-remaining-receiving). |
@@ -111,7 +118,7 @@ minimum gain and method for estimating uncertainty remain open.
 ## What changed since December 5
 
 The [capability guide](CAPABILITIES.md) maps 56 public functions to their
-inputs and outputs. The [cookbook](COOKBOOK.md) covers 54 runnable examples.
+inputs and outputs. The [cookbook](COOKBOOK.md) covers 55 runnable examples.
 Start with the [component boundaries](COMPONENT_RESPONSIBILITIES.md) when a
 case needs structural, binding or state data from another package.
 

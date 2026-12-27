@@ -72,6 +72,13 @@ exponentiate this distance to get a factor. Perform the check separately
 for each required condition. A favourable bound leaves the outcome open.
 A bound below the required minimum rules out that gain for the condition.
 
+Where several settings must explain one observation, intersect the
+allowed intervals for that observation. Separate feasibility at each
+setting can still leave the joint interval empty. The
+[HiSiaP and SBD2 check](remote_reporters.md#could-any-observation-pass)
+also bounds the gain against a reinforced receptor over all common
+backbone fractions under independent additive probe noise.
+
 Preserve a failed feasibility check and the planned comparison. Keep
 the error and gain limits fixed once a prediction is committed. Report
 agreement across the observation range, and withhold a remote conclusion

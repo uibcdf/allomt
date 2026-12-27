@@ -35,6 +35,12 @@ workbooks in `references/sthk/`. Use only the structures for the
 [eligibility replay](sthk.md#reproduction). The workbooks contain
 experimental outcomes.
 
+The [HiSiaP and SBD2 receipt](validation/remote_reporters_execution.json)
+identifies four structures and the article XML and supplementary PDF
+in `references/remote_reporters/`. The [mechanical comparison](remote_reporters.md)
+uses only the PDB files. Preserve the outcome masking when consulting
+the publication.
+
 The owning protocols and receipts in [validation/](validation/) provide the
 input identities and expected hashes. Use the shared structures with existing
 example arguments. Set the shell variable to a local copy of the required inputs

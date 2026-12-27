@@ -155,6 +155,17 @@ edges reach either end of each proposed reporter and whether symmetry
 or missing residues limit the conclusion. The [portable screen](sthk.md)
 runs without these providers or any response measurements.
 
+## Remote distance comparisons
+
+The [HiSiaP and SBD2 calculation](../examples/_remote_reporters.py)
+uses the same providers to verify ligand identities, contacts and
+network edges. It reuses the [MBP matcher](../examples/_mbp_maltose.py)
+with consecutive indices and restores author positions in the results.
+ElastNetMT supplies the mode projections for each network. AlloMT
+checks whether the responses exceed the matched median and whether
+an observation could support the required gain under both cutoffs.
+[Reproduction](remote_reporters.md#reproduction)
+
 ## Support and developer tools
 
 | Provider | Responsibility and integration boundary |

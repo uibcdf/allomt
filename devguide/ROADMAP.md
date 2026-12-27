@@ -529,6 +529,14 @@ each ligand copy, require a complete unoccupied reference and
 verify that each condition has its own fitted width. Keep the
 measurements masked until the forecast is fixed.
 
+The [HiSiaP and SBD2 comparison](remote_reporters.md) retains three
+of six pairs. They beat the matched median, yet no observation
+can give the explicit model enough gain over local reinforcement.
+Before selecting another measurement, estimate the fraction of all
+remote pairs on these structures that could reach the gain at both
+cutoffs. Keep this exploratory search separate from testing a
+prespecified reporter.
+
 **Proposed follow-up under [Q02](DESIGN_QUESTIONS.md#q02--functional-reference-and-modulation-direction).**
 Can paired observations establish how much a transferred response
 improves on the target control?

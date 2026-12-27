@@ -1,0 +1,92 @@
+{
+  "issue": "MolI/allomt#50",
+  "execution_date": "2026-12-27",
+  "protocol_commit": "2caa224ff8fa9f31f00515fa566ed94d250b7350",
+  "source_commit": "136fc613ad5f3f680f1a1b74744e1ace16486d09",
+  "scope": "Mechanical feasibility for the four HiSiaP and two SBD2 reporters in Supplementary Table 1. No experimental scoring. The SBD2 calculations use isolated chains from different deposited assemblies.",
+  "masking": {
+    "article": "https://doi.org/10.1038/s41467-022-31945-6",
+    "record": "PMC9338047.1",
+    "review": "Coordinate and metadata inspection preceded the protocol. Used filtered article sections, supplementary table headings and reporter identifiers for eligibility. Inspected the data inventory and file extensions only. No measured widths, response directions or trace positions entered selection or comparison.",
+    "metadata": [
+      "Article sections Sec4, Sec6, Sec18, Sec19 and Sec22",
+      "Supplementary Figures 2 and 13 and Tables 1 and 6",
+      "https://doi.org/10.5281/zenodo.6683587"
+    ],
+    "limit": "The raw efficiency histogram, photon-counting spread and variation between distance estimates are distinct from a within-condition distribution of physical distances. No spin-label or fluorescence fit."
+  },
+  "sha256": {
+    "devguide/validation/remote_reporters_protocol.json": "a52b64d317e3d677782a0572e088bdfdf3dcdae871e1e3d4e541b612b8917b83",
+    "devguide/validation/remote_reporters_mechanics.json": "e7c7fd12f8da24c508d730a631030aed44819ee6510d17be2e94bc4ecec01de9",
+    "devguide/validation/mbp_probe_protocol.json": "ba8dd8e35305fb4a93cf14f7c2e5d86f8a0bba2126b51c9cc70f0708c9d0e791",
+    "examples/_partner_mechanics.py": "899ab943a377e3dc36deac47300df6efd78dc6a83ad27312f6927c72bef65c50",
+    "examples/_mbp_maltose.py": "df865a1c43e37183fb13c5f1f8a9528e29598915043a2e97aedd0461ce1a6c23",
+    "examples/forecast_mbp_probe.py": "1c7eb1a5598edf4a11fbfafa2096bc00a71125fce2501dede1ce1c5ef1b7edbb",
+    "examples/replay_mbp_maltose.py": "c25e2f7867df9747e37862bd4d8595cc8fd74c03ee8fb0d63b39907e12e1e67c",
+    "examples/_remote_reporters.py": "c95f1cb8743c708dcff13b30002dc83403f7c58da991e474b330a055798aafff",
+    "examples/forecast_remote_reporters.py": "68855eb4cbb473d8e6dfa8527ea985d7a8c25b7675484a9e71ce87edff781f92",
+    "tests/test_remote_reporters.py": "2813a972243423f667784bd128d9c5da379c7bea6a061374fd256f0796086bfd"
+  },
+  "report_sha256": "444afc08e73149dd9e22b1aa57d492dd564551a08a025383e5ed9c3e5a5f5d61",
+  "shared_inputs": {
+    "root": "/fast_data_2/MolI/allomt/local_data",
+    "structure_url": "https://files.rcsb.org/download/{code}.pdb",
+    "sources": {
+      "references/remote_reporters/PMC9338047.xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9338047.1/PMC9338047.1.xml",
+      "references/remote_reporters/si.pdf": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9338047.1/41467_2022_31945_MOESM1_ESM.pdf"
+    },
+    "sha256": {
+      "references/remote_reporters/PMC9338047.xml": "b62dc6ad0312fabcdc17144d120020e47d69c478929fd0b9c4f27e8cc89ffc87",
+      "references/remote_reporters/si.pdf": "7ea3bd82e01cee7df2f9cd0840b1038e1be6d2aa1aa287f2a3ca6b281244874b",
+      "structures/4KR5.pdb": "791c45026d7d1ffc1568e16761719035bd8e61f8e0380e65784383290152acc4",
+      "structures/4KQP.pdb": "bfd9ff661a5416c4fcff033e4ce4ce4823a6fb7d9288efa657b4ac8098e7efa0",
+      "structures/3B50.pdb": "dcd4b500f574962e84683c7f6f8c468e350c3a768570c0fa46059c35a78a9daf",
+      "structures/2CEY.pdb": "3bbd9278e7c30632fbe3a5f2c0a8e4204b4138845c6c634f8409bbc5e1b6145b"
+    },
+    "retention": "AlloMT maintainers retain the structures and publication for coordinate and assay metadata verification. Review on a change in structure, article, protocol or provider."
+  },
+  "environment": {
+    "profile": "MolI_dev@3.14",
+    "python": "3.14.10",
+    "platform": "Linux x86_64",
+    "molsysmt_commit": "942c8483cfcd63ad5dc864c6caf76323359f27c1",
+    "molsysmt_runtime_version": "0.23.0+1045.gbe9aadc06",
+    "molsysmt_rust_sha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce",
+    "pyunitwizard_commit": "e26492d6eace02d64307b99e214d533be41fffe6",
+    "pyunitwizard_runtime_version": "0.29.5+5.g4b68ca4",
+    "elastnetmt_archive": "ef376ef07f1d6bdc6edf22191d323d86a8744622",
+    "elastnetmt_rust_sha256": "0af3a8168f86540a06598e55db39ca2360256bee46c46f4c4cb2293f000cf449",
+    "native_threads": 1,
+    "elastnetmt_runtime_version": "0.3.1",
+    "bindingmt_runtime_version": "0.4.0+106.gdca11bff",
+    "ackredit_commit": "a95a95beece69748e1d5c5d936a7d4e58a1e786a",
+    "ackredit_runtime_version": "0.12.2+6.g7b4814d",
+    "numpy": "2.5.5",
+    "note": "Source receiving in MolI_dev. Imported clean package archives of BindingMT and ElastNetMT with the local ElastNetMT native extension. The other providers came from the shared environment. Existing sibling working trees were preserved.",
+    "bindingmt_archive": "48aa084d0b800b33ed439eac2fa70a3b44d109e6",
+    "metadata_reader": "pypdf 7.4.2 in task scratch for selected text from the supplement. The reader warned about malformed object offsets. The reporter list was also present in the article XML. The replay does not need a PDF reader."
+  },
+  "verification": {
+    "portable": "python -B -S examples/forecast_remote_reporters.py <new.json>",
+    "command": "python -B examples/forecast_remote_reporters.py <new.json> --structures <root>/structures",
+    "classification": "Fixed-angstrom coordinates, cutoffs and descriptors. Projected variances in the normalized network convention and dimensionless width ratios and factors. Absolute tolerance 1e-8 for the source check.",
+    "source": "MolSysMT selections and explicit angstrom distances, observed BindingMT contacts and ElastNetMT AnisotropicNetworkModel projections using all positive modes. Required six rigid modes per network. Cross-edge and internal reinforcement budgets and direct edges checked against the frozen comparison.",
+    "force_check": "Substituting the #44 projection check from _mbp_maltose for the direct _project in _remote_reporters reproduced all recorded values. This checks distance fluctuations against the response to opposite forces and relaxed receptor force balance in the explicit complexes.",
+    "independent_check": "A separate PDB column and math.dist calculation reproduced the heavy-atom footprints, ligand clearances and direct positions for both alternatives. It recovered 2240, 1843 and 1666 ordered control candidates and the same ten selected per pair. Direct variance ratios confirmed the matched medians and the gain limit against I for all 280 comparisons.",
+    "unit_check": "Applied application units angstrom and fs before provider imports. Units, provenance, default form and parser were unchanged. Portable and coordinate-verified reports agreed byte for byte.",
+    "existing_output_refused": true,
+    "checks": [
+      "ruff check --no-cache .",
+      "ruff format --check --no-cache .",
+      "python -B devtools/devguide_index.py --check",
+      "python -B -m pytest --receptor=llm -p no:cacheprovider"
+    ],
+    "tests": "50 focused checks passed. The ordinary run passed 549 with the optional 3LKF test skipped. A clean archive of the source commit passed all 550 tests with ALLOMT_3LKF_WORKSPACE set and pytest-receptor 1.2.2.",
+    "optional_receiving": {
+      "topomt_archive": "de13451e51ca6801e4f069d26b09c8f5ea504d50",
+      "elastnetmt_archive": "ef376ef07f1d6bdc6edf22191d323d86a8744622",
+      "3LKF_sha256": "a93ea31a4001fcd66bf4f3ada9b4038a7d8ac9d944c2b4f2f3ec9398eaa6403c"
+    }
+  },
+  "decision": "Three pairs have direct edges. Three exceed the matched median across both cutoffs and all coordinate choices but cannot reach the required gain over reinforcement. Preserve all decisions without opening experimental outcomes."
+}

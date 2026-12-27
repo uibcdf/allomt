@@ -50,6 +50,9 @@ shows how to test whether one correlation could explain both states.
 The [SthK screen](sthk.md) checks whether a different receptor
 can test the prediction. A direct connection to the nucleotide
 rules out the proposed remote pair even across subunits.
+The [HiSiaP and SBD2 comparison](remote_reporters.md) finds three
+distant pairs where adding the ligand and reinforcing the receptor
+give predictions too close to meet the required gain.
 
 The [Aurora A application pilot](aurora_a_tpx2_pilot.md) compares two
 predictions for a published loop population and shows how to repeat the

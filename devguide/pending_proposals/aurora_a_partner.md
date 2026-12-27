@@ -173,3 +173,15 @@ followed. For another protein, check both positions in a matched
 unoccupied reference and clearance against all occupied sites. Verify
 which widths the experiment estimates independently before selecting
 a reporter. The MBP chemistry and covariance questions remain open.
+
+## Remote reporter comparison on 27 December 2026
+
+The [#50 calculation](../remote_reporters.md) identified three
+distant reporters across HiSiaP and SBD2. All three beat the
+matched median. The explicit ligand and implicit reinforcement
+models are too close for any observation to meet the required
+gain. The [archived report](../archive/remote_reporters.md)
+preserves the six decisions and the assembly limitation. Keep the
+experimental values masked. Next check whether a different pair
+could meet the margin at both cutoffs on these structures before
+selecting another measurement.

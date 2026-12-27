@@ -1,14 +1,14 @@
 ---
 summary: Test whether HiSiaP and SBD2 reporters can distinguish explicit ligand models.
 issue: MolI/allomt#50
-status: open
+status: resolved
 opened: 2026-12-27
-closed:
+closed: 2026-12-27
 severity: medium
-verification: asserted
+verification: reproduced
 area: [mechanics, validation]
-guard:
-normative:
+guard: tests/test_remote_reporters.py
+normative: devguide/remote_reporters.md
 blocked_by: []
 supersedes: []
 ---
@@ -56,3 +56,16 @@ Record each pair, all exclusions, control identities and decisions,
 with a portable replay, original coordinate checks, unit checks,
 regression tests and an execution receipt. Record whether any pair
 warrants a separate assay comparison.
+
+## Outcome
+
+The [comparison](../remote_reporters.md) excluded three pairs by
+direct edges. The other three passed the matched-control criterion.
+At unit cross weight the maximum possible gain against reinforced
+contacts was a factor below 1.00642 across all coordinate choices.
+The stated minimum was 1.02. No observation can meet this criterion.
+The [receipt](../validation/remote_reporters_execution.json) records
+the source checks and sensitivities. The [tests](../../tests/test_remote_reporters.py)
+guard the selection, median comparison and common observation interval.
+No experimental outcome was needed. Independent testing remains
+open under #41.
