@@ -29,6 +29,12 @@ new group-accessible files.
 | `references/` | Pinned primary-source PDFs for equilibrium coupling, the [MBP calibration](validation/mbp_maltose_execution.json) in PDF and XML, the [held-out probe measurements](validation/mbp_probe_execution.json) and [probe chemistry comparison](validation/mbp_covariance_execution.json) in PDF and the [A2A competition study](validation/a2a_minigs_execution.json) in XML. |
 | `SHA256SUMS` | Integrity inventory for the retained snapshot, using paths relative to the data root. |
 
+The [SthK receipt](validation/sthk_execution.json) inventories the
+16 PDB inputs in `structures/` and the article XML and Figure 4 and 6
+workbooks in `references/sthk/`. Use only the structures for the
+[eligibility replay](sthk.md#reproduction). The workbooks contain
+experimental outcomes.
+
 The owning protocols and receipts in [validation/](validation/) provide the
 input identities and expected hashes. Use the shared structures with existing
 example arguments. Set the shell variable to a local copy of the required inputs

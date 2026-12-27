@@ -1,14 +1,14 @@
 ---
 summary: Check whether SthK can test the remote width prediction independently of MBP.
 issue: MolI/allomt#49
-status: open
+status: resolved
 opened: 2026-12-27
-closed:
+closed: 2026-12-27
 severity: medium
-verification: asserted
+verification: reproduced
 area: [mechanics, validation]
-guard:
-normative:
+guard: tests/test_sthk.py
+normative: devguide/sthk.md
 blocked_by: []
 supersedes: []
 ---
@@ -54,3 +54,13 @@ of supplementary worksheets. Defer outcome extraction and scoring.
 Pin the structural and literature inputs, preserve excluded cases and
 add a portable replay with tests and an execution receipt. Record whether
 any new pair merits a forecast under these criteria.
+
+## Outcome
+
+The [16-structure screen](../sthk.md) found a direct connection to
+cAMP at every observed Ser361 and to Ap5A at Ala203 in adenylate
+kinase. Neither reporter qualifies. Both MBP controls reproduced
+their previous classifications. The [receipt](../validation/sthk_execution.json)
+records the coordinate and unit checks. The [replay](../../examples/screen_sthk.py)
+needs no experimental results. No forecast was issued. Independent
+validation remains open under #41.

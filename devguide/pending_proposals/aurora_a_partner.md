@@ -162,3 +162,14 @@ retains the limits of this interpretation. The Fe efficiency does
 not determine its distance distribution. Look for matched joint
 observations, check the mapping to reported widths and keep outcomes
 masked during independent system selection.
+
+## SthK eligibility on 27 December 2026
+
+The [#49 screen](../sthk.md) excluded the SthK pair at both cutoffs.
+All 30 observed Ser361 anchors connect directly to cAMP. The backup
+adenylate kinase pair also has a direct spring. The [archive](../archive/sthk.md)
+records the negative decision. No prediction or outcome extraction
+followed. For another protein, check both positions in a matched
+unoccupied reference and clearance against all occupied sites. Verify
+which widths the experiment estimates independently before selecting
+a reporter. The MBP chemistry and covariance questions remain open.

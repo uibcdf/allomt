@@ -519,9 +519,15 @@ distance contributions would require their correlation to increase
 on binding. A steady-state Fe efficiency cannot determine the width
 of its distribution. Look for a matched Fe distribution and joint
 observations of backbone and probe positions on MBP. Check how the
-fitted widths depend on the measurement model. Keep SthK as a
-candidate for independent validation. Check compatibility with the
-outcomes masked before selecting a reporter or making a forecast.
+fitted widths depend on the measurement model.
+
+The [masked SthK screen](sthk.md) finds a direct spring to cAMP
+at Ser361 for both intra- and intersubunit assignments. The backup
+adenylate kinase comparison has a direct spring at Ala203. An
+independent protein test remains open. Check both anchors against
+each ligand copy, require a complete unoccupied reference and
+verify that each condition has its own fitted width. Keep the
+measurements masked until the forecast is fixed.
 
 **Proposed follow-up under [Q02](DESIGN_QUESTIONS.md#q02--functional-reference-and-modulation-direction).**
 Can paired observations establish how much a transferred response

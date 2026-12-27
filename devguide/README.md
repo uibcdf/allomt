@@ -47,6 +47,9 @@ the measured broadening remains beyond the range of the tested models.
 The [correlation study](mbp_covariance.md) compares the published
 ruthenium distance distributions with the two fitted widths. It
 shows how to test whether one correlation could explain both states.
+The [SthK screen](sthk.md) checks whether a different receptor
+can test the prediction. A direct connection to the nucleotide
+rules out the proposed remote pair even across subunits.
 
 The [Aurora A application pilot](aurora_a_tpx2_pilot.md) compares two
 predictions for a published loop population and shows how to repeat the

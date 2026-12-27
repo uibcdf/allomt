@@ -46,6 +46,19 @@ agreement separately. Each can be measured while the others remain open.
    affinity, activity or state population needs a model for that
    observable and its own controls.
 
+## Check multimeric reporters
+
+In a multimer, separate the subunit carrying each label from the
+subunits carrying ligand. Check each endpoint against every occupied
+site in the intervention. A direct edge observed in a partial assembly
+persists on adding symmetry copies at fixed coordinates. A missing
+edge in that subset leaves the full assembly unresolved.
+
+The [SthK study](sthk.md) illustrates both the structural check and
+a second question about the experiment. Were the measured widths
+estimated independently or shared across fits? Keep reused parameters
+linked to their original estimate when counting evidence.
+
 ## Check the attainable gain
 
 The [held-out probe test](mbp_probe.md) used a different pair in MBP

@@ -188,8 +188,9 @@ the time-resolved measurement model. Independent static label samples
 cannot estimate their covariance with backbone motion. A fixed-angle
 or fitted Gaussian approximation can also change the inferred width.
 Retain the iron case for a matched density or rotamer source.
-No SthK measurement enters this analysis. Eligibility for independent
-testing remains open under [#41](https://git.uibcdf.org/MolI/allomt/issues/41).
+The [SthK follow-up](sthk.md) excludes the proposed pair on structural
+grounds. Independent testing remains open under
+[#41](https://git.uibcdf.org/MolI/allomt/issues/41).
 
 ## Reproduction
 

@@ -4,7 +4,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 
 <!-- generated: devguide_index -->
 
-### Resolved (43)
+### Resolved (44)
 
 - [`a2a_minigs.md`](a2a_minigs.md) — [#45](https://git.uibcdf.org/MolI/allomt/issues/45) — Test a remote agonist site after adding mobile mini-Gs to two A2A receptor copies. *(resolved, reproduced)*
 - [`allosteric_dose_selectivity.md`](allosteric_dose_selectivity.md) — [#10](https://github.com/uibcdf/allomt/issues/10) — Select tested modulator concentrations against target and comparator receptor objectives. *(resolved, reproduced)*
@@ -44,6 +44,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`response_transfer_panel.md`](response_transfer_panel.md) — [#34](https://git.uibcdf.org/MolI/allomt/issues/34) — Test probe response transfer across published M4, mGluR2 and PKM2 backgrounds. *(resolved, reproduced)*
 - [`shared_development_data.md`](shared_development_data.md) — [#21](https://github.com/uibcdf/allomt/issues/21) — Centralize shared development data on Ixtlilton. *(resolved, reproduced)*
 - [`site_recovery_references.md`](site_recovery_references.md) — [#35](https://git.uibcdf.org/MolI/allomt/issues/35) — Assess how the reference site affects two-chain recovery in 1SUX. *(resolved, reproduced)*
+- [`sthk.md`](sthk.md) — [#49](https://git.uibcdf.org/MolI/allomt/issues/49) — Check whether SthK can test the remote width prediction independently of MBP. *(resolved, reproduced)*
 - [`subunit_recall.md`](subunit_recall.md) — [#38](https://git.uibcdf.org/MolI/allomt/issues/38) — Compare minimum mapped recall per subunit on four additional families. *(resolved, reproduced)*
 - [`tafamidis_poses.md`](tafamidis_poses.md) — [#40](https://git.uibcdf.org/MolI/allomt/issues/40) — Test interface recovery across the deposited tafamidis positions in 3TCT. *(resolved, reproduced)*
 - [`temporary_development_resources.md`](temporary_development_resources.md) — [#22](https://github.com/uibcdf/allomt/issues/22) — Retire disposable caches, build outputs and environments. *(resolved, reproduced)*

@@ -145,6 +145,16 @@ The [receipt](validation/mbp_labels_execution.json) records the providers
 used for the source check. The portable replay and the AlloMT package
 gain no new dependencies.
 
+## SthK reporter clearance
+
+The [SthK source check](../examples/_sthk.py) uses MolSysMT for
+author positions, alternate locations and distances. It reuses the
+[partner helpers](../examples/_partner_mechanics.py) for BindingMT
+contacts and ElastNetMT network edges. AlloMT checks whether these
+edges reach either end of each proposed reporter and whether symmetry
+or missing residues limit the conclusion. The [portable screen](sthk.md)
+runs without these providers or any response measurements.
+
 ## Support and developer tools
 
 | Provider | Responsibility and integration boundary |

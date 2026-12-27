@@ -1,0 +1,103 @@
+{
+  "issue": "MolI/allomt#49",
+  "execution_date": "2026-12-27",
+  "protocol_commit": "d00c4179d84f27ebe39b87ba7c1d0a8c90ce9f92",
+  "source_commit": "46b2fda7c54c00bffadbe69db78de02d35355c9c",
+  "scope": "Retrospective eligibility assessment. Candidate coordinates were inspected before recording the panel. No forecast, experimental score, mode analysis or independent validation.",
+  "masking": {
+    "article": "https://doi.org/10.7554/eLife.106892",
+    "record": "PMC12342821.1",
+    "review": "Filtered XML for constructs and methods (s4-1 to s4-6 and s4-8), figure identities, probes and conditions. Checked workbook metadata and a list of terms in shared strings. No numeric response values, curve positions, directions of change or estimates of agreement were used.",
+    "workbooks": {
+      "fig4sdata1": {"file": "fig4.xlsx", "sheets": 3},
+      "fig6sdata1": {"file": "fig6.xlsx", "sheets": 4}
+    },
+    "limit": "The intersubunit distribution parameters were fixed in the homotetramer fits. The supplementary file inventory alone does not establish independently fitted widths by condition.",
+    "backup": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3123985/",
+    "backup_scope": "Label positions and PDB identifiers for a geometry check only."
+  },
+  "sha256": {
+    "devguide/validation/sthk_protocol.json": "f896163baf93161e56c4b8a589b0f5bc0d15124261cad0a056c3d92a54019754",
+    "devguide/validation/sthk_observations.json": "05de910b262242202d71af8840f677fa950448d3608cb9e8e6d59401c7435137",
+    "devguide/validation/mbp_probe_protocol.json": "ba8dd8e35305fb4a93cf14f7c2e5d86f8a0bba2126b51c9cc70f0708c9d0e791",
+    "devguide/validation/mbp_probe_mechanics.json": "ea77244034ec7805fd18c4d5ddb1cfe4aaaf6f8d9803a245c7f689f138e6f30c",
+    "examples/_partner_mechanics.py": "899ab943a377e3dc36deac47300df6efd78dc6a83ad27312f6927c72bef65c50",
+    "examples/_sthk.py": "3e40f57aff7be76613af0fbb3cf1e71dd2e264a28c569bd216a7d99aec82ab79",
+    "examples/screen_sthk.py": "292cad7f38e3a4292dd11a2cd04cacf63ab26bccc2052844f16537d0e9c3d70d",
+    "tests/test_sthk.py": "87c4ae2d4430c7e631b6db2f275c1c3261fd65874d900ecc19f157416a2d7027"
+  },
+  "report_sha256": "bd99be2be64d5c1c6a7daf95623e1d729e056cfc340fa75240f745eb62e7a688",
+  "shared_inputs": {
+    "root": "/fast_data_2/MolI/allomt/local_data",
+    "structure_url": "https://files.rcsb.org/download/{code}.pdb",
+    "sources": {
+      "references/sthk/pmc.xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12342821.1/PMC12342821.1.xml",
+      "references/sthk/fig4.xlsx": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12342821.1/elife-106892-fig4-data1.xlsx",
+      "references/sthk/fig6.xlsx": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12342821.1/elife-106892-fig6-data1.xlsx"
+    },
+    "sha256": {
+      "structures/10RX.pdb": "5eba61c094c011c5b315140a69e90588acc04e553e92046993cfbcd2bd93a201",
+      "structures/1AKE.pdb": "651e952f55f1317f50f4e82b7f0e99053397032cd8da5b2896f79d0af9f619a9",
+      "structures/35VC.pdb": "f7645316dcdf4f7a2d64e57f4ea0858028b1f01d03d9baae9fb53bc7c650ba26",
+      "structures/4AKE.pdb": "ff798ee8791878eb58bac1c6bed32042f51b455512ac93b50bda8fa0ff0e7f78",
+      "structures/4D7S.pdb": "f3d08a6bfc2f92c5372b851a72411dd8405e8e8fdbe36fd31a4f2daa09dea01a",
+      "structures/4D7T.pdb": "910ce4d3fea6b03e3bd38f4e20da1c9adc240422fa25f7b992d33dfc854fe3f3",
+      "structures/6CJQ.pdb": "b77cee87079301be43f4dfe0e92fe9d0ada05a5f67a46312909c81e4817c77b4",
+      "structures/6CJT.pdb": "84017189886cf121f088fdadc4b590ec84f60c7ef632137f302f3fa0f3bdca41",
+      "structures/6CJU.pdb": "04c73a2c4328dc2835147420708780e7c6e2f678363167411231929e36ee2c66",
+      "structures/7RSH.pdb": "bcd5ee60727a07b9abbc98a531f7875fad54d19c81a9d59a631dddfbda2d6c5f",
+      "structures/7RTJ.pdb": "ca5bdcbba90f2df38dddeb05c630eff1148af03d58257b067f0fc9d09e424dbd",
+      "structures/8VT9.pdb": "d1c16924f1474def425e03e66ac072b6d7c98063323a515a9e966e2911c6f3c4",
+      "structures/9NWJ.pdb": "0495113b0bc57e3d728821b39438a138f38952cb23c7e8fb6d692858032575f1",
+      "structures/9NWK.pdb": "fea767da8ee06e7d6ac8efd5fee9f7a1481a5562c4b828ba76d2a36bd78b5031",
+      "structures/1ANF.pdb": "1b9545776b2c1d53895215af3ab29c3e798f642eccf451c24fc291d2a647a0f7",
+      "structures/1OMP.pdb": "847028850318dae7726ef7e7c8b8100b434ed60efd0ac75063bb563bd6889f94",
+      "references/sthk/pmc.xml": "4e19f0348ef51a47351bd1389ddc7cac75a01e114f42cf835a734f5ba4ac7f95",
+      "references/sthk/fig4.xlsx": "2791c575b69cf14ac5bfc4a15c261fa1fb5de709eb7ee26b207c0e2c37ec7765",
+      "references/sthk/fig6.xlsx": "75048fdd7597028abb6e6f16be28626f353db1c218a8ace23e5ea7c09d1d784f"
+    },
+    "retention": "AlloMT maintainers retain the panel and article sources for coordinate and assay metadata verification. Reuse the MBP controls from #46. Review on a change of structures, publication, assay definition or study protocol."
+  },
+  "environment": {
+    "profile": "MolI_dev@3.14",
+    "python": "3.14.10",
+    "platform": "Linux x86_64",
+    "molsysmt_commit": "942c8483cfcd63ad5dc864c6caf76323359f27c1",
+    "molsysmt_runtime_version": "0.23.0+1045.gbe9aadc06",
+    "molsysmt_rust_sha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce",
+    "pyunitwizard_commit": "e26492d6eace02d64307b99e214d533be41fffe6",
+    "pyunitwizard_runtime_version": "0.29.5+5.g4b68ca4",
+    "elastnetmt_archive": "ef376ef07f1d6bdc6edf22191d323d86a8744622",
+    "elastnetmt_rust_sha256": "0af3a8168f86540a06598e55db39ca2360256bee46c46f4c4cb2293f000cf449",
+    "native_threads": 1,
+    "elastnetmt_runtime_version": "0.3.1",
+    "bindingmt_runtime_version": "0.4.0+106.gdca11bff",
+    "ackredit_commit": "a95a95beece69748e1d5c5d936a7d4e58a1e786a",
+    "ackredit_runtime_version": "0.12.2+6.g7b4814d",
+    "numpy": "2.5.5",
+    "note": "Source receiving in MolI_dev. Imported clean package archives of BindingMT and ElastNetMT with the local ElastNetMT native extension. The other providers came from the shared environment. Existing sibling working trees were preserved.",
+    "bindingmt_archive": "ca504cdd3216b2b1cb69c2f53a1dfb29253a63c4"
+  },
+  "verification": {
+    "portable": "python -B -S examples/screen_sthk.py <new.json>",
+    "command": "python -B examples/screen_sthk.py <new.json> --structures <root>/structures",
+    "classification": "Fixed-angstrom coordinate table and report. Heavy-atom contacts and springs are counts. Native positions follow PDB author numbering.",
+    "source": "BindingMT atom-pair counts matched MolSysMT distances. The direct ElastNetMT contact blocks for the selected chains and ligand copies matched the full-precision threshold comparisons at 12 and 14 angstrom. No symmetry expansion for 4D7T or 4D7S.",
+    "independent_check": "A second calculation using the PDB coordinate columns and math.dist agreed at six decimals for all 58 observed bound positions, 24 missing bound positions and coverage at 24 reference positions. All 30 nearest cAMP atoms belonged to the chain carrying Ser361. Observed Ser361 to cAMP spring counts summed to 91 at 12 angstrom and 378 at 14 angstrom.",
+    "unit_check": "Replayed with PyUnitWizard set to angstrom and fs by the application before provider imports. The portable and provider reports were byte-identical. Standard units, provenance, parser and default form were unchanged.",
+    "existing_output_refused": true,
+    "checks": [
+      "ruff check --no-cache .",
+      "ruff format --check --no-cache .",
+      "python -B devtools/devguide_index.py --check",
+      "python -B -m pytest --receptor=llm -p no:cacheprovider"
+    ],
+    "tests": "44 focused checks passed. The local run passed 543 with the optional 3LKF test skipped. A clean archive of the source commit passed all 544 tests with ALLOMT_3LKF_WORKSPACE set and pytest-receptor 1.2.2.",
+    "optional_receiving": {
+      "topomt_archive": "d05c1ce575656ed71edac0e73cda4e922f6acbca",
+      "elastnetmt_archive": "ef376ef07f1d6bdc6edf22191d323d86a8744622",
+      "3LKF_sha256": "a93ea31a4001fcd66bf4f3ada9b4038a7d8ac9d944c2b4f2f3ec9398eaa6403c"
+    }
+  },
+  "decision": "No new pair cleared both direct spring cutoffs. Withhold the forecast. Retain the MBP positive and negative geometry controls and both unsuccessful candidate checks."
+}

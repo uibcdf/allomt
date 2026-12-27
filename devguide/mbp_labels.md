@@ -184,12 +184,9 @@ The [follow-up](mbp_covariance.md) compares a published Ru distance
 distribution with both measured centres and widths. The corresponding
 distribution for Fe remains open.
 A more flexible future model will need a criterion fixed before seeing
-a new result. Reserve [SthK](https://elifesciences.org/articles/106892)
-as a candidate for an independent protein test under
-[#41](https://git.uibcdf.org/MolI/allomt/issues/41). No SthK measurements
-enter this study. Check construct identity, ligand conditions, available
-structures, label clearance and endpoint compatibility with results
-masked before choosing any reporter.
+a new result. The [SthK follow-up](sthk.md) checks label clearance
+with the outcomes masked. An independent protein test remains open
+under [#41](https://git.uibcdf.org/MolI/allomt/issues/41).
 
 ## Reproduce the comparison
 
