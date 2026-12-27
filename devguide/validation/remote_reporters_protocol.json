@@ -1,0 +1,97 @@
+{
+  "issue": "MolI/allomt#50",
+  "parent": "MolI/allomt#41",
+  "source": "https://files.rcsb.org/download/{code}.pdb",
+  "article": "https://doi.org/10.1038/s41467-022-31945-6",
+  "scope": "Outcome-masked mechanical feasibility on all HiSiaP and SBD2 pairs listed in Supplementary Table 1. Pairs, assay metadata and provisional clearances inspected before calculation. No quantitative response or direction used. No experimental scoring.",
+  "structures": {
+    "4KR5": "791c45026d7d1ffc1568e16761719035bd8e61f8e0380e65784383290152acc4",
+    "4KQP": "bfd9ff661a5416c4fcff033e4ce4ce4823a6fb7d9288efa657b4ac8098e7efa0",
+    "3B50": "dcd4b500f574962e84683c7f6f8c468e350c3a768570c0fa46059c35a78a9daf",
+    "2CEY": "3bbd9278e7c30632fbe3a5f2c0a8e4204b4138845c6c634f8409bbc5e1b6145b"
+  },
+  "systems": {
+    "HiSiaP": {
+      "free": "2CEY",
+      "bound": "3B50",
+      "chain": "A",
+      "first": 1,
+      "last": 306,
+      "references": [["A", 306]],
+      "partners": [
+        "SLB",
+        311,
+        [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6",
+          "C7",
+          "C8",
+          "C9",
+          "C10",
+          "C11",
+          "N5",
+          "O1A",
+          "O1B",
+          "O2",
+          "O4",
+          "O6",
+          "O7",
+          "O8",
+          "O9",
+          "O10"
+        ]
+      ],
+      "anchors": {"55": "GLN", "58": "ASP", "112": "LYS", "134": "ALA", "175": "LEU", "228": "GLU"},
+      "pairs": [[58, 134], [55, 175], [112, 175], [175, 228]],
+      "scope": "Chain A in each structure. Use positions as numbered in the PDB and exclude the 3B50 expression tail. Omit zinc ions from the reference."
+    },
+    "SBD2": {
+      "free": "4KR5",
+      "bound": "4KQP",
+      "chain": "A",
+      "first": 255,
+      "last": 484,
+      "references": [["B", 484], ["B", 481], ["A", 481]],
+      "partners": ["GLN", 501, ["N", "CA", "C", "O", "CB", "CG", "CD", "OE1", "NE2", "OXT"]],
+      "anchors": {"319": "HIS", "369": "THR", "392": "THR", "451": "SER"},
+      "pairs": [[319, 392], [369, 451]],
+      "scope": "Exploratory isolated-chain calculation only. The 4KR5 apo dimer and 4KQP monomer are different assemblies. Use B for complete coverage. Compare both 4KR5 chains to 4KQP over 255\u2013481. Remove expression residues, buffer species and ions. Keep GLN 501 out of the receptor."
+    }
+  },
+  "locations": ["A", "B"],
+  "alternatives": "Use the indicated alternate where available. Retain atoms with only one deposited location. Compare every unoccupied and occupied alternative independently. A/A on the first reference is primary.",
+  "distance_unit": "angstrom",
+  "contact": 4.5,
+  "model": {
+    "engine": "vectorized",
+    "modes": "all",
+    "pbc": false,
+    "weights": [0.5, 1, 2],
+    "cutoffs_angstrom": [12, 14],
+    "tolerance": 1e-08,
+    "unit": "dimensionless",
+    "roles": "A unoccupied C-alpha network. B occupied coordinates without ligand. I matches the total cross-spring budget by reinforcing internal footprint edges. C adds all mobile ligand heavy atoms."
+  },
+  "controls": {
+    "caliper_angstrom": 5,
+    "exclude_sequence": 4,
+    "minimum": 5,
+    "limit": 10,
+    "rule": "Use bound A to match ordered pairs on separation and the two endpoint clearances by squared error and author number. Match once per reporter. Exclude all reporter neighbourhoods, absent positions and contacts or direct edges in either bound alternative at either cutoff. Keep endpoints disjoint within a set. Hold pairs fixed in all comparisons."
+  },
+  "mapping": {
+    "primary_fraction": 1,
+    "other_fractions": [0.5, 0.25],
+    "rule": "Use the projected variance ratio of C to A to predict a width ratio. Reuse the #46 additive model and B, I and unchanged baselines. Repeat at each cross weight at unit fraction and each fraction at unit weight."
+  },
+  "decision": {
+    "max_error_factor": 1.1,
+    "min_gain_factor": 1.02,
+    "rule": "Both endpoints must clear 4.5 angstrom in observed heavy atoms and avoid direct springs at both cutoffs in both alternatives. At unit cross weight and fraction require a drop from B above the matched median by more than 1e-8 at both cutoffs and a common possible observed log ratio satisfying the error and gain limits against every baseline. Report primary and all-coordinate checks separately. Do not replace a failed primary result with a sensitivity."
+  },
+  "measurement": "An efficiency histogram width, standard deviation across replicate estimates and uncertainty band on a distribution do not supply a within-condition distance width. Keep experimental values masked. Any future extraction needs a separately specified observable and correspondence to the assay."
+}
