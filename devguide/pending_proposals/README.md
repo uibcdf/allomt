@@ -14,8 +14,4 @@ Open proposals following [`reporting_protocol.md`](../reporting_protocol.md).
 - [`aurora_a_partner.md`](aurora_a_partner.md) — [#41](https://git.uibcdf.org/MolI/allomt/issues/41) — Test whether an explicit mobile partner helps explain a remote functional response. *(partial, reproduced)*
 - [`component_bootstrap.md`](component_bootstrap.md) — [#1](https://github.com/uibcdf/allomt/issues/1) — Establish the AlloMT source foundation and complete central member receiving. *(partial, measured)*
 
-### Open (1)
-
-- [`a2a_minigs.md`](a2a_minigs.md) — [#45](https://git.uibcdf.org/MolI/allomt/issues/45) — Test a remote agonist site after adding mobile mini-Gs to two A2A receptor copies. *(open, asserted)*
-
 <!-- /generated -->

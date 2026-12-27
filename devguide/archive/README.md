@@ -4,8 +4,9 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 
 <!-- generated: devguide_index -->
 
-### Resolved (39)
+### Resolved (40)
 
+- [`a2a_minigs.md`](a2a_minigs.md) — [#45](https://git.uibcdf.org/MolI/allomt/issues/45) — Test a remote agonist site after adding mobile mini-Gs to two A2A receptor copies. *(resolved, reproduced)*
 - [`allosteric_dose_selectivity.md`](allosteric_dose_selectivity.md) — [#10](https://github.com/uibcdf/allomt/issues/10) — Select tested modulator concentrations against target and comparator receptor objectives. *(resolved, reproduced)*
 - [`allosteric_measurement_planning.md`](allosteric_measurement_planning.md) — [#11](https://github.com/uibcdf/allomt/issues/11) — Plan measurements under a budget to resolve allosteric design decisions. *(resolved, reproduced)*
 - [`assembly_distributions.md`](assembly_distributions.md) — [#16](https://github.com/uibcdf/allomt/issues/16) — Compare assembly distributions under matched and ordered allosteric exposures. *(resolved, reproduced)*

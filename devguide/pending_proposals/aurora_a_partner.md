@@ -114,3 +114,15 @@ shared Met330 with the sugar footprint. The [#44 report](../archive/mbp_maltose.
 closes this calibration. The antibody supplied the observed interface.
 An explicit protein intervention and an independent functional prediction
 remain open here.
+
+## Protein partner on 26 December 2026
+
+The [A2A study](../a2a_minigs.md) completes the protein calibration.
+Mini-Gs and NECA have no direct contacts or shared receptor residues
+in either observed copy. The competition assay shows higher NECA
+affinity with mini-Gs. Both distance responses fall below the matched
+medians in all 40 comparisons. The [#45 record](../archive/a2a_minigs.md)
+closes that study. The [comparison guide](../partner_comparisons.md)
+summarises the three partner classes. Independent prediction remains
+open under #41. A suitable experiment would measure distance
+distributions in matched constructs with and without the partner.

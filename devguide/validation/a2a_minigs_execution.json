@@ -1,0 +1,209 @@
+{
+  "issue": "MolI/allomt#45",
+  "execution_date": "2026-12-26",
+  "protocol_commit": "34f7150264d674ad9d28957e25fefe39d538823f",
+  "source_commit": "e0b9c7533ffa65e341342eeb1d6e0cdad87decb7",
+  "sha256": {
+    "examples/_partner_mechanics.py": "899ab943a377e3dc36deac47300df6efd78dc6a83ad27312f6927c72bef65c50",
+    "examples/_mbp_maltose.py": "df865a1c43e37183fb13c5f1f8a9528e29598915043a2e97aedd0461ce1a6c23",
+    "examples/_a2a_minigs.py": "e3b4ef7483289fff9bf5b85090849df02bb9075f3de3e4cb145ccb6959206903",
+    "examples/replay_a2a_minigs.py": "4f4e55025b45bee6912560434672554ba8920e3f37b99cc3beb24a4fc504fa17",
+    "tests/test_a2a_minigs.py": "95c3e47f8b843b644599f5846379f24afb50c99dbcf7d9791bc8560f4b7c95dc",
+    "devguide/validation/a2a_minigs_observations.json": "6f1d1ec3a38a9a2b9519af3ec7a7aed20fdfd7d2e77be747f21888014cd4db2e",
+    "devguide/validation/a2a_minigs_protocol.json": "7eece7605f1dcaa8d61085b059a488f43d28f6d2da6f4e5064086597b68860fc"
+  },
+  "report_sha256": "61aced3635d9aefa15bfbf2d0232cc9044e0b2115424ec5bdc6e9e89d8c60dae",
+  "shared_inputs": {
+    "root": "/fast_data_2/MolI/allomt/local_data",
+    "structure_url": "https://files.rcsb.org/download/{code}.cif",
+    "references": ["https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4979997/fullTextXML"],
+    "sha256": {
+      "structures/2YDV.cif": "6957703aa88ede652c5e9d8850193c7ccd4348e7c54fe34f7f2867b1a8ec664f",
+      "structures/5G53.cif": "3e1d9276bd071b419d9842da784d5c53b28e074167553d831ce08ef1e46555c9",
+      "references/a2a_minigs/carpenter.xml": "c90847d0bf67f30152432596a2e229caadb168fa43f9ca0fffebad2bee43e900"
+    },
+    "retention": "AlloMT maintainers retain these two mmCIF files and the article XML under #45. Recheck if either structure, article, provider or protocol changes."
+  },
+  "environment": {
+    "profile": "MolI_dev@3.14",
+    "python": "3.14.10",
+    "platform": "Linux x86_64",
+    "molsysmt_commit": "942c8483cfcd63ad5dc864c6caf76323359f27c1",
+    "molsysmt_runtime_version": "0.23.0+1045.gbe9aadc06",
+    "molsysmt_rust_sha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce",
+    "pyunitwizard_commit": "e26492d6eace02d64307b99e214d533be41fffe6",
+    "pyunitwizard_runtime_version": "0.29.5+5.g4b68ca4",
+    "elastnetmt_archive": "ef376ef07f1d6bdc6edf22191d323d86a8744622",
+    "elastnetmt_rust_sha256": "0af3a8168f86540a06598e55db39ca2360256bee46c46f4c4cb2293f000cf449",
+    "native_threads": 1,
+    "elastnetmt_runtime_version": "0.3.1",
+    "bindingmt_runtime_version": "0.4.0+106.gdca11bff",
+    "ackredit_commit": "a95a95beece69748e1d5c5d936a7d4e58a1e786a",
+    "ackredit_runtime_version": "0.12.2+6.g7b4814d",
+    "numpy": "2.5.5",
+    "note": "Source receiving in MolI_dev. Imported clean package archives of BindingMT and ElastNetMT with the local ElastNetMT native extension. The other providers came from the shared environment. Existing sibling working trees were preserved.",
+    "bindingmt_archive": "4bcdfd642b80b3f917153f496e4558cd59d5c76b"
+  },
+  "verification": {
+    "portable": "python -B -S examples/replay_a2a_minigs.py <new file>",
+    "coordinate_check": "The --structures command from the source archive ran with angstrom and fs as standard units. Independent default-unit measurements from the archive matched the frozen observations exactly. The portable and structure-backed reports agree byte for byte after applying the 1e-8 absolute verification tolerance.",
+    "alternate_standard_units": ["angstrom", "fs"],
+    "policy_preserved": true,
+    "attribution_matched": true,
+    "byte_identical_reports": true,
+    "existing_output_refused": true,
+    "physical_checks": "48 ANM evaluations including four reference evaluations. Each used six rigid modes and all positive modes at 22 pairs. The two reporter projections in every evaluation matched balanced-force extensions with reversed receiver order. The receptor contacts, implicit reinforcement and mobile cross-weight budgets were checked in each contrast.",
+    "cross_check": "Verified concentrations and errors against the XML of Figure 1b. An independent check on Cartesian coordinates in the unmodified PDB files recovered the mmCIF contact sets, minimum distances, both candidate counts, all 20 selected controls, the network footprints and spring counts. Recomputed all 40 decisions from variance ratios.",
+    "cross_check_inputs": {
+      "source": "https://files.rcsb.org/download/{code}.pdb",
+      "sha256": {
+        "2YDV": "b9ca01fa8324a7f8e2b6a416fe96b061547ea1d92e43a412138f08d8552396b8",
+        "5G53": "105a55361d60a5fbf74f772ce80dca3c2b2bb848bd0004c8e9019f130962e6fd"
+      },
+      "retention": "Temporary format check only. The replay consumes the retained mmCIF files."
+    },
+    "mbp_regression": {
+      "previous_receipt": "devguide/validation/mbp_maltose_execution.json",
+      "structure_backed_report_sha256": "8ee89c0be4e84657d720e71a11f701b60ff69cfde3e9a57a877d1002aec52956",
+      "identical_to_previous_report": true
+    },
+    "checks": [
+      "ruff check --no-cache .",
+      "ruff format --check --no-cache .",
+      "python -B devtools/devguide_index.py --check"
+    ],
+    "test_command": "python -B -m pytest --receptor=llm -p no:cacheprovider tests/test_a2a_minigs.py tests/test_mbp_maltose.py tests/test_pdz3_partner.py tests/test_aurora_a_partner.py tests/test_aurora_a_response_scales.py tests/test_aurora_a_transfer_validation.py tests/test_response_transfer_panel.py tests/test_thermodynamic_coupling.py tests/test_functional_modulation.py tests/test_communication.py tests/test_site_assessment.py tests/test_matched_sites.py tests/test_residue_matched_sites.py tests/test_import.py tests/test_reporting_protocol.py",
+    "pytest": "9.2.0",
+    "pytest_receptor": "1.2.2",
+    "passed": 124,
+    "scope": "Focused local tests in the shared Linux environment with the published pytest reporter. Hosted checks and package qualification are separate."
+  },
+  "primary": [
+    {
+      "copy": "AC",
+      "cutoff": 12,
+      "geometry_ratio": 0.9975654773814943,
+      "implicit_drop": 0.00013304516754775175,
+      "weight": 1,
+      "C_over_A": 0.997158100117994,
+      "drop_from_B": 0.00040837145303940225,
+      "median_control_drop": 0.0014544437688113754,
+      "controls_exceeded": 2,
+      "passes": false
+    },
+    {
+      "copy": "BD",
+      "cutoff": 12,
+      "geometry_ratio": 1.0019895106811898,
+      "implicit_drop": 0.00010244560025296501,
+      "weight": 1,
+      "C_over_A": 1.0015825892604304,
+      "drop_from_B": 0.00040611345370555885,
+      "median_control_drop": 0.0014205856632017455,
+      "controls_exceeded": 2,
+      "passes": false
+    },
+    {
+      "copy": "AC",
+      "cutoff": 14,
+      "geometry_ratio": 1.0013869684267076,
+      "implicit_drop": 2.9310627270739964e-05,
+      "weight": 1,
+      "C_over_A": 1.0013749821772906,
+      "drop_from_B": 1.1969647893295132e-05,
+      "median_control_drop": 0.0005852524461470998,
+      "controls_exceeded": 0,
+      "passes": false
+    },
+    {
+      "copy": "BD",
+      "cutoff": 14,
+      "geometry_ratio": 1.0059139104982004,
+      "implicit_drop": 3.0641540035514225e-05,
+      "weight": 1,
+      "C_over_A": 1.0059022829158313,
+      "drop_from_B": 1.155922216378169e-05,
+      "median_control_drop": 0.0005603577908093182,
+      "controls_exceeded": 0,
+      "passes": false
+    }
+  ],
+  "primary_passes": false,
+  "binding": {
+    "Ki_without_over_with": 10.69767441860465,
+    "ratio_sensitivity": [8.431372549019608, 14.0],
+    "distance_variance_measured": false
+  },
+  "functional_mechanism": null,
+  "capture": {
+    "schema": "ackredit.attribution@1",
+    "name": "Mini-Gs intervention at A2A",
+    "context": {},
+    "items": [
+      {
+        "id": "doi:10.1016/S0006-3495(01)76033-X",
+        "type": "article",
+        "title": "Anisotropy of fluctuation dynamics of proteins with an elastic network model",
+        "year": 2001,
+        "doi": "10.1016/S0006-3495(01)76033-X",
+        "authors": [
+          "Atilgan, Ali Rana",
+          "Durell, Stewart R.",
+          "Jernigan, Robert L.",
+          "Demirel, Melik C.",
+          "Keskin, Ozlem",
+          "Bahar, Ivet"
+        ]
+      },
+      {
+        "id": "doi:10.1371/journal.pcbi.1000544",
+        "type": "article",
+        "title": "Perturbation-response scanning reveals ligand entry-exit mechanisms of ferric binding protein",
+        "year": 2009,
+        "doi": "10.1371/journal.pcbi.1000544",
+        "authors": ["Atilgan, Canan", "Atilgan, Ali Rana"]
+      }
+    ],
+    "uses": [
+      {
+        "item_id": "doi:10.1016/S0006-3495(01)76033-X",
+        "used_by": "solve",
+        "roles": ["scientific_criterion"],
+        "context": {}
+      },
+      {
+        "item_id": "doi:10.1016/S0006-3495(01)76033-X",
+        "used_by": "get_distance_fluctuations",
+        "roles": ["scientific_criterion"],
+        "context": {}
+      },
+      {
+        "item_id": "doi:10.1016/S0006-3495(01)76033-X",
+        "used_by": "respond_to_force",
+        "roles": ["scientific_criterion"],
+        "context": {}
+      },
+      {
+        "item_id": "doi:10.1371/journal.pcbi.1000544",
+        "used_by": "respond_to_force",
+        "roles": ["scientific_criterion"],
+        "context": {}
+      },
+      {
+        "item_id": "doi:10.1016/S0006-3495(01)76033-X",
+        "used_by": "get_force_constant_matrix",
+        "roles": ["scientific_criterion"],
+        "context": {}
+      }
+    ],
+    "usage_tree": {
+      "solve": {"items": ["doi:10.1016/S0006-3495(01)76033-X"], "children": []},
+      "get_distance_fluctuations": {"items": ["doi:10.1016/S0006-3495(01)76033-X"], "children": []},
+      "respond_to_force": {
+        "items": ["doi:10.1016/S0006-3495(01)76033-X", "doi:10.1371/journal.pcbi.1000544"],
+        "children": []
+      },
+      "get_force_constant_matrix": {"items": ["doi:10.1016/S0006-3495(01)76033-X"], "children": []}
+    }
+  }
+}

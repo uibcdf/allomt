@@ -1,14 +1,14 @@
 ---
 summary: Test a remote agonist site after adding mobile mini-Gs to two A2A receptor copies.
 issue: MolI/allomt#45
-status: open
+status: resolved
 opened: 2026-12-26
-closed:
+closed: 2026-12-26
 severity: medium
-verification: asserted
+verification: reproduced
 area: [mechanics, validation]
-guard:
-normative:
+guard: tests/test_a2a_minigs.py
+normative: devguide/a2a_minigs.md
 blocked_by: []
 supersedes: []
 ---
@@ -66,3 +66,41 @@ activation prediction follows from a projected variance.
 Require a replay, raw measurements, source verification, tests and an
 execution record. Retain any failed or ineligible comparison. Leave
 independent prediction under #41.
+
+## Observed outcome
+
+The [study](../a2a_minigs.md) and [receipt](../validation/a2a_minigs_execution.json)
+preserve the negative comparison. The two sites were separate under all
+six contact checks. Adding the mobile protein reduced both projected
+variances less than the respective matched medians. This held with
+explicit NECA, matched mini-Gs coverage and changes in interface weight.
+The competition measurement cannot resolve a change of variance.
+The [tests](../../tests/test_a2a_minigs.py) cover a selective synthetic
+response, a tie, changes of copy order, a direct spring, incomplete
+coverage and a shared residue outside the common receptor map.
+
+## MolSysMT input finding for maintainer review
+
+The study uses the original mmCIF. During input selection the legacy
+[5G53 PDB](https://files.rcsb.org/download/5G53.pdb) failed on MolSysMT
+source `942c8483cfcd63ad5dc864c6caf76323359f27c1` in Python 3.14.10.
+The file SHA-256 was
+`105a55361d60a5fbf74f772ce80dca3c2b2bb848bd0004c8e9019f130962e6fd`.
+
+```python
+from pathlib import Path
+import molsysmt as msm
+
+msm.convert(Path("5G53.pdb"), to_form="molsysmt.MolSys", structure_indices=0)
+```
+
+Of the SEQADV rows, 20 report deletions with a blank local sequence
+number. The first refers to chain C and database residue ASN 897.
+In `molsysmt/native/pdb_file_handler.py`, `parse_format33` line 674
+applies `int(line[18:22])` to four spaces and raises `ValueError`.
+That expression also appears in source
+`5be89fb6edc5f723af4c8c6cd532f731b6f6f94d`, inspected only.
+MolSysMT owns any reader change. A regression could check both a
+deletion without a local number and an ordinary numbered substitution.
+The provider report remains unfiled. This finding does not affect the
+deposited mmCIF replay.

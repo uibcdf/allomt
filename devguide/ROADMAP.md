@@ -493,11 +493,17 @@ atom sets. Keep affinity and mechanical evidence on separate scales.
 The [small ligand comparison](mbp_maltose.md) used projected ANM
 distance variances. Mobile maltose failed to improve on both simpler
 models throughout the experimental width range. The MCS2 epitope shares
-Met330 with the sugar. For the protein partner comparison, map both
-interfaces and reject shared residues before treating a functional
-measurement as remote. MBP with MCS2 remains useful as an overlap
-control. A prediction needs a new measurement with matching construct,
-labelling and conditions.
+Met330 with the sugar. Keep this case as a control for overlap.
+
+In [A2A with mini-Gs](a2a_minigs.md) the two observed surfaces are
+separate. The affinity change supplies functional evidence while
+both projected distance responses fall below their matched medians.
+Map both interfaces before dropping unmatched positions. The
+[four calibrations](partner_comparisons.md) now cover small ligands,
+peptides and proteins. The next prediction needs an independent
+observable with matching construct, labelling and conditions. Specify
+the mapping to the probe and the gain required over both simpler
+models before inspecting the held-out result.
 
 **Proposed follow-up under [Q02](DESIGN_QUESTIONS.md#q02--functional-reference-and-modulation-direction).**
 Can paired observations establish how much a transferred response

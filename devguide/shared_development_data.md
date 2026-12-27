@@ -24,9 +24,9 @@ new group-accessible files.
 
 | Relative path | Contents |
 | --- | --- |
-| `structures/` | Pinned PDB and mmCIF files for the 1TCD/1SUX and PTP1B cases, design and holdout panels, [interface panel](validation/interface_site_protocol.json), [subunit recall study](validation/subunit_recall_protocol.json), [Aurora A and TPX2](validation/aurora_a_partner_execution.json), [PDZ3 mutations](validation/pdz3_partner_execution.json), [MBP and maltose](validation/mbp_maltose_execution.json) and M4 replay, including the IUE component dictionary. |
+| `structures/` | Pinned PDB and mmCIF files for the 1TCD/1SUX and PTP1B cases, design and holdout panels, [interface panel](validation/interface_site_protocol.json), [subunit recall study](validation/subunit_recall_protocol.json), [Aurora A and TPX2](validation/aurora_a_partner_execution.json), [PDZ3 mutations](validation/pdz3_partner_execution.json), [MBP and maltose](validation/mbp_maltose_execution.json), [A2A and mini-Gs](validation/a2a_minigs_execution.json) and M4 replay, including the IUE component dictionary. |
 | `replays/` | Exact retained reports and artifacts, including the M4 installed design handoff runs and the wheels identified by execution receipts. |
-| `references/` | Pinned primary-source PDFs for the equilibrium coupling replays and the [MBP tmFRET source](validation/mbp_maltose_execution.json) in PDF and XML. |
+| `references/` | Pinned primary-source PDFs for equilibrium coupling, the [MBP tmFRET source](validation/mbp_maltose_execution.json) in PDF and XML and the [A2A competition study](validation/a2a_minigs_execution.json) in XML. |
 | `SHA256SUMS` | Integrity inventory for the retained snapshot, using paths relative to the data root. |
 
 The owning protocols and receipts in [validation/](validation/) provide the
