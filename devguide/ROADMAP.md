@@ -533,12 +533,13 @@ The [HiSiaP and SBD2 comparison](remote_reporters.md) retains three
 of six pairs. They beat the matched median, yet no observation
 can give the explicit model enough gain over local reinforcement.
 The [exploratory scan](remote_pairs.md) extends that exclusion to
-all 25,431 remote pairs on the primary maps. Next ask how similar
-the responses to the same perturbations are when the explicit
-ligand can relax and when receptor contacts are reinforced. A
-difference in other directions could explain why projecting onto
-one distance is insufficient. Preserve the six original decisions
-and specify any new comparison before using measurements.
+all 25,431 remote pairs on the primary maps. The
+[response comparison](ligand_response.md) shows that most of the
+displacement difference is outside the two loaded sites. The two
+models add different amounts to the trace of receptor stiffness.
+Next compare the original reinforcement with one that matches the
+relaxed trace increment. Keep both controls, the original panels
+and the experimental mask.
 
 **Proposed follow-up under [Q02](DESIGN_QUESTIONS.md#q02--functional-reference-and-modulation-direction).**
 Can paired observations establish how much a transferred response

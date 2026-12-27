@@ -87,12 +87,11 @@ either separate maximum.
 ## What to investigate next
 
 Changing the two positions alone cannot rescue this particular width
-test. The result leaves open how much the two models differ in other
-motions. Compare the receptor response after allowing the explicit
-ligand to relax with the response to reinforcement under the same
-perturbations. This could show whether the models are broadly similar
-or whether projection onto a single distance loses their differences.
-Keep any new observable separate from the six masked reporters.
+test. The [response comparison](ligand_response.md) applies identical
+forces in the two models. Across the three earlier remote reporters,
+the measured direction captures less than 1% of the squared difference
+in receptor displacement. Keep any new observable separate from the
+six masked reporters.
 
 ## Reproduction
 

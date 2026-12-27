@@ -1,0 +1,74 @@
+{
+  "issue": "MolI/allomt#52",
+  "execution_date": "2026-12-27",
+  "protocol_commit": "7288cbceb88c3c05d344839f75799b48e4a6ab19",
+  "source_commit": "f7e6e65845053c1395689a3a5dfe8ba6aa74a172",
+  "scope": "Exploratory comparison of receptor compliance and the #50 reporter and control loads. Fixed occupied coordinates, original 12 and 14 angstrom cutoffs and unit cross weight. SBD2 remains an isolated-chain comparison across different assemblies. Experimental outcomes masked.",
+  "sha256": {
+    "devguide/validation/ligand_response_protocol.json": "c1b46f1133661bba169a4694a6262bdecc28bac15b9acc370a5f8126802f7c7a",
+    "devguide/validation/ligand_response_norms.json": "05cb0cc7a6179525746d6d790dfc3d9f413337172376ccbde3503382b676fab6",
+    "devguide/validation/remote_reporters_protocol.json": "a52b64d317e3d677782a0572e088bdfdf3dcdae871e1e3d4e541b612b8917b83",
+    "devguide/validation/remote_reporters_mechanics.json": "e7c7fd12f8da24c508d730a631030aed44819ee6510d17be2e94bc4ecec01de9",
+    "examples/compare_ligand_response.py": "57d3908287ffd1b915a056fc9cf1e086fc8078e246332ad52c74a039852001a4",
+    "examples/_ligand_response.py": "a8200dbecbae6f448d625e361b82c77cffc12d0077468dc220a821a5d14ed670",
+    "tests/test_ligand_response.py": "36ee0d004c13e89432df5fe9856e873c9c3a3b092292d00922cf7d7d85e44521",
+    "examples/scan_remote_pairs.py": "6cf6c9ad5ced60ef7807f65eec19ae233e0054abf0b6870f79c25d46f91e83e0",
+    "examples/_remote_reporters.py": "c95f1cb8743c708dcff13b30002dc83403f7c58da991e474b330a055798aafff",
+    "examples/_partner_mechanics.py": "899ab943a377e3dc36deac47300df6efd78dc6a83ad27312f6927c72bef65c50",
+    "examples/_mbp_maltose.py": "df865a1c43e37183fb13c5f1f8a9528e29598915043a2e97aedd0461ce1a6c23"
+  },
+  "report_sha256": "a37928172be67a9466148ed591b53225515512ce9f5c530d30390b42d4673acf",
+  "shared_inputs": {
+    "root": "/fast_data_2/MolI/allomt/local_data",
+    "structure_url": "https://files.rcsb.org/download/{code}.pdb",
+    "sha256": {
+      "structures/4KR5.pdb": "791c45026d7d1ffc1568e16761719035bd8e61f8e0380e65784383290152acc4",
+      "structures/4KQP.pdb": "bfd9ff661a5416c4fcff033e4ce4ce4823a6fb7d9288efa657b4ac8098e7efa0",
+      "structures/3B50.pdb": "dcd4b500f574962e84683c7f6f8c468e350c3a768570c0fa46059c35a78a9daf",
+      "structures/2CEY.pdb": "3bbd9278e7c30632fbe3a5f2c0a8e4204b4138845c6c634f8409bbc5e1b6145b"
+    },
+    "retention": "AlloMT maintainers retain these four #50 structures for reproducibility. Revisit if the coordinates, model or provider revisions change."
+  },
+  "environment": {
+    "profile": "MolI_dev@3.14",
+    "python": "3.14.10",
+    "platform": "Linux x86_64",
+    "molsysmt_commit": "942c8483cfcd63ad5dc864c6caf76323359f27c1",
+    "molsysmt_runtime_version": "0.23.0+1045.gbe9aadc06",
+    "molsysmt_rust_sha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce",
+    "pyunitwizard_commit": "e26492d6eace02d64307b99e214d533be41fffe6",
+    "pyunitwizard_runtime_version": "0.29.5+5.g4b68ca4",
+    "elastnetmt_archive": "ef376ef07f1d6bdc6edf22191d323d86a8744622",
+    "elastnetmt_rust_sha256": "0af3a8168f86540a06598e55db39ca2360256bee46c46f4c4cb2293f000cf449",
+    "native_threads": 1,
+    "elastnetmt_runtime_version": "0.3.1",
+    "bindingmt_runtime_version": "0.4.0+106.gdca11bff",
+    "ackredit_commit": "a95a95beece69748e1d5c5d936a7d4e58a1e786a",
+    "ackredit_runtime_version": "0.12.2+6.g7b4814d",
+    "numpy": "2.5.5",
+    "note": "Source receiving in MolI_dev. Imported clean package archives of BindingMT and ElastNetMT with the local ElastNetMT native extension. The other providers came from the shared environment. Existing sibling working trees were preserved.",
+    "bindingmt_archive": "48aa084d0b800b33ed439eac2fa70a3b44d109e6"
+  },
+  "verification": {
+    "portable": "python -B -S examples/compare_ligand_response.py <new.json>",
+    "source": "python -B examples/compare_ligand_response.py <new.json> --structures <root>/structures",
+    "classification": "12 occupied maps. 20 reporter loads and 200 matched loads including sensitivity settings. Dimensionless compliance and displacements in normalized model units. Distances and cutoffs in angstrom. The compact record retains the norms in #50 panel order.",
+    "provider": "MolSysMT coordinate and sequence checks, BindingMT contact coverage and ElastNetMT stiffness, relaxation and full positive-mode covariance. Verified contact geometry, spring maps, trace budgets, atom order and the common rigid projection. All 660 products of force and displacement reproduced the original projected variances at unit cross weight within absolute tolerance 1e-8.",
+    "execution_change": "An initial all-map run diagonalizing each relaxed matrix reached the local 180 second limit. The installed ElastNetMT extension matched the debug binary. A direct reduction and inversion on HiSiaP 306.A.12 took 92 seconds including input preparation. Used the equivalent projected full-complex block for the 12-map comparison. Verified the relaxed operator against the common projector and every applied load. In the direct check maximum differences were below 3e-14 for operator norms, below 2e-14 for load norms and zero for the trace.",
+    "local_commands": [
+      "ruff check --no-cache .",
+      "ruff format --check --no-cache .",
+      "python -B devtools/devguide_index.py --check",
+      "python -B -m pytest --receptor=llm -p no:cacheprovider tests/test_ligand_response.py tests/test_remote_pairs.py tests/test_remote_reporters.py tests/test_sthk.py tests/*mbp*py tests/test_reporting_protocol.py tests/test_pdz3_partner.py tests/test_aurora_a_partner.py tests/test_a2a_minigs.py"
+    ],
+    "tests": "93 focused tests passed on a clean archive of the source commit with pytest-receptor 1.2.2. Scope covers the #41 partner series and reporting. No complete suite or admission claim.",
+    "resources": {
+      "site_profile": "MolI-Infraestructura/operations/ixtlilton-local-ci.md",
+      "profile_sha256": "45231302dee94e758f4437be91cf1692f9b8b65b8969b846b841f7ca1346cf3d",
+      "scope": "Focused calculations in the shared development environment. Serial work, one native computation thread and no GPU. Each full coordinate comparison was limited to 480 seconds and 4 GiB of virtual memory. Initial projected reconstruction took 283 seconds after imports with peak RSS below 432 MiB. Peak RSS below 445 MiB in the second run."
+    },
+    "units": "Rebuilt from a clean archive of the source commit with angstrom and fs configured in PyUnitWizard before provider imports. Default form, parser, standard units and provenance were unchanged. The source check verified all stored norms and traces within absolute tolerance 1e-8 before returning the portable report.",
+    "independent": "During the application run, compared the cosines with inner products of changes, evaluated the projection from the endpoint displacements along the PDB direction and summed squared components by site before forming fractions. Across all 12 operator comparisons and 220 loads the maximum absolute difference from the replayed metrics was below 7.25e-11. Verified every row of both result tables against the replay."
+  },
+  "decision": "Across the three reporters the relative displacement gap was 7.54% to 10.25%. The measured directions captured 0.019% to 0.741% of the squared gap. The relaxed trace increment was 47.01% to 48.05% of the increment for internal reinforcement. Keep the #50 and #51 decisions. Compare a second control matched on the trace before selecting another observable."
+}

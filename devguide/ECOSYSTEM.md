@@ -166,6 +166,13 @@ checks whether the responses exceed the matched median and whether
 an observation could support the required gain under both cutoffs.
 [Reproduction](remote_reporters.md#reproduction)
 
+For the [receptor response comparison](ligand_response.md), ElastNetMT
+supplies the relaxed stiffness through `reduce` and the response blocks
+through `get_covariance`. AlloMT compares the three models on the same
+receptor axis and checks the projected responses against the original
+distance variances. The [coordinate calculation](../examples/_ligand_response.py)
+uses the same contacts and the same protein and ligand selections.
+
 ## Support and developer tools
 
 | Provider | Responsibility and integration boundary |

@@ -47,6 +47,11 @@ records the compressed file and uncompressed content hashes for
 `replays/remote_pairs/all_pairs.csv.gz`. The table holds the B, I
 and C variances for each pair and cutoff on every occupied map.
 
+The [ligand response replay](ligand_response.md#reproduction) uses
+the same four PDB files for coordinate verification. Its
+[response norms](validation/ligand_response_norms.json) are in Git.
+The replay requires neither the projection table nor the article.
+
 The owning protocols and receipts in [validation/](validation/) provide the
 input identities and expected hashes. Use the shared structures with existing
 example arguments. Set the shell variable to a local copy of the required inputs

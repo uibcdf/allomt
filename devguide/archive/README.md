@@ -4,7 +4,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 
 <!-- generated: devguide_index -->
 
-### Resolved (46)
+### Resolved (47)
 
 - [`a2a_minigs.md`](a2a_minigs.md) — [#45](https://git.uibcdf.org/MolI/allomt/issues/45) — Test a remote agonist site after adding mobile mini-Gs to two A2A receptor copies. *(resolved, reproduced)*
 - [`allosteric_dose_selectivity.md`](allosteric_dose_selectivity.md) — [#10](https://github.com/uibcdf/allomt/issues/10) — Select tested modulator concentrations against target and comparator receptor objectives. *(resolved, reproduced)*
@@ -30,6 +30,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`interface_site_recovery.md`](interface_site_recovery.md) — [#37](https://git.uibcdf.org/MolI/allomt/issues/37) — Evaluate interface pockets with optional coverage of every reference subunit. *(resolved, reproduced)*
 - [`joint_allosteric_candidate_selection.md`](joint_allosteric_candidate_selection.md) — [#9](https://github.com/uibcdf/allomt/issues/9) — Select candidate exposures against joint functional and conformational goals. *(resolved, reproduced)*
 - [`joint_design_decision_panel.md`](joint_design_decision_panel.md) — [#12](https://github.com/uibcdf/allomt/issues/12) — Validate joint design decisions on a reference panel with an explicit baseline. *(resolved, reproduced)*
+- [`ligand_response.md`](ligand_response.md) — [#52](https://git.uibcdf.org/MolI/allomt/issues/52) — Resolve the difference between ligand and reinforcement responses along and beyond a reporter distance. *(resolved, reproduced)*
 - [`mbp_covariance.md`](mbp_covariance.md) — [#48](https://git.uibcdf.org/MolI/allomt/issues/48) — Test whether probe and protein motion can jointly account for the MBP widths. *(resolved, reproduced)*
 - [`mbp_labels.md`](mbp_labels.md) — [#47](https://git.uibcdf.org/MolI/allomt/issues/47) — Test how local orientation and steric access affect the MBP width discrepancy. *(resolved, reproduced)*
 - [`mbp_maltose.md`](mbp_maltose.md) — [#44](https://git.uibcdf.org/MolI/allomt/issues/44) — Compare projected MBP distance fluctuations with remote reporters and a separate MCS2 binding assay. *(resolved, reproduced)*

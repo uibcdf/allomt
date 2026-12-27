@@ -94,6 +94,20 @@ are now development data. An independent protein test still needs matching
 constructs and assay conditions, an explicit model of the reporter and
 an unseen result.
 
+## Check what a distance can reveal
+
+To compare vector displacements, remove the same rigid motions from
+every response. A mobile partner changes the reference frame if
+translations and rotations are removed on the whole complex. Express
+the result on the common receptor before taking a difference.
+
+The [ligand response study](ligand_response.md) applies equal and
+opposite unit forces along each reporter. Projecting the displacement
+onto the force recovers the distance variance in model units. Report the
+size of the displacement difference relative to the receptor alone
+alongside the fraction of its squared norm visible in that direction.
+Even a tiny difference can lie entirely outside a chosen direction.
+
 ## Separate the reporter from the intervention
 
 When a measured distance involves mobile labels, compare the mean

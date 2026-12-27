@@ -196,3 +196,20 @@ whether the two receptor models respond similarly to the same
 perturbations beyond the measured directions. Compare the response
 after explicit ligand relaxation with that after local reinforcement.
 Keep the six earlier decisions and the outcome mask.
+
+## Ligand relaxation and receptor response on 27 December 2026
+
+The [#52 comparison](../ligand_response.md) found a gap between
+the displacement fields of 7.54% to 10.25% relative to the receptor
+alone under the three reporter loads. Their distance directions
+capture less than 1% of the squared gap. The
+[archive](../archive/ligand_response.md) records the common receptor
+frame and the checks against #50. For SBD2 the overall scale depends
+on the three terminal positions, so keep both spans.
+
+The existing reinforcement matches the total cross-spring weight.
+It adds more than twice as much to the receptor stiffness trace
+as the relaxed ligand. Next compare a second control matched on
+the trace increment. Retain the old control, the fixed reporters
+and the mask. Compare the magnitude and direction of each response
+change before proposing a new measurement.
