@@ -1,0 +1,66 @@
+{
+  "issue": "MolI/allomt#47",
+  "parent": "MolI/allomt#41",
+  "scope": "Exploratory geometry sensitivity on the two already scored MBP series. No parameter fitting, selection of the best setting or new validation.",
+  "prior": {
+    "study": "MolI/allomt#46",
+    "protocol_sha256": "ba8dd8e35305fb4a93cf14f7c2e5d86f8a0bba2126b51c9cc70f0708c9d0e791",
+    "forecast_sha256": "8f779fd321d7f6b5717bff765866e6dddfd481f51e71f23f31bddef8d115857e",
+    "readings_sha256": "ae6de1ac57abd5ba43ee8d0ad5efb7e4be4eeaac8b4ac366b4c42b7ae504f24d"
+  },
+  "pair": [322, 278],
+  "length_unit": "angstrom",
+  "angle_unit": "degree",
+  "grid": "Two uniform azimuths per label. Azimuth zero for the first is the projected CA to N vector about CA to CB. For the second use the projected CA to CB vector about the first link. Angles are forward deflections. Each step is 360 divided by bins. Offset both angles by phase times that step.",
+  "model": {
+    "bins": 72,
+    "phase": 0,
+    "first_length": [1.5, 1.8],
+    "bend": 66,
+    "reach": [3.7, 8],
+    "turn": [20, 65],
+    "first_clearance": 2.8,
+    "mid_clearance": 3,
+    "center_clearance": [3.8, 5.5]
+  },
+  "settings": {
+    "primary": {},
+    "coarse": {"bins": 36},
+    "shifted": {"phase": 0.5},
+    "fine": {"bins": 144},
+    "short": {"reach": [3.2, 7]},
+    "long": {"reach": [4.2, 9]},
+    "compact": {"center_clearance": [3.3, 4.5]},
+    "bulky": {"center_clearance": [4.3, 6.5]},
+    "straighter": {"turn": [10, 50]},
+    "bent": {"turn": [30, 80]}
+  },
+  "environment": "Use chain A heavy atoms except the two side chains beyond CB. Check clearance to the first joint excluding its own CA and CB, then to the midpoint and end of the second link against the complete retained set. Reject distances strictly below the listed minimum. Test the 23 sugar heavy atoms separately. Keep uniform weights over surviving independent orientations. Require nonempty supports and separated probe volumes.",
+  "states": {
+    "A": "1OMP",
+    "B": "1ANF without sugar",
+    "C": "1ANF with sugar",
+    "common": "Use the intersection of allowed orientation indices in A and C separately at each site. Recompute both geometries."
+  },
+  "measurements": "Record counts, mean, population SD and the two conditional mean variances for all independent pairs. Retain absolute distances and widths. Repeat the width ratio with independent Gaussian smoothing of SD 1 angstrom.",
+  "mapping": "For each cutoff and each model mix squared probe and backbone ratios using the free backbone variance fraction f. Report f=0, 0.5 and 1 and the exact range over [0,1]. Check intersection with the digitisation range, including its expansion by the prior 1.10 error factor. A possible match does not validate the model.",
+  "smoothing_sd": 1,
+  "panels": "Use the original images and threshold from #46. Read horizontal ticks 40 through 47 and the centres of the vertical arms of the same crosses. Use 40 and 45 for scale. Check all intervening and extrapolated ticks to within one pixel. Allow 0.10 angstrom or four pixels per mean, whichever is greater.",
+  "x_pixels": {
+    "Ru": {
+      "tick_rows": [4689, 4709],
+      "tick_x": [2611.5, 2680, 2748, 2816.5, 2884, 2952, 3020, 3088.5],
+      "mean_x": [2619, 3059]
+    },
+    "Fe": {
+      "tick_rows": [3719, 3739],
+      "tick_x": [2255, 2296, 2337, 2378, 2419.5, 2461, 2503, 2544],
+      "mean_x": [2284, 2527]
+    }
+  },
+  "reserve": {
+    "candidate": "SthK",
+    "source": "https://elifesciences.org/articles/106892",
+    "status": "Bibliographic candidate only. Do not use SthK measurements for this design. Verify structural coverage, construct match, reporter clearance and endpoint availability with outcomes masked before considering a separate forecast."
+  }
+}
