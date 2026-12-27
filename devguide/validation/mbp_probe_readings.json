@@ -1,0 +1,38 @@
+{
+  "source": "https://depts.washington.edu/stollgrp/publication/2024_zagotta_et_al/2024_zagotta_et_al.pdf",
+  "doi": "10.1016/j.bpj.2024.01.033",
+  "pdf_sha256": "0405df34cad0ea1186801ad72ff9af0c35db350cd65ce0524e449d90dbcc41b9",
+  "forecast_commit": "06c3acb0c63a8efb4d10aa345ed22b7ec76d68cd",
+  "forecast_sha256": "8f779fd321d7f6b5717bff765866e6dddfd481f51e71f23f31bddef8d115857e",
+  "pair": [322, 278],
+  "maltose_mM": [0, 3],
+  "unit": "angstrom",
+  "ticks_angstrom": [10, 8, 6, 4, 2, 0],
+  "threshold": 80,
+  "method": "Vertical pixel positions from the original RGB streams, origin at top left, zero based. Search rows and column ranges exclude the upper bound. Identify the black horizontal arm of each mean plus sign. Black symbols at 0 mM, red symbols at 3 mM. Use the labelled 0 and 10 ticks for scale and the four inner ticks for verification.",
+  "uncertainty": "Independent +/- 0.10 angstrom or four pixels, whichever is greater, for each plotted mean. This is a reading sensitivity range. No sampling errors are derived.",
+  "panels": {
+    "Ru": {
+      "panel": "2C",
+      "object": 109,
+      "pixels": [3250, 4973],
+      "rows": [3320, 4658],
+      "ticks": [2524, 2546],
+      "markers": [[2570, 2760], [2920, 3140]],
+      "n": [14, 14],
+      "tick_y": [3355.5, 3611, 3866, 4121.5, 4377, 4632],
+      "mean_y": [4341, 4072.5]
+    },
+    "Fe": {
+      "panel": "4D",
+      "object": 125,
+      "pixels": [4375, 4014],
+      "rows": [2830, 3680],
+      "ticks": [2169, 2191],
+      "markers": [[2220, 2360], [2380, 2600]],
+      "n": [16, 13],
+      "tick_y": [2858, 3019, 3180, 3341, 3502, 3663],
+      "mean_y": [3406.5, 3203]
+    }
+  }
+}
