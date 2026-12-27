@@ -1,14 +1,14 @@
 ---
 summary: Test alternate protein coordinates around the four 3TCT tafamidis positions.
 issue: MolI/allomt#42
-status: active
+status: resolved
 opened: 2026-12-26
-closed:
+closed: 2026-12-26
 severity: medium
-verification: inspected
+verification: reproduced
 area: [site-recovery, validation]
-guard:
-normative:
+guard: tests/test_ttr_protein_alternates.py
+normative: devguide/ttr_protein_alternates.md
 blocked_by: []
 supersedes: []
 ---
@@ -61,3 +61,19 @@ Separate an unresolved comparison from a miss. Include unchanged
 alternatives in the accounting. Retain an offline replay, structural
 verification, tests and source identities. These controlled changes do
 not establish joint conformer populations, affinity or functional effects.
+
+## Outcome
+
+The [comparison](../ttr_protein_alternates.md) reproduced the switch
+across all four positions only at 4 Å for all 24 complete changes.
+Six of 288 contact sets changed. At 3.5 Å, Ser117 on B left two
+reference residues and POC-25 won in D. At 4.5 Å, Met13 on A gave
+an exact tie between POC-3 and POC-4 in C through 50% recall.
+The two partial labels for Ser117 on A remain outside scoring.
+Keep the default of one hit per required side.
+
+The [tests](../../tests/test_ttr_protein_alternates.py) cover the
+inventory, incomplete locations, gains and losses of contacts,
+ties and rank decisions. The [receipt](../validation/ttr_protein_alternates_execution.json)
+records the offline and structural replays, independent contact and
+arithmetic checks and reproduction of the earlier reports.

@@ -1,0 +1,131 @@
+{
+  "issue": "MolI/allomt#42",
+  "execution_date": "2026-12-26",
+  "protocol_commit": "894997a1ac149c2039aaf808092e5b7cd37d887e",
+  "source_commit": "a493979221b7231278d7313892cfc31f9702b604",
+  "sha256": {
+    "examples/replay_ttr_protein_alternates.py": "0197aca7ae09a4330234af50ff2db3761a6de4552a278a8febad7feae8e6e80b",
+    "tests/test_ttr_protein_alternates.py": "4395f95a425811c384b8189cdc91c7f5f3a8a594dfb31f35fbbd4c2965e5e221",
+    "devguide/validation/ttr_protein_alternates_protocol.json": "e25510f0d3d730748e095f058254723a61732efb99abda430f1878d10d93f82f",
+    "devguide/validation/ttr_protein_alternates_distances.json": "d7cf1db8738884a565f032995d59628d90244c5f01e8809814eec310474d61f7",
+    "examples/replay_tafamidis_poses.py": "58e50a22861caf85e1f77380ce9e0d19defd91ae3cc7e436dad0cfe785535303",
+    "tests/test_tafamidis_poses.py": "a4ae942ee592b00a1d884c363c0e4ceedef5257c9a9a666c126853bc64a284bb",
+    "devguide/validation/tafamidis_poses_protocol.json": "f395a36bdf5f49b17377d8e0e69cbe5b4bcd645609ab281fcaf9413a7c62f68b",
+    "devguide/validation/tafamidis_poses_contacts.json": "ffb25f419f38a8af5bc40b9f8339e741a6b3422747c49ad42f5a63263c219756",
+    "examples/replay_interface_distance.py": "7bc84205ddd6080eb153fd0e733fee9ca26c9e5e7bee23202c31fd82d9315b58",
+    "tests/test_interface_distance.py": "5903ae701ae32e84e6905231ea98ec041ac72c6a954dd723db02cea8353315bc",
+    "devguide/validation/interface_distance_protocol.json": "b80393500e68f53a6ec2de4aa317e544dcb5ed388121d1b3a87d2c9266423cd9",
+    "devguide/validation/interface_distance_contacts.json": "676d5dd864bfbe7bc74e97f5fd3ff7e0e91244e1eee629e4ff5e89cc7fc9872f",
+    "src/allomt/site_recovery.py": "4cf86fea468f3facbe8ac2b065366299ddd3dc154f273ad6a9e01005a5a48e5f",
+    "src/allomt/recovery_panel.py": "7ebf6321f8d56aeaa607c37453dece01c99c82c1619b9590e8bdce368b6a582c",
+    "examples/replay_subunit_recall.py": "9c4cf9cf02cceba6d043a36d08d6f9c4e8fdfad38002d6b4d7571c8580809202",
+    "examples/replay_interface_site_recovery.py": "8a678835c8c921fcbf6a9d7ff997224cb25e360ef90cb4c1292e87f61fb08ef2",
+    "examples/evaluate_design_panel.py": "392f249bae8355f2f15640b5842b81ee79b9be013e420ece5c86716a987bbc4d",
+    "examples/replay_site_recovery_references.py": "42e8eb4a95a68859d401b8f4ce7e3b0f2206c1b830210d3c61a95cd0c4522cb0",
+    "devguide/validation/subunit_recall_protocol.json": "337ba6723cb156d19c0bc797cdda5fbc0fb20d2c7fe3e73f312ff6d772dbe0f4",
+    "devguide/validation/subunit_recall_candidates.json": "a727bddd8251cbc9eede81175daefb7aa0f9e39e9552717498ac0f4f2f5cb224",
+    "devguide/validation/interface_site_protocol.json": "d67de6a1cea3794b2c6bf5c5df867a21b8b28e54327c611c786fb414a9cca95a",
+    "devguide/validation/interface_site_candidates.json": "985e05dfa00e0ff03b5954c20c9a3423af2cbaa55775e9d3cff6141c460f60fe",
+    "devguide/validation/design_panel.json": "2a8f87e0c452b36d04b29302c172d9bad6de34101a198b2ca02b6cfcb4faab32",
+    "devguide/validation/site_recovery_candidates.json": "9350bd37ffceaa42007f89818e4293aa55daffcec8dbd0633a7395d9e8cd2be4"
+  },
+  "report_sha256": "47d088e46f0f115447540f10b86ce335231606e0329a7ec383a1e81063977ff8",
+  "pose_report_sha256": "268e5a926b198b19f3779f3c655c88e98c2b15fbc5d94e65146b9f623d53eef4",
+  "shared_inputs": {
+    "root": "/fast_data_2/MolI/allomt/local_data",
+    "source": "https://files.rcsb.org/download/",
+    "sha256": {
+      "structures/1F41-assembly1.cif": "53efaa4aafe8ac4475249c4c02048f9bde03d68d1612edeb6f737b2bccbbbc64",
+      "structures/3TCT-assembly1.cif": "50230e81d2333bbd330b64a3d7b87b0f833f9fb950cc6a78b9a58f4580b05162"
+    },
+    "retention": "AlloMT maintainers retain both assembly files under #38. Review on protocol replacement, PDB revision or provider change. No new shared files."
+  },
+  "environment": {
+    "profile": "MolI_dev@3.14",
+    "python": "3.14.10",
+    "platform": "Linux x86_64",
+    "topomt_archive": "5710bf79bab10a1f8607a8f24efdcd889004d45a",
+    "topomt_runtime_version": "0.5.0+590.g8567b85.dirty",
+    "molsysmt_commit": "942c8483cfcd63ad5dc864c6caf76323359f27c1",
+    "molsysmt_runtime_version": "0.23.0+1045.gbe9aadc06",
+    "molsysmt_rust_sha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce",
+    "pyunitwizard_commit": "e26492d6eace02d64307b99e214d533be41fffe6",
+    "pyunitwizard_runtime_version": "0.29.5+5.g4b68ca4",
+    "elastnetmt_archive": "ef376ef07f1d6bdc6edf22191d323d86a8744622",
+    "elastnetmt_rust_sha256": "0af3a8168f86540a06598e55db39ca2360256bee46c46f4c4cb2293f000cf449",
+    "native_threads": 1,
+    "note": "Used MolSysMT alternate_location, build.solve_atoms_with_alternate_location and structure.get_distances on both assembly copies. The earlier panel helper imports TopoMT and ElastNetMT from the archived revisions. The 30 pockets and their geometry ranks stayed fixed."
+  },
+  "verification": {
+    "portable": "Git archive of the source commit with PYTHONPATH=src, python -B -S examples/replay_ttr_protein_alternates.py <new output>",
+    "coordinate_check": "Used --structures with the two pinned assemblies in default and alternate standard units. Verified the original contacts, symmetry, selected coordinates, unchanged atoms, restoration and distance inventory at six decimal places.",
+    "alternate_standard_units": ["angstrom", "fs"],
+    "policy_preserved": true,
+    "byte_identical_reports": true,
+    "existing_output_refused": true,
+    "cross_check": "Checked complete changes in reverse order against deposited mmCIF coordinates and used equivalent ligand copies. MolSysMT whole-protein get_contacts queries without PBC matched all 288 reference sets. Exact fractions verified counts, Jaccard winners, ranks and top-three outcomes for 172800 combinations of alternate, position, distance, map, pocket and rule. These are checks on one family.",
+    "controls": "The #35, #37, #38, #39 and #40 offline reports reproduced byte for byte.",
+    "checks": [
+      "ruff check --no-cache .",
+      "ruff format --check --no-cache .",
+      "python -B devtools/devguide_index.py --check"
+    ],
+    "test_command": "python -B -m pytest --receptor=llm -p no:cacheprovider tests/test_import.py tests/test_interface_site_recovery.py tests/test_interface_site_panel.py tests/test_subunit_recall_panel.py tests/test_interface_distance.py tests/test_tafamidis_poses.py tests/test_ttr_protein_alternates.py tests/test_site_recovery_references.py tests/test_design_workflow.py tests/test_matched_sites.py tests/test_site_assessment.py tests/test_recovery_panel.py tests/test_site_regions.py tests/test_site_prioritization.py tests/test_reporting_protocol.py",
+    "pytest": "9.2.0",
+    "pytest_receptor": "1.2.2",
+    "passed": 98,
+    "scope": "Focused source checks using a locally available published reporter. Full suite, hosted CI and package qualification remain separate."
+  },
+  "family": "transthyretin",
+  "candidate_count": 30,
+  "comparison_count_per_distance": 96,
+  "distance_unit": "angstrom",
+  "switch": {"baseline": 0.0, "stricter": 0.75, "ranks": [3, 4]},
+  "excluded_partial_labels": [
+    {"residue": ["A", "117", "SER"], "location": "B", "absent": ["CA"]},
+    {"residue": ["A", "117", "SER"], "location": "C", "absent": ["CB", "OG"]}
+  ],
+  "complete_changes": 24,
+  "summary": [
+    {
+      "distance": 3.5,
+      "contact_changes": 2,
+      "unresolved": 0,
+      "switch_across_all_positions": 0,
+      "rules": [
+        {"min_subunit_recall": 0.0, "winner_changes": 2, "top_k_changes": 2},
+        {"min_subunit_recall": 0.25, "winner_changes": 2, "top_k_changes": 2},
+        {"min_subunit_recall": 0.5, "winner_changes": 2, "top_k_changes": 2},
+        {"min_subunit_recall": 0.75, "winner_changes": 2, "top_k_changes": 2},
+        {"min_subunit_recall": 1.0, "winner_changes": 2, "top_k_changes": 2}
+      ]
+    },
+    {
+      "distance": 4.0,
+      "contact_changes": 0,
+      "unresolved": 0,
+      "switch_across_all_positions": 24,
+      "rules": [
+        {"min_subunit_recall": 0.0, "winner_changes": 0, "top_k_changes": 0},
+        {"min_subunit_recall": 0.25, "winner_changes": 0, "top_k_changes": 0},
+        {"min_subunit_recall": 0.5, "winner_changes": 0, "top_k_changes": 0},
+        {"min_subunit_recall": 0.75, "winner_changes": 0, "top_k_changes": 0},
+        {"min_subunit_recall": 1.0, "winner_changes": 0, "top_k_changes": 0}
+      ]
+    },
+    {
+      "distance": 4.5,
+      "contact_changes": 4,
+      "unresolved": 0,
+      "switch_across_all_positions": 0,
+      "rules": [
+        {"min_subunit_recall": 0.0, "winner_changes": 2, "top_k_changes": 2},
+        {"min_subunit_recall": 0.25, "winner_changes": 2, "top_k_changes": 2},
+        {"min_subunit_recall": 0.5, "winner_changes": 2, "top_k_changes": 2},
+        {"min_subunit_recall": 0.75, "winner_changes": 0, "top_k_changes": 0},
+        {"min_subunit_recall": 1.0, "winner_changes": 0, "top_k_changes": 0}
+      ]
+    }
+  ],
+  "decision": "All 24 complete changes preserved the switch across four ligand positions only at 4 angstroms. At 3.5 angstroms Ser117 on B left a two-residue reference in D and selected POC-25. At 4.5 angstroms Met13 on A tied POC-3 and POC-4 in C through 50 percent recall. Keep the one-hit default."
+}

@@ -87,6 +87,8 @@ contacts across positions.
 These measurements isolate the deposited ligand choice. Met13 and
 Ser117 also have alternate locations in the 3TCT protein and occur
 in the measured contact sets. Their positions were held fixed.
+The [protein comparison](ttr_protein_alternates.md) varies one
+residue at a time and reports the effects at 3.5 and 4.5 Å.
 The occupancy values do not justify probabilistic weighting or
 pairing alternate labels between the ligand and protein. This
 comparison cannot establish binding affinity, functional effects

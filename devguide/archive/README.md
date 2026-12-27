@@ -4,7 +4,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 
 <!-- generated: devguide_index -->
 
-### Resolved (36)
+### Resolved (37)
 
 - [`allosteric_dose_selectivity.md`](allosteric_dose_selectivity.md) — [#10](https://github.com/uibcdf/allomt/issues/10) — Select tested modulator concentrations against target and comparator receptor objectives. *(resolved, reproduced)*
 - [`allosteric_measurement_planning.md`](allosteric_measurement_planning.md) — [#11](https://github.com/uibcdf/allomt/issues/11) — Plan measurements under a budget to resolve allosteric design decisions. *(resolved, reproduced)*
@@ -42,5 +42,6 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`tafamidis_poses.md`](tafamidis_poses.md) — [#40](https://git.uibcdf.org/MolI/allomt/issues/40) — Test interface recovery across the deposited tafamidis positions in 3TCT. *(resolved, reproduced)*
 - [`temporary_development_resources.md`](temporary_development_resources.md) — [#22](https://github.com/uibcdf/allomt/issues/22) — Retire disposable caches, build outputs and environments. *(resolved, reproduced)*
 - [`tested_dose_selectivity_panel.md`](tested_dose_selectivity_panel.md) — [#13](https://github.com/uibcdf/allomt/issues/13) — Validate tested-dose selectivity with frozen receptor references and a matched baseline. *(resolved, reproduced)*
+- [`ttr_protein_alternates.md`](ttr_protein_alternates.md) — [#42](https://git.uibcdf.org/MolI/allomt/issues/42) — Test alternate protein coordinates around the four 3TCT tafamidis positions. *(resolved, reproduced)*
 
 <!-- /generated -->

@@ -221,4 +221,8 @@ In the [distance comparison](../interface_distance.md), the hemoglobin
 miss persisted while the transthyretin decision depended on the
 contact definition. The [tafamidis comparison](../tafamidis_poses.md)
 reproduced the rank decisions across four ligand positions with fixed
-protein coordinates. The appropriate coverage depends on the question.
+protein coordinates. The [protein comparison](../ttr_protein_alternates.md)
+preserved the switch at 4 Å for all 24 complete single-residue changes.
+At the other distances, the size of the reference and a tie across
+the rank cutoff affected recovery. Report both when assessing whether
+the selected coverage answers the question.

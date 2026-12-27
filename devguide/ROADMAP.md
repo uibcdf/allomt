@@ -461,17 +461,24 @@ contact controls separate upstream support from the shared terminal step.
 
 ## Next scientific questions
 
-**Interface recovery after [#40](https://git.uibcdf.org/MolI/allomt/issues/40).**
+**Interface recovery after [#42](https://git.uibcdf.org/MolI/allomt/issues/42).**
 The [dimer comparison](interface_site_recovery.md) introduced the one-hit
 rule. The [four-family comparison](subunit_recall.md) found no support
 for raising its default. The [distance comparison](interface_distance.md)
 found a persistent hemoglobin miss. The transthyretin rank switch
 appeared only at 4 Å across [four tafamidis positions](tafamidis_poses.md).
-How much do alternate protein coordinates affect this decision?
-Inspect the deposited alternatives near the ligand, including Met13
-and Ser117. Vary one source of uncertainty at a time and avoid
-assuming that matching alternate labels imply a coupled state. Retain the
+The [24 protein changes](ttr_protein_alternates.md) preserved this
+result. At 3.5 Å a Ser117 alternative left only one reference residue
+per side. At 4.5 Å a Met13 alternative tied the third and fourth
+pockets. Retain reference sizes, tied ranks and the
 [#35 expansion criteria](site_recovery_references.md#when-to-expand).
+
+**Proposed partner comparison under [#41](https://git.uibcdf.org/MolI/allomt/issues/41).**
+Does explicitly including the bound partner improve the interpretation
+of a response at a distant functional site? Choose a mapped system and
+specify the intervention, observable, comparator and exclusions before
+scoring. The [Aurora A and TPX2 observations](aurora_a_tpx2_pilot.md)
+can inform calibration. A prediction would need an independent comparison.
 
 **Proposed follow-up under [Q02](DESIGN_QUESTIONS.md#q02--functional-reference-and-modulation-direction).**
 Can paired observations establish how much a transferred response
@@ -491,7 +498,7 @@ to estimate the uncertainty in the gain over baseline.
 For a study relating activity and conformation, seek matched measurements
 on the same reporter. Specify which rate or efficiency the decision uses,
 the acceptable error and the minimum useful gain before scoring.
-The two questions have separate evidence requirements. Their relative
+The partner and paired-observation proposals need different evidence. Their relative
 priority remains open.
 [Checkpoint and restart](CHECKPOINT.md#resume-with-a-concrete-study) ·
 [Pilot decision](DESIGN_DISCUSSION.md#r09--resume-with-an-application-pilot-2026-12-05)
