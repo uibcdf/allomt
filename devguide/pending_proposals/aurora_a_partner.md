@@ -185,3 +185,14 @@ preserves the six decisions and the assembly limitation. Keep the
 experimental values masked. Next check whether a different pair
 could meet the margin at both cutoffs on these structures before
 selecting another measurement.
+
+## All remote pairs on 27 December 2026
+
+The [#51 scan](../remote_pairs.md) excluded all 16,653 HiSiaP
+and 8,778 SBD2 primary pairs by the necessary gain bound against
+reinforcement. The [archive](../archive/remote_pairs.md) records
+the result and checks on the common spans. The next question is
+whether the two receptor models respond similarly to the same
+perturbations beyond the measured directions. Compare the response
+after explicit ligand relaxation with that after local reinforcement.
+Keep the six earlier decisions and the outcome mask.

@@ -4,7 +4,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 
 <!-- generated: devguide_index -->
 
-### Resolved (45)
+### Resolved (46)
 
 - [`a2a_minigs.md`](a2a_minigs.md) — [#45](https://git.uibcdf.org/MolI/allomt/issues/45) — Test a remote agonist site after adding mobile mini-Gs to two A2A receptor copies. *(resolved, reproduced)*
 - [`allosteric_dose_selectivity.md`](allosteric_dose_selectivity.md) — [#10](https://github.com/uibcdf/allomt/issues/10) — Select tested modulator concentrations against target and comparator receptor objectives. *(resolved, reproduced)*
@@ -40,6 +40,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`pdz3_partner.md`](pdz3_partner.md) — [#43](https://git.uibcdf.org/MolI/allomt/issues/43) — Separate atom coverage from the mobile peptide effect in the PSD-95 PDZ3 mutation panel. *(resolved, reproduced)*
 - [`post_pilot_checkpoint.md`](post_pilot_checkpoint.md) — [#36](https://git.uibcdf.org/MolI/allomt/issues/36) — Bring the restart instructions up to date after the application pilot. *(resolved, reproduced)*
 - [`pre_pilot_checkpoint.md`](pre_pilot_checkpoint.md) — [#26](https://github.com/uibcdf/allomt/issues/26) — Document the implemented library and reproducible cases before the pilot pause. *(resolved, reproduced)*
+- [`remote_pairs.md`](remote_pairs.md) — [#51](https://git.uibcdf.org/MolI/allomt/issues/51) — Count remote pairs that could distinguish a mobile ligand from local reinforcement. *(resolved, reproduced)*
 - [`remote_reporters.md`](remote_reporters.md) — [#50](https://git.uibcdf.org/MolI/allomt/issues/50) — Test whether HiSiaP and SBD2 reporters can distinguish explicit ligand models. *(resolved, reproduced)*
 - [`response_scales.md`](response_scales.md) — [#33](https://git.uibcdf.org/MolI/allomt/issues/33) — Compare probe responses across scales with explicit assay matching and uncertainty. *(resolved, reproduced)*
 - [`response_transfer_panel.md`](response_transfer_panel.md) — [#34](https://git.uibcdf.org/MolI/allomt/issues/34) — Test probe response transfer across published M4, mGluR2 and PKM2 backgrounds. *(resolved, reproduced)*

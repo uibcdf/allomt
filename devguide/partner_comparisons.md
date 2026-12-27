@@ -79,6 +79,13 @@ setting can still leave the joint interval empty. The
 also bounds the gain against a reinforced receptor over all common
 backbone fractions under independent additive probe noise.
 
+When exploring other positions, intersect the bounds on the same
+pair across settings before maximizing over pairs. A different
+winner at each cutoff can overstate what any one measurement could
+achieve. In the [remote pair scan](remote_pairs.md), the unoccupied
+variance cancels from the comparison of bound models. Verify the
+reference coverage separately even when its variance cancels.
+
 Preserve a failed feasibility check and the planned comparison. Keep
 the error and gain limits fixed once a prediction is committed. Report
 agreement across the observation range, and withhold a remote conclusion

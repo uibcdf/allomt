@@ -532,10 +532,13 @@ measurements masked until the forecast is fixed.
 The [HiSiaP and SBD2 comparison](remote_reporters.md) retains three
 of six pairs. They beat the matched median, yet no observation
 can give the explicit model enough gain over local reinforcement.
-Before selecting another measurement, estimate the fraction of all
-remote pairs on these structures that could reach the gain at both
-cutoffs. Keep this exploratory search separate from testing a
-prespecified reporter.
+The [exploratory scan](remote_pairs.md) extends that exclusion to
+all 25,431 remote pairs on the primary maps. Next ask how similar
+the responses to the same perturbations are when the explicit
+ligand can relax and when receptor contacts are reinforced. A
+difference in other directions could explain why projecting onto
+one distance is insufficient. Preserve the six original decisions
+and specify any new comparison before using measurements.
 
 **Proposed follow-up under [Q02](DESIGN_QUESTIONS.md#q02--functional-reference-and-modulation-direction).**
 Can paired observations establish how much a transferred response

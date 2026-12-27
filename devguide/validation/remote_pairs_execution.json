@@ -1,0 +1,77 @@
+{
+  "issue": "MolI/allomt#51",
+  "execution_date": "2026-12-27",
+  "protocol_commit": "e5924d0f5186d92f1313c50dff9634a35f8334bf",
+  "source_commit": "cb43cde53739b1cfd90b775925c2c5f57f85e046",
+  "scope": "Exploratory scan on the HiSiaP and isolated SBD2 maps from #50. No experimental values, new reporter selection for validation or changes to prior decisions. Unoccupied coordinates establish coverage only.",
+  "sha256": {
+    "devguide/validation/remote_pairs_protocol.json": "fd95096e4bcb2c0803a2bbbe358ca19f2f5f5c60acaa28a31e2bdae155aa7144",
+    "devguide/validation/remote_pairs_summary.json": "f524ebc653fec3970c7294af9f4ef875c959c258bc6707dca3152d72e33d1960",
+    "devguide/validation/remote_reporters_protocol.json": "a52b64d317e3d677782a0572e088bdfdf3dcdae871e1e3d4e541b612b8917b83",
+    "devguide/validation/remote_reporters_mechanics.json": "e7c7fd12f8da24c508d730a631030aed44819ee6510d17be2e94bc4ecec01de9",
+    "examples/_remote_pairs.py": "acbcc703233881c79393ed2f2bb308c2cfbe196fea26dfaafeb616857568e020",
+    "examples/scan_remote_pairs.py": "6cf6c9ad5ced60ef7807f65eec19ae233e0054abf0b6870f79c25d46f91e83e0",
+    "tests/test_remote_pairs.py": "0effa920ea0007023c02554fa8a6abe7095650afcc1ee5b064fde8b8312e41b7",
+    "examples/_remote_reporters.py": "c95f1cb8743c708dcff13b30002dc83403f7c58da991e474b330a055798aafff",
+    "examples/_partner_mechanics.py": "899ab943a377e3dc36deac47300df6efd78dc6a83ad27312f6927c72bef65c50",
+    "examples/_mbp_maltose.py": "df865a1c43e37183fb13c5f1f8a9528e29598915043a2e97aedd0461ce1a6c23"
+  },
+  "report_sha256": "ab3f29f66e20d712abd1c08c63f89e4401223412565b3ca1b98d1ef8baa1706b",
+  "shared_inputs": {
+    "root": "/fast_data_2/MolI/allomt/local_data",
+    "structure_url": "https://files.rcsb.org/download/{code}.pdb",
+    "table_source": "examples/scan_remote_pairs.py at cb43cde53739b1cfd90b775925c2c5f57f85e046 with --structures <root>/structures --write-table <new.csv.gz>",
+    "sha256": {
+      "structures/4KR5.pdb": "791c45026d7d1ffc1568e16761719035bd8e61f8e0380e65784383290152acc4",
+      "structures/4KQP.pdb": "bfd9ff661a5416c4fcff033e4ce4ce4823a6fb7d9288efa657b4ac8098e7efa0",
+      "structures/3B50.pdb": "dcd4b500f574962e84683c7f6f8c468e350c3a768570c0fa46059c35a78a9daf",
+      "structures/2CEY.pdb": "3bbd9278e7c30632fbe3a5f2c0a8e4204b4138845c6c634f8409bbc5e1b6145b",
+      "replays/remote_pairs/all_pairs.csv.gz": "09cc5794ce907e75c99ef0b9bfab69360d27d6cfa9d173358e184cd4ad9e67fc"
+    },
+    "uncompressed_sha256": "512849424c4a6278257e773b254e1c5d3a501f8c16eeeda4666271807f753bd0",
+    "retention": "AlloMT maintainers retain the #50 structures and the full projection table for verification. Revisit if coordinates, model definition, decision thresholds or numerical providers change."
+  },
+  "environment": {
+    "profile": "MolI_dev@3.14",
+    "python": "3.14.10",
+    "platform": "Linux x86_64",
+    "molsysmt_commit": "942c8483cfcd63ad5dc864c6caf76323359f27c1",
+    "molsysmt_runtime_version": "0.23.0+1045.gbe9aadc06",
+    "molsysmt_rust_sha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce",
+    "pyunitwizard_commit": "e26492d6eace02d64307b99e214d533be41fffe6",
+    "pyunitwizard_runtime_version": "0.29.5+5.g4b68ca4",
+    "elastnetmt_archive": "ef376ef07f1d6bdc6edf22191d323d86a8744622",
+    "elastnetmt_rust_sha256": "0af3a8168f86540a06598e55db39ca2360256bee46c46f4c4cb2293f000cf449",
+    "native_threads": 1,
+    "elastnetmt_runtime_version": "0.3.1",
+    "bindingmt_runtime_version": "0.4.0+106.gdca11bff",
+    "ackredit_commit": "a95a95beece69748e1d5c5d936a7d4e58a1e786a",
+    "ackredit_runtime_version": "0.12.2+6.g7b4814d",
+    "numpy": "2.5.5",
+    "note": "Source receiving in MolI_dev. Imported clean package archives of BindingMT and ElastNetMT with the local ElastNetMT native extension. The other providers came from the shared environment. Existing sibling working trees were preserved.",
+    "bindingmt_archive": "48aa084d0b800b33ed439eac2fa70a3b44d109e6"
+  },
+  "verification": {
+    "portable": "python -B -S examples/scan_remote_pairs.py <new.json>",
+    "table": "python -B -S examples/scan_remote_pairs.py <new.json> --table <root>/replays/remote_pairs/all_pairs.csv.gz",
+    "source": "python -B examples/scan_remote_pairs.py <new.json> --structures <root>/structures --write-table <new.csv.gz>",
+    "classification": "Ordered CSV with PDB author positions, occupied map, cutoff in angstrom and dimensionless projected variances in the normalized network convention. 135264 rows. Each reported maximum is an upper bound on the gain factor. It need not be jointly attainable.",
+    "provider": "Pinned MolSysMT positions and explicit angstrom distances, BindingMT contacts and ElastNetMT AnisotropicNetworkModel using all positive modes. Checked both footprints and every retained #50 reporter and control at unit weight. The unoccupied and bound sequences agreed on each required span.",
+    "checks": "Compared the projection table with a separate enumeration at 11 decimals. Recomputed maxima and counts using differences of log variances and explicit author-pair intersections. All 72 threshold counts and maximizing pairs agreed. No pair qualified for further scoring.",
+    "precision": "Across application policies 122 model I entries differed by at most 2.01e-11 before storage. Rounded to eight decimal places at the original 1e-8 tolerance. Verified every threshold decision and maximizing pair against the higher precision calculation. The largest change of a peak factor was below 2.90e-8.",
+    "units": "Repeated the coordinate check with PyUnitWizard application units angstrom and fs set before imports. Default form, parser, unit policy and provenance were unchanged. The decompressed tables and JSON reports matched exactly.",
+    "local_commands": [
+      "ruff check --no-cache .",
+      "ruff format --check --no-cache .",
+      "python -B devtools/devguide_index.py --check",
+      "python -B -m pytest --receptor=llm -p no:cacheprovider tests/test_remote_pairs.py tests/test_remote_reporters.py tests/test_sthk.py tests/*mbp*py tests/test_reporting_protocol.py tests/test_pdz3_partner.py tests/test_aurora_a_partner.py tests/test_a2a_minigs.py"
+    ],
+    "tests": "81 focused tests passed on a clean archive of the source commit with pytest-receptor 1.2.2. Scope includes the #41 partner studies, reporting and all-pairs scan. No complete-suite claim.",
+    "resources": {
+      "site_profile": "MolI-Infraestructura/operations/ixtlilton-local-ci.md",
+      "profile_sha256": "45231302dee94e758f4437be91cf1692f9b8b65b8969b846b841f7ca1346cf3d",
+      "scope": "Focused checks on the existing environment. One native thread and 1024 pairs per projection batch. Coordinate verification limited to 180 seconds and 4 GiB virtual memory per process. Application run peak RSS below 420 MiB."
+    }
+  },
+  "decision": "0 of 16653 HiSiaP and 0 of 8778 SBD2 primary pairs could reach log(1.02) improvement over I at both cutoffs. No alternative map reached it at 14 angstrom. The common SBD2 comparison covers 8385 pairs. The other 393 lack coverage there."
+}

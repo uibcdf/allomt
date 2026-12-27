@@ -137,10 +137,9 @@ regularized distributions. A future comparison would need to specify
 a width estimator and its sensitivity to regularization and freezing.
 We did not read curves, fit probes or score experimental agreement.
 
-For the next study, first ask whether *any* remote positions on
-these structures could distinguish the two mechanical predictions
-at both cutoffs. This can be checked from B, I and C without opening
-another measurement. Keep the six decisions here fixed.
+The [follow-up](remote_pairs.md) checked every remote pair on these
+structures. None could reach the gain over I at both cutoffs. The
+six decisions here remain fixed.
 
 ## Reproduction
 

@@ -53,6 +53,8 @@ rules out the proposed remote pair even across subunits.
 The [HiSiaP and SBD2 comparison](remote_reporters.md) finds three
 distant pairs where adding the ligand and reinforcing the receptor
 give predictions too close to meet the required gain.
+The [all-pairs scan](remote_pairs.md) tests whether changing positions
+could distinguish those models on the same structures.
 
 The [Aurora A application pilot](aurora_a_tpx2_pilot.md) compares two
 predictions for a published loop population and shows how to repeat the

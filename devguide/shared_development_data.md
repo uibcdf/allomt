@@ -41,6 +41,12 @@ in `references/remote_reporters/`. The [mechanical comparison](remote_reporters.
 uses only the PDB files. Preserve the outcome masking when consulting
 the publication.
 
+The [remote pair scan](remote_pairs.md#reproduction) reuses those
+four structures. Its [receipt](validation/remote_pairs_execution.json)
+records the compressed file and uncompressed content hashes for
+`replays/remote_pairs/all_pairs.csv.gz`. The table holds the B, I
+and C variances for each pair and cutoff on every occupied map.
+
 The owning protocols and receipts in [validation/](validation/) provide the
 input identities and expected hashes. Use the shared structures with existing
 example arguments. Set the shell variable to a local copy of the required inputs
