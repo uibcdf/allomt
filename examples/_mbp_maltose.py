@@ -3,23 +3,18 @@
 from collections import Counter
 from hashlib import sha256
 from itertools import combinations
-from typing import NamedTuple
 
-import bindingmt as bmt
-import elastnetmt as enm
 import molsysmt as msm
 import numpy as np
 import pyunitwizard as puw
-from pyunitwizard.record import QuantityRecord
-
-
-class _Structure(NamedTuple):
-    code: str
-    system: object
-    fields: dict
-    heavy: dict
-    ca: dict
-    sequence: dict
+from _partner_mechanics import (
+    Structure,
+    compare,
+    contacts,
+    distances,
+    network,
+    projected_variances,
+)
 
 
 def _load(plan, structures, code, alt="A"):
@@ -78,60 +73,19 @@ def _load(plan, structures, code, alt="A"):
         } - {(2, "O1")}
         if set(sugar) != expected or len(sugar) != len(expected):
             raise ValueError("require both glucose groups of maltose")
-    return _Structure(code, system, f, heavy, ca, sequence)
-
-
-def _distances(source, first, second):
-    distances = msm.structure.get_distances(
-        source.system,
-        selection=first,
-        selection_2=second,
-        structure_indices=0,
-        pbc=False,
-        use_gpu=False,
-        parallel=False,
-        num_threads=1,
-    )
-    return puw.get_value(distances, to_unit="angstrom")[0]
-
-
-def _contacts(source, left, right, limit):
-    """Return MBP or sugar position and distance for each observed atom pair."""
-    result = bmt.calculate_interface_contacts(
-        source.system,
-        participants={k: source.heavy[k] for k in (left, right)},
-        source_id=source.code,
-        structure_index=0,
-        cutoff=f"{limit} angstrom",
-        max_dense_pairs=5000000,
-    )
-    calc = result.to_dict()["analyses"]["contacts"]["calculation"]
-    if calc["group_coverage"] != "complete":
-        raise ValueError("incomplete contact map")
-    lengths = QuantityRecord.from_dict(calc["distances"]).to_quantity(
-        field="bindingmt.contacts.distances",
-        unit="angstrom",
-        dimensionality={"[L]": 1},
-        form="pint",
-    )
-    return [
-        (int(source.fields["group_id"][i]), float(d))
-        for (i, _), d in zip(
-            calc["local_pairs"], puw.get_value(lengths, to_unit="angstrom"), strict=True
-        )
-    ]
+    return Structure(code, system, f, heavy, ca, sequence)
 
 
 def _epitope(plan, source, free, bound, alt):
     limits = plan["contacts"]["epitope_cutoffs"]
-    contacts = {
-        (a, b): _contacts(source, a, b, max(limits))
+    interface = {
+        (a, b): contacts(source, a, b, max(limits))
         for a, b in (("A", "B"), ("A", "H"), ("A", "L"), ("B", "H"), ("B", "L"))
     }
     for cutoff in limits:
 
         def positions(a, b):
-            return [n for n, d in contacts[a, b] if d <= cutoff]
+            return [n for n, d in interface[a, b] if d <= cutoff]
 
         epitope = {chain: sorted(set(positions("A", chain))) for chain in ("H", "L")}
         residues = sorted(set(epitope["H"] + epitope["L"]))
@@ -141,7 +95,7 @@ def _epitope(plan, source, free, bound, alt):
 
         def profile(s):
             atoms = [s.ca[n] for n in mapped]
-            return _distances(s, atoms, atoms)[np.triu_indices(len(atoms), k=1)]
+            return distances(s, atoms, atoms)[np.triu_indices(len(atoms), k=1)]
 
         target = profile(source)
         yield {
@@ -161,9 +115,9 @@ def _epitope(plan, source, free, bound, alt):
 def _matched(plan, free, bound, direct):
     limits = plan["controls"]
     ca = list(bound.ca.values())
-    d = _distances(bound, ca, ca)
-    a = _distances(free, list(free.ca.values()), list(free.ca.values()))
-    near = _distances(bound, ca, bound.heavy["B"]).min(axis=1)
+    d = distances(bound, ca, ca)
+    a = distances(free, list(free.ca.values()), list(free.ca.values()))
+    near = distances(bound, ca, bound.heavy["B"]).min(axis=1)
     anchors = list(
         dict.fromkeys(
             tuple(pair)
@@ -215,26 +169,9 @@ def _matched(plan, free, bound, direct):
     return results
 
 
-def _network(source, ligand, cutoff, model, spring=1.0):
-    axes = list(source.ca.values()) + ligand
-    net = enm.AnisotropicNetworkModel(
-        source.system,
-        selection=f"atom_index in {axes}",
-        cutoff=f"{cutoff} angstrom",
-        pbc=model["pbc"],
-        engine=model["engine"],
-        spring=spring,
-    )
-    np.testing.assert_array_equal(net.atom_indices, axes)
-    return net
-
-
 def _project(net, pairs, size, model):
     """Check the observable on the full and relaxed receptor axes."""
-    values = net.get_eigenvalues()
-    if net.n_zero_modes != 6 or len(values) != 3 * net.n_nodes - 6 or min(values) <= 0:
-        raise ValueError("expected six rigid motions")
-    projected = net.get_distance_fluctuations(pairs, n_modes=model["modes"])
+    projected = projected_variances(net, pairs, model)
     if net.n_nodes > size:
         axis = np.arange(size)[::-1]
         relaxed = net.reduce(axis, environment_motion="relaxed")
@@ -279,64 +216,16 @@ def _comparison(free, bound, pairs, model, cutoff):
     if len(carbons) != 12:
         raise ValueError("expected two glucose carbon skeletons")
     size = len(bound.ca)
-    a = _network(free, [], cutoff, model)
-    b = _network(bound, [], cutoff, model)
-    full = _network(bound, ligand, cutoff, model)
-    links = full.contacts[:size, size:]
-    patch = np.flatnonzero(links.any(axis=1))
-    inside = int(b.contacts[np.ix_(patch, patch)].sum() // 2)
-    if not inside:
-        raise ValueError("empty contact footprint")
-    extra = float(links.sum()) / inside
-    patch_atoms = b.atom_indices[patch]
-
-    def reinforce(distances, atom_pairs):
-        return 1.0 + extra * np.isin(atom_pairs, patch_atoms).all(axis=1)
-
-    implicit = _network(bound, [], cutoff, model, reinforce)
-    np.testing.assert_array_equal(implicit.contacts, b.contacts)
-    increment = (
-        np.trace(implicit.get_force_constant_matrix() - b.get_force_constant_matrix())
-        / 2
+    a = network(free, [], cutoff, model)
+    result = compare(bound, ligand, pairs, cutoff, model, _project)
+    reduced = network(bound, carbons, cutoff, model)
+    np.testing.assert_array_equal(
+        reduced.contacts[:size, :size], network(bound, [], cutoff, model).contacts
     )
-    tol = model["tolerance"]
-    if abs(increment - links.sum()) > tol:
-        raise ValueError("implicit spring budget mismatch")
-
-    def across(weight):
-        def spring(distances, atom_pairs):
-            return np.where(np.isin(atom_pairs, ligand).sum(axis=1) == 1, weight, 1.0)
-
-        return spring
-
-    values = {
-        k: _project(n, pairs, size, model)
-        for k, n in (("A", a), ("B", b), ("I", implicit))
-    }
-    mobile = []
-    for weight in model["weights"]:
-        net = (
-            full
-            if weight == 1
-            else _network(bound, ligand, cutoff, model, across(weight))
-        )
-        np.testing.assert_array_equal(net.contacts, full.contacts)
-        np.testing.assert_array_equal(net.contacts[:size, :size], b.contacts)
-        block = net.get_force_constant_matrix()[: 3 * size, : 3 * size]
-        change = np.trace(block - b.get_force_constant_matrix())
-        if abs(change - weight * links.sum()) > tol:
-            raise ValueError("incorrect cross weights")
-        mobile.append({"weight": weight, "values": _project(net, pairs, size, model)})
-    reduced = _network(bound, carbons, cutoff, model)
-    np.testing.assert_array_equal(reduced.contacts[:size, :size], b.contacts)
     return {
-        "cutoff": cutoff,
-        **values,
-        "C": mobile,
+        **result,
+        "A": _project(a, pairs, size, model),
         "carbon": _project(reduced, pairs, size, model),
-        "cross_edges": int(links.sum()),
-        "internal_edges": inside,
-        "footprint": (patch + 1).tolist(),
         "carbon_footprint": (
             np.flatnonzero(reduced.contacts[:size, size:].any(axis=1)) + 1
         ).tolist(),
@@ -349,7 +238,7 @@ def measure(plan, structures):
     if free.sequence != bound.sequence:
         raise ValueError("receptor sequences differ")
     counts = Counter(
-        n for n, _ in _contacts(bound, "A", "B", plan["contacts"]["cutoff"])
+        n for n, _ in contacts(bound, "A", "B", plan["contacts"]["cutoff"])
     )
     panels = _matched(plan, free, bound, counts)
     pairs = np.array([p for panel in panels for p in panel["pairs"]]) - 1
