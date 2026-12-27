@@ -1,0 +1,16 @@
+{
+  "issue": "MolI/allomt#51",
+  "parent": "MolI/allomt#41",
+  "source": "MolI/allomt#50",
+  "source_commit": "136fc613ad5f3f680f1a1b74744e1ace16486d09",
+  "scope": "Exploratory enumeration after the six frozen decisions. Only coordinates and model values. No experimental observations or claims of independent validation.",
+  "source_protocol_sha256": "a52b64d317e3d677782a0572e088bdfdf3dcdae871e1e3d4e541b612b8917b83",
+  "source_mechanics_sha256": "e7c7fd12f8da24c508d730a631030aed44819ee6510d17be2e94bc4ecec01de9",
+  "population": "Every unordered pair i < j in each primary author map. Remove any site in the union of the 4.5 angstrom atom-contact set and direct spring sets at 12 and 14 angstrom over both occupied alternatives. Retain sequence neighbours and previously examined positions. Report the common span separately for coordinate sensitivity. Missing positions cannot count as failures.",
+  "primary": "Full-length map as in #50, first reference chain, location A in each state, unit cross weight and backbone fraction one. Keep both original cutoffs. Use all positive modes.",
+  "sensitivity": "Require the same pair and a single observation across both cutoffs, occupied and unoccupied locations A and B, and every reference span and chain in #50. Keep 4KR5 isolated-chain estimates exploratory. Report individual occupied-map ceilings as well.",
+  "screen": "For each pair, the ceiling on gain over model I in absolute log width error is half the absolute log variance ratio C/I. Test the smaller ceiling across cutoffs against log(1.02). Then impose the analogous necessary bound for B. Compare the same pairs across coordinate settings. Retain individual cutoff counts, paired counts and the maximal simultaneous bound, breaking ties by increasing author numbers.",
+  "survivors": "For pairs that could beat I and B, intersect the #50 intervals for C against B, I and unchanged with error at most log(1.10) and gain at least log(1.02). For pairs with a nonempty primary interval require a greater fractional variance decrease than the matched median by more than 1e-8 at both cutoffs. Use the same controls for coordinate checks. Do not count insufficient matches as negative fitted responses.",
+  "controls": "Reuse #50 ordered control matching on location A of the full bound map with both orientation choices. Exclude positions within four sequence numbers of any published endpoint or either current endpoint. Restrict controls to the common remote sites, use the original 5 angstrom caliper and keep five to ten disjoint matches. Rank on squared error then author numbers.",
+  "retention": "Keep the screening denominators, cutoff intersections, maxima, surviving pairs and evidence for subsequent decisions. Cross-check the #50 panels at unit weight. Use the pinned PDB files for the complete enumeration."
+}
