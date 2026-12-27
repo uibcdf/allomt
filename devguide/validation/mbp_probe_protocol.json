@@ -1,0 +1,91 @@
+{
+  "issue": "MolI/allomt#46",
+  "parent": "MolI/allomt#41",
+  "scope": "Outcome-masked retrospective test on a new pair and two acceptor chemistries in the MBP system. Same target, lab, donor sites and receptor structures as the earlier calibration. The measured widths and plotted positions are withheld until after the forecast commit.",
+  "source": "https://files.rcsb.org/download/{code}.pdb",
+  "structures": {
+    "1OMP": {
+      "role": "free",
+      "sha256": "847028850318dae7726ef7e7c8b8100b434ed60efd0ac75063bb563bd6889f94",
+      "article": "10.1021/bi00159a003"
+    },
+    "1ANF": {
+      "role": "maltose",
+      "sha256": "1b9545776b2c1d53895215af3ab29c3e798f642eccf451c24fc291d2a647a0f7",
+      "article": "10.1016/S0969-2126(97)00253-0"
+    }
+  },
+  "contacts": {
+    "unit": "angstrom",
+    "cutoff": 4.5,
+    "rule": "Exclude an endpoint if it touches a sugar heavy atom under the atom cutoff or has a direct CA to maltose spring in the network. Check the entire 23-atom ligand before any reduction."
+  },
+  "model": {
+    "provider": "ElastNetMT AnisotropicNetworkModel",
+    "cutoffs_angstrom": [12, 14],
+    "engine": "vectorized",
+    "pbc": false,
+    "unit": "dimensionless",
+    "modes": "all",
+    "tolerance": 1e-08,
+    "weights": [0.5, 1, 2],
+    "reduced": "The twelve carbons of both glucose groups with unit cross weights.",
+    "roles": {
+      "A": "1OMP CA",
+      "B": "1ANF CA",
+      "I": "B with total unit cross weight spread evenly over internal edges of the heavy-atom ligand footprint",
+      "C": "B with 23 mobile maltose heavy atoms"
+    }
+  },
+  "controls": {
+    "caliper_angstrom": 5,
+    "exclude_sequence": 4,
+    "minimum": 5,
+    "limit": 10,
+    "descriptors": ["CA pair distance", "first CA to nearest sugar atom", "second CA to nearest sugar atom"],
+    "criterion": "Match ordered pairs by sum of squared descriptor errors in B. Exclude direct contacts at the largest cutoff, break ties by residue numbers and use disjoint endpoints within each set."
+  },
+  "tmFRET": {
+    "doi": "10.1016/j.bpj.2024.01.033",
+    "pdf": "https://depts.washington.edu/stollgrp/publication/2024_zagotta_et_al/2024_zagotta_et_al.pdf",
+    "sha256": "0405df34cad0ea1186801ad72ff9af0c35db350cd65ce0524e449d90dbcc41b9",
+    "maltose_mM": [0, 3],
+    "unit": "angstrom",
+    "samples": {
+      "Ru": {
+        "anchors": [[322, 278]],
+        "label": "322Acd-278C with [Ru(bpy)2phenM]2+",
+        "panel": "2C",
+        "n": [14, 14]
+      },
+      "Fe": {
+        "anchors": [[322, 278]],
+        "label": "322Acd-278C with [Fe(phenM)3]2+",
+        "panel": "4D",
+        "n": [16, 13]
+      }
+    },
+    "contact_control": {
+      "pair": [295, 211],
+      "label": "295Acd-211C with [Fe(phenM)]2+",
+      "panel": "5C",
+      "rule": "Check clearance only. Withhold any remote score in the presence of a direct spring. Exclude residues within four sequence positions of either end when matching controls."
+    },
+    "reading": "Use the black plus centres of the plotted average within-condition Gaussian standard deviations, with the assignment from the legend. Calibrate the vertical axis on labelled ticks. Keep the two reporters separate. Withhold if assignment, tick calibration or average is ambiguous.",
+    "sensitivity": "Vary each plotted mean width independently by the larger of 0.10 angstrom and four vertical pixels. This checks graphical reading only. No inferred SEM or confidence level."
+  },
+  "mapping": {
+    "quantity": "natural logarithm of the 3 mM over 0 mM width ratio",
+    "formula": "0.5 * log(1 + f * (V_X / V_A - 1))",
+    "assumptions": "The label distance tracks the projected CA separation up to a fixed scale and independent additive probe noise with the same variance in both conditions. f is the fraction of free probe variance explained by that separation. No fitting to the withheld data.",
+    "primary_fraction": 1,
+    "other_fractions": [0.5, 0.25],
+    "baselines": ["B", "I", "unchanged"]
+  },
+  "decision": {
+    "max_error_factor": 1.1,
+    "min_gain_factor": 1.02,
+    "rule": "For both reporters at both cutoffs require no direct contact, a greater fractional variance decrease from B than the matched median, absolute log error at most log(1.10) and reduction of absolute log error at least log(1.02) against each baseline. Require all criteria over the reading interval at unit cross weight and primary f. Keep point results and sensitivities separate. Withhold the aggregate for missing or ineligible measurements.",
+    "feasibility": "The smallest absolute difference in predicted log width between C and the baselines is the maximum possible gain against all of them at any single observed value. Evaluate it before reading the data. Keep the result regardless of that bound."
+  }
+}
