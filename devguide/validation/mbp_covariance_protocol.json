@@ -1,0 +1,60 @@
+{
+  "issue": "MolI/allomt#48",
+  "parent": "MolI/allomt#41",
+  "scope": "Retrospective feasibility study on known MBP results. Numerical bounds conditional on additive scalar distance contributions. No fitted physical correlations or independent test.",
+  "pair": [322, 278],
+  "states": ["resting", "active"],
+  "length_unit": "angstrom",
+  "prior": {
+    "commit": "74dcc1b1bbd59dc1fbe798eb4b8f87ad1e233cd8",
+    "plan_sha256": "d909a9ec0185e4a9590e9676e2efd602f66c2283bc4fede5b0ac860b82d0aec5",
+    "moments_sha256": "9524e7de1c40aa503180c7c78d0784a9045799879d510cd6236cc3d2610f59f5",
+    "forecast_sha256": "8f779fd321d7f6b5717bff765866e6dddfd481f51e71f23f31bddef8d115857e",
+    "readings_sha256": "ae6de1ac57abd5ba43ee8d0ad5efb7e4be4eeaac8b4ac366b4c42b7ae504f24d"
+  },
+  "paper": {
+    "doi": "10.1016/j.bpj.2024.01.034",
+    "source": "https://depts.washington.edu/stollgrp/publication/2024_gordon_et_al/2024_gordon_et_al.pdf",
+    "path": "references/mbp_probe/gordon2024.pdf",
+    "sha256": "d45c3bc0df2c87a770065b6bb292ee10140d9dd5f2b40e02612aa9c37b8e3eff",
+    "conditions": "Resting then active. Figure 8A has no state symbols. Assign the higher observed efficiency to the resting state from the direction of quenching reported in the text. Use only the two colours for MBP-322Acd-278C.",
+    "chemistries": {
+      "Ru": {"label": "[Ru(bpy)2phenM]2+", "rgb": [204, 204, 0], "R0": 43.5, "density": "1C"},
+      "Fe": {"label": "[Fe(phenM)3]2+", "rgb": [255, 170, 0], "R0": 41.8, "density": null}
+    },
+    "other_pair": "The black curves in 1C concern [Fe(phenM)]2+ at 295 and 211. The purple curves are dabcylM."
+  },
+  "pixels": "Original RGB streams, zero-based from the top left. Half-open scan ranges. Calibrate endpoint ticks and verify interior ticks to 1.5 pixels. Use exact colour cores.",
+  "density": {
+    "panel": "1C",
+    "object": 98,
+    "pixels": [4166, 3709],
+    "x_axis": [0, 70],
+    "y_axis": [0, 0.14],
+    "x_scan": [530, 4100, 3380],
+    "y_scan": [1840, 3350, 475],
+    "box": [1850, 3400, 1650, 3338],
+    "crossing": [2695, 2717],
+    "solid_stride": 10,
+    "solid_area": 1000,
+    "dash_area": [150, 400],
+    "tails": [[28, 49], [34, 55]],
+    "smoothing_sd": 1,
+    "method": "Group eight-connected gold pixels. Read solid resting fragments by the centre of each sampled column outside the crossing. Use isolated dash centroids for active. Bridge hidden parts and zero tails with straight segments. Require area between 0.95 and 1.05 before normalisation. Compare as plotted and after subtraction of the Gaussian smoothing variance."
+  },
+  "efficiency": {
+    "panel": "8A",
+    "object": 152,
+    "pixels": [3250, 5718],
+    "x_axis": [0, 1],
+    "y_axis": [0, 1],
+    "x_scan": [530, 3200, 2639],
+    "y_scan": [65, 2600, 456],
+    "boxes": [[1950, 2400, 850, 1250], [1400, 1800, 1300, 1625]],
+    "method": "Centre each coloured disk by its bounding box. Compare the integrated static transfer kernel with the two Ru predictions. Keep both observed efficiencies separate from widths. Construct alternative Fe distance distributions with identical predicted efficiencies and different widths.",
+    "max_difference": 0.015,
+    "alternative_offset": 4
+  },
+  "sensitivity": "Evaluate four graphical perturbations of the gold traces. Add or subtract two pixels of height at all interior knots. Shift knots one pixel away from or towards the peak. Clip negative heights and keep the two zero endpoints. Apply the earlier independent 0.10 angstrom reading sensitivity to the two experimental widths. These are graphical stresses, not sampling errors.",
+  "correlation": "For each mechanical ratio from #46, hold a common scale for backbone SD in both states. Test whether any single correlation works. Allow separate correlations and minimise the larger absolute value, first at the central readings and then over the experimental intervals. Compare both Ru trace treatments and the ten shared #47 orientations for both chelates. Do not substitute the Ru trace for the missing Fe distribution."
+}
