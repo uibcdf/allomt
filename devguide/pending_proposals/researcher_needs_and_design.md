@@ -226,3 +226,11 @@ preserved the switch at 4 Å for all 24 complete single-residue changes.
 At the other distances, the size of the reference and a tie across
 the rank cutoff affected recovery. Report both when assessing whether
 the selected coverage answers the question.
+
+Under [#41](https://git.uibcdf.org/MolI/allomt/issues/41), the
+[peptide comparison](../aurora_a_partner.md) separated a change of
+receptor geometry from mechanical coupling to mobile TPX2. The
+primary decrease fell below the matched median at both cutoffs.
+The [six provider checks](../ECOSYSTEM.md#aurora-a-and-tpx2)
+document reuse for this study. The choice of a functional reporter
+and the evidence needed for a mechanism remain open.

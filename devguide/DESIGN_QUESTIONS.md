@@ -107,6 +107,12 @@ structural anchors, physical perturbation and validation endpoint remains open.
 [Directional motion comparison](archive/first_scientific_workflow.md#comparing-a-site-perturbation-with-structural-motion) ·
 [Communication route comparison](archive/first_scientific_workflow.md#comparing-communication-routes-and-perturbations)
 
+The [Aurora A control](aurora_a_partner.md) shows why the reference
+matters. Adding mobile TPX2 decreased the reporter fluctuation at fixed
+geometry, while the full complex had a larger fluctuation than the
+separate TPX2-free structure. Which measured reporter could distinguish
+these contributions under matched conditions?
+
 ## Q05 — Accuracy, cost and rapid screening
 
 Related needs: N01, N04, N07.

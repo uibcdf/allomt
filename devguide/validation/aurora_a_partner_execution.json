@@ -1,0 +1,264 @@
+{
+  "issue": "MolI/allomt#41",
+  "execution_date": "2026-12-26",
+  "protocol_commit": "00e5f292c71693aa71df7ed786b5877f5ee6ad0f",
+  "source_commit": "b61e6c58f442db32957d73101371b9d40efa99bc",
+  "sha256": {
+    "examples/replay_aurora_a_partner.py": "00f7e86bc32030f933d1d53c4197160191c0d2cef8a33caafa5fe60003919455",
+    "examples/_aurora_a_partner.py": "dd9c50615202e5cfe46d6de7e1b271b481822eac5db2bd138cdde37ea74781d5",
+    "tests/test_aurora_a_partner.py": "b11ac746e237fea3e05e188331a7e7d51f3c751cc3d0e5b521aef0fd2ebe227d",
+    "devguide/validation/aurora_a_partner_protocol.json": "1853e377e974b152d4d350fd3a6ee5287a75aa6dd3fefb89afd5e863b445cf95",
+    "devguide/validation/aurora_a_partner_observations.json": "595fed8dd5fe449843d62273acba886e258031a5a8b23c4d7ad1d95c20991c1d",
+    "examples/site_to_pharmacophore.py": "747a8ae0f56ef7ec966c8ade93a711f04356fa8c5a9b13ed41ac88d22a4a0779"
+  },
+  "report_sha256": "8ce389c0434525738f61df0747e220eb25b6cad496d1ce34e43969f1a55da39c",
+  "shared_inputs": {
+    "root": "/fast_data_2/MolI/allomt/local_data",
+    "sources": [
+      "https://files.rcsb.org/download/1OL7.cif",
+      "https://files.rcsb.org/download/1OL5.cif",
+      "https://cdn.elifesciences.org/articles/32766/elife-32766-v2.pdf#page=5"
+    ],
+    "sha256": {
+      "structures/1OL7.cif": "d7a26de30451f2fb9388fc1bbc159398a14b5eb14b6a3f681ebffe57aa93ef6b",
+      "structures/1OL5.cif": "3a525f90dba2c1859f31535552aa2ff1ef384672b1f894b6fe0a3c0a47b47975",
+      "references/aurora_a_thermodynamic/elife-32766-v2.pdf": "4955104a24e07f26dee9e79e23f75945907e96fc3a8ead423ca404aceebdcba7"
+    },
+    "retention": "AlloMT maintainers retain the two new coordinate files under #41. Recheck on PDB revision, method or provider change. The existing Ruff paper stays under its original retention policy."
+  },
+  "environment": {
+    "profile": "MolI_dev@3.14",
+    "python": "3.14.10",
+    "platform": "Linux x86_64",
+    "molsysmt_commit": "942c8483cfcd63ad5dc864c6caf76323359f27c1",
+    "molsysmt_runtime_version": "0.23.0+1045.gbe9aadc06",
+    "molsysmt_rust_sha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce",
+    "pyunitwizard_commit": "e26492d6eace02d64307b99e214d533be41fffe6",
+    "pyunitwizard_runtime_version": "0.29.5+5.g4b68ca4",
+    "elastnetmt_archive": "ef376ef07f1d6bdc6edf22191d323d86a8744622",
+    "elastnetmt_rust_sha256": "0af3a8168f86540a06598e55db39ca2360256bee46c46f4c4cb2293f000cf449",
+    "native_threads": 1,
+    "elastnetmt_runtime_version": "0.3.1",
+    "bindingmt_commit": "15a1fcec0a9fd497a3fe71bce8f23d0e22367c4a",
+    "bindingmt_runtime_version": "0.4.0+106.gdca11bff",
+    "ackredit_commit": "a95a95beece69748e1d5c5d936a7d4e58a1e786a",
+    "ackredit_runtime_version": "0.12.2+6.g7b4814d",
+    "numpy": "2.5.5",
+    "note": "Source receiving in the shared profile. Used a clean archive of the ElastNetMT package and the listed local extension. No uncommitted provider changes were required. The imported runtime versions are separate from the source revisions."
+  },
+  "verification": {
+    "portable": "python -B -S examples/replay_aurora_a_partner.py <new file>",
+    "coordinate_check": "Same script from the archived commit with --structures and the recorded providers. Exact match of node identities, residue contacts, graph counts, cross edges, six-decimal distances and twelve-decimal fluctuations.",
+    "alternate_standard_units": ["angstrom", "fs"],
+    "policy_preserved": true,
+    "byte_identical_reports": true,
+    "existing_output_refused": true,
+    "cross_check": "Changed chain labels to R and P, added 700 to group IDs and 10000 to atom IDs with MolSysMT. Selected again and mapped back. All residue contact counts and mechanical rows at both cutoffs were unchanged. There is one receptor copy. Reversed the order of retained nodes in every relaxed reduction and checked all receptor pair values. Decimal arithmetic verified all 504 contrast entries and control comparisons.",
+    "diagnostics": "Low average degree warnings for the synthetic path, pendant and bridge were expected. The analytic and one-zero-mode checks passed.",
+    "checks": [
+      "ruff check --no-cache .",
+      "ruff format --check --no-cache .",
+      "python -B devtools/devguide_index.py --check"
+    ],
+    "test_command": "python -B -m pytest --receptor=llm -p no:cacheprovider tests/test_aurora_a_partner.py tests/test_aurora_a_tpx2_pilot.py tests/test_aurora_a_transfer_validation.py tests/test_aurora_a_response_scales.py tests/test_communication.py tests/test_site_assessment.py tests/test_site_pharmacophores.py tests/test_matched_sites.py tests/test_residue_matched_sites.py tests/test_response_transfer_panel.py tests/test_state_population.py tests/test_state_kinetics.py tests/test_thermodynamic_coupling.py tests/test_functional_modulation.py tests/test_import.py tests/test_reporting_protocol.py",
+    "pytest": "9.2.0",
+    "pytest_receptor": "1.2.2",
+    "passed": 134,
+    "scope": "Focused tests in the shared source environment with a locally available published reporter. Full suite, hosted gates and package qualification remain separate."
+  },
+  "separate_checks": {
+    "sabueso": {
+      "commit": "c75be3c192bcb3e2682813fc16fe95f311549909",
+      "version": "0.14.0+310.gda861abc",
+      "operation": "get_tile on live RCSB deposited entries",
+      "tiles": {
+        "1OL7": {
+          "revision": [1, 4, "2024-11-20"],
+          "resolution": {"value": 2.75, "unit": "angstrom"},
+          "polymers": [
+            {
+              "entity_id": "1",
+              "uniprot_ids": ["O14965"],
+              "alignments": [
+                {
+                  "reference_database_name": "UniProt",
+                  "reference_database_accession": "O14965",
+                  "aligned_regions": [{"entity_beg_seq_id": 1, "ref_beg_seq_id": 122, "length": 282}]
+                }
+              ]
+            }
+          ]
+        },
+        "1OL5": {
+          "revision": [1, 4, "2024-11-13"],
+          "resolution": {"value": 2.5, "unit": "angstrom"},
+          "polymers": [
+            {
+              "entity_id": "1",
+              "uniprot_ids": ["O14965"],
+              "alignments": [
+                {
+                  "reference_database_name": "UniProt",
+                  "reference_database_accession": "O14965",
+                  "aligned_regions": [{"entity_beg_seq_id": 1, "ref_beg_seq_id": 122, "length": 282}]
+                }
+              ]
+            },
+            {
+              "entity_id": "2",
+              "uniprot_ids": ["Q9ULW0"],
+              "alignments": [
+                {
+                  "reference_database_name": "UniProt",
+                  "reference_database_accession": "Q9ULW0",
+                  "aligned_regions": [{"entity_beg_seq_id": 1, "ref_beg_seq_id": 1, "length": 43}]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "molsysviewer": {
+      "commit": "a35d909f16cb42950cb1a9e5321ede67f3b203b0",
+      "version": "0.26.0+35.gf33f9701",
+      "TPX2_atoms": 238,
+      "primary_atom_indices": [856, 1321],
+      "pilot_atom_indices": [847, 1315],
+      "note": "Headless new_view and regions.add on the original 1OL5 system. The local OpenCASTp add-on a5422a5 requested the old MolSysView name. Region selections worked there and on a clean add-on archive of 078140c192286741a81726db97151a5cad779c09 with the upstream correction. No rendering or GUI verification."
+    },
+    "pharmacophoremt": {
+      "commit": "e87642491427e6c2d71266f3f553f6ea9656266f",
+      "version": "0.9.0+38.gfbbf1a8",
+      "selection": "1OL5 label chain B, structure and chemical state zero",
+      "included_volume_points": 238,
+      "maximum_coordinate_error": {"value": 0, "unit": "angstrom"},
+      "aromatic_ring": "MolSysMT StructuralInconsistencyError on the unprepared source because connectivity was not declared complete. No chemical inventory inferred. The prepared ethylbenzene control exercised two hypotheses and one matched pose.",
+      "note": "MolSysViewer and PharmacophoreMT checks reported optional beartype absent. No chemistry or display results enter the network calculation."
+    }
+  },
+  "capture": {
+    "schema": "ackredit.attribution@1",
+    "name": "Aurora A TPX2 peptide study",
+    "context": {},
+    "items": [
+      {
+        "id": "dataset:ccd-template:TPO:95a5c0c4850e7d8af01aea1f608cc0b84baf2f6cdc4d78ca01a70217cb83cc40",
+        "type": "dataset",
+        "title": "CCD-derived exact TPO heavy-atom template",
+        "url": "https://files.rcsb.org/ligands/view/TPO.cif"
+      },
+      {
+        "id": "doi:10.1016/S1359-0278(97)00024-2",
+        "type": "article",
+        "title": "Direct evaluation of thermal fluctuations in proteins using a single-parameter harmonic potential",
+        "year": 1997,
+        "doi": "10.1016/S1359-0278(97)00024-2",
+        "authors": ["Bahar, Ivet", "Atilgan, Ali Rana", "Erman, Burak"]
+      },
+      {
+        "id": "doi:10.1063/1.3013558",
+        "type": "article",
+        "title": "Vibrational subsystem analysis: A method for probing free energies and correlations in the harmonic limit",
+        "year": 2008,
+        "doi": "10.1063/1.3013558",
+        "authors": [
+          "Woodcock, H. Lee",
+          "Zheng, Wenjun",
+          "Ghysels, An",
+          "Shao, Yihan",
+          "Kong, Jing",
+          "Brooks, Bernard R."
+        ]
+      }
+    ],
+    "uses": [
+      {
+        "item_id": "dataset:ccd-template:TPO:95a5c0c4850e7d8af01aea1f608cc0b84baf2f6cdc4d78ca01a70217cb83cc40",
+        "used_by": "molsysmt.element.group.amino_acid.get_expected_heavy_atoms",
+        "roles": ["chemical_reference_data"],
+        "context": {"relationship": ["chemical_reference_data"], "version": null}
+      },
+      {
+        "item_id": "doi:10.1016/S1359-0278(97)00024-2",
+        "used_by": "solve",
+        "roles": ["scientific_criterion"],
+        "context": {}
+      },
+      {
+        "item_id": "doi:10.1016/S1359-0278(97)00024-2",
+        "used_by": "get_fluctuations",
+        "roles": ["scientific_criterion"],
+        "context": {}
+      },
+      {
+        "item_id": "doi:10.1016/S1359-0278(97)00024-2",
+        "used_by": "get_relative_fluctuations",
+        "roles": ["scientific_criterion"],
+        "context": {}
+      },
+      {
+        "item_id": "doi:10.1016/S1359-0278(97)00024-2",
+        "used_by": "get_force_constant_matrix",
+        "roles": ["scientific_criterion"],
+        "context": {}
+      },
+      {
+        "item_id": "doi:10.1016/S1359-0278(97)00024-2",
+        "used_by": "reduce",
+        "roles": ["scientific_criterion"],
+        "context": {}
+      },
+      {
+        "item_id": "doi:10.1063/1.3013558",
+        "used_by": "reduce",
+        "roles": ["scientific_criterion"],
+        "context": {}
+      },
+      {
+        "item_id": "doi:10.1063/1.3013558",
+        "used_by": "get_fluctuations",
+        "roles": ["scientific_criterion"],
+        "context": {}
+      },
+      {
+        "item_id": "doi:10.1063/1.3013558",
+        "used_by": "get_relative_fluctuations",
+        "roles": ["scientific_criterion"],
+        "context": {}
+      }
+    ],
+    "usage_tree": {
+      "molsysmt.element.group.amino_acid.get_expected_heavy_atoms": {
+        "items": ["dataset:ccd-template:TPO:95a5c0c4850e7d8af01aea1f608cc0b84baf2f6cdc4d78ca01a70217cb83cc40"],
+        "children": []
+      },
+      "solve": {"items": ["doi:10.1016/S1359-0278(97)00024-2"], "children": []},
+      "get_fluctuations": {"items": ["doi:10.1016/S1359-0278(97)00024-2", "doi:10.1063/1.3013558"], "children": []},
+      "get_relative_fluctuations": {"items": ["doi:10.1016/S1359-0278(97)00024-2", "doi:10.1063/1.3013558"], "children": []},
+      "get_force_constant_matrix": {"items": ["doi:10.1016/S1359-0278(97)00024-2"], "children": []},
+      "reduce": {"items": ["doi:10.1016/S1359-0278(97)00024-2", "doi:10.1063/1.3013558"], "children": []}
+    }
+  },
+  "unit_cross_weight": [
+    {
+      "cutoff": {"unit": "angstrom", "value": 7.5},
+      "relative_units": "dimensionless",
+      "relative": {"A": 0.513779455535, "B": 0.593859900427, "I": 0.593514510425, "C": 0.582620661843},
+      "control_median": 0.046521538034999185,
+      "controls_below_primary": 1,
+      "exceeds_median": false,
+      "exceeds_implicit": true
+    },
+    {
+      "cutoff": {"unit": "angstrom", "value": 10},
+      "relative_units": "dimensionless",
+      "relative": {"A": 0.216187940648, "B": 0.240729680445, "I": 0.238127671568, "C": 0.238399440567},
+      "control_median": 0.026991554629358875,
+      "controls_below_primary": 0,
+      "exceeds_median": false,
+      "exceeds_implicit": false
+    }
+  ],
+  "decision": "The primary decrease fell below the control median at both cutoffs for all three weights. At 10 angstroms it was also smaller than with implicit reinforcement at unit weight. No independent functional verdict. Retain the result as peptide calibration under #41."
+}

@@ -473,12 +473,15 @@ per side. At 4.5 Å a Met13 alternative tied the third and fourth
 pockets. Retain reference sizes, tied ranks and the
 [#35 expansion criteria](site_recovery_references.md#when-to-expand).
 
-**Proposed partner comparison under [#41](https://git.uibcdf.org/MolI/allomt/issues/41).**
-Does explicitly including the bound partner improve the interpretation
-of a response at a distant functional site? Choose a mapped system and
-specify the intervention, observable, comparator and exclusions before
-scoring. The [Aurora A and TPX2 observations](aurora_a_tpx2_pilot.md)
-can inform calibration. A prediction would need an independent comparison.
+**Partner comparisons under [#41](https://git.uibcdf.org/MolI/allomt/issues/41).**
+In the [Aurora A calibration](aurora_a_partner.md), adding mobile TPX2
+decreased the relative fluctuation of Leu225 and Ser284 less than the
+matched median. The difference between crystal geometries outweighed
+this decrease. Can a projected distance variance and an explicit model
+of the reporter distinguish the two effects in a matched experiment?
+Keep any new analysis on these observations exploratory. Seek independent
+data with matched phosphorylation, construct and nucleotide. Small
+molecules and protein partners need their own maps and controls.
 
 **Proposed follow-up under [Q02](DESIGN_QUESTIONS.md#q02--functional-reference-and-modulation-direction).**
 Can paired observations establish how much a transferred response

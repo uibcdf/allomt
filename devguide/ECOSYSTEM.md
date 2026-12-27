@@ -31,6 +31,102 @@ conceptual approaches/applications. Accepted scientific objectives can depend on
 operations owned elsewhere. Integration interest does not create a dependency,
 an adapter, a received provider API or a second implementation of provider work.
 
+## Aurora A and TPX2
+
+The [peptide comparison](aurora_a_partner.md) exercised the following
+public operations on 26 December 2026. AlloMT chose the reporter, control
+pairs, contrasts and decision rule. Only the first three rows enter the
+[coordinate replay](../examples/_aurora_a_partner.py). The [receipt](validation/aurora_a_partner_execution.json)
+identifies the source snapshots and records the separate checks.
+
+| Provider | Operation and result | What to reuse |
+| --- | --- | --- |
+| MolSysMT | `convert`, `get` and `structure.get_distances` identified the frame, 261 common receptor nodes and 29 TPX2 nodes. PyUnitWizard converted distances to angstroms. | Map by chain, residue and atom identity before comparing node positions. In 1OL7, label chain B is ADP. In 1OL5, B is the peptide. |
+| BindingMT | `calculate_interface_contacts` found 487 heavy-atom pairs at 4.5 Å. We kept the counts by residue pair. | Exclude direct contacts independently of the elastic model. No energy evaluation was requested. |
+| ElastNetMT | `GaussianNetworkModel`, `get_relative_fluctuations`, `get_fluctuations` and `reduce` compared the isolated kinase, stronger receptor springs and mobile peptide. | Keep the receptor reference constant. Compare pair fluctuations before interpreting a raw diagonal. |
+| Sabueso | `get_tile` read the deposited RCSB inventories. Both kinase constructs map to O14965 residues 122–403. The peptide maps to Q9ULW0 residues 1–43. | Check entry revision, construct and coverage. Its [AURKA–TPX2 prediction example](https://git.uibcdf.org/MolI/sabueso/src/commit/c75be3c192bcb3e2682813fc16fe95f311549909/devguide/evidence/prediction_confidence_receiving_20261211.md) has separate token and confidence axes. It supplied no experimental coordinates here. |
+| PharmacophoreMT | `modeler.get_features` mapped all 238 included-volume points to their source atoms. The aromatic-ring request required complete connectivity. | Use the geometric inventory as an atom map only. The [prepared control](../examples/site_to_pharmacophore.py) verified two chemical hypotheses and one matched pose separately. |
+| MolSysViewer | `new_view` and `view.regions.add` preserved the peptide and the two reporter selections in Python. | Reuse the same system for inspection. Rendering and interaction require separate verification. |
+
+### Inspect the mapped selections
+
+Use the [pinned structure](shared_development_data.md) in the recorded
+development environment. The expected region sizes are 238, 2 and 2.
+Run `view.show()` in a notebook to inspect them and `view.close()` when
+finished. These steps are optional for the scientific comparison.
+
+```python
+from pathlib import Path
+
+import molsysmt as msm
+import molsysviewer as msv
+from pharmacophoremt.modeler import get_features
+
+path = Path("/fast_data_2/MolI/allomt/local_data/structures/1OL5.cif")
+system = msm.convert(path, to_form="molsysmt.MolSys", structure_indices=0)
+indices = msm.select(system, selection="chain_id=='B'")
+inventory = get_features(
+    system,
+    selection=indices,
+    structure_index=0,
+    chemical_state=0,
+    features=["included volume"],
+)
+assert [feature["atom_indices"][0] for feature in inventory["features"]] == list(
+    indices
+)
+
+view = msv.new_view(system, structure_indices=0)
+for name, selection, color in [
+    ("TPX2", "chain_id=='B'", "teal"),
+    (
+        "reporter",
+        "chain_id=='A' and group_id in ['225','284'] and atom_name=='CA'",
+        "orange",
+    ),
+    (
+        "pilot",
+        "chain_id=='A' and group_id in ['224','283'] and atom_name=='CA'",
+        "purple",
+    ),
+]:
+    region = view.regions.add(selection=selection, tag=name, representation="spacefill")
+    region.set_color(color)
+    print(name, len(region.atom_indices))
+```
+
+The two primary atom indices are 856 and 1321. The pilot uses 847 and
+1315. These are zero-based positions in the full 1OL5 source. Loading
+a subset first may change the indices.
+
+A request for `features=["aromatic ring"]` on the same input raised
+`StructuralInconsistencyError` because the chemical graph was incomplete.
+Only the N atom of Leu22 is present. Glu36 lacks its side chain beyond
+CB. Treating 7–21 or 30–35 as complete standalone peptides would also
+require a terminal OXT absent at both cuts. We retained the original
+coordinates without inventing ends or chemical states. Use
+`bindingmt.build_interface_pharmacophore` only after characterizing
+supported native interactions on a prepared system. A distance list
+alone cannot supply that input.
+
+### Check the deposited identity online
+
+The following Sabueso call contacts RCSB. Check the revisions against
+the recorded IDs before reusing the conclusions. The [offline replay](aurora_a_partner.md#checks-and-reproduction)
+has no network dependency.
+
+```python
+import sabueso
+
+for code in ("1OL7", "1OL5"):
+    entry = sabueso.get_tile("pdb_id:" + code).to_dict()
+    inventory = entry["inventory"]
+    print(code, inventory["revision"], inventory["status"])
+    for entity in inventory["entities"]:
+        if entity["kind"] == "polymer":
+            print(entity["uniprot_ids"], entity["alignments"])
+```
+
 ## Support and developer tools
 
 | Provider | Responsibility and integration boundary |

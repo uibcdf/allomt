@@ -1,14 +1,14 @@
 ---
 summary: Test whether an explicit mobile partner helps explain a remote functional response.
 issue: MolI/allomt#41
-status: active
+status: partial
 opened: 2026-12-26
 closed:
 severity: medium
-verification: inspected
+verification: reproduced
 area: [mechanics, validation]
-guard:
-normative:
+guard: tests/test_aurora_a_partner.py
+normative: devguide/aurora_a_partner.md
 blocked_by: []
 supersedes: []
 ---
@@ -71,3 +71,23 @@ Reject mismatched maps or units. A missing state or failed check cannot
 support a decision. Preserve negative comparisons. Require a portable
 replay and tests. Leave broader partner classes and independent functional
 validation open under #41.
+
+## Peptide result on 26 December 2026
+
+The [Aurora A comparison](../aurora_a_partner.md) failed the mechanical
+criterion. The fractional decrease at Leu225 and Ser284 was smaller than
+the median over ten matched pairs at both cutoffs and all three interface
+weights. Implicit reinforcement gave a larger decrease at 10 Å. At the
+same cutoff, Ser283 in the pilot pair contacted Lys39 of TPX2 directly.
+Changes between the two crystal geometries outweighed the decrease
+from adding mobile TPX2. The [receipt](../validation/aurora_a_partner_execution.json)
+and [regression tests](../../tests/test_aurora_a_partner.py) retain both
+results and their controls.
+
+Independent functional support remains undetermined. A compatible
+experiment would need the same chemistry, construct and reporter model.
+Keep the [provider boundaries](../ECOSYSTEM.md#aurora-a-and-tpx2) and
+retain this negative example when extending the comparison. Specify the
+maps, controls and observables separately for a small ligand and a protein
+partner. A change in reporter, resolution or protocol on these structures
+would be exploratory.

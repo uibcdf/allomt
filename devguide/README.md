@@ -23,6 +23,10 @@ The separate [paired-replicate proposal](ROADMAP.md#next-scientific-questions)
 concerns uncertainty in the improvement over a control.
 [Pending proposals](pending_proposals/README.md) · [Pending bugs](pending_bugs/README.md)
 
+The [Aurora A peptide comparison](aurora_a_partner.md) separates the
+effect of the bound kinase coordinates from the mechanical effect of
+adding TPX2. See the [six provider checks](ECOSYSTEM.md#aurora-a-and-tpx2)
+for molecular identities, interfaces, networks, chemistry and inspection.
 The [Aurora A application pilot](aurora_a_tpx2_pilot.md) compares two
 predictions for a published loop population and shows how to repeat the
 calculation with the observation withheld. The [follow-up](aurora_a_transfer_validation.md)

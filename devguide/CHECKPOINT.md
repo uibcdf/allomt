@@ -1,7 +1,13 @@
 # AlloMT development checkpoint
 
-**2026-12-26 · After the protein conformation comparison.** Keep one hit per
-side as the default when [interface recovery](interface_site_recovery.md)
+**2026-12-26 · After the first peptide comparison.** Explicit TPX2
+reduced the modelled fluctuation at the Aurora A reporter less than at
+most matched pairs. The [peptide comparison](aurora_a_partner.md) gives
+the negative result and the [provider examples](ECOSYSTEM.md#aurora-a-and-tpx2)
+show how to inspect the structures. The [#41 receipt](validation/aurora_a_partner_execution.json)
+records source revisions, tests and the verified input files.
+
+Keep one hit per side as the default when [interface recovery](interface_site_recovery.md)
 is requested. Across [three contact distances](interface_distance.md)
 no hemoglobin pocket recovered both sides. In transthyretin, the
 [75% recall rule](subunit_recall.md) moved the winner from rank three
@@ -25,7 +31,7 @@ Compare the [pending proposals](pending_proposals/README.md) and
 
 | Work and status | First action | Decision to record |
 | --- | --- | --- |
-| [#41 · Proposed partner comparison](https://git.uibcdf.org/MolI/allomt/issues/41) | Identify one system with a bound partner and a measurable response at a remote site. The [Aurora A pilot](aurora_a_tpx2_pilot.md) offers a calibration case. | Specify the intervention, reporter, comparator and exclusions before testing a prediction. Keep previously inspected observations for development. |
+| [#41 · Peptide calibration complete](pending_proposals/aurora_a_partner.md) | [Replay the fixed comparison](aurora_a_partner.md#checks-and-reproduction). Look for independent data with matching chemistry and a measured distribution of the same observable. | Keep the sign of the geometry change separate from the effect of adding a partner. Prespecify the next comparison by partner class. |
 | [#42 · Protein comparison complete](archive/ttr_protein_alternates.md) | [Replay the 24 changes](ttr_protein_alternates.md#reproduce) against the four ligand positions. | For interface recovery, report the reference size per side and any tie spanning the rank cutoff. |
 | [#3 · Continuing design discussion](https://git.uibcdf.org/MolI/allomt/issues/3) | For the proposed uncertainty study, look for experiment identifiers linking the four observations within each independent replicate. | Specify the endpoint, the acceptable error and the smallest useful gain over the control before scoring. [Open question Q02](DESIGN_QUESTIONS.md#q02--functional-reference-and-modulation-direction) |
 | [#4 · UI review overdue](https://git.uibcdf.org/MolI/allomt/issues/4) | Diego's December 15 review date has passed. Check Announcements and Ideas formats and the General and Ideas forms while signed in. | Record what rendered in #4 and update the [catalog follow-up](discussions.md#observation-limits-and-remaining-receiving). |
@@ -53,7 +59,7 @@ minimum gain and method for estimating uncertainty remain open.
 ## What changed since December 5
 
 The [capability guide](CAPABILITIES.md) maps 56 public functions to their
-inputs and outputs. The [cookbook](COOKBOOK.md) covers 45 runnable examples.
+inputs and outputs. The [cookbook](COOKBOOK.md) covers 46 runnable examples.
 Start with the [component boundaries](COMPONENT_RESPONSIBILITIES.md) when a
 case needs structural, binding or state data from another package.
 

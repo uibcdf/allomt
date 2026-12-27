@@ -89,3 +89,6 @@ apo baseline means that this baseline underestimates the observation.
 improved on their baselines but missed the prespecified error limits.
 Independent confirmation with this same reporter remains open. A question
 about catalytic output requires a matched activity measurement.
+The [peptide comparison](aurora_a_partner.md) finds a direct network
+contact between Ser283 and TPX2 Lys39 at 10 Å. It therefore uses a
+different primary pair to examine a remote mechanical response.
