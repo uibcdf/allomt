@@ -1,0 +1,111 @@
+{
+  "issue": "MolI/allomt#45",
+  "parent": "MolI/allomt#41",
+  "scope": "Protein partner calibration. The published binding result, construct differences, heavy-atom contacts and reporter clearances were inspected before scoring.",
+  "source": "https://files.rcsb.org/download/{code}.cif",
+  "structures": {
+    "2YDV": {
+      "sha256": "6957703aa88ede652c5e9d8850193c7ccd4348e7c54fe34f7f2867b1a8ec664f",
+      "doi": "10.1038/nature10136",
+      "resolution_angstrom": 2.6
+    },
+    "5G53": {
+      "sha256": "3e1d9276bd071b419d9842da784d5c53b28e074167553d831ce08ef1e46555c9",
+      "doi": "10.1038/nature18966",
+      "resolution_angstrom": 3.4
+    }
+  },
+  "selection": {
+    "model_index": 0,
+    "chains": "mmCIF label_asym_id. Use author residue numbers. Only observed heavy atoms, no missing-atom reconstruction, symmetry expansion, tags, GDP, detergent, solvent or membrane.",
+    "columns": ["entry", "receptor", "NEC_400", "mini_Gs"],
+    "assemblies": [["2YDV", "A", "B", null], ["5G53", "A", "E", "C"], ["5G53", "B", "H", "D"]],
+    "receptor_range": [1, 308],
+    "common_receptor": [[6, 146], [159, 207], [224, 305]],
+    "common_partner": [[40, 61], [208, 224], [239, 254], [265, 365], [369, 393]],
+    "substitutions_in_reference": {"48": ["LEU", "ALA"], "54": ["ALA", "LEU"], "65": ["THR", "ALA"], "89": ["GLN", "ALA"]},
+    "agonist_atoms": [
+      "C5'",
+      "O5'",
+      "N5'",
+      "C51",
+      "C52",
+      "C4'",
+      "O4'",
+      "C3'",
+      "O3'",
+      "C2'",
+      "O2'",
+      "C1'",
+      "N9",
+      "C8",
+      "N7",
+      "C5",
+      "C6",
+      "N6",
+      "N1",
+      "C2",
+      "N3",
+      "C4"
+    ]
+  },
+  "contacts": {
+    "unit": "angstrom",
+    "cutoffs": [4, 4.5, 5],
+    "rule": "Use all observed receptor residues within the range before intersecting CA maps. Require nonempty disjoint receptor footprints, no direct NECA to mini-Gs contact, and both anchors contacting NECA at every threshold. Report uncovered positions."
+  },
+  "binding": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4979997/",
+    "doi": "10.1038/nature18966",
+    "xml": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4979997/fullTextXML",
+    "figure": "1b",
+    "assay": "NECA competition against [3H]ZM241385 at wild-type human A2A in HEK293-F membranes",
+    "NaCl_mM": 100,
+    "mini_Gs_uM": [0, 25],
+    "Ki_nM": [4600, 430],
+    "reported_plus_minus_nM": [300, 80],
+    "experiments": 3,
+    "replicates_per_experiment": 2,
+    "interpretation": "Report the ratio of apparent Ki without and with mini-Gs, and extreme ratios using the printed errors. No confidence level or variance-to-affinity mapping."
+  },
+  "reporters": {
+    "primary": [88, 253],
+    "secondary": [253, 278],
+    "identities": {"88": "THR", "253": "ASN", "278": "HIS"},
+    "observable": "Dimensionless projected CA distance variance across NECA contacts in helices 3 and 6, then 6 and 7. Report the structural distance shift separately."
+  },
+  "model": {
+    "provider": "ElastNetMT AnisotropicNetworkModel",
+    "cutoffs_angstrom": [12, 14],
+    "engine": "vectorized",
+    "pbc": false,
+    "unit": "dimensionless",
+    "modes": "all",
+    "tolerance": 1e-08,
+    "weights": [0.5, 1, 2],
+    "roles": {
+      "A": "2YDV common CA, without mini-Gs",
+      "B": "5G53 common receptor CA, without mini-Gs",
+      "I": "B plus the unit cross-edge budget spread uniformly over existing receptor edges within the mini-Gs footprint",
+      "C": "B plus mobile mini-Gs CA. Scale only the cross edges."
+    },
+    "variants": {
+      "primary": "All observed partner CA. NECA defines the site but is omitted as a mechanical node in every state.",
+      "agonist": "Also include the 22 mobile NECA heavy atoms in all states. Unit interface weight.",
+      "common": "Use only partner CA mapped in both copies, without NECA. Unit interface weight."
+    }
+  },
+  "controls": {
+    "caliper_angstrom": 5,
+    "exclude_sequence": 4,
+    "minimum": 5,
+    "limit": 10,
+    "descriptors": [
+      "CA distance",
+      "first CA to nearest observed mini-Gs CA",
+      "second CA to nearest observed mini-Gs CA"
+    ],
+    "criterion": "For each reporter rank ordered controls by total squared descriptor error over both copies, then author numbers. Require all six errors within the caliper. Exclude residues in any 5 angstrom site, within four sequence positions of any anchor or within the largest network cutoff of mini-Gs in either copy. No reused endpoints within a panel. Freeze controls across variants."
+  },
+  "decision": "For the primary reporter require spatial separation, no direct spring to mini-Gs and a fractional decrease from B to unit C exceeding zero, the matched median and the decrease to I by more than tolerance in each copy at both cutoffs. Withhold the aggregate for direct contact or overlap. Report secondary, weight, common-coverage and NECA sensitivities separately. Geometry and assay values do not enter this test. No functional prediction."
+}
