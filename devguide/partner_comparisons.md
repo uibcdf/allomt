@@ -46,10 +46,23 @@ agreement separately. Each can be measured while the others remain open.
    affinity, activity or state population needs a model for that
    observable and its own controls.
 
-A useful next case would supply an independent pair of distance
-distributions for the same construct, labels and background with and
-without the partner. Before reading the held-out effect, specify a
-mapping to the reporter, an error limit and a minimum gain over both
-simpler models. Record whether the observations support that gain
-across their uncertainty range. Keep an unresolved comparison visible
-when an endpoint is missing or directly contacted.
+## Check the attainable gain
+
+The [held-out probe test](mbp_probe.md) used a different pair in MBP
+and two acceptor chemistries. Before inspecting the measurements, the
+[forecast script](../examples/forecast_mbp_probe.py) calculated the
+largest simultaneous gain against the baselines. With absolute error
+on a common scale, take the distance from the forecast to its closest
+baseline. This bound follows from the triangle inequality and is
+attained when the observation equals the forecast. For log ratios,
+exponentiate this distance to get a factor. Perform the check separately
+for each required condition. A favourable bound leaves the outcome open.
+A bound below the required minimum rules out that gain for the condition.
+
+Preserve a failed feasibility check and the planned comparison. Keep
+the error and gain limits fixed once a prediction is committed. Report
+agreement across the observation range, and withhold a remote conclusion
+if a reporter is missing or directly contacted. Both new MBP measurements
+are now development data. An independent protein test still needs matching
+constructs and assay conditions, an explicit model of the reporter and
+an unseen result.

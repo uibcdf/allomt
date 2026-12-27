@@ -38,6 +38,9 @@ antibody binding measurement to the receptor surface.
 In [A2A with mini-Gs](a2a_minigs.md), the agonist and protein sites
 are spatially separate. Binding affinity changes while the model
 response falls below the matched median in both crystal copies.
+The [held-out MBP probe test](mbp_probe.md) separates the forecast from
+the experimental readings. It shows how to check the largest possible
+improvement over simpler models before consulting the measurement.
 
 The [Aurora A application pilot](aurora_a_tpx2_pilot.md) compares two
 predictions for a published loop population and shows how to repeat the

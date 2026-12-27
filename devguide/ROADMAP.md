@@ -500,10 +500,17 @@ separate. The affinity change supplies functional evidence while
 both projected distance responses fall below their matched medians.
 Map both interfaces before dropping unmatched positions. The
 [four calibrations](partner_comparisons.md) now cover small ligands,
-peptides and proteins. The next prediction needs an independent
-observable with matching construct, labelling and conditions. Specify
-the mapping to the probe and the gain required over both simpler
-models before inspecting the held-out result.
+peptides and proteins.
+
+The [held-out MBP forecast](mbp_probe.md) predicted broadening for two
+new acceptors but underestimated both ratios. Its gain over all baselines
+could never reach the prespecified factor of 1.02. Check
+[attainable gain](partner_comparisons.md#check-the-attainable-gain) before
+opening the next outcome. Test a mapping with state-dependent probe
+positions and compare its contribution with the change caused by adding
+mobile partner nodes. These MBP plots are now development data. Reserve
+another receptor with matched labels, constructs and conditions for
+independent validation.
 
 **Proposed follow-up under [Q02](DESIGN_QUESTIONS.md#q02--functional-reference-and-modulation-direction).**
 Can paired observations establish how much a transferred response

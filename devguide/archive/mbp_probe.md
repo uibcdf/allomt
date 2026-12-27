@@ -1,14 +1,14 @@
 ---
 summary: Predict a withheld MBP distance width ratio for two new acceptor chemistries.
 issue: MolI/allomt#46
-status: open
+status: resolved
 opened: 2026-12-26
-closed:
+closed: 2026-12-26
 severity: medium
-verification: asserted
+verification: reproduced
 area: [mechanics, validation]
-guard:
-normative:
+guard: tests/test_mbp_probe_score.py
+normative: devguide/mbp_probe.md
 blocked_by: []
 supersedes: []
 ---
@@ -71,3 +71,22 @@ Commit a verifiable forecast before reading the measurements. Preserve
 negative or unresolved results. Require a standard-library replay,
 a coordinate check, a traceable comparison with the primary article,
 tests, and an execution record.
+
+## Result
+
+The [forecast commit](https://git.uibcdf.org/MolI/allomt/src/commit/06c3acb0c63a8efb4d10aa345ed22b7ec76d68cd)
+predicted ratios of 1.042 and 1.134. Neither cutoff allowed a gain
+factor of 1.02. After committing and pushing that forecast, we inspected
+the average symbols in the two plots. The [readings](../validation/mbp_probe_readings.json)
+gave approximately 1.92 and 1.79. The prediction missed the error
+limit at both cutoffs across the graphical sensitivity range. Geometry
+alone was closer. The [study](../mbp_probe.md) explains why positive
+cross-edge weights cannot resolve this deficit with the assumed mapping.
+
+The [forecast guard](../../tests/test_mbp_probe_forecast.py) rebuilds
+the forecast without experimental readings. The
+[score guard](../../tests/test_mbp_probe_score.py) rejects an altered
+forecast, checks the four comparisons and withholds a conclusion for
+direct contact or missing averages. The [receipt](../validation/mbp_probe_execution.json)
+records both source checks. An unseen receptor is still required for
+protein-level validation.

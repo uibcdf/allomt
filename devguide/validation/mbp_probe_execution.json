@@ -1,0 +1,224 @@
+{
+  "issue": "MolI/allomt#46",
+  "execution_date": "2026-12-26",
+  "protocol_commit": "d8f0a17ddcb5a9ee8987c21764047c4279bcfa7e",
+  "forecast_commit": "06c3acb0c63a8efb4d10aa345ed22b7ec76d68cd",
+  "source_commit": "34b0306b949352eafee8dfe099ddfa637201c263",
+  "masking": "During selection, text and metadata were filtered to identify probes, conditions, panel captions and sample counts. Widths, marker locations and the direction of change were withheld. The forecast was committed and pushed before the first inspection of the plots. This retrospective test reuses the protein and laboratory of #44.",
+  "sha256": {
+    "devguide/validation/mbp_probe_protocol.json": "ba8dd8e35305fb4a93cf14f7c2e5d86f8a0bba2126b51c9cc70f0708c9d0e791",
+    "examples/_partner_mechanics.py": "899ab943a377e3dc36deac47300df6efd78dc6a83ad27312f6927c72bef65c50",
+    "examples/_mbp_maltose.py": "df865a1c43e37183fb13c5f1f8a9528e29598915043a2e97aedd0461ce1a6c23",
+    "examples/replay_mbp_maltose.py": "c25e2f7867df9747e37862bd4d8595cc8fd74c03ee8fb0d63b39907e12e1e67c",
+    "examples/_mbp_probe.py": "7625b4fd39a131942030600666eaf9fb06708c18876d2d72d882d6deefde94e8",
+    "examples/forecast_mbp_probe.py": "1c7eb1a5598edf4a11fbfafa2096bc00a71125fce2501dede1ce1c5ef1b7edbb",
+    "tests/test_mbp_probe_forecast.py": "e0c541c0e52d6a173fb1d8ebea7c4206035dea6a6649abb5aa7d5f9ab05d9841",
+    "devguide/validation/mbp_probe_mechanics.json": "ea77244034ec7805fd18c4d5ddb1cfe4aaaf6f8d9803a245c7f689f138e6f30c",
+    "devguide/validation/mbp_probe_forecast.json": "8f779fd321d7f6b5717bff765866e6dddfd481f51e71f23f31bddef8d115857e",
+    "devguide/validation/mbp_probe_readings.json": "ae6de1ac57abd5ba43ee8d0ad5efb7e4be4eeaac8b4ac366b4c42b7ae504f24d",
+    "examples/_mbp_probe_panels.py": "89922ab3a61481d2808890070b8914ac899717ed2242128662ee853a11ceb9a0",
+    "examples/score_mbp_probe.py": "8f2f068d9d5d5803ec01d07c7ab44384a3871fdf7ccf3211b777c1306ab8c05f",
+    "tests/test_mbp_probe_score.py": "524bc53cd470574eaf2ab29083612453c06e4764984ee6e9710b3b97e3281294"
+  },
+  "report_sha256": "3eb5db911101be4dc5306b5858f1f8304b71973c4c308b14d029c0774e90bd06",
+  "shared_inputs": {
+    "root": "/fast_data_2/MolI/allomt/local_data",
+    "structure_url": "https://files.rcsb.org/download/{code}.pdb",
+    "references": ["https://depts.washington.edu/stollgrp/publication/2024_zagotta_et_al/2024_zagotta_et_al.pdf"],
+    "sha256": {
+      "structures/1OMP.pdb": "847028850318dae7726ef7e7c8b8100b434ed60efd0ac75063bb563bd6889f94",
+      "structures/1ANF.pdb": "1b9545776b2c1d53895215af3ab29c3e798f642eccf451c24fc291d2a647a0f7",
+      "references/mbp_probe/zagotta2024.pdf": "0405df34cad0ea1186801ad72ff9af0c35db350cd65ce0524e449d90dbcc41b9"
+    },
+    "retention": "AlloMT maintainers retain the two MBP structures already used under #44 and the author-hosted journal pre-proof under #46. Review on article, structure, provider or protocol changes."
+  },
+  "screening": {
+    "excluded": "3ETQ chain A residue 563 to cAMP, within the 12 angstrom network cutoff.",
+    "source": "https://files.rcsb.org/download/3ETQ.pdb",
+    "sha256": "41fe4455d46d50a8e6b48fae588e9a18eb1d4be711444c7b4e8efc9377f8ecbd",
+    "retention": "Temporary candidate screen only."
+  },
+  "environment": {
+    "profile": "MolI_dev@3.14",
+    "python": "3.14.10",
+    "platform": "Linux x86_64",
+    "molsysmt_commit": "942c8483cfcd63ad5dc864c6caf76323359f27c1",
+    "molsysmt_runtime_version": "0.23.0+1045.gbe9aadc06",
+    "molsysmt_rust_sha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce",
+    "pyunitwizard_commit": "e26492d6eace02d64307b99e214d533be41fffe6",
+    "pyunitwizard_runtime_version": "0.29.5+5.g4b68ca4",
+    "elastnetmt_archive": "ef376ef07f1d6bdc6edf22191d323d86a8744622",
+    "elastnetmt_rust_sha256": "0af3a8168f86540a06598e55db39ca2360256bee46c46f4c4cb2293f000cf449",
+    "native_threads": 1,
+    "elastnetmt_runtime_version": "0.3.1",
+    "bindingmt_runtime_version": "0.4.0+106.gdca11bff",
+    "ackredit_commit": "a95a95beece69748e1d5c5d936a7d4e58a1e786a",
+    "ackredit_runtime_version": "0.12.2+6.g7b4814d",
+    "numpy": "2.5.5",
+    "note": "Source receiving in MolI_dev. Imported clean package archives of BindingMT and ElastNetMT with the local ElastNetMT native extension. The other providers came from the shared environment. Existing sibling working trees were preserved.",
+    "bindingmt_archive": "bc40121693131cc9904779cec7f6821bfdc0afcd"
+  },
+  "verification": {
+    "forecast": "The forecast-only archive has no reading file. Standard library replay and a new --structures run in that archive reproduced the committed JSON byte for byte. Compared all coordinate inputs at absolute tolerance 1e-8 before replaying the frozen observations.",
+    "physical_checks": "14 ANM evaluations at 12 and 14 angstrom, each on 11 pairs. Checked six rigid modes, identical receptor edges and weight budgets. All 88 mobile pair projections matched balanced-force extensions and force balance on the relaxed receptor in reverse order.",
+    "standard_units_sensitivity": ["angstrom", "fs"],
+    "policy_preserved": true,
+    "attribution_matched": true,
+    "figure_check": "Rechecked the graphical means and 12 vertical ticks in PDF objects 109 and 125. A separate pixel scan at RGB thresholds 32, 80, 128 and 192 placed each mean within half a pixel of the recorded centre. Both source-backed and portable reports matched byte for byte.",
+    "cross_check": "Independent Cartesian checks on 1ANF recovered the observed contact sets, clearances, 5750 candidate controls, ten selected pairs and network edge counts. Recomputed 24 width predictions from variances and checked error and gain bounds at 101 ratios per comparison.",
+    "existing_output_refused": true,
+    "checks": [
+      "ruff check --no-cache .",
+      "ruff format --check --no-cache .",
+      "python -B devtools/devguide_index.py --check"
+    ],
+    "test_command": "python -B -m pytest --receptor=llm -p no:cacheprovider tests/test_mbp_probe_score.py tests/test_mbp_probe_forecast.py tests/test_a2a_minigs.py tests/test_mbp_maltose.py tests/test_pdz3_partner.py tests/test_aurora_a_partner.py tests/test_aurora_a_response_scales.py tests/test_aurora_a_transfer_validation.py tests/test_response_transfer_panel.py tests/test_thermodynamic_coupling.py tests/test_functional_modulation.py tests/test_communication.py tests/test_site_assessment.py tests/test_matched_sites.py tests/test_residue_matched_sites.py tests/test_import.py tests/test_reporting_protocol.py",
+    "pytest": "9.2.0",
+    "pytest_receptor": "1.2.2",
+    "passed": 137,
+    "scope": "Focused local Linux source tests with the published pytest reporter. Hosted execution, full suite and package qualification remain separate."
+  },
+  "predictions": [
+    {
+      "cutoff": 12,
+      "width_ratio": 1.0415487969558896,
+      "max_gain_factor": 1.002462791409768,
+      "gain_possible": false
+    },
+    {
+      "cutoff": 14,
+      "width_ratio": 1.13387041511167,
+      "max_gain_factor": 1.0034078846867307,
+      "gain_possible": false
+    }
+  ],
+  "observations": {
+    "Ru": {
+      "panel": "2C",
+      "n": [14, 14],
+      "widths_angstrom": [2.279670975323149, 4.383078730904818],
+      "reading_error_angstrom": 0.1,
+      "ratio": 1.922680412371134,
+      "sensitivity": [1.799861735222952, 2.056768558951965]
+    },
+    "Fe": {
+      "panel": "4D",
+      "n": [16, 13],
+      "widths_angstrom": [3.1863354037267078, 5.7142857142857135],
+      "reading_error_angstrom": 0.1,
+      "ratio": 1.793372319688109,
+      "sensitivity": [1.7083727083727083, 1.883880056349366]
+    }
+  },
+  "post_score_check": {
+    "geometry_upper_ratio": 1.137734514736066,
+    "lowest_reading_ratio": 1.7083727083727083,
+    "minimum_error_factor": 1.5015565461411884
+  },
+  "passes": false,
+  "capture": {
+    "schema": "ackredit.attribution@1",
+    "name": "MBP probe transfer",
+    "context": {},
+    "items": [
+      {
+        "id": "doi:10.1016/S0006-3495(01)76033-X",
+        "type": "article",
+        "title": "Anisotropy of fluctuation dynamics of proteins with an elastic network model",
+        "year": 2001,
+        "doi": "10.1016/S0006-3495(01)76033-X",
+        "authors": [
+          "Atilgan, Ali Rana",
+          "Durell, Stewart R.",
+          "Jernigan, Robert L.",
+          "Demirel, Melik C.",
+          "Keskin, Ozlem",
+          "Bahar, Ivet"
+        ]
+      },
+      {
+        "id": "doi:10.1063/1.3013558",
+        "type": "article",
+        "title": "Vibrational subsystem analysis: A method for probing free energies and correlations in the harmonic limit",
+        "year": 2008,
+        "doi": "10.1063/1.3013558",
+        "authors": [
+          "Woodcock, H. Lee",
+          "Zheng, Wenjun",
+          "Ghysels, An",
+          "Shao, Yihan",
+          "Kong, Jing",
+          "Brooks, Bernard R."
+        ]
+      },
+      {
+        "id": "doi:10.1371/journal.pcbi.1000544",
+        "type": "article",
+        "title": "Perturbation-response scanning reveals ligand entry-exit mechanisms of ferric binding protein",
+        "year": 2009,
+        "doi": "10.1371/journal.pcbi.1000544",
+        "authors": ["Atilgan, Canan", "Atilgan, Ali Rana"]
+      }
+    ],
+    "uses": [
+      {
+        "item_id": "doi:10.1016/S0006-3495(01)76033-X",
+        "used_by": "get_force_constant_matrix",
+        "roles": ["scientific_criterion"],
+        "context": {}
+      },
+      {
+        "item_id": "doi:10.1016/S0006-3495(01)76033-X",
+        "used_by": "solve",
+        "roles": ["scientific_criterion"],
+        "context": {}
+      },
+      {
+        "item_id": "doi:10.1016/S0006-3495(01)76033-X",
+        "used_by": "get_distance_fluctuations",
+        "roles": ["scientific_criterion"],
+        "context": {}
+      },
+      {
+        "item_id": "doi:10.1016/S0006-3495(01)76033-X",
+        "used_by": "reduce",
+        "roles": ["scientific_criterion"],
+        "context": {}
+      },
+      {
+        "item_id": "doi:10.1063/1.3013558",
+        "used_by": "reduce",
+        "roles": ["scientific_criterion"],
+        "context": {}
+      },
+      {
+        "item_id": "doi:10.1063/1.3013558",
+        "used_by": "get_force_constant_matrix",
+        "roles": ["scientific_criterion"],
+        "context": {}
+      },
+      {
+        "item_id": "doi:10.1016/S0006-3495(01)76033-X",
+        "used_by": "respond_to_force",
+        "roles": ["scientific_criterion"],
+        "context": {}
+      },
+      {
+        "item_id": "doi:10.1371/journal.pcbi.1000544",
+        "used_by": "respond_to_force",
+        "roles": ["scientific_criterion"],
+        "context": {}
+      }
+    ],
+    "usage_tree": {
+      "get_force_constant_matrix": {"items": ["doi:10.1016/S0006-3495(01)76033-X", "doi:10.1063/1.3013558"], "children": []},
+      "solve": {"items": ["doi:10.1016/S0006-3495(01)76033-X"], "children": []},
+      "get_distance_fluctuations": {"items": ["doi:10.1016/S0006-3495(01)76033-X"], "children": []},
+      "reduce": {"items": ["doi:10.1016/S0006-3495(01)76033-X", "doi:10.1063/1.3013558"], "children": []},
+      "respond_to_force": {
+        "items": ["doi:10.1016/S0006-3495(01)76033-X", "doi:10.1371/journal.pcbi.1000544"],
+        "children": []
+      }
+    }
+  }
+}

@@ -1,12 +1,21 @@
 # AlloMT development checkpoint
 
-**2026-12-26 · After the protein partner comparison.**
+**2026-12-26 · After the held-out MBP probe test.**
+The [forecast](mbp_probe.md) predicted width ratios of 1.04 and
+1.13 for the same pair at two network cutoffs. The plotted ratios were
+about 1.92 and 1.79 with two acceptor chemistries. Even a perfect
+observation for the explicit model could not produce the planned gain
+over both simpler models. Use the [gain bound](partner_comparisons.md#check-the-attainable-gain)
+before reading another held-out response. The
+[#46 receipt](validation/mbp_probe_execution.json) separates the
+protocol, forecast and subsequent figure readings.
+
 In [human A2A](a2a_minigs.md), mini-Gs changes the measured NECA
 affinity at a spatially separate site. In both copies the decrease
 in projected variance fell below the median for matched pairs. The
 [#45 receipt](validation/a2a_minigs_execution.json) covers the original
 structures and the comparison with and without mobile NECA.
-The [partner guide](partner_comparisons.md) summarises all four cases.
+The [partner guide](partner_comparisons.md) summarises the four calibrations.
 
 In [maltose-binding protein](mbp_maltose.md), explicit maltose reduced
 the projected distance variance more than at matched pairs. It did
@@ -52,7 +61,7 @@ Compare the [pending proposals](pending_proposals/README.md) and
 
 | Work and status | First action | Decision to record |
 | --- | --- | --- |
-| [#41 · All three partner classes calibrated](pending_proposals/aurora_a_partner.md) | [Replay A2A](a2a_minigs.md#reproduce-the-comparison) and [compare the four cases](partner_comparisons.md). Seek an independent distance distribution for both partner conditions with matched labelling and construct. | Before scoring, fix how the model maps to probe motion, the acceptable error and the minimum improvement over geometry and local reinforcement. |
+| [#41 · Held-out probe comparison complete](pending_proposals/aurora_a_partner.md) | [Replay the prediction and score separately](mbp_probe.md#reproduce-the-comparison). Investigate how probe positions and background variance change between conditions. | Check the attainable gain before measuring agreement. Reserve an unseen reporter on another protein for validation with matching constructs. |
 | [#42 · Protein comparison complete](archive/ttr_protein_alternates.md) | [Replay the 24 changes](ttr_protein_alternates.md#reproduce) against the four ligand positions. | For interface recovery, report the reference size per side and any tie spanning the rank cutoff. |
 | [#3 · Continuing design discussion](https://git.uibcdf.org/MolI/allomt/issues/3) | For the proposed uncertainty study, look for experiment identifiers linking the four observations within each independent replicate. | Specify the endpoint, the acceptable error and the smallest useful gain over the control before scoring. [Open question Q02](DESIGN_QUESTIONS.md#q02--functional-reference-and-modulation-direction) |
 | [#4 · UI review overdue](https://git.uibcdf.org/MolI/allomt/issues/4) | Diego's December 15 review date has passed. Check Announcements and Ideas formats and the General and Ideas forms while signed in. | Record what rendered in #4 and update the [catalog follow-up](discussions.md#observation-limits-and-remaining-receiving). |
@@ -80,7 +89,7 @@ minimum gain and method for estimating uncertainty remain open.
 ## What changed since December 5
 
 The [capability guide](CAPABILITIES.md) maps 56 public functions to their
-inputs and outputs. The [cookbook](COOKBOOK.md) covers 49 runnable examples.
+inputs and outputs. The [cookbook](COOKBOOK.md) covers 51 runnable examples.
 Start with the [component boundaries](COMPONENT_RESPONSIBILITIES.md) when a
 case needs structural, binding or state data from another package.
 

@@ -126,3 +126,14 @@ closes that study. The [comparison guide](../partner_comparisons.md)
 summarises the three partner classes. Independent prediction remains
 open under #41. A suitable experiment would measure distance
 distributions in matched constructs with and without the partner.
+
+## Held-out probes on 26 December 2026
+
+The [#46 study](../mbp_probe.md) committed a prediction before inspecting
+the measured widths for a new probe pair with two chelates. It recovered
+the direction of broadening and underestimated its magnitude. The planned
+minimum improvement was impossible even before reading the data.
+The [archived record](../archive/mbp_probe.md) closes this comparison.
+For the next case, examine how a change of label configuration affects
+the measurement. Check the predicted separation from the baselines
+before inspecting outcomes. Transfer to a new protein remains open.
