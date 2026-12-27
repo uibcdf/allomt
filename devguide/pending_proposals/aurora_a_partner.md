@@ -150,3 +150,15 @@ Check a chemistry-specific distribution for each metal complex on
 MBP. Reserve [SthK](https://elifesciences.org/articles/106892) for
 eligibility screening with measurements masked. Construct match and
 remote reporter suitability remain open.
+
+## Chemistry and covariance on 27 December 2026
+
+The [#48 analysis](../mbp_covariance.md) checks published chiLife
+curves against the predicted transfer efficiencies. The Ru widths
+would require the correlation between additive label and backbone
+contributions to increase after binding. Both correlations could
+be negative. The [archived record](../archive/mbp_covariance.md)
+retains the limits of this interpretation. The Fe efficiency does
+not determine its distance distribution. Look for matched joint
+observations, check the mapping to reported widths and keep outcomes
+masked during independent system selection.

@@ -1,0 +1,123 @@
+{
+  "issue": "MolI/allomt#48",
+  "execution_date": "2026-12-27",
+  "protocol_commit": "468875dba6968a2e935e2b301135ae15b89519a9",
+  "source_commit": "acf7eb4c286547ffa10a3b0b6bf199739599f69b",
+  "scope": "Retrospective MBP comparison on existing data. The published chiLife traces describe Ru only for this pair. No chiLife execution, fitted physical correlations or independent validation.",
+  "report_sha256": "a2d2121b93f8eef49ad460c51034538a31627fdcbbb9579758e67d7db0ab6fe2",
+  "sha256": {
+    "examples/_mbp_probe_panels.py": "29c0ede17437690dc1d15518bbdca01a3c5a478b1093b12f7eee6edb02180c97",
+    "examples/_mbp_covariance_panels.py": "b8a0eec7ce23655e0d67f41a3e4ad1dd366c878543b590a05023cdfb86920d04",
+    "examples/replay_mbp_covariance.py": "e536529d7e770bfd520d8ec973dcf44ff7700eb41826bd0fb8a8da4953b88302",
+    "devguide/validation/mbp_covariance_readings.json": "5f33b9881e56218de9123cf630355f408b064079305e4288a7326c4951c37199",
+    "tests/test_mbp_covariance.py": "cd1b197aaf18a7f02537d98cd1c278dfcb60a2f6e14fb7913c442e9d9696923e",
+    "devguide/validation/mbp_covariance_protocol.json": "20dbaaba0d6e7a35c1ebb5dc3cb01e95f44dbfccd8672bf4789b57cc4e6f3ac8",
+    "examples/replay_mbp_labels.py": "b3894db52853c3b1204458b1170f0ed250cf24e731e4eab823242216851ea2f8",
+    "examples/score_mbp_probe.py": "8f2f068d9d5d5803ec01d07c7ab44384a3871fdf7ccf3211b777c1306ab8c05f",
+    "devguide/validation/mbp_labels_moments.json": "9524e7de1c40aa503180c7c78d0784a9045799879d510cd6236cc3d2610f59f5",
+    "devguide/validation/mbp_labels_protocol.json": "d909a9ec0185e4a9590e9676e2efd602f66c2283bc4fede5b0ac860b82d0aec5",
+    "devguide/validation/mbp_probe_forecast.json": "8f779fd321d7f6b5717bff765866e6dddfd481f51e71f23f31bddef8d115857e",
+    "devguide/validation/mbp_probe_readings.json": "ae6de1ac57abd5ba43ee8d0ad5efb7e4be4eeaac8b4ac366b4c42b7ae504f24d"
+  },
+  "shared_inputs": {
+    "root": "/fast_data_2/MolI/allomt/local_data",
+    "sources": {
+      "references/mbp_probe/gordon2024.pdf": "https://depts.washington.edu/stollgrp/publication/2024_gordon_et_al/2024_gordon_et_al.pdf",
+      "references/mbp_probe/zagotta2024.pdf": "https://depts.washington.edu/stollgrp/publication/2024_zagotta_et_al/2024_zagotta_et_al.pdf"
+    },
+    "sha256": {
+      "references/mbp_probe/gordon2024.pdf": "d45c3bc0df2c87a770065b6bb292ee10140d9dd5f2b40e02612aa9c37b8e3eff",
+      "references/mbp_probe/zagotta2024.pdf": "0405df34cad0ea1186801ad72ff9af0c35db350cd65ce0524e449d90dbcc41b9"
+    },
+    "retention": "AlloMT maintainers retain the two author-hosted journal pre-proofs to verify digitisation. Review with any change of publication, panel reading or experimental protocol."
+  },
+  "environment": {
+    "profile": "MolI_dev@3.14",
+    "platform": "Linux x86_64",
+    "python": "3.14.10",
+    "native_threads": 1,
+    "runtime": "Standard library. The mechanical ratios and orientation moments are pinned AlloMT study inputs. See the #46 and #47 receipts for their generating providers."
+  },
+  "verification": {
+    "command": "python -B -S examples/replay_mbp_covariance.py <new.json> --paper <root>/references/mbp_probe/gordon2024.pdf --measurements <root>/references/mbp_probe/zagotta2024.pdf",
+    "source": "Original RGB streams from panels 1C and 8A in Gordon et al. and 2C and 4D in Zagotta et al. Reading both PDFs and using only the committed observations reproduced the same bytes. Confirmed the Gordon state assignment against Figure 5.",
+    "trace_check": "Separate SciPy 1.18.1 component labelling and NumPy 2.5.5 pixel scans matched 88 solid locations, 45 dash centres, four coloured disks and all 28 Gordon ticks. Replacing disk bounds by coloured pixel centroids changed efficiencies by less than 0.001. SciPy adaptive quadrature agreed with the nominal moments and integrated transfer efficiencies within 1e-9.",
+    "correlation_check": "At each trial scale a separate scalar optimisation calculated the two smallest absolute correlations by direct variance residuals. Across 180 cases at both central and interval readings, the largest difference from the interval solver was below 2e-8. The active width divided by the backbone ratio exceeded the resting width plus the scaled probe difference even at the closest interval edges. Both solutions reconstructed the target intervals in all cases.",
+    "existing_output_refused": true,
+    "checks": [
+      "ruff check --no-cache .",
+      "ruff format --check --no-cache .",
+      "python -B devtools/devguide_index.py --check"
+    ],
+    "ruff": "0.16.5",
+    "pytest": "9.2.0",
+    "pytest_receptor": "1.2.2",
+    "focused_command": "python -B -m pytest --receptor=llm -p no:cacheprovider tests/test_mbp_covariance.py tests/test_mbp_labels.py tests/test_mbp_probe_score.py tests/test_mbp_probe_forecast.py tests/test_mbp_maltose.py tests/test_reporting_protocol.py",
+    "focused_passed": 38,
+    "provider_suite": {
+      "command": "ALLOMT_3LKF_WORKSPACE=<providers> PYTHONPATH=src:<providers>/elastnetmt:<providers>/topomt:<pytest-receptor> python -B -m pytest --receptor=llm -p no:cacheprovider",
+      "sources": "Git archive of the scoring revision and selected provider trees. Checked package origins and SHA-256 of both the existing extension and the 3LKF fixture. Other libraries come from the shared environment.",
+      "elastnetmt_commit": "ef376ef07f1d6bdc6edf22191d323d86a8744622",
+      "elastnetmt_rust_sha256": "0af3a8168f86540a06598e55db39ca2360256bee46c46f4c4cb2293f000cf449",
+      "topomt_commit": "118a74b344b5d050824fbf7c1a28d3569b127034",
+      "3lkf_pdb_sha256": "a93ea31a4001fcd66bf4f3ada9b4038a7d8ac9d944c2b4f2f3ec9398eaa6403c",
+      "passed": 538,
+      "skipped": 0,
+      "elapsed_seconds": 259.76
+    },
+    "scope": "Local Linux source verification. Packaging, hosted CI and the Python matrix remain separate."
+  },
+  "length_unit": "angstrom",
+  "states": ["resting", "active"],
+  "unmodified_Ru_trace": [
+    {
+      "area": 1.0012094470285569,
+      "mean": 39.589948726543504,
+      "sd": 2.9041605927285254,
+      "efficiency": 0.6349433415003054,
+      "efficiency_residual": 0.0004090371691439776,
+      "unsmoothed_sd": 2.726563541962171
+    },
+    {
+      "area": 1.0046916297539878,
+      "mean": 45.545087057059845,
+      "sd": 2.6684309869818588,
+      "efficiency": 0.4356402579690253,
+      "efficiency_residual": -0.0003505431041828655,
+      "unsmoothed_sd": 2.4739692666411557
+    }
+  ],
+  "largest_Ru_efficiency_discrepancy": 0.0004915493488258926,
+  "specific_Fe_distribution": null,
+  "ranges": {
+    "as_plotted": {
+      "comparisons": 30,
+      "common_possible": 0,
+      "min_max_abs_rho_at_means": [0.6168827163464174, 0.6302791620074135],
+      "min_max_abs_rho_with_reading_error": [0.5734484798950578, 0.5891978268949705],
+      "minimum_triangle_gap": 0.822814096013444
+    },
+    "without_kernel": {
+      "comparisons": 30,
+      "common_possible": 0,
+      "min_max_abs_rho_at_means": [0.5828790703256451, 0.6050342786366166],
+      "min_max_abs_rho_with_reading_error": [0.5387246144438851, 0.5628948527988545],
+      "minimum_triangle_gap": 0.8294344776027103
+    },
+    "shared_Ru": {
+      "comparisons": 60,
+      "common_possible": 0,
+      "min_max_abs_rho_at_means": [0.5438741857378584, 0.77901091654024],
+      "min_max_abs_rho_with_reading_error": [0.49591566001310644, 0.7560492032615906],
+      "minimum_triangle_gap": 0.6852351491149182
+    },
+    "shared_Fe": {
+      "comparisons": 60,
+      "common_possible": 0,
+      "min_max_abs_rho_at_means": [0.46568406856290306, 0.5932611192194092],
+      "min_max_abs_rho_with_reading_error": [0.4263472268031077, 0.549634934753467],
+      "minimum_triangle_gap": 0.9486213486381323
+    }
+  },
+  "independent_validation": false
+}

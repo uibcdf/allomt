@@ -180,8 +180,9 @@ mapping from distances to fitted widths.
 
 ## What to test next
 
-Check the metal orientation distribution against a chemistry-specific
-model on MBP. Compare the two measured centres and widths separately.
+The [follow-up](mbp_covariance.md) compares a published Ru distance
+distribution with both measured centres and widths. The corresponding
+distribution for Fe remains open.
 A more flexible future model will need a criterion fixed before seeing
 a new result. Reserve [SthK](https://elifesciences.org/articles/106892)
 as a candidate for an independent protein test under

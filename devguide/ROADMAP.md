@@ -512,10 +512,16 @@ The [probe orientation study](mbp_labels.md) changes the modelled
 variance between states. At fixed coordinates maltose excludes no
 probe orientations. Across ten settings, no independent mixture with
 the original backbone prediction reaches the measured broadening.
-Check the distribution of metal positions for each chelate and the
-mapping to fitted widths. Reserve SthK as a candidate for independent
-validation. Check compatibility with the outcomes masked before
-selecting a reporter or committing another prediction.
+
+The [chemistry comparison](mbp_covariance.md) finds that the
+published Ru distributions also narrow. A model with two additive
+distance contributions would require their correlation to increase
+on binding. A steady-state Fe efficiency cannot determine the width
+of its distribution. Look for a matched Fe distribution and joint
+observations of backbone and probe positions on MBP. Check how the
+fitted widths depend on the measurement model. Keep SthK as a
+candidate for independent validation. Check compatibility with the
+outcomes masked before selecting a reporter or making a forecast.
 
 **Proposed follow-up under [Q02](DESIGN_QUESTIONS.md#q02--functional-reference-and-modulation-direction).**
 Can paired observations establish how much a transferred response

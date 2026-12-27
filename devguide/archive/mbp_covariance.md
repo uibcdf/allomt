@@ -1,14 +1,14 @@
 ---
 summary: Test whether probe and protein motion can jointly account for the MBP widths.
 issue: MolI/allomt#48
-status: open
+status: resolved
 opened: 2026-12-27
-closed:
+closed: 2026-12-27
 severity: medium
-verification: asserted
+verification: reproduced
 area: [mechanics, validation]
-guard:
-normative:
+guard: tests/test_mbp_covariance.py
+normative: devguide/mbp_covariance.md
 blocked_by: []
 supersedes: []
 ---
@@ -58,3 +58,20 @@ results, with no new engine or SthK data.
 Check the original panels, report the available and missing evidence
 per chemistry, derive attainable bounds, retain synthetic controls and
 publish a standard-library replay with tests and an execution record.
+
+## Result
+
+The [study](../mbp_covariance.md) reproduced the two plotted Ru
+efficiency predictions within 0.0005 from the corresponding distance
+curves. The width ratio was about 0.919. A constant correlation fails
+even after removing the smoothing variance and allowing for graphical
+error. The minimum required magnitude in at least one state across
+these Ru comparisons is about 0.54. The data require an increase
+under this model and allow both correlations to be negative.
+
+The [tests](../../tests/test_mbp_covariance.py) reconstruct both
+widths, guard constant and changing correlations, and demonstrate
+that distinct distributions can reproduce one Fe efficiency.
+The [execution record](../validation/mbp_covariance_execution.json)
+includes a separate integration and optimisation check. Joint motion
+and independent experimental transfer remain open under #41.

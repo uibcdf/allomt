@@ -44,6 +44,9 @@ improvement over simpler models before consulting the measurement.
 The [follow-up on probe mobility](mbp_labels.md) tests why the widths
 were underestimated. Steric filtering changes the prediction, and
 the measured broadening remains beyond the range of the tested models.
+The [correlation study](mbp_covariance.md) compares the published
+ruthenium distance distributions with the two fitted widths. It
+shows how to test whether one correlation could explain both states.
 
 The [Aurora A application pilot](aurora_a_tpx2_pilot.md) compares two
 predictions for a published loop population and shows how to repeat the

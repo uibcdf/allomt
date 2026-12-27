@@ -81,3 +81,9 @@ squared width ratio is a weighted mean of the two squared ratios. The
 weights are the fractions of variance in the reference state. This gives
 a quick check on the entire range of mixtures. Correlation between the
 two sources would require a separate covariance term in each state.
+
+When absolute probe widths are available, a [triangle test](mbp_covariance.md#can-the-same-correlation-explain-both-states)
+checks a single correlation without selecting an absolute backbone
+scale. If it fails, bound the required magnitudes with different
+correlations. Report at least one solution when possible. A compatible
+solution alone cannot identify the actual covariance or its cause.
