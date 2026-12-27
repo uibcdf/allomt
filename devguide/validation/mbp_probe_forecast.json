@@ -1,0 +1,271 @@
+{
+  "protocol_sha256": "ba8dd8e35305fb4a93cf14f7c2e5d86f8a0bba2126b51c9cc70f0708c9d0e791",
+  "measurements_sha256": "ea77244034ec7805fd18c4d5ddb1cfe4aaaf6f8d9803a245c7f689f138e6f30c",
+  "pair": [
+    322,
+    278
+  ],
+  "contact_control": [
+    295,
+    211
+  ],
+  "clearances": [
+    [
+      322,
+      17.450957
+    ],
+    [
+      278,
+      24.167876
+    ],
+    [
+      295,
+      16.841798
+    ],
+    [
+      211,
+      11.558652
+    ]
+  ],
+  "controls": 10,
+  "conditions_mM": [
+    0,
+    3
+  ],
+  "samples": {
+    "Ru": {
+      "anchors": [
+        [
+          322,
+          278
+        ]
+      ],
+      "label": "322Acd-278C with [Ru(bpy)2phenM]2+",
+      "panel": "2C",
+      "n": [
+        14,
+        14
+      ]
+    },
+    "Fe": {
+      "anchors": [
+        [
+          322,
+          278
+        ]
+      ],
+      "label": "322Acd-278C with [Fe(phenM)3]2+",
+      "panel": "4D",
+      "n": [
+        16,
+        13
+      ]
+    }
+  },
+  "decision": {
+    "max_error_factor": 1.1,
+    "min_gain_factor": 1.02,
+    "rule": "For both reporters at both cutoffs require no direct contact, a greater fractional variance decrease from B than the matched median, absolute log error at most log(1.10) and reduction of absolute log error at least log(1.02) against each baseline. Require all criteria over the reading interval at unit cross weight and primary f. Keep point results and sensitivities separate. Withhold the aggregate for missing or ineligible measurements.",
+    "feasibility": "The smallest absolute difference in predicted log width between C and the baselines is the maximum possible gain against all of them at any single observed value. Evaluate it before reading the data. Keep the result regardless of that bound."
+  },
+  "forecasts": [
+    {
+      "cutoff": 12,
+      "direct": [],
+      "contact_control_direct": [
+        211
+      ],
+      "nominal": {
+        "weight": 1,
+        "fraction": 1,
+        "width_ratio": 1.0415487969558896,
+        "baselines": {
+          "B": 1.048388407902848,
+          "I": 1.0389899813549737,
+          "unchanged": 1.0
+        },
+        "max_log_gain": 0.0024597637090485805,
+        "gain_possible": false,
+        "drop": 0.013005295231028446,
+        "matched_median": 0.014261129252659266,
+        "above_median": false
+      },
+      "sensitivities": [
+        {
+          "weight": 0.5,
+          "fraction": 1,
+          "width_ratio": 1.0432622854206146,
+          "baselines": {
+            "B": 1.048388407902848,
+            "I": 1.0389899813549737,
+            "unchanged": 1.0
+          },
+          "max_log_gain": 0.0041035470379395395,
+          "gain_possible": false,
+          "drop": 0.009755144732343957,
+          "matched_median": 0.010195709080020432,
+          "above_median": false
+        },
+        {
+          "weight": 1,
+          "fraction": 0.5,
+          "width_ratio": 1.0209857727804685,
+          "baselines": {
+            "B": 1.0244799299705847,
+            "I": 1.0196813672309621,
+            "unchanged": 1.0
+          },
+          "max_log_gain": 0.0012784110662477123,
+          "gain_possible": false,
+          "drop": 0.013005295231028446,
+          "matched_median": 0.014261129252659266,
+          "above_median": false
+        },
+        {
+          "weight": 1,
+          "fraction": 0.25,
+          "width_ratio": 1.0105473636154148,
+          "baselines": {
+            "B": 1.0123139648628123,
+            "I": 1.0098886301662189,
+            "unchanged": 1.0
+          },
+          "max_log_gain": 0.0006520706169996799,
+          "gain_possible": false,
+          "drop": 0.013005295231028446,
+          "matched_median": 0.014261129252659266,
+          "above_median": false
+        },
+        {
+          "weight": 2,
+          "fraction": 1,
+          "width_ratio": 1.039682456919669,
+          "baselines": {
+            "B": 1.048388407902848,
+            "I": 1.0389899813549737,
+            "unchanged": 1.0
+          },
+          "max_log_gain": 0.0006662671593284791,
+          "gain_possible": false,
+          "drop": 0.016539296418092597,
+          "matched_median": 0.01897924771441417,
+          "above_median": false
+        },
+        {
+          "weight": "carbon",
+          "fraction": 1,
+          "width_ratio": 1.0436543694535088,
+          "baselines": {
+            "B": 1.048388407902848,
+            "I": 1.0389899813549737,
+            "unchanged": 1.0
+          },
+          "max_log_gain": 0.004479301418538931,
+          "gain_possible": false,
+          "drop": 0.00901068734979249,
+          "matched_median": 0.009357171470946779,
+          "above_median": false
+        }
+      ]
+    },
+    {
+      "cutoff": 14,
+      "direct": [],
+      "contact_control_direct": [
+        211
+      ],
+      "nominal": {
+        "weight": 1,
+        "fraction": 1,
+        "width_ratio": 1.13387041511167,
+        "baselines": {
+          "B": 1.137734514736066,
+          "I": 1.128739833384461,
+          "unchanged": 1.0
+        },
+        "max_log_gain": 0.003402091006775715,
+        "gain_possible": false,
+        "drop": 0.006781085980008372,
+        "matched_median": 0.007500827430271861,
+        "above_median": false
+      },
+      "sensitivities": [
+        {
+          "weight": 0.5,
+          "fraction": 1,
+          "width_ratio": 1.1350973790726897,
+          "baselines": {
+            "B": 1.137734514736066,
+            "I": 1.128739833384461,
+            "unchanged": 1.0
+          },
+          "max_log_gain": 0.0023205736015831646,
+          "gain_possible": false,
+          "drop": 0.004630393722080628,
+          "matched_median": 0.005180548237072258,
+          "above_median": false
+        },
+        {
+          "weight": 1,
+          "fraction": 0.5,
+          "width_ratio": 1.0690327680350848,
+          "baselines": {
+            "B": 1.0710835228920552,
+            "I": 1.0663145904161635,
+            "unchanged": 1.0
+          },
+          "max_log_gain": 0.0019164897658643931,
+          "gain_possible": false,
+          "drop": 0.006781085980008372,
+          "matched_median": 0.007500827430271861,
+          "above_median": false
+        },
+        {
+          "weight": 1,
+          "fraction": 0.25,
+          "width_ratio": 1.0350920391764096,
+          "baselines": {
+            "B": 1.0361515123308116,
+            "I": 1.0336892196725258,
+            "unchanged": 1.0
+          },
+          "max_log_gain": 0.001023031063666191,
+          "gain_possible": false,
+          "drop": 0.006781085980008372,
+          "matched_median": 0.007500827430271861,
+          "above_median": false
+        },
+        {
+          "weight": 2,
+          "fraction": 1,
+          "width_ratio": 1.1323688633390867,
+          "baselines": {
+            "B": 1.137734514736066,
+            "I": 1.128739833384461,
+            "unchanged": 1.0
+          },
+          "max_log_gain": 0.0032099589692096697,
+          "gain_possible": false,
+          "drop": 0.009409926299387417,
+          "matched_median": 0.010339535527846111,
+          "above_median": false
+        },
+        {
+          "weight": "carbon",
+          "fraction": 1,
+          "width_ratio": 1.1353791248093008,
+          "baselines": {
+            "B": 1.137734514736066,
+            "I": 1.128739833384461,
+            "unchanged": 1.0
+          },
+          "max_log_gain": 0.0020723915679214666,
+          "gain_possible": false,
+          "drop": 0.004136205377296198,
+          "matched_median": 0.004730298006493161,
+          "above_median": false
+        }
+      ]
+    }
+  ]
+}
