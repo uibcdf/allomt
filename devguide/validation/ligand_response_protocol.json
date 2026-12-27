@@ -1,0 +1,16 @@
+{
+  "issue": "MolI/allomt#52",
+  "parent": "MolI/allomt#41",
+  "source": "MolI/allomt#50",
+  "context_commit": "b978eebfde902ad815b330c0e792b4369ae41823",
+  "source_protocol_sha256": "a52b64d317e3d677782a0572e088bdfdf3dcdae871e1e3d4e541b612b8917b83",
+  "source_mechanics_sha256": "e7c7fd12f8da24c508d730a631030aed44819ee6510d17be2e94bc4ecec01de9",
+  "scope": "Exploratory diagnosis after #51. Only coordinates and model values. Preserve the six decisions, original cutoffs, controls and experimental mask. No new observable, fit, outcome comparison or success threshold.",
+  "population": "Every occupied alternative and distinct receptor span in #50 at 12 and 14 angstrom. Use the full span and occupied A as primary. Treat SBD2 as an isolated chain with an assembly mismatch. The unoccupied structures check sequence and coverage only. Count a shared span once.",
+  "models": "Use all positive modes at unit cross weight. Hold the occupied receptor coordinates fixed. Compare receptor alone B, internal reinforcement I and mobile heavy ligand C. Reduce C to the receptor by relaxing the ligand before taking the inverse on the positive spectrum. Require six null modes and a common projector K G on the same receptor axis.",
+  "stiffness": "For L cross springs verify trace increments over B of 2L for I and L for the receptor block with the ligand fixed. Measure the fraction of L remaining after relaxation. Trace describes summed stiffness on the receptor axis, not response strength.",
+  "operators": "For each dimensionless receptor compliance G use Frobenius norms. Record the norm of B, both changes I-B and C-B, and their gap C-I. Normalize changes and gap by B. Compute the cosine between changes using their norms and gap. This compares responses over an orthonormal basis of balanced loads including local forces.",
+  "loads": "Apply the same opposing unit forces along each #50 reporter and control pair, in panel order. Require K x = f and f dot x equal to the original projected variance within 1e-8 for each model. Use Euclidean norms of receptor displacement fields x = G f in the same comparisons as for operators.",
+  "projection": "With d = xC - xI and f dot f = 2, the visible fraction of squared gap is (vC - vI)^2 / (2 ||d||^2). Also measure fractions on all other nodes and on the subset of those nodes remote by the joint #51 exclusions. These are nested subsets outside the two loaded sites. Leave ratios with zero denominator undefined.",
+  "report": "Keep per-load norms and both residual-site norms, with pair identifiers. Show each reporter and its ten matched control medians separately for each map and cutoff. Treat alternatives and cutoffs as sensitivity checks. Do not transfer the earlier width margin to displacement fractions."
+}
