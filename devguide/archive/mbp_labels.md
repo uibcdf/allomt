@@ -1,14 +1,14 @@
 ---
 summary: Test how local orientation and steric access affect the MBP width discrepancy.
 issue: MolI/allomt#47
-status: open
+status: resolved
 opened: 2026-12-26
-closed:
+closed: 2026-12-26
 severity: medium
-verification: asserted
+verification: reproduced
 area: [mechanics, validation]
-guard:
-normative:
+guard: tests/test_mbp_labels.py
+normative: devguide/mbp_labels.md
 blocked_by: []
 supersedes: []
 ---
@@ -65,3 +65,21 @@ Keep the primary result, numerical and geometric sensitivities, controls,
 source checks, portable replay, regression tests and execution record.
 Retain failures to approach the measurements. Leave independent protein
 validation open under #41.
+
+## Result
+
+At the primary settings the ratio changes from 0.867 with common
+orientations to 0.936 when the two states have separate allowed
+sets. The metal contribution falls more than the donor contribution
+rises. Direct sugar exclusion is absent in all ten settings. Only
+the straighter links give broadening, by a factor of 1.025. Even
+the upper limit of 1.138 for any independent mixture with the
+three mechanical predictions falls below both reading ranges.
+
+The [study](../mbp_labels.md) reports the assumptions and absolute
+distances. The [tests](../../tests/test_mbp_labels.py) guard the
+common orientation counts, steric limit, variance decomposition,
+graphical readings and mixture bounds, including synthetic cases
+where an intermediate mixture succeeds. The [receipt](../validation/mbp_labels_execution.json)
+records independent coordinate checks. Neither the shared geometric
+proxy nor this retrospective analysis establishes independent transfer.

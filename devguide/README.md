@@ -41,6 +41,9 @@ response falls below the matched median in both crystal copies.
 The [held-out MBP probe test](mbp_probe.md) separates the forecast from
 the experimental readings. It shows how to check the largest possible
 improvement over simpler models before consulting the measurement.
+The [follow-up on probe mobility](mbp_labels.md) tests why the widths
+were underestimated. Steric filtering changes the prediction, and
+the measured broadening remains beyond the range of the tested models.
 
 The [Aurora A application pilot](aurora_a_tpx2_pilot.md) compares two
 predictions for a published loop population and shows how to repeat the

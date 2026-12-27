@@ -506,11 +506,16 @@ The [held-out MBP forecast](mbp_probe.md) predicted broadening for two
 new acceptors but underestimated both ratios. Its gain over all baselines
 could never reach the prespecified factor of 1.02. Check
 [attainable gain](partner_comparisons.md#check-the-attainable-gain) before
-opening the next outcome. Test a mapping with state-dependent probe
-positions and compare its contribution with the change caused by adding
-mobile partner nodes. These MBP plots are now development data. Reserve
-another receptor with matched labels, constructs and conditions for
-independent validation.
+opening the next outcome. These MBP plots are now development data.
+
+The [probe orientation study](mbp_labels.md) changes the modelled
+variance between states. At fixed coordinates maltose excludes no
+probe orientations. Across ten settings, no independent mixture with
+the original backbone prediction reaches the measured broadening.
+Check the distribution of metal positions for each chelate and the
+mapping to fitted widths. Reserve SthK as a candidate for independent
+validation. Check compatibility with the outcomes masked before
+selecting a reporter or committing another prediction.
 
 **Proposed follow-up under [Q02](DESIGN_QUESTIONS.md#q02--functional-reference-and-modulation-direction).**
 Can paired observations establish how much a transferred response

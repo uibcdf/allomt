@@ -66,3 +66,18 @@ if a reporter is missing or directly contacted. Both new MBP measurements
 are now development data. An independent protein test still needs matching
 constructs and assay conditions, an explicit model of the reporter and
 an unseen result.
+
+## Separate the reporter from the intervention
+
+When a measured distance involves mobile labels, compare the mean
+and width separately. Keep the allowed orientations common across
+states first, then let each structure exclude its own set. Remove the
+partner at fixed receptor coordinates to check direct steric exclusion.
+In the [MBP example](mbp_labels.md) the mean separation increases in
+all ten settings, while only one setting predicts broadening.
+
+For two independent sources of variance with fixed scale factors, the
+squared width ratio is a weighted mean of the two squared ratios. The
+weights are the fractions of variance in the reference state. This gives
+a quick check on the entire range of mixtures. Correlation between the
+two sources would require a separate covariance term in each state.

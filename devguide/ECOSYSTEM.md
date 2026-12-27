@@ -127,6 +127,24 @@ for code in ("1OL7", "1OL5"):
             print(entity["uniprot_ids"], entity["alignments"])
 ```
 
+## MBP probe geometry
+
+The [label comparison](mbp_labels.md) uses MolSysMT `convert` and
+`get` for the two MBP systems. Its [coordinate replay](../examples/_mbp_labels.py)
+uses `structure.get_vectors` for the attachment frames and
+`structure.get_distances` for the probe and receptor coordinates
+in the same frame. PyUnitWizard supplies explicit length conversions.
+The earlier [BindingMT contacts and ElastNetMT projections](mbp_probe.md)
+enter through the committed comparison from #46.
+
+BindingMT rigid-body trials concern partner poses. PharmacophoreMT
+included-volume features locate source atoms. Neither operation describes
+how likely an attached metal is to occupy a position. The angular grid
+and uniform weights here are assumptions specific to this MBP study.
+The [receipt](validation/mbp_labels_execution.json) records the providers
+used for the source check. The portable replay and the AlloMT package
+gain no new dependencies.
+
 ## Support and developer tools
 
 | Provider | Responsibility and integration boundary |

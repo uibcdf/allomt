@@ -137,3 +137,16 @@ The [archived record](../archive/mbp_probe.md) closes this comparison.
 For the next case, examine how a change of label configuration affects
 the measurement. Check the predicted separation from the baselines
 before inspecting outcomes. Transfer to a new protein remains open.
+
+## Probe geometry on 26 December 2026
+
+The [#47 diagnostic](../mbp_labels.md) compared identical local angles
+with state-dependent access, explicitly screened all 23 sugar atoms
+and measured mean shifts as well as widths. Its largest width ratio
+from probe motion was 1.025. Combining with the previous mechanical
+predictions cannot exceed 1.138 under independent additive variance.
+The [archived report](../archive/mbp_labels.md) closes this experiment.
+Check a chemistry-specific distribution for each metal complex on
+MBP. Reserve [SthK](https://elifesciences.org/articles/106892) for
+eligibility screening with measurements masked. Construct match and
+remote reporter suitability remain open.

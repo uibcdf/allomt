@@ -149,9 +149,9 @@ For either cutoff and any f between zero and one the predicted ratio
 is at most 1.138. Even the smallest graphical estimate, 1.708, is
 over 1.50 times that upper limit. Changing the cross-edge weight alone
 cannot recover the measured magnitude. The data do not identify which
-assumption fails. A useful next comparison would explicitly represent
-label positions and their state dependence, then reserve a new reporter
-for testing.
+assumption fails. The [subsequent comparison](mbp_labels.md) allows
+state-dependent label positions. It uses these data for development
+and reserves another protein for testing.
 
 ## Reproduce the comparison
 
