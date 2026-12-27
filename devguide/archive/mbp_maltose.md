@@ -1,14 +1,14 @@
 ---
 summary: Compare projected MBP distance fluctuations with remote reporters and a separate MCS2 binding assay.
 issue: MolI/allomt#44
-status: open
+status: resolved
 opened: 2026-12-26
-closed:
+closed: 2026-12-26
 severity: medium
-verification: asserted
+verification: reproduced
 area: [mechanics, validation]
-guard:
-normative:
+guard: tests/test_mbp_maltose.py
+normative: devguide/mbp_maltose.md
 blocked_by: []
 supersedes: []
 ---
@@ -83,3 +83,21 @@ Preserve source identities and gaps, exact matches and contact exclusions,
 portable observations, the independent affinity ratio and the actual
 outcome for each label. Check sensitivities, a documented coordinate
 replay and regression tests. Leave the broader partner question open.
+
+## Outcome on 26 December 2026
+
+The [calibration](../mbp_maltose.md) failed the primary criterion.
+All four primary unit-weight comparisons exceeded their matched median,
+but just one improved the point error over both B and I. None retained
+an advantage across the width range. Ser233 enters the 15 Å footprint.
+The two acceptor chemistries give different width trends for a shared
+backbone pair. Keep both estimates and the W340A construct mismatch.
+
+The 13.4-fold MCS2 preference and closer epitope geometry in 1ANF supply
+separate binding and structural evidence. Met330 contacts both partners
+under every tested definition. The [regression guard](../../tests/test_mbp_maltose.py)
+requires the shared residue check even with zero antibody–sugar contacts.
+It also distinguishes a selective variance drop from success against
+the alternatives over the experimental range. The [receipt](../validation/mbp_maltose_execution.json)
+retains the coordinate checks. The protein partner intervention and
+independent predictive validation remain open under #41.

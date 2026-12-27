@@ -1,0 +1,229 @@
+{
+  "issue": "MolI/allomt#44",
+  "execution_date": "2026-12-26",
+  "protocol_commit": "47e5b86c9843b143d84d94392509ffd74cf30e69",
+  "source_commit": "1a85f06c8bf6fc6e226bd8b3dd0fb7c4f0c88ef2",
+  "sha256": {
+    "examples/replay_mbp_maltose.py": "c25e2f7867df9747e37862bd4d8595cc8fd74c03ee8fb0d63b39907e12e1e67c",
+    "examples/_mbp_maltose.py": "2afe3a4802681e3c89b3aa88012208597d2734c94ebb5e1462d647a4dd672fd0",
+    "tests/test_mbp_maltose.py": "fcef34d930e6568fd96b99eafb94c6c8469e84ace9ed7ebc0095fcba79979d8c",
+    "devguide/validation/mbp_maltose_protocol.json": "3e7a583e31de5ff7185bbe364bcf15710e0f5ae3defd392440dfef9182f56f38",
+    "devguide/validation/mbp_maltose_observations.json": "5c9b6e9fdf74325ce3540a7dac3256dc3df86fe61d2c1cec635c9e10d46e6d52"
+  },
+  "report_sha256": "8ee89c0be4e84657d720e71a11f701b60ff69cfde3e9a57a877d1002aec52956",
+  "shared_inputs": {
+    "root": "/fast_data_2/MolI/allomt/local_data",
+    "structure_url": "https://files.rcsb.org/download/{code}.pdb",
+    "references": [
+      "https://cdn.elifesciences.org/articles/70236/elife-70236-v2.pdf",
+      "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8500717/fullTextXML"
+    ],
+    "sha256": {
+      "structures/1OMP.pdb": "847028850318dae7726ef7e7c8b8100b434ed60efd0ac75063bb563bd6889f94",
+      "structures/1ANF.pdb": "1b9545776b2c1d53895215af3ab29c3e798f642eccf451c24fc291d2a647a0f7",
+      "structures/3PGF.pdb": "d24dea9f0fcb0e5a73113fb938f04b9262b89ab0185ccb2732a1ac0e32dc37db",
+      "references/mbp_maltose/elife-70236-v2.pdf": "c2659e693fcab98b7ac902e699df0d4aaa63838fe69f3152bb38fe102d1090a3",
+      "references/mbp_maltose/PMC8500717.xml": "32b7bdfa7e4be7e462f26ebac5e12f9a5bb198267668f9b3efdcd7ebf366e8fc"
+    },
+    "retention": "AlloMT maintainers retain the three PDB files and the PDF and XML of the tmFRET article under #44. Recheck on article, structure, provider or protocol changes."
+  },
+  "environment": {
+    "profile": "MolI_dev@3.14",
+    "python": "3.14.10",
+    "platform": "Linux x86_64",
+    "molsysmt_commit": "942c8483cfcd63ad5dc864c6caf76323359f27c1",
+    "molsysmt_runtime_version": "0.23.0+1045.gbe9aadc06",
+    "molsysmt_rust_sha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce",
+    "pyunitwizard_commit": "e26492d6eace02d64307b99e214d533be41fffe6",
+    "pyunitwizard_runtime_version": "0.29.5+5.g4b68ca4",
+    "elastnetmt_archive": "ef376ef07f1d6bdc6edf22191d323d86a8744622",
+    "elastnetmt_rust_sha256": "0af3a8168f86540a06598e55db39ca2360256bee46c46f4c4cb2293f000cf449",
+    "native_threads": 1,
+    "elastnetmt_runtime_version": "0.3.1",
+    "bindingmt_runtime_version": "0.4.0+106.gdca11bff",
+    "ackredit_commit": "a95a95beece69748e1d5c5d936a7d4e58a1e786a",
+    "ackredit_runtime_version": "0.12.2+6.g7b4814d",
+    "numpy": "2.5.5",
+    "note": "Source receiving in MolI_dev. Imported clean package archives of BindingMT and ElastNetMT with the local ElastNetMT native extension. The other providers came from the shared environment. Existing sibling working trees were preserved.",
+    "bindingmt_archive": "cd5c745b35a48b3da585ba63a5bf0207a7b66692"
+  },
+  "verification": {
+    "portable": "python -B -S examples/replay_mbp_maltose.py <new file>",
+    "coordinate_check": "The --structures command from the source archive ran with angstrom and fs as standard units. Default-unit measurements matched the frozen observations exactly. The replay compares numerical values at 1e-8 absolute tolerance before scoring the frozen inputs.",
+    "alternate_standard_units": ["angstrom", "fs"],
+    "policy_preserved": true,
+    "byte_identical_reports": true,
+    "existing_output_refused": true,
+    "physical_checks": "Three cutoffs, 33 pairs per cutoff. All 21 ANMs had six zero modes. All 396 projected variances for mobile sugar models matched extensions under balanced unit loads. Their displacements satisfied force balance on relaxed receptor operators with reversed node order.",
+    "additional_check": "At 12 angstrom all 132 mobile model projections also agreed with a separate eigensolve of each reduced operator. This optional second solve was stopped after the first cutoff. The force checks completed at 12, 14 and 15 angstrom.",
+    "timing_seconds": {
+      "scope": "Single local development run. No general performance claim.",
+      "direct_without_relaxation": 31.39,
+      "with_force_checks": 226.34,
+      "first_cutoff_including_separate_reduced_solves": 377.22
+    },
+    "cross_check": "Checked six summary cells including errors and sample counts against eLife Table 1 XML. Recomputed all 48 model and probe comparisons from width ratios, four SEM corners and median variance ratios. Direct Cartesian checks on original PDB records reproduced 161 1ANF atom contacts, network footprints, both 3PGF alternate branches, six epitope memberships and 12 geometry errors.",
+    "checks": [
+      "ruff check --no-cache .",
+      "ruff format --check --no-cache .",
+      "python -B devtools/devguide_index.py --check"
+    ],
+    "test_command": "python -B -m pytest --receptor=llm -p no:cacheprovider tests/test_mbp_maltose.py tests/test_pdz3_partner.py tests/test_aurora_a_partner.py tests/test_aurora_a_response_scales.py tests/test_aurora_a_transfer_validation.py tests/test_response_transfer_panel.py tests/test_thermodynamic_coupling.py tests/test_functional_modulation.py tests/test_communication.py tests/test_site_assessment.py tests/test_matched_sites.py tests/test_residue_matched_sites.py tests/test_import.py tests/test_reporting_protocol.py",
+    "pytest": "9.2.0",
+    "pytest_receptor": "1.2.2",
+    "passed": 112,
+    "scope": "Focused tests in the shared Linux source environment with the locally available published reporter. Full suite, hosted execution and package qualification are separate."
+  },
+  "primary_width_ratios": [
+    {
+      "pair": [295, 233],
+      "cutoff": 12,
+      "B": 0.6419371742907134,
+      "I": 0.6371963351182797,
+      "C": 0.6375911794588986,
+      "drop": 0.013494415159059248,
+      "median": 0.002184458319941296
+    },
+    {
+      "pair": [295, 233],
+      "cutoff": 14,
+      "B": 0.6533783247583393,
+      "I": 0.6512060973658261,
+      "C": 0.6518850091996635,
+      "drop": 0.00456583572987701,
+      "median": 0.0014395496074877667
+    },
+    {
+      "pair": [295, 237],
+      "cutoff": 12,
+      "B": 0.7475823307821298,
+      "I": 0.7415141201654023,
+      "C": 0.7406794697065883,
+      "drop": 0.01838190051712374,
+      "median": 0.0018551299940953725
+    },
+    {
+      "pair": [295, 237],
+      "cutoff": 14,
+      "B": 0.6539356565177679,
+      "I": 0.649413846571764,
+      "C": 0.650344067609011,
+      "drop": 0.010954368037006668,
+      "median": 0.0016858025095578544
+    }
+  ],
+  "primary_passes": false,
+  "binding": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3077571/",
+    "Kd_free_over_bound": 13.4,
+    "separate": false,
+    "common_residues": [330],
+    "minimum_contact_angstrom": {"Met330_to_sugar": 3.72, "Met330_to_MCS2": 2.59}
+  },
+  "functional_mechanism": null,
+  "capture": {
+    "schema": "ackredit.attribution@1",
+    "name": "Maltose intervention in MBP",
+    "context": {},
+    "items": [
+      {
+        "id": "doi:10.1016/S0006-3495(01)76033-X",
+        "type": "article",
+        "title": "Anisotropy of fluctuation dynamics of proteins with an elastic network model",
+        "year": 2001,
+        "doi": "10.1016/S0006-3495(01)76033-X",
+        "authors": [
+          "Atilgan, Ali Rana",
+          "Durell, Stewart R.",
+          "Jernigan, Robert L.",
+          "Demirel, Melik C.",
+          "Keskin, Ozlem",
+          "Bahar, Ivet"
+        ]
+      },
+      {
+        "id": "doi:10.1063/1.3013558",
+        "type": "article",
+        "title": "Vibrational subsystem analysis: A method for probing free energies and correlations in the harmonic limit",
+        "year": 2008,
+        "doi": "10.1063/1.3013558",
+        "authors": [
+          "Woodcock, H. Lee",
+          "Zheng, Wenjun",
+          "Ghysels, An",
+          "Shao, Yihan",
+          "Kong, Jing",
+          "Brooks, Bernard R."
+        ]
+      },
+      {
+        "id": "doi:10.1371/journal.pcbi.1000544",
+        "type": "article",
+        "title": "Perturbation-response scanning reveals ligand entry-exit mechanisms of ferric binding protein",
+        "year": 2009,
+        "doi": "10.1371/journal.pcbi.1000544",
+        "authors": ["Atilgan, Canan", "Atilgan, Ali Rana"]
+      }
+    ],
+    "uses": [
+      {
+        "item_id": "doi:10.1016/S0006-3495(01)76033-X",
+        "used_by": "get_force_constant_matrix",
+        "roles": ["scientific_criterion"],
+        "context": {}
+      },
+      {
+        "item_id": "doi:10.1016/S0006-3495(01)76033-X",
+        "used_by": "solve",
+        "roles": ["scientific_criterion"],
+        "context": {}
+      },
+      {
+        "item_id": "doi:10.1016/S0006-3495(01)76033-X",
+        "used_by": "get_distance_fluctuations",
+        "roles": ["scientific_criterion"],
+        "context": {}
+      },
+      {
+        "item_id": "doi:10.1016/S0006-3495(01)76033-X",
+        "used_by": "reduce",
+        "roles": ["scientific_criterion"],
+        "context": {}
+      },
+      {
+        "item_id": "doi:10.1063/1.3013558",
+        "used_by": "reduce",
+        "roles": ["scientific_criterion"],
+        "context": {}
+      },
+      {
+        "item_id": "doi:10.1063/1.3013558",
+        "used_by": "get_force_constant_matrix",
+        "roles": ["scientific_criterion"],
+        "context": {}
+      },
+      {
+        "item_id": "doi:10.1016/S0006-3495(01)76033-X",
+        "used_by": "respond_to_force",
+        "roles": ["scientific_criterion"],
+        "context": {}
+      },
+      {
+        "item_id": "doi:10.1371/journal.pcbi.1000544",
+        "used_by": "respond_to_force",
+        "roles": ["scientific_criterion"],
+        "context": {}
+      }
+    ],
+    "usage_tree": {
+      "get_force_constant_matrix": {"items": ["doi:10.1016/S0006-3495(01)76033-X", "doi:10.1063/1.3013558"], "children": []},
+      "solve": {"items": ["doi:10.1016/S0006-3495(01)76033-X"], "children": []},
+      "get_distance_fluctuations": {"items": ["doi:10.1016/S0006-3495(01)76033-X"], "children": []},
+      "reduce": {"items": ["doi:10.1016/S0006-3495(01)76033-X", "doi:10.1063/1.3013558"], "children": []},
+      "respond_to_force": {
+        "items": ["doi:10.1016/S0006-3495(01)76033-X", "doi:10.1371/journal.pcbi.1000544"],
+        "children": []
+      }
+    }
+  }
+}

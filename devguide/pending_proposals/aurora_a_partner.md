@@ -103,3 +103,14 @@ and residue 372 contacts the peptide in every observed complex. Require
 independent remote evidence before drawing a functional conclusion.
 The [archived record](../archive/pdz3_partner.md) closes the calibration.
 The other partner classes and independent testing remain open here.
+
+## Small ligand on 26 December 2026
+
+In the [MBP and maltose comparison](../mbp_maltose.md), the mobile sugar
+decreased the projected variance more than at matched pairs. The width
+error failed the comparison with the two simpler models over the range
+of reported errors. MCS2 bound more tightly in maltose, but its epitope
+shared Met330 with the sugar footprint. The [#44 report](../archive/mbp_maltose.md)
+closes this calibration. The antibody supplied the observed interface.
+An explicit protein intervention and an independent functional prediction
+remain open here.

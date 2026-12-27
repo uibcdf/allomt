@@ -480,8 +480,7 @@ matched median. The difference between crystal geometries outweighed
 this decrease. Can a projected distance variance and an explicit model
 of the reporter distinguish the two effects in a matched experiment?
 Keep any new analysis on these observations exploratory. Seek independent
-data with matched phosphorylation, construct and nucleotide. Small
-molecules and protein partners need their own maps and controls.
+data with matched phosphorylation, construct and nucleotide.
 
 In [PDZ3](pdz3_partner.md), only T-2F has structures for both singles,
 the double and WT. Peptide atom coverage accounts for the sensitivity
@@ -490,6 +489,15 @@ peptide also depends on the WT loop choice. For a future mutation
 comparison, select a reporter away from both substitutions and the
 interface. Check coordinate alternatives alongside common and observed
 atom sets. Keep affinity and mechanical evidence on separate scales.
+
+The [small ligand comparison](mbp_maltose.md) used projected ANM
+distance variances. Mobile maltose failed to improve on both simpler
+models throughout the experimental width range. The MCS2 epitope shares
+Met330 with the sugar. For the protein partner comparison, map both
+interfaces and reject shared residues before treating a functional
+measurement as remote. MBP with MCS2 remains useful as an overlap
+control. A prediction needs a new measurement with matching construct,
+labelling and conditions.
 
 **Proposed follow-up under [Q02](DESIGN_QUESTIONS.md#q02--functional-reference-and-modulation-direction).**
 Can paired observations establish how much a transferred response

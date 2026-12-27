@@ -30,6 +30,9 @@ for molecular identities, interfaces, networks, chemistry and inspection.
 The [PDZ3 comparison](pdz3_partner.md) separates the measured binding
 preferences of four variants from the effects of adding a peptide,
 matching atom coverage and changing loop coordinates.
+The [maltose comparison](mbp_maltose.md) tests projected distance
+fluctuations against labelled distance distributions and maps a separate
+antibody binding measurement to the receptor surface.
 
 The [Aurora A application pilot](aurora_a_tpx2_pilot.md) compares two
 predictions for a published loop population and shows how to repeat the

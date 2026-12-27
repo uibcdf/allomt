@@ -1,7 +1,14 @@
 # AlloMT development checkpoint
 
-**2026-12-26 · After the PDZ3 mutation comparison.** The
-[PDZ3 study](pdz3_partner.md) found that matching peptide atoms accounted
+**2026-12-26 · After the small ligand comparison.** In
+[maltose-binding protein](mbp_maltose.md), explicit maltose reduced
+the projected distance variance more than at matched pairs. It did
+not consistently improve agreement with the experimental widths over
+the two simpler models. The antibody and sugar share one receptor
+contact, Met330. The [#44 receipt](validation/mbp_maltose_execution.json)
+records both measurements and the controls.
+
+The [PDZ3 study](pdz3_partner.md) found that matching peptide atoms accounted
 for the sensitivity of the complex contrast to atom coverage. The sign
 of the peptide contribution depended on the loop coordinates and the
 peptide atoms included. An independent remote reporter is still needed.
@@ -38,7 +45,7 @@ Compare the [pending proposals](pending_proposals/README.md) and
 
 | Work and status | First action | Decision to record |
 | --- | --- | --- |
-| [#41 · Two peptide calibrations complete](pending_proposals/aurora_a_partner.md) | Replay [Aurora A](aurora_a_partner.md#checks-and-reproduction) and [PDZ3](pdz3_partner.md#reproduce-the-comparison). Look for independent data with matching chemistry and a measured distribution of the same observable. | Separate receptor geometry, atom coverage and the effect of adding a partner. Prespecify the next comparison by partner class. |
+| [#41 · Peptide and small ligand calibrations complete](pending_proposals/aurora_a_partner.md) | Replay [Aurora A](aurora_a_partner.md#checks-and-reproduction), [PDZ3](pdz3_partner.md#reproduce-the-comparison) and [MBP](mbp_maltose.md#reproduce-the-comparison). Select a protein partner with a separately measured reporter. | Check shared residues and direct contacts before scoring. Separate geometry, coverage and the effect of adding the partner. |
 | [#42 · Protein comparison complete](archive/ttr_protein_alternates.md) | [Replay the 24 changes](ttr_protein_alternates.md#reproduce) against the four ligand positions. | For interface recovery, report the reference size per side and any tie spanning the rank cutoff. |
 | [#3 · Continuing design discussion](https://git.uibcdf.org/MolI/allomt/issues/3) | For the proposed uncertainty study, look for experiment identifiers linking the four observations within each independent replicate. | Specify the endpoint, the acceptable error and the smallest useful gain over the control before scoring. [Open question Q02](DESIGN_QUESTIONS.md#q02--functional-reference-and-modulation-direction) |
 | [#4 · UI review overdue](https://git.uibcdf.org/MolI/allomt/issues/4) | Diego's December 15 review date has passed. Check Announcements and Ideas formats and the General and Ideas forms while signed in. | Record what rendered in #4 and update the [catalog follow-up](discussions.md#observation-limits-and-remaining-receiving). |
@@ -66,7 +73,7 @@ minimum gain and method for estimating uncertainty remain open.
 ## What changed since December 5
 
 The [capability guide](CAPABILITIES.md) maps 56 public functions to their
-inputs and outputs. The [cookbook](COOKBOOK.md) covers 47 runnable examples.
+inputs and outputs. The [cookbook](COOKBOOK.md) covers 48 runnable examples.
 Start with the [component boundaries](COMPONENT_RESPONSIBILITIES.md) when a
 case needs structural, binding or state data from another package.
 
