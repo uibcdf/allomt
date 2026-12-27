@@ -1,0 +1,150 @@
+{
+  "issue": "MolI/allomt#49",
+  "parent": "MolI/allomt#41",
+  "scope": "Retrospective eligibility check after a preliminary coordinate inspection. No experimental response values enter the screen. Keep comparisons with different species, preparations and probes separate.",
+  "source": "https://files.rcsb.org/download/{code}.pdb",
+  "unit": "angstrom",
+  "contacts": 4.5,
+  "cutoffs": [12, 14],
+  "criteria": "Use the #46 remote test on each endpoint. At either cutoff an observed heavy-atom contact or a direct spring to a ligand heavy atom excludes a reporter. Require both anchors, all ligand copies and an independent unoccupied reference before proceeding to construct, assay and model checks.",
+  "systems": {
+    "SthK": {
+      "reporters": [[361, 416]],
+      "residues": {"361": "SER", "416": "VAL"},
+      "reference": ["6CJQ", "9NWJ"],
+      "intervention": "CMP",
+      "article": "https://doi.org/10.7554/eLife.106892",
+      "assay": "S361Acd and V416C with ruthenium. Distinguish intra- and intersubunit readouts in full-length and C-terminal preparations. Screen cAMP occupancy at every site. Retain cGMP for comparison only."
+    },
+    "AdK": {
+      "reporters": [[142, 203]],
+      "residues": {"142": "VAL", "203": "ALA"},
+      "reference": ["4AKE"],
+      "intervention": "AP5",
+      "article": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3123985/",
+      "assay": "Backup geometry check on the reported positions. Ap5A in 1AKE is a structural proxy. Do not substitute this comparison for a matched solution experiment."
+    },
+    "MBP": {
+      "reporters": [[322, 278], [295, 211]],
+      "residues": {"211": "SER", "278": "GLU", "295": "LYS", "322": "GLU"},
+      "reference": ["1OMP"],
+      "intervention": "GLC",
+      "assay": "Reuse the two geometry controls of #46. Neither is independent."
+    }
+  },
+  "heavy_atoms": {"CMP": 22, "PCG": 23, "AP5": 57, "GLC": 23},
+  "structures": {
+    "6CJQ": {
+      "system": "SthK",
+      "scope": "tetramer",
+      "chains": "ABCD",
+      "ligand": null,
+      "sha256": "b77cee87079301be43f4dfe0e92fe9d0ada05a5f67a46312909c81e4817c77b4"
+    },
+    "6CJU": {
+      "system": "SthK",
+      "scope": "tetramer",
+      "chains": "ABCD",
+      "ligand": "CMP",
+      "sha256": "04c73a2c4328dc2835147420708780e7c6e2f678363167411231929e36ee2c66"
+    },
+    "9NWJ": {
+      "system": "SthK",
+      "scope": "tetramer",
+      "chains": "ABCD",
+      "ligand": null,
+      "sha256": "0495113b0bc57e3d728821b39438a138f38952cb23c7e8fb6d692858032575f1"
+    },
+    "9NWK": {
+      "system": "SthK",
+      "scope": "tetramer",
+      "chains": "ABCD",
+      "ligand": "CMP",
+      "sha256": "fea767da8ee06e7d6ac8efd5fee9f7a1481a5562c4b828ba76d2a36bd78b5031"
+    },
+    "7RSH": {
+      "system": "SthK",
+      "scope": "tetramer",
+      "chains": "ABCD",
+      "ligand": "CMP",
+      "sha256": "bcd5ee60727a07b9abbc98a531f7875fad54d19c81a9d59a631dddfbda2d6c5f"
+    },
+    "7RTJ": {
+      "system": "SthK",
+      "scope": "tetramer",
+      "chains": "ABCD",
+      "ligand": "CMP",
+      "sha256": "ca5bdcbba90f2df38dddeb05c630eff1148af03d58257b067f0fc9d09e424dbd"
+    },
+    "35VC": {
+      "system": "SthK",
+      "scope": "tetramer",
+      "chains": "ABCD",
+      "ligand": "CMP",
+      "sha256": "f7645316dcdf4f7a2d64e57f4ea0858028b1f01d03d9baae9fb53bc7c650ba26"
+    },
+    "10RX": {
+      "system": "SthK",
+      "scope": "tetramer",
+      "chains": "ABCD",
+      "ligand": "CMP",
+      "sha256": "5eba61c094c011c5b315140a69e90588acc04e553e92046993cfbcd2bd93a201"
+    },
+    "8VT9": {
+      "system": "SthK",
+      "scope": "tetramer",
+      "chains": "ABCD",
+      "ligand": "CMP",
+      "sha256": "d1c16924f1474def425e03e66ac072b6d7c98063323a515a9e966e2911c6f3c4"
+    },
+    "6CJT": {
+      "system": "SthK",
+      "scope": "tetramer",
+      "chains": "ABCD",
+      "ligand": "PCG",
+      "sha256": "84017189886cf121f088fdadc4b590ec84f60c7ef632137f302f3fa0f3bdca41"
+    },
+    "4D7T": {
+      "system": "SthK",
+      "scope": "subunit",
+      "chains": "AB",
+      "ligand": "CMP",
+      "sha256": "910ce4d3fea6b03e3bd38f4e20da1c9adc240422fa25f7b992d33dfc854fe3f3"
+    },
+    "4D7S": {
+      "system": "SthK",
+      "scope": "subunit",
+      "chains": "AB",
+      "ligand": "PCG",
+      "sha256": "f3d08a6bfc2f92c5372b851a72411dd8405e8e8fdbe36fd31a4f2daa09dea01a"
+    },
+    "4AKE": {
+      "system": "AdK",
+      "scope": "monomer",
+      "chains": "AB",
+      "ligand": null,
+      "sha256": "ff798ee8791878eb58bac1c6bed32042f51b455512ac93b50bda8fa0ff0e7f78"
+    },
+    "1AKE": {
+      "system": "AdK",
+      "scope": "monomer",
+      "chains": "AB",
+      "ligand": "AP5",
+      "sha256": "651e952f55f1317f50f4e82b7f0e99053397032cd8da5b2896f79d0af9f619a9"
+    },
+    "1OMP": {
+      "system": "MBP",
+      "scope": "monomer",
+      "chains": "A",
+      "ligand": null,
+      "sha256": "847028850318dae7726ef7e7c8b8100b434ed60efd0ac75063bb563bd6889f94"
+    },
+    "1ANF": {
+      "system": "MBP",
+      "scope": "monomer",
+      "chains": "A",
+      "ligand": "GLC",
+      "sha256": "1b9545776b2c1d53895215af3ab29c3e798f642eccf451c24fc291d2a647a0f7"
+    }
+  }
+}
