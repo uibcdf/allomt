@@ -1,0 +1,18 @@
+{
+  "issue": "MolI/allomt#42",
+  "anchor_commit": "654aef0c212d30f4dcf09dd26865121ca6370242",
+  "pose_protocol_sha256": "f395a36bdf5f49b17377d8e0e69cbe5b4bcd645609ab281fcaf9413a7c62f68b",
+  "pose_report_sha256": "268e5a926b198b19f3779f3c655c88e98c2b15fbc5d94e65146b9f623d53eef4",
+  "protein_chains": ["A", "B"],
+  "exchange": "exchange_copies",
+  "variable_atoms_in_assembly": 256,
+  "residues_before_symmetry": 23,
+  "complete_changes": 24,
+  "partial_labels": [
+    {"residue": ["A", "117", "SER"], "location": "B", "absent": ["CA"]},
+    {"residue": ["A", "117", "SER"], "location": "C", "absent": ["CB", "OG"]}
+  ],
+  "contact_distances": {"unit": "angstrom", "values": [3.5, 4.0, 4.5]},
+  "min_subunit_recall": [0.0, 0.25, 0.5, 0.75, 1.0],
+  "switch": {"baseline": 0.0, "stricter": 0.75, "ranks": [3, 4]}
+}
