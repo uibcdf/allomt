@@ -1,0 +1,71 @@
+{
+  "issue": "MolI/allomt#41",
+  "scope": "Calibration of the peptide comparison on two ADP-containing structures. Geometry, contact membership and the published reporter trend were inspected before freezing this plan.",
+  "sources": {
+    "1OL7": {
+      "role": "TPX2-free",
+      "file": "1OL7.cif",
+      "sha256": "d7a26de30451f2fb9388fc1bbc159398a14b5eb14b6a3f681ebffe57aa93ef6b",
+      "observed_A": [127, 389],
+      "nonpolymer": {"ADP": 1, "MG": 2, "HOH": 9}
+    },
+    "1OL5": {
+      "role": "TPX2-bound",
+      "file": "1OL5.cif",
+      "sha256": "3a525f90dba2c1859f31535552aa2ff1ef384672b1f894b6fe0a3c0a47b47975",
+      "observed_A": [123, 387],
+      "nonpolymer": {"ADP": 1, "MG": 3, "SO4": 3, "HOH": 144}
+    }
+  },
+  "source_url": "https://files.rcsb.org/download/",
+  "assembly": "1, identity operation",
+  "structure_index": 0,
+  "pbc": false,
+  "receptor": {
+    "chain": "A",
+    "uniprot": "O14965",
+    "construct": [122, 403],
+    "common": [127, 387],
+    "TPO": [287, 288]
+  },
+  "peptide": {"chain": "B", "uniprot": "Q9ULW0", "construct": [1, 43], "observed": [[7, 21], [30, 43]]},
+  "contact": {
+    "definition": "BindingMT heavy atom contacts on the retained receptor and observed peptide",
+    "value": 4.5,
+    "unit": "angstrom"
+  },
+  "model": {
+    "method": "ElastNetMT GaussianNetworkModel",
+    "engine": "vectorized",
+    "nodes": "one CA per observed residue in the declared ranges, including TPO",
+    "modes": "all",
+    "spring": 1,
+    "cutoffs": {"values": [7.5, 10], "unit": "angstrom"},
+    "cross_weights": [1, 0.5, 2],
+    "unit": "dimensionless",
+    "tolerance": 1e-09
+  },
+  "roles": {
+    "A": "1OL7 common receptor",
+    "B": "1OL5 common receptor alone",
+    "I": "B with the number of cross springs distributed as additional unit weight over existing edges within the contact footprint",
+    "C": "B plus all 29 mobile peptide nodes"
+  },
+  "reporters": {"primary": [225, 284], "pilot": [224, 283]},
+  "matching": {
+    "unit": "angstrom",
+    "descriptors": ["pair distance", "first end to closest peptide CA", "second end to closest peptide CA"],
+    "max_error_each": 5,
+    "exclude_within_sequence": 4,
+    "limit": 10,
+    "minimum": 5
+  },
+  "endpoint": "Fractional decrease in relative fluctuation from B to C. Require the primary pair to exceed the median matched decrease and its own B to I decrease at unit cross weight at both cutoffs. Check weight sensitivity separately.",
+  "functional_evidence": {
+    "source": "Ruff et al. (2018) Figure 2b, L225C/S284C TR-FRET, qualitative narrowing with nucleotide and TPX2 versus nucleotide alone",
+    "doi": "https://doi.org/10.7554/eLife.32766",
+    "file": "references/aurora_a_thermodynamic/elife-32766-v2.pdf",
+    "sha256": "4955104a24e07f26dee9e79e23f75945907e96fc3a8ead423ca404aceebdcba7",
+    "compatible_independent_measurement": false
+  }
+}

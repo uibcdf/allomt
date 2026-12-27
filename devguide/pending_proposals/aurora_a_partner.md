@@ -1,0 +1,73 @@
+---
+summary: Test whether an explicit mobile partner helps explain a remote functional response.
+issue: MolI/allomt#41
+status: active
+opened: 2026-12-26
+closed:
+severity: medium
+verification: inspected
+area: [mechanics, validation]
+guard:
+normative:
+blocked_by: []
+supersedes: []
+---
+
+# Partner effects on a distant reporter
+
+## Peptide calibration fixed before mechanical evaluation
+
+[AlloMT #41](https://git.uibcdf.org/MolI/allomt/issues/41) asks about
+small molecules, peptides and protein partners separately. Start with
+the TPX2 peptide in Aurora A. Use the [protocol](../validation/aurora_a_partner_protocol.json).
+We inspected the structures, interface and published trends to choose
+this example. Reserve an independent measurement for any prediction.
+
+Use the common observed residues of chain A in [1OL7](https://www.rcsb.org/structure/1OL7)
+and [1OL5](https://www.rcsb.org/structure/1OL5). Both entries contain ADP
+and two phosphothreonines. Keep the deposited chemistry and use only the
+specified Cα nodes. Omit all nonpolymer species. Include the two resolved
+segments of TPX2 without building missing atoms or forcing a link across
+the gap. Compare A, B, I and C as defined in the protocol. A is free
+of TPX2. Geometry, crystal environment and other differences can all
+contribute to B minus A. Only C minus B isolates adding mobile nodes.
+
+Use [ElastNetMT #10](https://git.uibcdf.org/MolI/elastnetmt/issues/10)
+for scalar GNM, with all positive modes and one translation removed.
+Measure relative mean-square displacement of Leu225 and Ser284. The
+[Ruff et al. reporter](https://doi.org/10.7554/eLife.32766) motivates
+a decrease. Its labelled distance distribution includes dye and ensemble
+effects. The crystal structures and reporter constructs differ. Also
+report the [pilot](../aurora_a_tpx2_pilot.md) positions Lys224 and
+Ser283. Exclude a pair from remote interpretation if either endpoint
+contacts the peptide by the heavy-atom rule or the current network.
+Never convert this observable to a population, rate or binding energy.
+
+## Comparators and checks
+
+Use the unit-weight cross contacts of C to define the footprint on B.
+In I spread their total weight evenly over the existing receptor edges
+with both endpoints in that footprint. This comparator has the same
+added weight budget without any peptide degrees of freedom. Repeat C
+at half and double interface weights. Leave all internal springs fixed.
+Report C minus A, B minus A, C minus B and I minus B.
+
+Match controls in B before scoring. Exclude residues within four sequence
+positions of either primary endpoint and those contacting TPX2 by the
+heavy-atom or largest network cutoff. Rank ordered pairs by the sum of
+squared errors in the three distance descriptors in the protocol, then
+by residue numbers. Keep at most ten pairs with no reused endpoints,
+each descriptor within 5 Å. Use these same pairs at both cutoffs.
+Require at least five. Compare fractional decreases from B using the
+strict rule in the protocol with its numerical tolerance. A smaller
+fluctuation alone is expected when adding springs. The median comparison
+is descriptive. Report A to B, A to I and A to C directions separately.
+
+Retain maps, interface support by segment, raw diagonals, relaxed
+receptor diagonals and pair values. Check receptor contact identity,
+one zero mode, full versus relaxed pair agreement and permuted identities.
+Reproduce the [pendant and bridge controls](https://git.uibcdf.org/MolI/allomt/issues/41#issuecomment-16850).
+Reject mismatched maps or units. A missing state or failed check cannot
+support a decision. Preserve negative comparisons. Require a portable
+replay and tests. Leave broader partner classes and independent functional
+validation open under #41.
