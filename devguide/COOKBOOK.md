@@ -91,6 +91,11 @@ the input pairs and acceptance criteria.
 
 ## Assays, conformational observations and design decisions
 
+[Check sampling limits](../examples/check_reporter_sampling.py)
+before interpreting a change in dependence. The [study](reporter_sampling.md)
+reports exact bias, coverage, false positives and detection probabilities.
+Use `--bibtex` to export the method credits with Ackredit.
+
 [Compare reporter dependence](../examples/compare_reporter_dependence.py)
 in two conditions. The [four controls](reporter_dependence.md#offline-checks)
 include a reversal hidden by pooling frames and an effect due to redistribution.

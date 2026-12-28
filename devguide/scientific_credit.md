@@ -70,6 +70,12 @@ The route operation uses the supplied graph backend. When NetworkX performs
 the search its version is recorded as `executed_software`. WISP's paper
 describes a scientific criterion. Its implementation is never invoked here.
 
+The [sampling study](reporter_sampling.md) uses the same reporter
+criteria. Run `PYTHONPATH=src python -B examples/check_reporter_sampling.py --bibtex`
+to export both references. The offline JSON groups original method
+records by reference set and recording status, retaining one example
+and the comparison count for each group.
+
 ## Criteria in earlier operations
 
 | Operation | Scope of credit |

@@ -4,7 +4,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 
 <!-- generated: devguide_index -->
 
-### Resolved (55)
+### Resolved (56)
 
 - [`a2a_minigs.md`](a2a_minigs.md) — [#45](https://git.uibcdf.org/MolI/allomt/issues/45) — Test a remote agonist site after adding mobile mini-Gs to two A2A receptor copies. *(resolved, reproduced)*
 - [`allosteric_dose_selectivity.md`](allosteric_dose_selectivity.md) — [#10](https://github.com/uibcdf/allomt/issues/10) — Select tested modulator concentrations against target and comparator receptor objectives. *(resolved, reproduced)*
@@ -49,6 +49,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`remote_reporters.md`](remote_reporters.md) — [#50](https://git.uibcdf.org/MolI/allomt/issues/50) — Test whether HiSiaP and SBD2 reporters can distinguish explicit ligand models. *(resolved, reproduced)*
 - [`reporter_dependence.md`](reporter_dependence.md) — [#61](https://git.uibcdf.org/MolI/allomt/issues/61) — Compare allosteric reporter dependence conditional on a shared state. *(resolved, reproduced)*
 - [`reporter_fluctuations.md`](reporter_fluctuations.md) — [#56](https://git.uibcdf.org/MolI/allomt/issues/56) — Separate three sources of change in reporter variance across a matched intervention. *(resolved, reproduced)*
+- [`reporter_sampling.md`](reporter_sampling.md) — [#62](https://git.uibcdf.org/MolI/allomt/issues/62) — Quantify sampling bias, incomplete coverage and exact paired detection probabilities. *(resolved, reproduced)*
 - [`response_scales.md`](response_scales.md) — [#33](https://git.uibcdf.org/MolI/allomt/issues/33) — Compare probe responses across scales with explicit assay matching and uncertainty. *(resolved, reproduced)*
 - [`response_transfer_panel.md`](response_transfer_panel.md) — [#34](https://git.uibcdf.org/MolI/allomt/issues/34) — Test probe response transfer across published M4, mGluR2 and PKM2 backgrounds. *(resolved, reproduced)*
 - [`shared_development_data.md`](shared_development_data.md) — [#21](https://github.com/uibcdf/allomt/issues/21) — Centralize shared development data on Ixtlilton. *(resolved, reproduced)*

@@ -51,6 +51,45 @@ State fitting and sampling assessment belong with their providers.
    condition appears in `unshared_states` and makes this contrast
    unavailable. The other two contrasts remain descriptive.
 
+## Declare required states
+
+If both conditions miss the same state, the observed state sets can
+agree even though the intended ensemble is incomplete. Specify the
+required driver labels in the context before comparing observations.
+
+```python
+from allomt import ReporterBlock, ReporterPairContext, compare_reporter_dependence
+
+context = ReporterPairContext(
+    "model",
+    "X",
+    "Y",
+    "Z",
+    "fixed buffer",
+    "complete trajectories",
+    required_driver_states=(0, 1),
+)
+x = (0, 0, 1, 1)
+z = (0, 0, 0, 0)
+blocks = (
+    ReporterBlock(context, "a", None, x, (0, 1, 0, 1), z, "reference"),
+    ReporterBlock(context, "a", "M", x, x, z, "treated"),
+)
+result = compare_reporter_dependence(context, modulator="M", blocks=blocks)
+assert result.unshared_states == ()
+assert result.unobserved_required_states == (1,)
+assert result.conditional_change_bits == 1
+assert result.standardized_change_bits is None
+```
+
+The optional labels must be distinct nonnegative integers. They define
+minimum coverage. Additional observed states still contribute, and any
+state present in just one condition still prevents standardization. The
+default empty tuple checks observed support alone. Neither missing-state
+diagnostic changes the estimates on observed frames or the test of the
+raw contrast. A single visit satisfies presence but leaves precision open.
+[Sampling controls](reporter_sampling.md) quantify this distinction.
+
 The information measures follow [Cover and Thomas, chapter 2](https://onlinelibrary.wiley.com/doi/10.1002/047174882X.ch2).
 The common weights and the specific trajectory matching below are AlloMT
 choices. [Ackredit](scientific_credit.md) also credits

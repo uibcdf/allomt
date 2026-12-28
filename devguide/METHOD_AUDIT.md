@@ -16,6 +16,8 @@ uses K to distinguish stationary population changes from relaxation and
 tests how the initial preparation affects a finite-time contrast.
 [#61](reporter_dependence.md) addresses a separate dependence question.
 It tests a common state, reversal and composition with intact blocks.
+[#62](reporter_sampling.md) quantifies how sparse sampling, state trapping
+and independent pair counts affect that comparison.
 The inventory below preserves the earlier baseline.
 
 ## Evidence at the decision

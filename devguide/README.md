@@ -89,6 +89,8 @@ and export a combined bibliography with Ackredit.
 [Compare dependence between reporters](reporter_dependence.md) with
 and without conditioning on a shared state. Check the role of state
 frequencies and test whole blocks under explicit exchangeability assumptions.
+[Check sampling limits](reporter_sampling.md) for sparse states, repeated
+frames and small numbers of independent pairs.
 
 [Compare two-state exchange](two_state_exchange.md) from forward and
 reverse rates. Check whether an intervention changes the stationary

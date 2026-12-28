@@ -13,9 +13,17 @@ from ._references import BLOCK_PERMUTATION, INFORMATION
 from .functional_modulation import _text
 
 
+def _is_label(value):
+    return isinstance(value, Integral) and not isinstance(value, bool) and value >= 0
+
+
 @dataclass(frozen=True)
 class ReporterPairContext:
-    """Shared target, categorical definitions and sampling protocol for X, Y and Z."""
+    """Shared definitions for X, Y and Z and optional states needed in both arms.
+
+    Declare required_driver_states before sampling to detect a state missed
+    by both conditions. Other observed states still enter the comparison.
+    """
 
     target: str
     first: str
@@ -23,12 +31,23 @@ class ReporterPairContext:
     driver: str
     conditions: str
     sampling: str
+    required_driver_states: tuple[int, ...] = ()
 
     def __post_init__(self):
         for field in ("target", "first", "second", "driver", "conditions", "sampling"):
             _text(getattr(self, field), field)
         if len({self.first, self.second, self.driver}) != 3:
             raise ValueError("define two distinct reporters and a separate driver")
+        if isinstance(self.required_driver_states, (str, bytes, Mapping)):
+            raise TypeError("supply driver states as a collection of integer labels")
+        states = tuple(self.required_driver_states)
+        if not all(_is_label(z) for z in states) or len(set(states)) != len(states):
+            raise ValueError(
+                "required driver states must be distinct nonnegative integers"
+            )
+        object.__setattr__(
+            self, "required_driver_states", tuple(sorted(map(int, states)))
+        )
 
 
 @dataclass(frozen=True)
@@ -55,10 +74,7 @@ class ReporterBlock:
             if isinstance(labels, (Mapping, Set)):
                 raise TypeError("supply labels in time order")
             values = tuple(labels)
-            if not values or any(
-                isinstance(v, bool) or not isinstance(v, Integral) or v < 0
-                for v in values
-            ):
+            if not values or not all(_is_label(v) for v in values):
                 raise ValueError(
                     "supply nonempty sequences of nonnegative integer labels"
                 )
@@ -104,7 +120,11 @@ class ReporterDependence:
 
 @dataclass(frozen=True)
 class ReporterDependenceComparison(CitedResult):
-    """Treated minus reference dependence, including an optional paired comparison."""
+    """Treated minus reference dependence, including an optional paired comparison.
+
+    Unshared states occur in one arm. Unobserved required states occur in neither.
+    Either gap leaves the common-weight contrast unavailable.
+    """
 
     context: ReporterPairContext
     modulator: str
@@ -116,6 +136,7 @@ class ReporterDependenceComparison(CitedResult):
     standardized_change_bits: float | None
     unshared_states: tuple[int, ...]
     paired_test: BlockPermutationTest
+    unobserved_required_states: tuple[int, ...] = ()
 
 
 def _information(joint):
@@ -230,12 +251,13 @@ def _paired_tail(reference, treated, observed, budget):
     return _tail(abs(observed), scores())
 
 
-def _standardize(reference, treated):
+def _standardize(reference, treated, required):
     before = {row.state: row for row in reference.by_driver}
     after = {row.state: row for row in treated.by_driver}
-    missing = tuple(sorted(before.keys() ^ after.keys()))
-    if missing:
-        return None, missing
+    unshared = tuple(sorted(before.keys() ^ after.keys()))
+    unobserved = tuple(sorted(set(required).difference(before, after)))
+    if unshared or unobserved:
+        return None, unshared, unobserved
     # Give the two conditions equal influence on the common state weights.
     change = fsum(
         (before[z].frames / reference.frames + after[z].frames / treated.frames)
@@ -243,7 +265,7 @@ def _standardize(reference, treated):
         / 2
         for z in before
     )
-    return change, ()
+    return change, (), ()
 
 
 def compare_reporter_dependence(
@@ -259,8 +281,9 @@ def compare_reporter_dependence(
 
     Use fixed state definitions and complete synchronous labels. Frames have
     equal weight. The standardized contrast uses the mean of the two observed
-    Z distributions and requires shared support. Plug-in information estimates
-    are descriptive and can be biased in sparse tables.
+    Z distributions and requires shared support including every state in
+    context.required_driver_states. Plug-in information estimates are
+    descriptive and can be biased in sparse tables.
 
     A positive max_permutations requests exact tests, bounded separately.
     Within each condition the null exchanges entire Y traces between
@@ -309,7 +332,9 @@ def compare_reporter_dependence(
     reference = _measure(left, within_budget)
     treated = _measure(right, within_budget)
     change = treated.conditional_bits - reference.conditional_bits
-    standardized, missing = _standardize(reference, treated)
+    standardized, unshared, unobserved = _standardize(
+        reference, treated, context.required_driver_states
+    )
     test = _paired_tail(left, right, change, budget if paired else 0)
     criteria = [
         (INFORMATION, "discrete mutual information and conditional mutual information")
@@ -330,7 +355,8 @@ def compare_reporter_dependence(
         treated.marginal_bits - reference.marginal_bits,
         change,
         standardized,
-        missing,
+        unshared,
         test,
+        unobserved_required_states=unobserved,
         attribution=record("compare_reporter_dependence", *criteria),
     )

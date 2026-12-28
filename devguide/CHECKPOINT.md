@@ -1,5 +1,13 @@
 # AlloMT development checkpoint
 
+**2026-12-27 · Sampling limits.**
+The [#62 study](reporter_sampling.md) finds a mean apparent increase
+of 0.041 bits at common weights under independence when state counts
+change from (16, 16) to (28, 4). Declare `required_driver_states` to
+detect states missed by both arms. Six pairs first permit a two-sided
+5% rejection in the exact paired test. Its power depends on the effect.
+Run `PYTHONPATH=src python -B -S examples/check_reporter_sampling.py`.
+
 **2026-12-27 · Reporter dependence.**
 In [#61](reporter_dependence.md) the two reporters can appear independent
 when pooled and share one bit within states. Reweighting also removes a
@@ -155,7 +163,7 @@ Compare the [pending proposals](pending_proposals/README.md) and
 | Work and status | First action | Decision to record |
 | --- | --- | --- |
 | [#55 · Analytical controls complete](ensemble_linkage.md) | Run the [optional check](ensemble_linkage.md#landscapemt-handoff) with a built LandscapeMT. | Verify mapped and unassigned samples before testing joint uncertainty on an analytical landscape. |
-| [#61 · Conditional dependence](reporter_dependence.md) complete on controls | Vary sample size and state coverage in independent blocks with known dependence. | Measure bias and the frequency of unsupported contrasts before interpreting saved trajectories. |
+| [#62 · Sampling controls](reporter_sampling.md) complete | Use the [saved peptide trajectory](simulation_budget.md#what-is-available) for a state assignment and frame mapping check once the provider is available. | Record state coverage and dependence on block choice. A single trajectory supplies no paired intervention test. |
 | [#41 · Paused](pending_proposals/aurora_a_partner.md#r15-pause) | Preserve the [two controls](trace_control.md#reproduction), panels and experimental mask. | Resume with a discriminating observable or independent evidence. |
 | [#42 · Protein comparison complete](archive/ttr_protein_alternates.md) | [Replay the 24 changes](ttr_protein_alternates.md#reproduce) against the four ligand positions. | For interface recovery, report the reference size per side and any tie spanning the rank cutoff. |
 | [#3 · Continuing design discussion](https://git.uibcdf.org/MolI/allomt/issues/3) | For the proposed uncertainty study, look for experiment identifiers linking the four observations within each independent replicate. | Specify the endpoint, the acceptable error and the smallest useful gain over the control before scoring. [Open question Q02](DESIGN_QUESTIONS.md#q02--functional-reference-and-modulation-direction) |
@@ -184,7 +192,7 @@ minimum gain and method for estimating uncertainty remain open.
 ## What changed since December 5
 
 The [capability guide](CAPABILITIES.md) maps 61 public functions to their
-inputs and outputs. The [cookbook](COOKBOOK.md) covers 63 runnable examples.
+inputs and outputs. The [cookbook](COOKBOOK.md) covers 64 runnable examples.
 Start with the [component boundaries](COMPONENT_RESPONSIBILITIES.md) when a
 case needs structural, binding or state data from another package.
 

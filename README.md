@@ -167,6 +167,8 @@ residue routes and test a route-specific perturbation in the model.
 Use `compare_reporter_dependence` to compare two signals within the same
 conformational states. The [four controls](devguide/reporter_dependence.md)
 show when a common motion can explain their apparent dependence.
+[Check the sampling limits](devguide/reporter_sampling.md) before deciding
+how many independent replicates to collect.
 
 Use `decompose_reporter_fluctuations` to separate changes in state
 populations, fluctuations within states and the separation of state means.
