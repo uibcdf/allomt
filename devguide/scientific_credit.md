@@ -1,7 +1,8 @@
 # Crediting the methods a calculation used
 
-[AlloMT #59](archive/method_credit.md) and the
-[historical review](archive/historical_credit.md) cover the methods below.
+[AlloMT #59](archive/method_credit.md) introduced the recorder.
+The [historical review](archive/historical_credit.md) and
+[reporter comparison](reporter_dependence.md) extend its coverage.
 Each result carries a detached `attribution` dictionary. It contains the
 bibliography even in a Python environment without Ackredit. Credit for a
 method describes the part used. It does not certify the model or transfer
@@ -60,6 +61,7 @@ can read the saved JSON and use `ackredit.Attribution.from_dict` on the
 | --- | --- |
 | [Ensemble linkage](ensemble_linkage.md) | [Motlagh and Hilser (2012)](https://doi.org/10.1073/pnas.1120519109) for ligand-dependent reweighting of an ensemble. AlloMT uses supplied factors and conditional independence, without reconstructing the paper's domain model. |
 | [Reporter fluctuations](reporter_fluctuations.md) | [Shapley (1953)](https://doi.org/10.1515/9781400881970-018) for averaging marginal contributions over replacement orders. AlloMT applies the rule to total variance. |
+| [Reporter dependence](reporter_dependence.md) | [Cover and Thomas (2005)](https://doi.org/10.1002/047174882X.ch2) for mutual and conditional mutual information. [Winkler and colleagues (2015)](https://doi.org/10.1016/j.neuroimage.2015.05.092) for restricted block permutations only when a test executes. The matching and standardization rules are local. |
 | [Two-state exchange](two_state_exchange.md) and `compare_at_time` | [Chemistry LibreTexts 28.6](https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Physical_Chemistry_%28LibreTexts%29/28%3A_Chemical_Kinetics_I_-_Rate_Laws/28.06%3A_The_Rate_Constants_of_a_Reversible_Reaction_Can_Be_Determined_Using_Relaxation_Techniques) for first-order reversible relaxation. Tuckerman and Lower are the listed contributors. |
 | [Thermodynamic cycle](thermodynamic_coupling.md) | [Fenton (2008)](https://doi.org/10.1016/j.tibs.2008.05.009) for evaluating linkage across four complexes. |
 | [Communication routes](../src/allomt/communication.py) | [Sethi and colleagues (2009)](https://doi.org/10.1073/pnas.0810961106) for contact networks weighted by correlation. Requests for multiple paths also credit [Van Wart and colleagues (2014)](https://doi.org/10.1021/ct4008603) for considering alternative routes. |

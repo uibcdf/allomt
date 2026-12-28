@@ -143,6 +143,9 @@ software functions remain distinguished from demonstrated upstream results.
   [PTP1B case and scope](ensemble_site_selection.md#ptp1b-replay)
 - The [reporter variance comparison](reporter_fluctuations.md) separates
   population and conditional changes using matched state moments.
+- The [dependence comparison](reporter_dependence.md) measures how
+  much association persists within a shared state and provides exact
+  tests for exchangeable observations in blocks.
 
 ## P09 — Additional intervention types and association mechanisms
 

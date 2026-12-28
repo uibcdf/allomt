@@ -91,6 +91,10 @@ the input pairs and acceptance criteria.
 
 ## Assays, conformational observations and design decisions
 
+[Compare reporter dependence](../examples/compare_reporter_dependence.py)
+in two conditions. The [four controls](reporter_dependence.md#offline-checks)
+include a reversal hidden by pooling frames and an effect due to redistribution.
+
 [Compare two-state exchange](../examples/compare_two_state_exchange.py)
 from matched transition rates. The [controls](two_state_exchange.md#offline-checks)
 include faster relaxation with the same stationary fraction. Add `--aurora`

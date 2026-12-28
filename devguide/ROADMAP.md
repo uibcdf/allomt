@@ -20,8 +20,10 @@ The detailed choices remain open to evidence.
    analytical controls include paired exchanges and cancellation. The
    [#58 comparison](two_state_exchange.md) separates changes in stationary
    populations from changes in relaxation time under a two-state model.
-   Next, test conditional dependence against a common driver with controls
-   that preserve temporal correlation within blocks.
+   The [#61 dependence comparison](reporter_dependence.md) tests a shared
+   driver, state composition and reversal on analytical controls with
+   whole-block permutations. Next, quantify finite-sample bias and loss
+   of shared state coverage as the number of independent blocks changes.
 4. **Transfer across mechanisms.** Choose small, independent systems by
    the evidence they offer for these contrasts. Score each observable
    against its own baseline. Keep mutation, assembly, evolutionary and

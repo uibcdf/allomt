@@ -13,8 +13,10 @@ on HiSiaP and SBD2.
 and the five controls. [#56](reporter_fluctuations.md) extends F to
 state-dependent reporters and cancelling effects. [#58](two_state_exchange.md)
 uses K to distinguish stationary population changes from relaxation and
-tests how the initial preparation affects a finite-time contrast. The
-inventory below preserves the earlier baseline.
+tests how the initial preparation affects a finite-time contrast.
+[#61](reporter_dependence.md) addresses a separate dependence question.
+It tests a common state, reversal and composition with intact blocks.
+The inventory below preserves the earlier baseline.
 
 ## Evidence at the decision
 

@@ -247,6 +247,36 @@ LACI = {
 }
 
 
+INFORMATION = {
+    "id": "doi:10.1002/047174882x.ch2",
+    "type": "other",
+    "title": "Entropy, Relative Entropy, and Mutual Information",
+    "authors": ["Cover, Thomas M.", "Thomas, Joy A."],
+    "howpublished": "Chapter 2 in Elements of Information Theory",
+    "publisher": "Wiley",
+    "year": 2005,
+    "doi": "10.1002/047174882X.ch2",
+}
+
+BLOCK_PERMUTATION = {
+    "id": "doi:10.1016/j.neuroimage.2015.05.092",
+    "type": "article",
+    "title": "Multi-level block permutation",
+    "authors": [
+        "Winkler, Anderson M.",
+        "Webster, Matthew A.",
+        "Vidaurre, Diego",
+        "Nichols, Thomas E.",
+        "Smith, Stephen M.",
+    ],
+    "journal": "NeuroImage",
+    "year": 2015,
+    "volume": "123",
+    "pages": "253--268",
+    "doi": "10.1016/j.neuroimage.2015.05.092",
+}
+
+
 def data_sources(observations, studies):
     """Resolve a curated bare DOI or DOI URL in the leading provenance field."""
     origins = {

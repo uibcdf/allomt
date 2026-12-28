@@ -164,6 +164,10 @@ residue routes and test a route-specific perturbation in the model.
 [Communication routes](devguide/archive/first_scientific_workflow.md#comparing-communication-routes-and-perturbations) ·
 [Provider example](examples/site_to_pharmacophore.py)
 
+Use `compare_reporter_dependence` to compare two signals within the same
+conformational states. The [four controls](devguide/reporter_dependence.md)
+show when a common motion can explain their apparent dependence.
+
 Use `decompose_reporter_fluctuations` to separate changes in state
 populations, fluctuations within states and the separation of state means.
 [Three explanations for the same variance change](devguide/reporter_fluctuations.md)
