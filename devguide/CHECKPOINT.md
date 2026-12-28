@@ -1,6 +1,14 @@
 # AlloMT development checkpoint
 
-**2026-12-27 · After the stiffness control.**
+**2026-12-27 · Comparing methods across mechanisms.**
+The [#54 audit](METHOD_AUDIT.md) sets out the capabilities, gaps and
+five diagnostic controls behind the [revised priorities](ROADMAP.md#current-scientific-priorities).
+[Short CPU timings](simulation_budget.md) favor saved trajectories and
+small analytical tests. LandscapeMT has explicit basin estimation in
+source. Its native extension still needs a built environment for the
+consumer check.
+
+**Previous mechanical results.**
 The [second reinforcement](trace_control.md) matches the added
 stiffness trace of the relaxed ligand. It reduces the displacement
 gap at SBD2 319–392 and increases it at HiSiaP 58–134 and SBD2
@@ -110,7 +118,8 @@ Compare the [pending proposals](pending_proposals/README.md) and
 
 | Work and status | First action | Decision to record |
 | --- | --- | --- |
-| [#41 · Stiffness control complete](pending_proposals/aurora_a_partner.md) | [Replay both controls](trace_control.md#reproduction). Define a redistribution of the same added trace over the existing footprint edges. | Test the effect of where the reinforcement acts under identical loads. Keep both uniform controls and the outcome mask. |
+| [#54 · Method audit](METHOD_AUDIT.md) | Start with the [five controls](METHOD_AUDIT.md#five-controls) and the equilibrium forecast. | Test the shift, the independent probe preference and the kinetic counterexample. |
+| [#41 · Paused](pending_proposals/aurora_a_partner.md#r15-pause) | Preserve the [two controls](trace_control.md#reproduction), panels and experimental mask. | Resume with a discriminating observable or independent evidence. |
 | [#42 · Protein comparison complete](archive/ttr_protein_alternates.md) | [Replay the 24 changes](ttr_protein_alternates.md#reproduce) against the four ligand positions. | For interface recovery, report the reference size per side and any tie spanning the rank cutoff. |
 | [#3 · Continuing design discussion](https://git.uibcdf.org/MolI/allomt/issues/3) | For the proposed uncertainty study, look for experiment identifiers linking the four observations within each independent replicate. | Specify the endpoint, the acceptable error and the smallest useful gain over the control before scoring. [Open question Q02](DESIGN_QUESTIONS.md#q02--functional-reference-and-modulation-direction) |
 | [#4 · UI review overdue](https://git.uibcdf.org/MolI/allomt/issues/4) | Diego's December 15 review date has passed. Check Announcements and Ideas formats and the General and Ideas forms while signed in. | Record what rendered in #4 and update the [catalog follow-up](discussions.md#observation-limits-and-remaining-receiving). |

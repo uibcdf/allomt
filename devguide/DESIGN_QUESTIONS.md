@@ -1,6 +1,6 @@
 # Open design questions
 
-**Status:** updated through R14. P01–P10 and broad objective exploration are
+**Status:** updated through R15. P01–P10 and broad objective exploration are
 accepted; their implementation details remain open. Q12 records that resolution
 and the remaining coordination questions. Q01–Q10 originate in R01; Q11/Q12
 were added in R02.
@@ -127,6 +127,10 @@ their outputs be compared with site ML and more expensive physical analyses?
 The [proposed use of the ElastNetMT handoff](METHODS_AND_TOOLS.md#proposed-use-of-the-elastnetmt-handoff)
 maps delivered operations and additional evidence to each need and extension.
 
+R15 identified [short CPU timings](simulation_budget.md) for Q05 and Q06.
+What precision and sampling budget would justify new trajectories over
+existing data? Which observable tolerates a solvent approximation?
+
 ## Q06 — Simulation experiments and their analysis
 
 Related needs: N02, N05, N08, N10, N12.
@@ -225,6 +229,10 @@ across methods and their data requirements.
 R06 recorded the provider handoff and a 1TCD comparison protocol. R07 uses
 this material to validate reusable tools for site assessment and pharmacophore
 handoff. [First development increment](archive/first_scientific_workflow.md)
+
+For Q10 and Q11, [R15](METHOD_AUDIT.md) proposes analytical contrasts
+before more system-specific refinements. Which independent measurements
+can test both a population shift and binding linkage with fixed states?
 
 ## Q11 — Evidence, uncertainty and native-method evaluation
 

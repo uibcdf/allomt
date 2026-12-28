@@ -1,8 +1,33 @@
-# Initial roadmap
+# AlloMT roadmap
 
-Start with reusable site evaluation for pharmacophore-guided allosteric
-design. Use the ElastNetMT handoff and small prepared controls to exercise
-the first molecular correspondence and interpretation contracts.
+## Current scientific priorities
+
+[R15](DESIGN_DISCUSSION.md#r15--method-breadth-and-computing-cost-2026-12-27)
+moves the focus to methods that answer different questions. The
+[implementation audit](METHOD_AUDIT.md) motivates this working order.
+The detailed choices remain open to evidence.
+
+1. **Equilibrium linkage.** Set up the [five controls](METHOD_AUDIT.md#five-controls).
+   Predict changes in both populations and probe affinity. Include opposite
+   probe preferences and redistribution with no affinity change.
+2. **Sampling and uncertainty.** Check explicit basins with LandscapeMT,
+   then test independent draws and a trapped trajectory against a known
+   distribution. Use [saved data first](simulation_budget.md). Require
+   matched inputs and an independent measurement before molecular validation.
+3. **Fluctuation and kinetic alternatives.** Test variance at fixed mean
+   and exchange at fixed equilibrium. Compare conditional dependence with
+   block-preserving controls. Use time-resolved estimates for kinetics.
+4. **Transfer across mechanisms.** Choose small, independent systems by
+   the evidence they offer for these contrasts. Score each observable
+   against its own baseline. Keep mutation, assembly, evolutionary and
+   learning approaches in scope. Return to #41 when a new measurement
+   or model can distinguish the competing mechanisms.
+
+## Earlier increments
+
+The first increment used site evaluation for pharmacophore-guided
+allosteric design. The ElastNetMT handoff and small prepared controls
+exercised the molecular correspondence and interpretation contracts.
 [First development increment](archive/first_scientific_workflow.md) ·
 [1TCD reference protocol](research/1tcd_study_plan.md)
 
@@ -461,6 +486,10 @@ contact controls separate upstream support from the shared terminal step.
 
 ## Next scientific questions
 
+Start with the [method priorities](#current-scientific-priorities).
+The following questions retain the evidence and possible follow-ups
+from the earlier system studies.
+
 **Interface recovery after [#42](https://git.uibcdf.org/MolI/allomt/issues/42).**
 The [dimer comparison](interface_site_recovery.md) introduced the one-hit
 rule. The [four-family comparison](subunit_recall.md) found no support
@@ -539,10 +568,9 @@ displacement difference is outside the two loaded sites. The two
 models add different amounts to the trace of receptor stiffness.
 The [second control](trace_control.md) matches the relaxed trace
 increment. It narrows the gap for one reporter and widens it for
-the other two. Next test where the added stiffness acts. Keep the
-same total trace and existing footprint edges when changing the
-distribution of weights. Specify the comparison first and preserve
-both uniform controls, the original panels and the experimental mask.
+the other two. R15 defers further tests of spring placement.
+Preserve both uniform controls, the original panels and the experimental
+mask. [Conditions for resuming](pending_proposals/aurora_a_partner.md#r15-pause)
 
 **Proposed follow-up under [Q02](DESIGN_QUESTIONS.md#q02--functional-reference-and-modulation-direction).**
 Can paired observations establish how much a transferred response

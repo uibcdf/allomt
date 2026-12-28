@@ -223,8 +223,16 @@ SBD2 369–451. Every reporter still falls below the original width
 gain margin. The [archive](../archive/trace_control.md) records the
 comparison. Keep the outcomes masked.
 
-The next question concerns placement. Define a control with the same
+One remaining question concerns placement. Define a control with the same
 total added trace on the same edges, using local contributions of
 the relaxed ligand to vary the spring increments. Specify the
 allocation and a comparison for the placement before evaluating
 responses. Retain both uniform controls and the same panels.
+
+## R15 pause
+
+On 27 December 2026 [#54](../METHOD_AUDIT.md) moved the priority to
+independent mechanisms. Keep #41 partial and preserve the experimental
+mask. Revisit placement when a different observable, a new hypothesis
+with separable predictions or independent evidence justifies another
+comparison. Freeze the decision and controls before looking at outcomes.

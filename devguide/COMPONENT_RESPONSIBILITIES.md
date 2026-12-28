@@ -58,6 +58,13 @@ contracts or the central member registry.
 | P09 | BindingMT, PeptideMT and other modality-specific owners | Allosteric intervention/association questions and corresponding evaluation. |
 | P10 | LandscapeMT ensemble inference; molecular/binding/design providers | Allosteric objectives, comparisons and scientific criteria for generated candidates. |
 
+## First population study
+
+LandscapeMT owns estimating populations from samples, source mappings
+and sampling uncertainty. BindingMT owns binding estimates. AlloMT can
+use supplied state preferences and populations to forecast how occupancy
+of one site changes binding at another. [R15 review and proposed check](METHOD_AUDIT.md#providers-and-a-first-landscapemt-check)
+
 ## Coordination procedure
 
 Inspect the provider's current public contract and received scope before relying

@@ -7,6 +7,9 @@ delivery commitments are separate decisions. The
 [capability guide](CAPABILITIES.md) records the available operations and the
 [sample cases](COOKBOOK.md) trace their executed evidence.
 
+The [R15 review](METHOD_AUDIT.md) compares these aims with implemented
+methods and identifies contrasting physical mechanisms to test.
+
 ## Researcher vision
 
 AlloMT (Allostery MultiToolkit) is intended to support prediction,

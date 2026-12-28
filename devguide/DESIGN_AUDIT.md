@@ -4,6 +4,9 @@
 **Phase:** researcher-needs elicitation.
 **Owner:** [AlloMT #3](https://github.com/uibcdf/allomt/issues/3).
 
+For implemented methods and remaining gaps as of R15, see the
+[method audit](METHOD_AUDIT.md).
+
 ## Finding
 
 All thirteen explicit researcher needs were represented in N01–N13. No complete

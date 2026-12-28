@@ -1,5 +1,9 @@
 # AlloMT developer guide
 
+Start with the [method audit](METHOD_AUDIT.md), [simulation budget](simulation_budget.md)
+and [current roadmap](ROADMAP.md#current-scientific-priorities) for the
+shift to independent tests of different mechanisms.
+
 **[Resume from the development checkpoint](CHECKPOINT.md)** for the
 tested source, study conclusions and open work. The [offline check](CHECKPOINT.md#offline-restart-check)
 reproduces the response panel using only Python and the checkout.

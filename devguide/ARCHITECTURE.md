@@ -22,6 +22,15 @@ domain class hierarchy, public API, backend or scientific result schema is
 selected by this document. The first public operation assesses mapped candidate
 sites from an ElastNetMT response. [Implementation contract](archive/first_scientific_workflow.md#using-the-site-assessment)
 
+## R15 method comparison
+
+Keep a forecast's inputs separate from the measurements that test it.
+A common set of [diagnostic controls](METHOD_AUDIT.md#five-controls)
+can exercise different observables without imposing a universal
+representation. Preserve explicit state identity, conditioning and
+sampling evidence through provider handoffs. Keep exact arithmetic
+checks runnable without a simulation engine.
+
 ## Product journey to explore
 
 The needs suggest several useful entry points: discovering candidate sites,

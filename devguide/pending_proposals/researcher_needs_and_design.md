@@ -234,3 +234,9 @@ primary decrease fell below the matched median at both cutoffs.
 The [six provider checks](../ECOSYSTEM.md#aurora-a-and-tpx2)
 document reuse for this study. The choice of a functional reporter
 and the evidence needed for a mechanism remain open.
+
+[R15](../METHOD_AUDIT.md) reviews method breadth and the
+[simulation budget](../simulation_budget.md). The researcher requested
+a broader approach and a resource assessment. The proposed first
+forecast is a working choice under [#54](https://git.uibcdf.org/MolI/allomt/issues/54).
+Keep Q05, Q06, Q10 and Q11 open.

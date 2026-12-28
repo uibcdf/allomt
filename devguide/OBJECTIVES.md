@@ -68,6 +68,10 @@ when concrete integrations are needed; they do not gate further objective explor
 
 ## Continuing exploration and later implementation
 
+The [R15 method audit](METHOD_AUDIT.md) reviews actual coverage and
+suggests inexpensive controls for complementary mechanisms. Resource
+constraints guide the order of testing while the objectives stay broad.
+
 Keep eliciting goals and exploring different applications and conceptual routes.
 The first bounded implementation increment closed under
 [AlloMT #2](https://git.uibcdf.org/MolI/allomt/issues/2). Continue choosing

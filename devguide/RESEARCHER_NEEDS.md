@@ -74,6 +74,11 @@ execution, analysis and the eventual scientific conclusions need their own
 definitions; automatic execution is not selected by this request. See
 [Q06](DESIGN_QUESTIONS.md#q06--simulation-experiments-and-their-analysis).
 
+R15 adds a practical consideration for N04 and N05. Assess the resources
+available for a given observable. The researcher suggested small systems
+and implicit solvent, and identified a chance to exercise LandscapeMT
+through N11. [Measured costs and limitations](simulation_budget.md)
+
 ## N06 — Integrate machine learning and AI
 
 Use machine-learning and AI tools to predict allostery. The researcher has not
@@ -153,6 +158,10 @@ The revised heading preserves the researcher's broader wording; potential
 epistasis, rescue and resistance functions are accepted extensions in P04.
 
 ## Current coverage and next rounds
+
+R15 emphasizes breadth of methods across mechanisms for N07 and N08.
+The [audit](METHOD_AUDIT.md) separates present evidence from a proposed
+development order. Initial systems cannot define the full evaluation set.
 
 All thirteen stated needs are recorded. Priorities, representative cases, success
 criteria, public operations, result contracts, source layout and method choices

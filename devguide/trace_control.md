@@ -166,11 +166,12 @@ in every setting.
 
 Both controls use a uniform increment inside the footprint. Testing
 two strengths leaves open what other weights could do. To isolate
-the effect of placement next, keep T's total trace and existing edges
+the effect of placement in a future study, keep T's total trace and existing edges
 fixed and redistribute weight using the local stiffness contributions
 of the relaxed ligand. Specify the allocation and a control for it
 before computing the responses. Keep the same loads, both earlier
-controls and the experimental mask.
+controls and the experimental mask. [R15](METHOD_AUDIT.md) pauses
+that follow-up while we test independent mechanisms.
 
 ## Reproduction
 

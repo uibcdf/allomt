@@ -1,6 +1,6 @@
 # Design discussion history
 
-**Current status** — Evaluating existing tools on an exploratory application.
+**Current status** — Comparing methods across mechanisms and computing budgets.
 **Owning issue:** [AlloMT #3](https://git.uibcdf.org/MolI/allomt/issues/3).
 
 This is a living record of the negotiation. The current needs are maintained in
@@ -350,6 +350,22 @@ Q02 remains open on the required gain over a reference and the paired
 evidence needed to establish it. This application adds no new API,
 provider role or agreed threshold.
 [AlloMT #34](https://git.uibcdf.org/MolI/allomt/issues/34)
+
+## R15 — Method breadth and computing cost, 2026-12-27
+
+The researcher questioned the focus on particular systems and the
+expectation that the first few methods should fit those systems. They
+agreed to broaden the review and raised the opportunity to develop
+LandscapeMT through practical use. They asked for a resource assessment
+and suggested small systems and implicit solvent as possible choices.
+
+The [audit](METHOD_AUDIT.md) and [CPU timings](simulation_budget.md)
+motivate the assistant's proposal to pause further footprint refinements,
+start with five synthetic contrasts and test equilibrium redistribution
+first. The model, benchmark values, spending limits and solvent choice
+are working proposals. N04, N05, N07, N08 and N11 keep their original
+scope. Q05, Q06, Q10 and Q11 remain open for molecular validation.
+[AlloMT #54](https://git.uibcdf.org/MolI/allomt/issues/54)
 
 ## Continuing the discussion
 
