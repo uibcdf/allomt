@@ -11,8 +11,10 @@ on HiSiaP and SBD2.
 
 **Follow-up.** [#55](ensemble_linkage.md) implements the first forecast
 and the five controls. [#56](reporter_fluctuations.md) extends F to
-state-dependent reporters and cancelling effects. The inventory below
-preserves the earlier baseline.
+state-dependent reporters and cancelling effects. [#58](two_state_exchange.md)
+uses K to distinguish stationary population changes from relaxation and
+tests how the initial preparation affects a finite-time contrast. The
+inventory below preserves the earlier baseline.
 
 ## Evidence at the decision
 

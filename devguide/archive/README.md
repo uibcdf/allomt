@@ -4,7 +4,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 
 <!-- generated: devguide_index -->
 
-### Resolved (51)
+### Resolved (52)
 
 - [`a2a_minigs.md`](a2a_minigs.md) — [#45](https://git.uibcdf.org/MolI/allomt/issues/45) — Test a remote agonist site after adding mobile mini-Gs to two A2A receptor copies. *(resolved, reproduced)*
 - [`allosteric_dose_selectivity.md`](allosteric_dose_selectivity.md) — [#10](https://github.com/uibcdf/allomt/issues/10) — Select tested modulator concentrations against target and comparator receptor objectives. *(resolved, reproduced)*
@@ -57,5 +57,6 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`tested_dose_selectivity_panel.md`](tested_dose_selectivity_panel.md) — [#13](https://github.com/uibcdf/allomt/issues/13) — Validate tested-dose selectivity with frozen receptor references and a matched baseline. *(resolved, reproduced)*
 - [`trace_control.md`](trace_control.md) — [#53](https://git.uibcdf.org/MolI/allomt/issues/53) — Test reinforcement matched to the added receptor stiffness of a relaxed ligand. *(resolved, reproduced)*
 - [`ttr_protein_alternates.md`](ttr_protein_alternates.md) — [#42](https://git.uibcdf.org/MolI/allomt/issues/42) — Test alternate protein coordinates around the four 3TCT tafamidis positions. *(resolved, reproduced)*
+- [`two_state_exchange.md`](two_state_exchange.md) — [#58](https://git.uibcdf.org/MolI/allomt/issues/58) — Compare stationary populations and relaxation times from paired two-state rates. *(resolved, reproduced)*
 
 <!-- /generated -->

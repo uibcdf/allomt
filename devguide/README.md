@@ -83,6 +83,10 @@ retained replay artifacts from any checkout.
 
 ## Implemented workflows and evidence
 
+[Compare two-state exchange](two_state_exchange.md) from forward and
+reverse rates. Check whether an intervention changes the stationary
+population, the relaxation time or both, then compare the transient.
+
 [Decompose a change in reporter variance](reporter_fluctuations.md)
 into state redistribution, fluctuations within states and differences
 between state means. The offline example includes cancelling changes.

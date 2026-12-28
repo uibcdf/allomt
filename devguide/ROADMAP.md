@@ -17,10 +17,11 @@ The detailed choices remain open to evidence.
    matched inputs and an independent measurement before molecular validation.
 3. **Fluctuation and kinetic alternatives.** The [#56 decomposition](reporter_fluctuations.md)
    distinguishes three sources of reporter variance at fixed mean. Its
-   analytical controls include paired exchanges and cancellation. Next,
-   separate changes in stationary populations from changes in exchange
-   time using matched forward and reverse rates. Compare conditional
-   dependence with block-preserving controls in a separate study.
+   analytical controls include paired exchanges and cancellation. The
+   [#58 comparison](two_state_exchange.md) separates changes in stationary
+   populations from changes in relaxation time under a two-state model.
+   Next, test conditional dependence against a common driver with controls
+   that preserve temporal correlation within blocks.
 4. **Transfer across mechanisms.** Choose small, independent systems by
    the evidence they offer for these contrasts. Score each observable
    against its own baseline. Keep mutation, assembly, evolutionary and

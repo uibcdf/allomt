@@ -363,6 +363,11 @@ from .thermodynamic_coupling import (
     ThermodynamicQuantity,
     assess_thermodynamic_coupling,
 )
+from .two_state_exchange import (
+    TwoStateExchange,
+    TwoStateExchangeComparison,
+    compare_two_state_exchange,
+)
 
 __all__ = [
     "AllostericCandidateDecision",
@@ -581,6 +586,8 @@ __all__ = [
     "SubstitutionEvidence",
     "ThermodynamicCoupling",
     "ThermodynamicQuantity",
+    "TwoStateExchange",
+    "TwoStateExchangeComparison",
     "VariantInterventionResponse",
     "SiteStateComparison",
     "analyze_candidate_sites",
@@ -612,6 +619,7 @@ __all__ = [
     "compare_site_states",
     "compare_state_kinetics",
     "compare_state_populations",
+    "compare_two_state_exchange",
     "decompose_reporter_fluctuations",
     "evaluate_design_decision_panel",
     "evaluate_dose_selectivity_panel",

@@ -59,6 +59,9 @@ software functions remain distinguished from demonstrated upstream results.
 - Allocation: binding-energy estimation/calculation belongs to BindingMT;
   general FEL/state/kinetic analysis is coordinated with LandscapeMT. AlloMT
   frames and interprets the allosteric coupling/comparison using those results.
+- The [two-state exchange comparison](two_state_exchange.md) uses both
+  directions of one transition to separate changes in occupancy and
+  relaxation time and predict a transient under a fixed preparation.
 
 ## P04 — Epistasis, rescue and resistance-aware mutation design
 

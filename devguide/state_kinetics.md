@@ -8,6 +8,11 @@ is coordinated with LandscapeMT. BindingMT owns kinetics of ligand binding.
 [P03 objective](PROPOSED_EXTENSIONS.md#p03--quantitative-energetic-and-kinetic-coupling) ·
 [Component responsibilities](COMPONENT_RESPONSIBILITIES.md#accepted-p01p10-with-shared-responsibilities)
 
+When both directions of a reversible transition are available, use
+[the two-state comparison](two_state_exchange.md) to check whether
+the stationary fraction, the relaxation time or both change. Preserve
+any dependence on equilibrium data in the rate derivations.
+
 ## Kinetic comparison
 
 Declare the construct, comparable conditions and state definitions using

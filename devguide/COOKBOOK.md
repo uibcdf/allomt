@@ -87,6 +87,11 @@ the input pairs and acceptance criteria.
 
 ## Assays, conformational observations and design decisions
 
+[Compare two-state exchange](../examples/compare_two_state_exchange.py)
+from matched transition rates. The [controls](two_state_exchange.md#offline-checks)
+include faster relaxation with the same stationary fraction. Add `--aurora`
+to check the published rates against the populations used in their derivation.
+
 [Separate changes in reporter fluctuations](../examples/compare_reporter_fluctuations.py)
 using matched state populations and conditional moments. [Analytical results](reporter_fluctuations.md#offline-checks)
 include three explanations for an unchanged mean and fourfold variance.

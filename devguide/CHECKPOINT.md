@@ -1,6 +1,13 @@
 # AlloMT development checkpoint
 
 **2026-12-27 · Comparing methods across mechanisms.**
+The [#58 comparison](two_state_exchange.md) separates a stationary
+population shift from a change in relaxation time. Quadrupling both
+rates keeps 25% in B at equilibrium. Starting in A gives 10.94 percentage
+points more in B after 173 ms. The Aurora A replay checks consistency
+because its exit rates depend on equilibrium estimates. Run
+`PYTHONPATH=src python -B -S examples/compare_two_state_exchange.py --aurora`.
+
 The [#56 decomposition](reporter_fluctuations.md) separates a population
 shift, altered within-state fluctuations and changes in state means.
 The same marginal variance can arise from all three. Opposite effects
@@ -132,7 +139,7 @@ Compare the [pending proposals](pending_proposals/README.md) and
 | Work and status | First action | Decision to record |
 | --- | --- | --- |
 | [#55 · Analytical controls complete](ensemble_linkage.md) | Run the [optional check](ensemble_linkage.md#landscapemt-handoff) with a built LandscapeMT. | Verify mapped and unassigned samples before testing joint uncertainty on an analytical landscape. |
-| [#56 · Fluctuation controls complete](reporter_fluctuations.md) | Revisit the [K control](METHOD_AUDIT.md#five-controls) with forward and reverse rates. | Separate equilibrium shifts from changes in relaxation time and check mixed effects. |
+| [#56 · Fluctuations](reporter_fluctuations.md) and [#58 · Exchange](two_state_exchange.md) complete on controls | Test [conditional dependence](METHOD_AUDIT.md#questions-observables-and-gaps) when two reporters share a common driver. | Compare with controls that preserve temporal correlation within blocks. |
 | [#41 · Paused](pending_proposals/aurora_a_partner.md#r15-pause) | Preserve the [two controls](trace_control.md#reproduction), panels and experimental mask. | Resume with a discriminating observable or independent evidence. |
 | [#42 · Protein comparison complete](archive/ttr_protein_alternates.md) | [Replay the 24 changes](ttr_protein_alternates.md#reproduce) against the four ligand positions. | For interface recovery, report the reference size per side and any tie spanning the rank cutoff. |
 | [#3 · Continuing design discussion](https://git.uibcdf.org/MolI/allomt/issues/3) | For the proposed uncertainty study, look for experiment identifiers linking the four observations within each independent replicate. | Specify the endpoint, the acceptable error and the smallest useful gain over the control before scoring. [Open question Q02](DESIGN_QUESTIONS.md#q02--functional-reference-and-modulation-direction) |
@@ -160,8 +167,8 @@ minimum gain and method for estimating uncertainty remain open.
 
 ## What changed since December 5
 
-The [capability guide](CAPABILITIES.md) maps 58 public functions to their
-inputs and outputs. The [cookbook](COOKBOOK.md) covers 60 runnable examples.
+The [capability guide](CAPABILITIES.md) maps 59 public functions to their
+inputs and outputs. The [cookbook](COOKBOOK.md) covers 61 runnable examples.
 Start with the [component boundaries](COMPONENT_RESPONSIBILITIES.md) when a
 case needs structural, binding or state data from another package.
 
