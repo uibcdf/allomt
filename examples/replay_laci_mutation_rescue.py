@@ -94,6 +94,7 @@ def _case(protocol, affected, suppressor, concentration, *, omit=None):
         "omitted_combined_readout": omit,
         "status": result.status,
         "probe_only_requirement": result.probe_only_requirement,
+        "attribution": result.attribution,
         **contrasts,
     }
 

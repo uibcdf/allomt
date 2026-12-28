@@ -5,6 +5,8 @@ from dataclasses import dataclass
 from numbers import Real
 from typing import Literal
 
+from ._ackredit import CitedResult, record
+from ._references import JACCARD
 from .design_workflow import DesignAnalysis
 from .site_assessment import _index
 
@@ -65,7 +67,7 @@ class RankingRecovery:
 
 
 @dataclass(frozen=True)
-class SiteRecovery:
+class SiteRecovery(CitedResult):
     """Localization, mapping coverage and rankings for one reference site."""
 
     references: tuple[ReferenceMapping, ...]
@@ -338,6 +340,11 @@ def evaluate_site_recovery(
         min_reference_coverage,
         min_jaccard,
     )
+    credit = record(
+        "evaluate_site_recovery", (JACCARD, "intersection over union of mapped groups")
+    )
     if required_subunits is not None:
-        return InterfaceSiteRecovery(*result, subunits, coverage, min_subunit_recall)
-    return SiteRecovery(*result)
+        return InterfaceSiteRecovery(
+            *result, subunits, coverage, min_subunit_recall, attribution=credit
+        )
+    return SiteRecovery(*result, attribution=credit)

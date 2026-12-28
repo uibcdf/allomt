@@ -50,6 +50,8 @@ def test_filter_precedes_maximum_and_retains_rejected_overlaps():
         additional_rankings={"other": {"small": None, "wide": 1}},
     )
     assert isinstance(result, InterfaceSiteRecovery)
+    assert old.attribution == result.attribution
+    assert old.attribution["references"][0]["doi"] == "10.5169/seals-266450"
     small, wide = result.overlaps
     assert isinstance(small, InterfaceOverlap)
     assert (small.candidate_size, wide.candidate_size) == (2, 6)

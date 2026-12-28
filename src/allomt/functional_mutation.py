@@ -4,6 +4,8 @@ from collections.abc import Mapping
 from dataclasses import dataclass, replace
 from typing import Literal
 
+from ._ackredit import CitedResult, record
+from ._references import EPISTASIS, LACI, data_sources
 from .functional_modulation import (
     FunctionalChange,
     FunctionalModulation,
@@ -145,7 +147,7 @@ class MutationModulationComparison:
 
 
 @dataclass(frozen=True)
-class MutationEpistasis:
+class MutationEpistasis(CitedResult):
     """Departure from an additive modulation model for two substitutions."""
 
     first_effect: MutationModulationComparison
@@ -159,7 +161,7 @@ class MutationEpistasis:
 
 
 @dataclass(frozen=True)
-class MutationRescue:
+class MutationRescue(CitedResult):
     """Response recovery and unmodulated function for an exact mutant cycle."""
 
     reference: FunctionalVariant
@@ -354,6 +356,22 @@ def _departure_from_additivity(observed_addition, added_single, reference):
     return _difference(observed_addition, _difference(added_single, reference))
 
 
+def _cycle_credit(operation, variants, response, *, assess_epistasis):
+    arms = ("probe_only", "combined")
+    if response == "modulation":
+        arms += ("basal", "intervention_only")
+    sources = data_sources(
+        (getattr(item.modulation, arm) for item in variants for arm in arms), (LACI,)
+    )
+    if assess_epistasis:
+        return record(
+            operation,
+            (EPISTASIS, "pairwise nonadditivity relative to a fixed reference"),
+            sources=sources,
+        )
+    return record(operation, sources=sources) if sources else {}
+
+
 def assess_mutation_epistasis(
     reference: FunctionalVariant,
     first: FunctionalVariant,
@@ -396,6 +414,12 @@ def assess_mutation_epistasis(
         _direction(departure, first_effect.neutral_margin),
         add_a,
         add_b,
+        attribution=_cycle_credit(
+            "assess_mutation_epistasis",
+            (reference, first, second, double),
+            "modulation",
+            assess_epistasis=True,
+        ),
     )
 
 
@@ -503,6 +527,7 @@ def assess_mutation_rescue(
         if probe_tolerance is None
         else _within_tolerance(probe_only_change, probe_tolerance)
     )
+    departure = _departure_from_additivity(improvement, second, base)
     return MutationRescue(
         reference=reference,
         affected=affected,
@@ -518,8 +543,14 @@ def assess_mutation_rescue(
         affected_vs_reference=deficit,
         double_vs_reference=remaining,
         improvement=improvement,
-        epistasis=_departure_from_additivity(improvement, second, base),
+        epistasis=departure,
         probe_only_change=probe_only_change,
         probe_only_tolerance=probe_tolerance,
         probe_only_requirement=requirement,
+        attribution=_cycle_credit(
+            "assess_mutation_rescue",
+            (reference, affected, suppressor, double),
+            response,
+            assess_epistasis=departure is not None,
+        ),
     )

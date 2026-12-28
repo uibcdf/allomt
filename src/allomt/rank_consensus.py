@@ -3,12 +3,14 @@
 from collections.abc import Mapping
 from dataclasses import dataclass
 
+from ._ackredit import CitedResult, record
+from ._references import BORDA
 from .site_assessment import _index
 from .site_prioritization import _score_ranks
 
 
 @dataclass(frozen=True)
-class SiteRankConsensus:
+class SiteRankConsensus(CitedResult):
     """Equal-weight consensus and its complete-case coverage."""
 
     comparable_ranks: dict[str, dict[str, int]]
@@ -62,4 +64,13 @@ def combine_site_ranks(
     ranks = _score_ranks(
         {site: None if site in excluded else -sums[site] for site in sites}
     )
-    return SiteRankConsensus(comparable, sums, excluded, ranks)
+    return SiteRankConsensus(
+        comparable,
+        sums,
+        excluded,
+        ranks,
+        attribution=record(
+            "combine_site_ranks",
+            (BORDA, "equal positional steps with local competition ties"),
+        ),
+    )

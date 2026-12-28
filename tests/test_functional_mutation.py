@@ -90,6 +90,7 @@ def test_epistasis_uses_each_construct_once_and_observes_both_addition_edges(cyc
     )
     assert result.epistasis == FunctionalChange(5, "dimensionless", (4.5, 5.5))
     assert result.epistasis_direction == "increased"
+    assert result.attribution["references"][0]["doi"] == "10.1371/journal.pcbi.1004771"
     assert result.double_effect.modulation_direction == "within_margin"
     assert result.add_first_to_second.value == 1
     assert result.add_second_to_first.value == 4
@@ -109,6 +110,7 @@ def test_missing_and_unbounded_observations_retain_available_comparisons(cycle):
     assert result.double_effect.basal_direction == "within_margin"
     assert result.epistasis is None
     assert result.epistasis_direction == "missing_conditions"
+    assert result.attribution["operation"] == "allomt.assess_mutation_epistasis"
     assert result.add_first_to_second is None
 
     unbounded = _variant("first", (FIRST,), 0, bounds=False)
@@ -279,6 +281,7 @@ def test_fixed_probe_rescue_uses_two_arms_and_keeps_a_missing_single(cycle):
     assert result.improvement == FunctionalChange(4, "dimensionless", (3.875, 4.125))
     assert result.epistasis is None
     assert result.suppressor.modulation.combined is None
+    assert result.attribution == {}
     assert assess_mutation_rescue(*samples, **options).status == "unresolved"
 
     different_level = replace(
@@ -327,3 +330,10 @@ def test_laci_replay_separates_positive_epistasis_and_functional_rescue():
     assert masked["withheld-suppressor-alone"]["epistasis"] is None
     assert masked["withheld-double"]["status"] == "unresolved"
     assert masked["withheld-double"]["probe_only_requirement"] == "met"
+    for row in report["cases"]:
+        assert [item["doi"] for item in row["attribution"]["references"]] == [
+            "10.1371/journal.pcbi.1004771",
+            "10.1073/pnas.1907869116",
+        ]
+    for row in masked.values():
+        assert [use["roles"] for use in row["attribution"]["uses"]] == [["data_source"]]

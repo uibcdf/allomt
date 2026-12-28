@@ -1,7 +1,7 @@
 # Crediting the methods a calculation used
 
-[AlloMT #59](https://git.uibcdf.org/MolI/allomt/issues/59) introduces
-method credit in five public operations and the finite-time comparison.
+[AlloMT #59](archive/method_credit.md) and the
+[historical review](archive/historical_credit.md) cover the methods below.
 Each result carries a detached `attribution` dictionary. It contains the
 bibliography even in a Python environment without Ackredit. Credit for a
 method describes the part used. It does not certify the model or transfer
@@ -64,20 +64,37 @@ can read the saved JSON and use `ackredit.Attribution.from_dict` on the
 | [Thermodynamic cycle](thermodynamic_coupling.md) | [Fenton (2008)](https://doi.org/10.1016/j.tibs.2008.05.009) for evaluating linkage across four complexes. |
 | [Communication routes](../src/allomt/communication.py) | [Sethi and colleagues (2009)](https://doi.org/10.1073/pnas.0810961106) for contact networks weighted by correlation. Requests for multiple paths also credit [Van Wart and colleagues (2014)](https://doi.org/10.1021/ct4008603) for considering alternative routes. |
 
-The last operation uses the supplied graph backend. When NetworkX performs
+The route operation uses the supplied graph backend. When NetworkX performs
 the search its version is recorded as `executed_software`. WISP's paper
 describes a scientific criterion. Its implementation is never invoked here.
 
-A `data_source` use requires a recognized DOI URL as the first field of
-the original provenance, separated from locators by ` | `. The curated
+## Criteria in earlier operations
+
+| Operation | Scope of credit |
+| --- | --- |
+| `evaluate_site_recovery` | [Jaccard (1901)](https://doi.org/10.5169/seals-266450) for the intersection divided by the union of residue groups. The [interface requirement](interface_site_recovery.md) is a separate AlloMT filter. |
+| `combine_site_ranks` | [Borda's positional scoring](https://probabilityandfinance.com/pulskamp/Borda/voting.pdf) for equal steps between ranks. For a strict order of N candidates, summing N − rank reverses the ordering of the rank sums. The shared cohort and competition ties are local conventions. |
+| `assess_mutation_epistasis` | [Poelwijk, Krishna and Ranganathan (2016)](https://doi.org/10.1371/journal.pcbi.1004771) for pairwise nonadditivity relative to a fixed background. AlloMT uses the declared phenotype scale. |
+| `assess_mutation_rescue` | The same pairwise criterion is credited only when the epistasis term is available. The [rescue decision](mutation_rescue.md) uses its own direct contrasts and tolerances. |
+
+## Data sources
+
+A `data_source` use requires a recognized DOI or DOI URL as the first field
+of the original provenance, separated from locators by ` | `. The curated
 kinetic records cite Gilburt and colleagues in [2017](https://doi.org/10.1002/anie.201704654)
 and [2019](https://doi.org/10.1039/C8SC03669A). The equilibrium replays
 cite [Ruff and colleagues (2018)](https://doi.org/10.7554/eLife.32766)
 for [Figure 2](https://doi.org/10.7554/eLife.32766.006) and
 [Vuckovic and colleagues (2023)](https://doi.org/10.7554/eLife.83477)
 for M4. The original observation retains its exact locator and derivation.
-Unknown sources remain in the input provenance. No text mining or network
-lookup fills gaps.
+The [LacI replay](../examples/replay_laci_mutation_rescue.py) uses
+[Chure and colleagues (2019)](https://doi.org/10.1073/pnas.1907869116).
+Its two masked controls retain the data source while the full cycles also
+credit the epistasis calculation. Direct `compare_state_populations` and
+`compare_state_kinetics` calls with recognized Gilburt sources credit the
+measurements alone. Supplying those rates to the relaxation model earns
+a separate method citation. Unknown sources remain in the input provenance.
+No text mining or network lookup fills gaps.
 
 ## Read the recording status
 

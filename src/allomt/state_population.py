@@ -4,7 +4,8 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from typing import Literal
 
-from ._ackredit import CitedResult
+from ._ackredit import CitedResult, record
+from ._references import RATE_SOURCES, data_sources
 from .functional_modulation import _difference, _direction, _neutral_margin, _text
 from .thermodynamic_coupling import ThermodynamicQuantity, _fixed_quantity
 
@@ -133,6 +134,7 @@ def compare_state_populations(
     reference, treated, change = _paired_change(
         context, modulator, observations, StatePopulation, label="population"
     )
+    sources = data_sources((reference, treated), RATE_SOURCES)
     return StatePopulationShift(
         context,
         modulator,
@@ -141,4 +143,7 @@ def compare_state_populations(
         change,
         margin,
         _direction(change, margin),
+        attribution=record("compare_state_populations", sources=sources)
+        if sources
+        else {},
     )

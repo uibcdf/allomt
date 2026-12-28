@@ -52,6 +52,10 @@ candidate single's response is unavailable. These phenotypic contrasts
 depend on the endpoint, intervention and dose. Folding, expression, affinity
 and microscopic mechanism require their own evidence.
 
+[Method and data credit](scientific_credit.md#criteria-in-earlier-operations)
+keeps the second-order contrast separate from the source of the reporter
+measurements. The replay retains the record with each case.
+
 ## Replay published LacI observations
 
 ```bash

@@ -189,19 +189,76 @@ BINDING_SOURCES = (
 )
 
 
+JACCARD = {
+    "id": "doi:10.5169/seals-266450",
+    "type": "article",
+    "title": "Étude comparative de la distribution florale dans une portion des Alpes et du Jura",
+    "authors": ["Jaccard, Paul"],
+    "journal": "Bulletin de la Société Vaudoise des Sciences Naturelles",
+    "year": 1901,
+    "volume": "37",
+    "pages": "547--579",
+    "doi": "10.5169/seals-266450",
+}
+
+BORDA = {
+    "id": "allomt:borda:1784:elections",
+    "type": "article",
+    "title": "Mémoire sur les élections au scrutin",
+    "authors": ["de Borda, Jean-Charles"],
+    "journal": "Histoire de l'Académie royale des sciences, année 1781",
+    "year": 1784,
+    "pages": "657--665",
+    "url": "https://probabilityandfinance.com/pulskamp/Borda/voting.pdf",
+    "note": "The link provides an English translation.",
+}
+
+EPISTASIS = {
+    "id": "doi:10.1371/journal.pcbi.1004771",
+    "type": "article",
+    "title": "The Context-Dependence of Mutations: A Linkage of Formalisms",
+    "authors": ["Poelwijk, Frank J.", "Krishna, Vinod", "Ranganathan, Rama"],
+    "journal": "PLOS Computational Biology",
+    "year": 2016,
+    "volume": "12",
+    "pages": "e1004771",
+    "doi": "10.1371/journal.pcbi.1004771",
+}
+
+LACI = {
+    "id": "doi:10.1073/pnas.1907869116",
+    "type": "article",
+    "title": "Predictive shifts in free energy couple mutations to their phenotypic consequences",
+    "authors": [
+        "Chure, Griffin",
+        "Razo-Mejia, Manuel",
+        "Belliveau, Nathan M.",
+        "Einav, Tal",
+        "Kaczmarek, Zofii A.",
+        "Barnes, Stephanie L.",
+        "Lewis, Mitchell",
+        "Phillips, Rob",
+    ],
+    "journal": "Proceedings of the National Academy of Sciences",
+    "year": 2019,
+    "volume": "116",
+    "pages": "18275--18284",
+    "doi": "10.1073/pnas.1907869116",
+}
+
+
 def data_sources(observations, studies):
-    """Resolve only curated DOI URLs in the leading provenance field."""
+    """Resolve a curated bare DOI or DOI URL in the leading provenance field."""
     origins = {
-        row.provenance.partition(" | ")[0].strip().casefold()
+        row.provenance.partition(" | ")[0]
+        .strip()
+        .casefold()
+        .removeprefix("https://doi.org/")
         for row in observations
         if row is not None
     }
     # The Aurora A equilibrium replay reports the figure DOI. Preserve
     # that locator in the input and cite the article that contains it.
-    if "https://doi.org/10.7554/elife.32766.006" in origins:
-        origins.add("https://doi.org/10.7554/elife.32766")
-    return [
-        work
-        for work in studies
-        if f"https://doi.org/{work['doi']}".casefold() in origins
-    ]
+    if "10.7554/elife.32766.006" in origins:
+        origins.add("10.7554/elife.32766")
+    return [work for work in studies if work["doi"].casefold() in origins]

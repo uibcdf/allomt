@@ -182,6 +182,67 @@ def test_import_and_unrequested_recording_remain_lazy_with_tools_installed():
     )
 
 
+def test_direct_measurement_credit_does_not_claim_a_relaxation_calculation(monkeypatch):
+    ackredit = pytest.importorskip("ackredit")
+    monkeypatch.syspath_prepend(str(ROOT / "examples"))
+    import compare_two_state_exchange as exchange
+
+    with ackredit.session("caller"), allomt.attribution():
+        example, _ = exchange.aurora_a()
+        # Reuse a measured direction in its own enclosing capture.
+        with ackredit.capture("one rate") as run:
+            forward = allomt.compare_state_kinetics(
+                example.forward.context,
+                modulator=example.forward.modulator,
+                observations=(example.forward.reference, example.forward.treated),
+            )
+        assert _ids(run.attribution.to_dict()["items"]) == AURORA
+        assert _ids(forward.attribution["ackredit"]["items"]) == AURORA
+        assert all(
+            use["roles"] == ["data_source"] for use in forward.attribution["uses"]
+        )
+        with ackredit.capture("population") as run:
+            context = example.population.context
+            reading = allomt.StatePopulation(
+                context,
+                None,
+                allomt.ThermodynamicQuantity(0.46, "dimensionless"),
+                "https://doi.org/10.1039/C8SC03669A | Table 1",
+            )
+            observed = allomt.compare_state_populations(
+                context,
+                modulator=forward.modulator,
+                observations=[reading],
+            )
+        assert observed.change is None
+        assert _ids(run.attribution.to_dict()["items"]) == {"doi:10.1039/c8sc03669a"}
+        assert _ids(example.attribution["ackredit"]["items"]) == AURORA | {RELAXATION}
+
+
+def test_historical_methods_credit_each_result_and_only_the_reached_work(monkeypatch):
+    ackredit = pytest.importorskip("ackredit")
+    monkeypatch.syspath_prepend(str(ROOT / "examples"))
+    import replay_laci_mutation_rescue as laci
+
+    with ackredit.session("analysis"), allomt.attribution():
+        report = laci.run()
+        for row in report["controls"].values():
+            assert _ids(row["attribution"]["ackredit"]["items"]) == {
+                "doi:10.1073/pnas.1907869116"
+            }
+        for row in report["cases"]:
+            assert _ids(row["attribution"]["ackredit"]["items"]) == {
+                "doi:10.1073/pnas.1907869116",
+                "doi:10.1371/journal.pcbi.1004771",
+            }
+        empty = allomt.combine_site_ranks({"one": {"x": 1}, "two": {"x": None}})
+        assert not empty.rank_sums
+        assert _ids(empty.attribution["ackredit"]["items"]) == {
+            "allomt:borda:1784:elections"
+        }
+        assert len(ackredit.get_attribution().to_dict()["items"]) == 3
+
+
 def test_real_reuse_nested_capture_and_evaluated_empty_result():
     ackredit = pytest.importorskip("ackredit")
     with ackredit.session("caller"), ackredit.capture("workflow") as workflow:

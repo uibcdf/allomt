@@ -4,6 +4,8 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from typing import Literal
 
+from ._ackredit import CitedResult, record
+from ._references import RATE_SOURCES, data_sources
 from .functional_modulation import _direction, _neutral_margin, _text
 from .state_population import StatePopulationContext, _Direction, _paired_change
 from .thermodynamic_coupling import ThermodynamicQuantity, _fixed_quantity
@@ -74,7 +76,7 @@ class StateKineticEstimate:
 
 
 @dataclass(frozen=True)
-class StateKineticShift:
+class StateKineticShift(CitedResult):
     """Change in a supplied rate or dwell time after the intervention."""
 
     context: StateKineticContext
@@ -120,6 +122,7 @@ def compare_state_kinetics(
     reference, treated, change = _paired_change(
         context, modulator, observations, StateKineticEstimate, label="kinetic"
     )
+    sources = data_sources((reference, treated), RATE_SOURCES)
     return StateKineticShift(
         context,
         modulator,
@@ -128,4 +131,7 @@ def compare_state_kinetics(
         change,
         neutral_margin,
         _direction(change, margin),
+        attribution=record("compare_state_kinetics", sources=sources)
+        if sources
+        else {},
     )

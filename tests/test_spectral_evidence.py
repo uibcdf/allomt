@@ -96,6 +96,7 @@ def test_consensus_reranks_the_shared_cohort_and_preserves_ties_and_missing_evid
         "essa": {"two": 1, "three": 2, "one": 3},
     }
     assert consensus.rank_sums == {"one": 4, "two": 3, "three": 4}
+    assert consensus.attribution["references"][0]["id"] == "allomt:borda:1784:elections"
     assert consensus.excluded_sites == {"excluded": ("essa",)}
     assert consensus.ranks == {"two": 1, "one": 2, "three": 2, "excluded": None}
 
