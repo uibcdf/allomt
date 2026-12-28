@@ -89,6 +89,19 @@ combined method bibliography. AlloMT implements the published equations
 directly. The peptide example identifies the geometry provider and input
 in its trajectory provenance.
 
+[CARDS sampling](cards_sampling.md) records the same executed criteria
+for the requested pair. An enumerated permutation adds
+[Winkler and colleagues (2015)](https://doi.org/10.1016/j.neuroimage.2015.05.092)
+for whole-block exchange. An enumerated bootstrap adds
+[Efron (1979)](https://doi.org/10.1214/aos/1176344552) for resampling
+with replacement. The [CARDS authors' procedure](https://sukritsingh.github.io/thesis/mainch2.html)
+also resamples trajectories. AlloMT enumerates the empirical distribution
+for a prespecified dihedral pair and refits the regimes in each draw.
+The specific exchange test, coverage rules and limits are local choices.
+Skipped branches earn no resampling citation. An incomplete enumeration
+summary retains credit for the calculations performed.
+Run `PYTHONPATH=src python -B examples/check_cards_sampling.py --bibtex`.
+
 ## Criteria in earlier operations
 
 | Operation | Scope of credit |

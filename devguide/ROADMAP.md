@@ -26,8 +26,10 @@ The detailed choices remain open to evidence.
    incomplete coverage and detection probabilities on known distributions.
    [#63](cards.md) resolves the CARDS channels in analytical controls.
    The saved peptide lacks variation in dynamic labels on common frames.
-   Seek independently sampled traces with both regimes represented
-   before comparing disorder coupling across conditions.
+   [#64](cards_sampling.md) shows how a common schedule can yield
+   maximal DD for every pairing. Seek independently sampled traces
+   with both regimes represented. Check the recording cadence and
+   whether pairing matters before comparing conditions.
 4. **Transfer across mechanisms.** Choose small, independent systems by
    the evidence they offer for these contrasts. Score each observable
    against its own baseline. Keep mutation, assembly, evolutionary and

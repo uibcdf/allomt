@@ -106,6 +106,8 @@ redundant information. Reversing a pair exchanges SD and DS. An
 association has no implied causal direction. The calculation does not
 estimate a thermodynamic entropy, test significance or implement
 residue-neighborhood aggregation and bootstrap dominance calls.
+Use [CARDS sampling](cards_sampling.md) for a whole-trajectory permutation
+test and bootstrap uncertainty on one prespecified pair and term.
 
 ## Five analytical controls
 

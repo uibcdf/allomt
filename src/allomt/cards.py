@@ -201,8 +201,7 @@ def _rotamers(trace):
     return tuple(labels), initial, changes
 
 
-def _dynamics(name, segments, traces, cutoff):
-    assigned = [_rotamers(trace) for trace in traces]
+def _dynamics(name, segments, assigned, cutoff):
     wait_sum = n_waits = duration = intervals = 0
     for _, initial, changes in assigned:
         if not changes:
@@ -251,9 +250,9 @@ def _channel(counts, capacity):
     return CardsChannel(counts.total(), _information(counts), capacity, support)
 
 
-def _pair(left, right, capacity):
+def _counts(left, right):
     structural, ss, sd, ds, dd = (Counter() for _ in range(5))
-    for a, b in zip(left.assignments, right.assignments, strict=True):
+    for a, b in zip(left, right, strict=True):
         for x, y, u, v in zip(
             a.rotamers, b.rotamers, a.disorder, b.disorder, strict=True
         ):
@@ -266,9 +265,14 @@ def _pair(left, right, capacity):
             sd[x, v] += 1
             ds[u, y] += 1
             dd[u, v] += 1
+    return structural, ss, sd, ds, dd
+
+
+def _from_counts(first, second, capacity, counts):
+    structural, ss, sd, ds, dd = counts
     return CardsPair(
-        left.name,
-        right.name,
+        first,
+        second,
         _channel(structural, capacity),
         _channel(ss, capacity),
         _channel(sd, 1),
@@ -277,21 +281,12 @@ def _pair(left, right, capacity):
     )
 
 
-def analyze_cards(
-    trajectories: Iterable[CardsTrajectory], *, likelihood_cutoff: float = 3.0
-) -> CardsAnalysis:
-    """Measure structural and disorder-mediated coupling following Singh and Bowman.
+def _pair(left, right, capacity):
+    counts = _counts(left.assignments, right.assignments)
+    return _from_counts(left.name, right.name, capacity, counts)
 
-    Supply continuous trajectory segments of one condition with the same
-    frame spacing in ps. Angles and periodic core definitions use degrees.
-    Preserve time order within each segment. Persistence and exchange are
-    pooled per dihedral without making transitions across segments.
 
-    Buffered angles retain the last visited core. Dynamical labels (0 ordered,
-    1 disordered) require two bounding transitions. Each pair uses the same
-    complete frames for SS, SD, DS and DD. Scores measure association, with
-    no directional, significance or equilibrium interpretation.
-    """
+def _prepare(trajectories, likelihood_cutoff):
     segments = tuple(trajectories)
     if not segments or not all(isinstance(s, CardsTrajectory) for s in segments):
         raise ValueError("supply at least one CardsTrajectory")
@@ -325,16 +320,10 @@ def analyze_cards(
                     "segments must share core definitions and atom mappings"
                 )
         by_name.append(lookup)
+    return segments, cutoff, by_name
 
-    dynamics = tuple(
-        _dynamics(d.name, segments, [row[d.name] for row in by_name], cutoff)
-        for d in ref.dihedrals
-    )
-    sizes = {d.name: len(d.centers) for d in ref.dihedrals}
-    pairs = tuple(
-        _pair(a, b, log2(min(sizes[a.name], sizes[b.name])))
-        for a, b in combinations(dynamics, 2)
-    )
+
+def _criteria(dynamics, pairs):
     criteria = [
         (CARDS, "dihedral-pair CARDS analysis"),
         (TRANSITION_ASSIGNMENT, "transition-based assignment between rotamer cores"),
@@ -343,10 +332,39 @@ def analyze_cards(
         criteria.append((PERSISTENCE_EXCHANGE, "persistence and exchange times"))
     if any(p.structural_all is not None for p in pairs):
         criteria.append((INFORMATION, "discrete mutual information"))
+    return criteria
+
+
+def analyze_cards(
+    trajectories: Iterable[CardsTrajectory], *, likelihood_cutoff: float = 3.0
+) -> CardsAnalysis:
+    """Measure structural and disorder-mediated coupling following Singh and Bowman.
+
+    Supply continuous trajectory segments of one condition with the same
+    frame spacing in ps. Angles and periodic core definitions use degrees.
+    Preserve time order within each segment. Persistence and exchange are
+    pooled per dihedral without making transitions across segments.
+
+    Buffered angles retain the last visited core. Dynamical labels (0 ordered,
+    1 disordered) require two bounding transitions. Each pair uses the same
+    complete frames for SS, SD, DS and DD. Scores measure association, with
+    no directional, significance or equilibrium interpretation.
+    """
+    segments, cutoff, by_name = _prepare(trajectories, likelihood_cutoff)
+    ref = segments[0]
+    dynamics = tuple(
+        _dynamics(d.name, segments, [_rotamers(row[d.name]) for row in by_name], cutoff)
+        for d in ref.dihedrals
+    )
+    sizes = {d.name: len(d.centers) for d in ref.dihedrals}
+    pairs = tuple(
+        _pair(a, b, log2(min(sizes[a.name], sizes[b.name])))
+        for a, b in combinations(dynamics, 2)
+    )
     return CardsAnalysis(
         segments,
         cutoff,
         dynamics,
         pairs,
-        attribution=record("analyze_cards", *criteria),
+        attribution=record("analyze_cards", *_criteria(dynamics, pairs)),
     )

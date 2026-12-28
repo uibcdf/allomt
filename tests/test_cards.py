@@ -304,3 +304,18 @@ def test_pentalanine_identity_units_geometry_and_support(example):
         assert sum(p.holistic is not None for p in pairs) == count
         assert sum(p.ss is not None and p.ss.both_vary for p in pairs) == varying
         assert not any(p.dd is not None and p.dd.both_vary for p in pairs)
+        sampling = allomt.assess_cards_sampling(
+            results[width].trajectories,
+            first=pairs[0].first,
+            second=pairs[0].second,
+            term="ss",
+            max_permutations=720,
+            max_bootstrap_fits=462,
+        )
+        assert sampling.pair == pairs[0]
+        assert (
+            sampling.permutation.status
+            == sampling.bootstrap.status
+            == "single_replicate"
+        )
+        assert sampling.permutation.p_value is sampling.bootstrap.std is None

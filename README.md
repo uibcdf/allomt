@@ -167,6 +167,8 @@ residue routes and test a route-specific perturbation in the model.
 Use `analyze_cards` to measure structural and disorder-mediated correlations
 between dihedral angles. The [five controls and peptide replay](devguide/cards.md)
 show how to distinguish synchronized bursts from structural association.
+With independent replicates, [test whether the pairing matters](devguide/cards_sampling.md)
+and estimate sampling uncertainty with `assess_cards_sampling`.
 
 Use `compare_reporter_dependence` to compare two signals within the same
 conformational states. The [four controls](devguide/reporter_dependence.md)

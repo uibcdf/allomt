@@ -295,6 +295,19 @@ INFORMATION = {
     "doi": "10.1002/047174882X.ch2",
 }
 
+BOOTSTRAP = {
+    "id": "doi:10.1214/aos/1176344552",
+    "type": "article",
+    "title": "Bootstrap Methods: Another Look at the Jackknife",
+    "authors": ["Efron, Bradley"],
+    "journal": "The Annals of Statistics",
+    "year": 1979,
+    "volume": "7",
+    "number": "1",
+    "pages": "1--26",
+    "doi": "10.1214/aos/1176344552",
+}
+
 BLOCK_PERMUTATION = {
     "id": "doi:10.1016/j.neuroimage.2015.05.092",
     "type": "article",

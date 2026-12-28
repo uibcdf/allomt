@@ -1,5 +1,12 @@
 # AlloMT development checkpoint
 
+**2026-12-27 · CARDS sampling.**
+[#64](cards_sampling.md) distinguishes two six-trajectory controls
+with SS of zero and DD of one. The whole-trajectory permutation tails
+are 1/720 for the matched pauses and 720/720 for a common schedule.
+Moving one pause gives a bootstrap standard deviation of 0.1772.
+Run `PYTHONPATH=src python -B -S examples/check_cards_sampling.py`.
+
 **2026-12-27 · Structural and dynamic coupling.**
 [#63](cards.md) isolates four CARDS correlations with analytical
 traces. Synchronizing bursts changes the normalized disorder term
@@ -174,6 +181,7 @@ Compare the [pending proposals](pending_proposals/README.md) and
 | [#55 · Analytical controls complete](ensemble_linkage.md) | Run the [optional check](ensemble_linkage.md#landscapemt-handoff) with a built LandscapeMT. | Verify mapped and unassigned samples before testing joint uncertainty on an analytical landscape. |
 | [#62 · Sampling controls](reporter_sampling.md) complete | Follow [LandscapeMT #7](https://git.uibcdf.org/MolI/landscapemt/issues/7) for equilibrium diagnostics. | Check reference agreement, incomplete coverage and sensitivity to independent starts. |
 | [#63 · CARDS](cards.md) verified on controls | Identify independent segments with repeated switches between both dynamic regimes. | Check variation on common frames and stability across replicas before scoring a condition contrast. |
+| [#64 · CARDS sampling](cards_sampling.md) verified on controls | Specify a pair, term, sampling interval and matching assumptions before looking at molecular scores. | Verify independent replicates, coverage after resampling and sensitivity to cadence. |
 | [#41 · Paused](pending_proposals/aurora_a_partner.md#r15-pause) | Preserve the [two controls](trace_control.md#reproduction), panels and experimental mask. | Resume with a discriminating observable or independent evidence. |
 | [#42 · Protein comparison complete](archive/ttr_protein_alternates.md) | [Replay the 24 changes](ttr_protein_alternates.md#reproduce) against the four ligand positions. | For interface recovery, report the reference size per side and any tie spanning the rank cutoff. |
 | [#3 · Continuing design discussion](https://git.uibcdf.org/MolI/allomt/issues/3) | For the proposed uncertainty study, look for experiment identifiers linking the four observations within each independent replicate. | Specify the endpoint, the acceptable error and the smallest useful gain over the control before scoring. [Open question Q02](DESIGN_QUESTIONS.md#q02--functional-reference-and-modulation-direction) |
@@ -201,8 +209,8 @@ minimum gain and method for estimating uncertainty remain open.
 
 ## What changed since December 5
 
-The [capability guide](CAPABILITIES.md) maps 62 public functions to their
-inputs and outputs. The [cookbook](COOKBOOK.md) covers 65 runnable examples.
+The [capability guide](CAPABILITIES.md) maps 63 public functions to their
+inputs and outputs. The [cookbook](COOKBOOK.md) covers 66 runnable examples.
 Start with the [component boundaries](COMPONENT_RESPONSIBILITIES.md) when a
 case needs structural, binding or state data from another package.
 

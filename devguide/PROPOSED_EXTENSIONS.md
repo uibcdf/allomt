@@ -148,6 +148,8 @@ software functions remain distinguished from demonstrated upstream results.
   tests for exchangeable observations in blocks.
 - The [CARDS analysis](cards.md) separates rotamer and disorder-mediated
   correlations on complete intervals in supplied dihedral time series.
+  [Sampling controls](cards_sampling.md) test the pairing of independent
+  replicates and estimate the spread of a chosen term.
 
 ## P09 — Additional intervention types and association mechanisms
 

@@ -95,6 +95,11 @@ the input pairs and acceptance criteria.
 and disorder-mediated channel. The [pentalanine replay](cards.md#saved-pentalanine-replay)
 uses MolSysMT for the ten backbone angles. Add `--bibtex` for method credit.
 
+[Check CARDS sampling](../examples/check_cards_sampling.py) to distinguish
+shared timing from synchrony specific to a replicate. The
+[controls](cards_sampling.md#what-the-controls-show) also test how recording
+cadence and a displaced pause affect the result.
+
 [Check sampling limits](../examples/check_reporter_sampling.py)
 before interpreting a change in dependence. The [study](reporter_sampling.md)
 reports exact bias, coverage, false positives and detection probabilities.

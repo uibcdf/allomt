@@ -175,11 +175,21 @@ def _conditional(states):
     )
 
 
+def _budget(value, name):
+    if isinstance(value, bool) or not isinstance(value, Integral) or value < 0:
+        raise ValueError(f"{name} must be a nonnegative integer")
+    return int(value)
+
+
+def _at_least(value, observed):
+    return value >= observed or isclose(value, observed, rel_tol=1e-12, abs_tol=1e-14)
+
+
 def _tail(observed, scores):
     total = extreme = 0
     for value in scores:
         total += 1
-        if value >= observed or isclose(value, observed, rel_tol=1e-12, abs_tol=1e-14):
+        if _at_least(value, observed):
             extreme += 1
     return BlockPermutationTest("exact", total, extreme)
 
@@ -300,13 +310,7 @@ def compare_reporter_dependence(
         raise TypeError("paired must be boolean")
     if not isinstance(test_within, bool):
         raise TypeError("test_within must be boolean")
-    if (
-        isinstance(max_permutations, bool)
-        or not isinstance(max_permutations, Integral)
-        or max_permutations < 0
-    ):
-        raise ValueError("max_permutations must be a nonnegative integer")
-    budget = int(max_permutations)
+    budget = _budget(max_permutations, "max_permutations")
     records = tuple(blocks)
     arms = {None: {}, modulator: {}}
     for block in records:

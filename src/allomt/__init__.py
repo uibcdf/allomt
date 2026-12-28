@@ -50,6 +50,7 @@ from .cards import (
     CardsTrajectory,
     analyze_cards,
 )
+from .cards_sampling import CardsResampling, CardsSampling, assess_cards_sampling
 from .communication import (
     CommunicationAnalysis,
     CommunicationConfiguration,
@@ -432,6 +433,8 @@ __all__ = [
     "CardsDihedral",
     "CardsDynamics",
     "CardsPair",
+    "CardsResampling",
+    "CardsSampling",
     "CardsTrajectory",
     "CommunicationAnalysis",
     "CommunicationConfiguration",
@@ -626,6 +629,7 @@ __all__ = [
     "analyze_candidate_sites",
     "analyze_cards",
     "assess_assembly_function",
+    "assess_cards_sampling",
     "assess_functional_dose_profile",
     "assess_functional_modulation",
     "assess_paired_functional_dose_profile",

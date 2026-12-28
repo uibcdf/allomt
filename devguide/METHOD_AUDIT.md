@@ -20,6 +20,8 @@ It tests a common state, reversal and composition with intact blocks.
 and independent pair counts affect that comparison.
 [#63](cards.md) isolates structural, mixed and dynamic correlations
 and checks whether a saved peptide trace can resolve these channels.
+[#64](cards_sampling.md) tests whether synchrony depends on pairing
+and estimates sampling spread on independent trajectory controls.
 The inventory below preserves the earlier baseline.
 
 ## Evidence at the decision
