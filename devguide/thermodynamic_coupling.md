@@ -8,6 +8,10 @@ inference remains with LandscapeMT.
 [P03 objective](PROPOSED_EXTENSIONS.md#p03--quantitative-energetic-and-kinetic-coupling) ·
 [Component responsibilities](COMPONENT_RESPONSIBILITIES.md#accepted-p01p10-with-shared-responsibilities)
 
+To predict a binding ratio from ligand-free populations and relative
+state preferences, see the [ensemble model](ensemble_linkage.md).
+A measured cycle can test that prediction if its data were held out.
+
 ## Input and result contract
 
 For a probe \(A\) and modulator \(B\), supply binding to the receptor with the

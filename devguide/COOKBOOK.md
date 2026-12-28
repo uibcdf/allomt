@@ -87,6 +87,12 @@ the input pairs and acceptance criteria.
 
 ## Assays, conformational observations and design decisions
 
+The [five analytical controls](../examples/compare_mechanism_controls.py)
+compare equilibrium linkage with a mechanical change, fluctuations at
+fixed mean, kinetics at fixed equilibrium and a null. [Run offline](ensemble_linkage.md#reproduce-the-five-controls)
+or [check LandscapeMT](ensemble_linkage.md#landscapemt-handoff) with
+a built provider.
+
 | System and inputs | Workflow and evidence | Recipe |
 | --- | --- | --- |
 | Human M4 with LY2033298 and VU0467154 | Fixed-dose functional contrast, nine measured concentration pairs, comparison against a candidate goal and selection across iperoxo and acetylcholine. The functional-design trace includes 7TRQ. [Functional execution](validation/m4_functional_execution.json) · [Dose execution](validation/m4_functional_dose_execution.json) · [Design execution](validation/m4_functional_design_execution.json) · [Probe selectivity execution](validation/m4_functional_selectivity_execution.json) | [Fixed dose](../examples/replay_m4_functional.py) · [Dose profile](../examples/replay_m4_dose_profile.py) · [Candidate selection](../examples/replay_m4_functional_design.py) · [Probe selectivity](../examples/replay_m4_functional_selectivity.py) |

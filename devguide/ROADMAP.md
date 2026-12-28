@@ -7,10 +7,11 @@ moves the focus to methods that answer different questions. The
 [implementation audit](METHOD_AUDIT.md) motivates this working order.
 The detailed choices remain open to evidence.
 
-1. **Equilibrium linkage.** Set up the [five controls](METHOD_AUDIT.md#five-controls).
-   Predict changes in both populations and probe affinity. Include opposite
-   probe preferences and redistribution with no affinity change.
-2. **Sampling and uncertainty.** Check explicit basins with LandscapeMT,
+1. **Equilibrium linkage.** The [#55 forecast](ensemble_linkage.md) covers
+   the [five controls](METHOD_AUDIT.md#five-controls), opposite probe
+   preferences and redistribution with no affinity change. Analytical
+   checks are complete. Independent molecular accuracy remains open.
+2. **Sampling and uncertainty.** Run the [LandscapeMT check](ensemble_linkage.md#landscapemt-handoff),
    then test independent draws and a trapped trajectory against a known
    distribution. Use [saved data first](simulation_budget.md). Require
    matched inputs and an independent measurement before molecular validation.

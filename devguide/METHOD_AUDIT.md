@@ -9,6 +9,9 @@ population prediction. A control with equal populations and faster exchange
 can then expose its blind spot. Defer another round of spring placement
 on HiSiaP and SBD2.
 
+**Follow-up.** [#55](ensemble_linkage.md) implements the first forecast
+and the five controls. The inventory below preserves the earlier baseline.
+
 ## Evidence at the decision
 
 At [2d45f36](https://git.uibcdf.org/MolI/allomt/src/commit/2d45f369c48fb4d15c91c8acdf83a3a4050dfff1/src/allomt)

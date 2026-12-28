@@ -163,6 +163,12 @@ residue routes and test a route-specific perturbation in the model.
 [Communication routes](devguide/archive/first_scientific_workflow.md#comparing-communication-routes-and-perturbations) ·
 [Provider example](examples/site_to_pharmacophore.py)
 
+Use `predict_ensemble_linkage` to predict conditional state fractions and
+binding cooperativity from a ligand-free distribution and state-specific
+association preferences. The [five analytical controls](devguide/ensemble_linkage.md)
+show how equilibrium redistribution differs from changes in fluctuations
+and kinetics.
+
 Use `compare_state_populations` to quantify a modulator-induced change in a
 declared conformational population. `assemble_conformational_design_evidence`
 connects the result to supplied binding and functional comparisons and

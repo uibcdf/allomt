@@ -7,6 +7,10 @@ General state estimation, free-energy landscapes and transition kinetics are
 coordinated with LandscapeMT. [P03 objective](PROPOSED_EXTENSIONS.md#p03--quantitative-energetic-and-kinetic-coupling) ·
 [Component responsibilities](COMPONENT_RESPONSIBILITIES.md#accepted-p01p10-with-shared-responsibilities)
 
+The [ensemble model](ensemble_linkage.md) predicts conditional fractions
+from the reference distribution and binding preferences. The comparison
+below takes observations at both conditions.
+
 ## Population comparison
 
 Declare the receptor construct, state and population definition, shared

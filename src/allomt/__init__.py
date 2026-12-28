@@ -107,6 +107,12 @@ from .dose_selectivity import (
     FixedProbeResponseObjective,
     select_allosteric_doses,
 )
+from .ensemble_linkage import (
+    ConditionalStateFractions,
+    EnsembleBindingState,
+    EnsembleLinkage,
+    predict_ensemble_linkage,
+)
 from .ensemble_routes import (
     ActiveRoutePattern,
     ContactSupport,
@@ -400,6 +406,7 @@ __all__ = [
     "ConformationalDesignEvidence",
     "ConformationalDesignObjective",
     "ConditionalBinding",
+    "ConditionalStateFractions",
     "ContactSupport",
     "CouplingPath",
     "DesignAnalysis",
@@ -419,6 +426,8 @@ __all__ = [
     "DoseSelectivityPanelCase",
     "DoseSelectivityPanelSummary",
     "DoseSelectivityReference",
+    "EnsembleBindingState",
+    "EnsembleLinkage",
     "EnsemblePocketFootprint",
     "EnsembleRouteComparison",
     "EnsembleRouteSupport",
@@ -606,6 +615,7 @@ __all__ = [
     "identify_measurement_gaps",
     "map_mutation_hypothesis",
     "plan_measurements",
+    "predict_ensemble_linkage",
     "prioritize_apop_size_adjusted",
     "prioritize_matched_sites",
     "prioritize_residue_matched_sites",

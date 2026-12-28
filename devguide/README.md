@@ -83,6 +83,10 @@ retained replay artifacts from any checkout.
 
 ## Implemented workflows and evidence
 
+[Predict equilibrium linkage](ensemble_linkage.md) from state-specific
+preferences. Run the five analytical controls offline and compare their
+observable changes before choosing a molecular system.
+
 The installed MVP replay reproduced the 1TCD/1SUX handoff controls and the
 three held-out cases in a fresh Linux x86-64 Conda prefix with Python 3.14.10.
 The receipt identifies the wheel set and the exact dependency closure. The
