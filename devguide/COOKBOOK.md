@@ -91,6 +91,12 @@ the input pairs and acceptance criteria.
 
 ## Assays, conformational observations and design decisions
 
+[Compare communities of motion](../examples/compare_violin_communities.py)
+on six nodes with fixed contacts. Pass `--tie-break both` to inspect
+alternative partitions and `--villin` with the [saved frame](violin_communities.md#saved-villin-frame)
+to compare two Gaussian network cutoffs. Add `--bibtex` to include both
+AlloMT and ElastNetMT method credit in the replay.
+
 [Compare site covariation](../examples/compare_site_coevolution.py)
 across synthetic alignments. The [sequence controls](site_coevolution.md#what-the-controls-show)
 isolate redundant rows and show why a shared lineage can remain

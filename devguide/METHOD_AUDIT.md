@@ -23,8 +23,11 @@ and checks whether a saved peptide trace can resolve these channels.
 [#64](cards_sampling.md) tests whether synchrony depends on pairing
 and estimates sampling spread on independent trajectory controls.
 [#65](site_coevolution.md) compares aligned sequence positions with
-explicit redundancy and lineage controls. A [literature note](research/violin_model.md)
-distinguishes the violin model of dynamic communities.
+explicit redundancy and lineage controls. [#66](violin_communities.md)
+tests the [violin model](research/violin_model.md) with contact controls,
+split residue representatives and two tie orders. The saved frame
+measures sensitivity to a GNM cutoff. A comparison of independently
+sampled conditions remains open.
 The inventory below preserves the earlier baseline.
 
 ## Evidence at the decision

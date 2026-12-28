@@ -64,6 +64,88 @@ NETWORK = {
     "doi": "10.1073/pnas.0810961106",
 }
 
+VIOLIN = {
+    "id": "doi:10.1063/5.0138175",
+    "type": "article",
+    "title": 'The "violin model": Looking at community networks for dynamic allostery',
+    "authors": [
+        "Madan, Lalima K.",
+        "Welsh, Colin L.",
+        "Kornev, Alexandr P.",
+        "Taylor, Susan S.",
+    ],
+    "journal": "The Journal of Chemical Physics",
+    "year": 2023,
+    "volume": "158",
+    "pages": "081001",
+    "doi": "10.1063/5.0138175",
+}
+
+KINASE_COMMUNITIES = {
+    "id": "doi:10.1073/pnas.1418402111",
+    "type": "article",
+    "title": "Dynamic architecture of a protein kinase",
+    "authors": [
+        "McClendon, Christopher L.",
+        "Kornev, Alexandr P.",
+        "Gilson, Michael K.",
+        "Taylor, Susan S.",
+    ],
+    "journal": "Proceedings of the National Academy of Sciences",
+    "year": 2014,
+    "volume": "111",
+    "pages": "E4623--E4631",
+    "doi": "10.1073/pnas.1418402111",
+}
+
+GIRVAN_NEWMAN = {
+    "id": "doi:10.1073/pnas.122653799",
+    "type": "article",
+    "title": "Community structure in social and biological networks",
+    "authors": ["Girvan, M.", "Newman, M. E. J."],
+    "journal": "Proceedings of the National Academy of Sciences",
+    "year": 2002,
+    "volume": "99",
+    "pages": "7821--7826",
+    "doi": "10.1073/pnas.122653799",
+}
+
+BETWEENNESS = {
+    "id": "doi:10.1016/j.socnet.2007.11.001",
+    "type": "article",
+    "title": "On variants of shortest-path betweenness centrality and their generic computation",
+    "authors": ["Brandes, Ulrik"],
+    "journal": "Social Networks",
+    "year": 2008,
+    "volume": "30",
+    "pages": "136--145",
+    "doi": "10.1016/j.socnet.2007.11.001",
+}
+
+MODULARITY = {
+    "id": "doi:10.1103/physreve.69.026113",
+    "type": "article",
+    "title": "Finding and evaluating community structure in networks",
+    "authors": ["Newman, M. E. J.", "Girvan, M."],
+    "journal": "Physical Review E",
+    "year": 2004,
+    "volume": "69",
+    "pages": "026113",
+    "doi": "10.1103/PhysRevE.69.026113",
+}
+
+WEIGHTED_MODULARITY = {
+    "id": "doi:10.1103/physreve.70.056131",
+    "type": "article",
+    "title": "Analysis of weighted networks",
+    "authors": ["Newman, M. E. J."],
+    "journal": "Physical Review E",
+    "year": 2004,
+    "volume": "70",
+    "pages": "056131",
+    "doi": "10.1103/PhysRevE.70.056131",
+}
+
 WISP = {
     "id": "doi:10.1021/ct4008603",
     "type": "article",

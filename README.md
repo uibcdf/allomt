@@ -164,6 +164,11 @@ residue routes and test a route-specific perturbation in the model.
 [Communication routes](devguide/archive/first_scientific_workflow.md#comparing-communication-routes-and-perturbations) ·
 [Provider example](examples/site_to_pharmacophore.py)
 
+Use `compare_violin_communities` to see which atoms move together and
+which residues have their backbone and side chain in different communities.
+The [violin model controls](devguide/violin_communities.md) check contact
+topology, edge ties and sensitivity to the elastic network cutoff.
+
 Use `assess_site_coevolution` to compare positions in a candidate site
 with a functional region across homologs. [Sequence controls](devguide/site_coevolution.md)
 show how redundancy and shared lineage can influence the result.

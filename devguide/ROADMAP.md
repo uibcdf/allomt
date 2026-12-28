@@ -33,8 +33,10 @@ The detailed choices remain open to evidence.
 4. **Evolution and dynamics.** [#65](site_coevolution.md) tests alignment
    covariation and redundancy on synthetic controls. Compare the result
    with conservation, distance and lineage controls before assessing a
-   family. The [violin model](research/violin_model.md) suggests testing
-   changes in community membership against a contact-only baseline.
+   family. [#66](violin_communities.md) tests the [violin model](research/violin_model.md)
+   against a contact-only baseline. Compare changes that persist across
+   tie orders and cutoffs against variation between independent replicas
+   of the same condition.
 5. **Transfer across mechanisms.** Choose small, independent systems by
    the evidence they offer for these contrasts. Score each observable
    against its own baseline. Keep mutation, assembly, evolutionary and

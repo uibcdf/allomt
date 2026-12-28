@@ -7,6 +7,7 @@ from math import fsum, isclose, isfinite, isnan, log
 from statistics import median
 
 from ._ackredit import CitedResult, record
+from ._private.validation import _sequence
 from ._references import NETWORK, WISP
 from .site_assessment import ReceptorContext, _atoms, _index, _project
 
@@ -123,11 +124,12 @@ def _check_residue_axis(atoms, receptor):
         )
 
 
-def _aligned_axis(model, reference):
+def _mapped_axis(model, reference):
     atoms = _atoms(
-        model.node_atoms, "model node atoms", len(model.receptor.atom_groups)
+        _sequence(model.node_atoms, "model node atoms"),
+        "model node atoms",
+        len(model.receptor.atom_groups),
     )
-    _check_residue_axis(atoms, model.receptor)
     if model.reference_atoms is None:
         if model.receptor != reference:
             raise ValueError(
@@ -135,10 +137,18 @@ def _aligned_axis(model, reference):
             )
         return atoms, atoms
     aligned = _atoms(
-        model.reference_atoms, "reference node atoms", len(reference.atom_groups)
+        _sequence(model.reference_atoms, "reference node atoms"),
+        "reference node atoms",
+        len(reference.atom_groups),
     )
     if len(aligned) != len(atoms):
         raise ValueError("reference node atoms must match the model node axis length")
+    return atoms, aligned
+
+
+def _aligned_axis(model, reference):
+    atoms, aligned = _mapped_axis(model, reference)
+    _check_residue_axis(atoms, model.receptor)
     _check_residue_axis(aligned, reference)
     return atoms, aligned
 

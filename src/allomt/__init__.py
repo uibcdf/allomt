@@ -396,6 +396,16 @@ from .two_state_exchange import (
     TwoStateExchangeComparison,
     compare_two_state_exchange,
 )
+from .violin import (
+    CommunityChange,
+    CommunityLevel,
+    CommunityLink,
+    CommunityMap,
+    CommunityRemoval,
+    ViolinComparison,
+    ViolinConfiguration,
+    compare_violin_communities,
+)
 
 __all__ = [
     "AlignmentColumn",
@@ -448,6 +458,11 @@ __all__ = [
     "CommunicationConfiguration",
     "CommunicationModel",
     "CommunicationRoute",
+    "CommunityChange",
+    "CommunityLevel",
+    "CommunityLink",
+    "CommunityMap",
+    "CommunityRemoval",
     "ConfigurationPriorities",
     "ConformationalCandidateDecision",
     "ConformationalCandidateSelection",
@@ -636,6 +651,8 @@ __all__ = [
     "TwoStateExchange",
     "TwoStateExchangeComparison",
     "VariantInterventionResponse",
+    "ViolinComparison",
+    "ViolinConfiguration",
     "SiteStateComparison",
     "analyze_candidate_sites",
     "analyze_cards",
@@ -672,6 +689,7 @@ __all__ = [
     "compare_state_kinetics",
     "compare_state_populations",
     "compare_two_state_exchange",
+    "compare_violin_communities",
     "decompose_reporter_fluctuations",
     "evaluate_design_decision_panel",
     "evaluate_dose_selectivity_panel",

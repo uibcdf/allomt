@@ -114,6 +114,26 @@ The control alignment is synthetic. The [violin review](research/violin_model.md
 provides context and earns no runtime citation in this calculation.
 Run `PYTHONPATH=src python -B examples/compare_site_coevolution.py --bibtex`.
 
+## Dynamic communities
+
+[Violin comparisons](violin_communities.md) credit
+[Madan and colleagues](https://doi.org/10.1063/5.0138175) for the community
+interpretation and record the executed NetworkX version. Explicit backbone
+and side-chain pairs add [McClendon and colleagues](https://doi.org/10.1073/pnas.1418402111)
+for their representation. With physical edges, the split hierarchy uses
+[Girvan and Newman](https://doi.org/10.1073/pnas.122653799),
+[Brandes](https://doi.org/10.1016/j.socnet.2007.11.001) and
+[Newman and Girvan](https://doi.org/10.1103/PhysRevE.69.026113) for edge
+removal, betweenness and modularity respectively. Eligible correlations
+add [Sethi and colleagues](https://doi.org/10.1073/pnas.0810961106) for
+path lengths and [Newman](https://doi.org/10.1103/PhysRevE.70.056131)
+for weighted modularity. Integer lengths, tie order and the comparison
+of reachable pairs are AlloMT conventions.
+
+Run `PYTHONPATH=src python -B examples/compare_violin_communities.py --bibtex`.
+Adding `--villin "$ALLOMT_VILLIN_H5"` includes the provider's GNM record
+in the workflow. The AlloMT result keeps its own method references.
+
 ## Criteria in earlier operations
 
 | Operation | Scope of credit |

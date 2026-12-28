@@ -86,9 +86,12 @@ retained replay artifacts from any checkout.
 [Credit the methods and data used in a calculation](scientific_credit.md)
 and export a combined bibliography with Ackredit.
 
-[Compare candidate and functional sites across homologs](site_coevolution.md).
-The [violin model review](research/violin_model.md) describes how
-community analysis addresses a different question about motion.
+[Compare communities of motion](violin_communities.md) with a contact-only
+control and inspect split residues. The [violin model review](research/violin_model.md)
+describes the kinase studies behind the analysis.
+
+[Compare candidate and functional sites across homologs](site_coevolution.md)
+to examine covariation in sequences.
 
 [Measure dihedral coupling with CARDS](cards.md) using periodic cores
 and complete intervals between transitions. Inspect the coverage of

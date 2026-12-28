@@ -64,10 +64,13 @@ choices and do not by themselves identify the mechanism.
   across homologs. Its signed residuals describe a different population
   and do not provide dynamical edges.
 
-A future implementation could compare how often pairs of physical nodes
-share a community across matched replicas. Fix the node representation,
-contact definition, weight transformation, tie handling and partition rule
-before looking at functional outcomes. Include a contact-only baseline
-and repeat the comparison across replicas and cutoffs. This review has
-no executed community result. The literature belongs in the method notes
-until an analysis actually uses those criteria for [runtime credit](../scientific_credit.md).
+## Implementation follow-up on 28 December 2026
+
+[#66](../violin_communities.md) implements the correlation-based
+community comparison with a contact-only control, explicit backbone
+and side-chain pairs and [runtime credit](../scientific_credit.md#dynamic-communities).
+The synthetic controls and single-frame elastic networks show why tie
+handling and the contact definition matter. Testing how often pairs
+share a community across independent replicas remains open. Specify the
+representation, weights and partition rule before examining functional
+outcomes.
