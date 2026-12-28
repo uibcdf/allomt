@@ -12,6 +12,10 @@ observations and report decisions at the tested conditions. Analytic controls
 exercise known changes or gaps in evidence. Read the linked protocol and
 receipt before interpreting any reported agreement as evidence for another system.
 
+[Export method credits](../examples/cite_methods.py) for the analytical
+controls and optional Aurora A kinetics. The [credit guide](scientific_credit.md)
+covers per-result records and a workflow bibliography.
+
 ## Run two examples
 
 From the repository root in the development environment, first run the BINA

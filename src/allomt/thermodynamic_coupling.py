@@ -6,6 +6,8 @@ from math import log, log1p
 from operator import sub
 from typing import Literal
 
+from ._ackredit import CitedResult, record
+from ._references import BINDING_SOURCES, LINKAGE, data_sources
 from .functional_modulation import _direction, _enclosing_bounds, _finite, _text
 
 _ENERGY_UNIT = "kJ/mol"
@@ -140,7 +142,7 @@ class CouplingPath:
 
 
 @dataclass(frozen=True)
-class ThermodynamicCoupling:
+class ThermodynamicCoupling(CitedResult):
     """Both binding directions and their reciprocal closure evidence."""
 
     context: BindingCycleContext
@@ -282,4 +284,9 @@ def assess_thermodynamic_coupling(
         _CLOSURE_OUTCOMES[_direction(residual, tolerance)],
         neutral_margin,
         closure_tolerance,
+        attribution=record(
+            "assess_thermodynamic_coupling",
+            (LINKAGE, "four-state thermodynamic linkage cycle"),
+            sources=data_sources(records.values(), BINDING_SOURCES),
+        ),
     )

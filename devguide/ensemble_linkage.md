@@ -10,6 +10,10 @@ affinity?** Yes. The same 25% to 75% shift of state B yields increased,
 decreased or unchanged probe association in the example below. The
 direction depends on which states the probe favors.
 
+The [credit record](scientific_credit.md#which-references-appear) identifies
+[Motlagh and Hilser](https://doi.org/10.1073/pnas.1120519109) for the use
+of ligand-dependent ensemble weights.
+
 ## Working model
 
 Consider two distinct binding sites at equilibrium. Fix the receptor

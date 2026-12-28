@@ -4,6 +4,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from typing import Literal
 
+from ._ackredit import CitedResult
 from .functional_modulation import _difference, _direction, _neutral_margin, _text
 from .thermodynamic_coupling import ThermodynamicQuantity, _fixed_quantity
 
@@ -60,7 +61,7 @@ class StatePopulation:
 
 
 @dataclass(frozen=True)
-class StatePopulationShift:
+class StatePopulationShift(CitedResult):
     """The treated-minus-reference shift with its inputs and direction."""
 
     context: StatePopulationContext

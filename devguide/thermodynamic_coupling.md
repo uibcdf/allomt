@@ -30,7 +30,8 @@ coupling. An equilibrium cycle with compatible estimates has a residual of
 zero within its declared uncertainty and tolerance. Reciprocal values composed
 from a shared fit carry that dependence in their provenance.
 [Thermodynamic linkage definition](https://pmc.ncbi.nlm.nih.gov/articles/PMC2574622/) ·
-[CODATA molar gas constant](https://physics.nist.gov/cuu/pdf/wallet_2022.pdf)
+[CODATA molar gas constant](https://physics.nist.gov/cuu/pdf/wallet_2022.pdf) ·
+[Method and measurement credit](scientific_credit.md)
 
 Supply jointly enclosing bounds for direction and closure decisions. The
 operation propagates them by monotonic interval subtraction. Set practical

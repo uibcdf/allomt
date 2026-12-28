@@ -5,6 +5,8 @@ from dataclasses import dataclass
 from fractions import Fraction
 from math import fsum
 
+from ._ackredit import CitedResult, record
+from ._references import SHAPLEY
 from .functional_modulation import _finite, _text
 from .state_population import StatePopulation
 
@@ -53,7 +55,7 @@ class ReporterMoments:
 
 
 @dataclass(frozen=True)
-class ReporterFluctuationChange:
+class ReporterFluctuationChange(CitedResult):
     """Treated minus reference moments and three signed variance contributions."""
 
     modulator: str
@@ -191,4 +193,8 @@ def decompose_reporter_fluctuations(
         population_contribution=_rounded(population),
         within_state_contribution=_rounded(within),
         state_mean_contribution=_rounded(centers),
+        attribution=record(
+            "decompose_reporter_fluctuations",
+            (SHAPLEY, "average marginal contributions over replacement orders"),
+        ),
     )

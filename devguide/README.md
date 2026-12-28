@@ -83,6 +83,9 @@ retained replay artifacts from any checkout.
 
 ## Implemented workflows and evidence
 
+[Credit the methods and data used in a calculation](scientific_credit.md)
+and export a combined bibliography with Ackredit.
+
 [Compare two-state exchange](two_state_exchange.md) from forward and
 reverse rates. Check whether an intervention changes the stationary
 population, the relaxation time or both, then compare the transient.

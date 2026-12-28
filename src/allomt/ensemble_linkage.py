@@ -5,6 +5,8 @@ from dataclasses import dataclass
 from fractions import Fraction
 from math import fsum
 
+from ._ackredit import CitedResult, record
+from ._references import ENSEMBLE
 from .functional_modulation import _finite, _text
 from .thermodynamic_coupling import BindingCycleContext
 
@@ -48,7 +50,7 @@ class ConditionalStateFractions:
 
 
 @dataclass(frozen=True)
-class EnsembleLinkage:
+class EnsembleLinkage(CitedResult):
     """State distributions and the unitless occupied/vacant association ratio."""
 
     context: BindingCycleContext
@@ -133,4 +135,8 @@ def predict_ensemble_linkage(
         probe,
         fractions,
         _positive_ratio(z_joint * z_empty, z_mod * z_probe),
+        attribution=record(
+            "predict_ensemble_linkage",
+            (ENSEMBLE, "ligand-dependent reweighting of ensemble states"),
+        ),
     )

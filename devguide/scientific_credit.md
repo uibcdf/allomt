@@ -1,0 +1,112 @@
+# Crediting the methods a calculation used
+
+[AlloMT #59](https://git.uibcdf.org/MolI/allomt/issues/59) introduces
+method credit in five public operations and the finite-time comparison.
+Each result carries a detached `attribution` dictionary. It contains the
+bibliography even in a Python environment without Ackredit. Credit for a
+method describes the part used. It does not certify the model or transfer
+authorship of AlloMT's additional comparisons to the cited authors.
+
+## Export a bibliography
+
+From the checkout, run the [example](../examples/cite_methods.py) to
+inspect per-result JSON with only the standard library. The second command
+requires Ackredit and exports the combined bibliography.
+
+```bash
+PYTHONPATH=src python -B -S examples/cite_methods.py
+PYTHONPATH=src python -B examples/cite_methods.py --bibtex --aurora
+```
+
+The controls cite three works. Adding the Aurora A kinetics replay cites
+two further studies. The kinetic comparison and the subsequent prediction
+use the same references. The combined BibTeX lists each work once.
+
+In an application, enable `allomt.attribution()` around the calculations
+to include in an existing Ackredit session. Here the application creates
+the session. An independent calculation can reuse the same references.
+
+```python
+import ackredit
+import allomt
+
+context = allomt.BindingCycleContext(
+    "receptor", "buffer", allomt.ThermodynamicQuantity(300, "K"), "1 mol/L"
+)
+states = [
+    allomt.EnsembleBindingState("A", "left", 0.75, 1, 1, "control"),
+    allomt.EnsembleBindingState("B", "right", 0.25, 9, 3, "control"),
+]
+with ackredit.session("comparison"), allomt.attribution():
+    result = allomt.predict_ensemble_linkage(
+        context, modulator="M", probe="P", states=states
+    )
+    assert result.attribution["status"] == "recorded"
+    bibliography = ackredit.get_attribution().report("bibtex")
+
+saved = result.attribution["ackredit"]
+single = ackredit.Attribution.from_dict(saved)
+assert "10.1073/pnas.1120519109" in single.report("bibtex")
+```
+
+Keep the result's `attribution` together with the scientific data. When
+saving with `dataclasses.asdict` this field is included. A later process
+can read the saved JSON and use `ackredit.Attribution.from_dict` on the
+`ackredit` field. Reading does not register or credit a calculation again.
+
+## Which references appear
+
+| Calculation | Scientific criterion credited |
+| --- | --- |
+| [Ensemble linkage](ensemble_linkage.md) | [Motlagh and Hilser (2012)](https://doi.org/10.1073/pnas.1120519109) for ligand-dependent reweighting of an ensemble. AlloMT uses supplied factors and conditional independence, without reconstructing the paper's domain model. |
+| [Reporter fluctuations](reporter_fluctuations.md) | [Shapley (1953)](https://doi.org/10.1515/9781400881970-018) for averaging marginal contributions over replacement orders. AlloMT applies the rule to total variance. |
+| [Two-state exchange](two_state_exchange.md) and `compare_at_time` | [Chemistry LibreTexts 28.6](https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Physical_Chemistry_%28LibreTexts%29/28%3A_Chemical_Kinetics_I_-_Rate_Laws/28.06%3A_The_Rate_Constants_of_a_Reversible_Reaction_Can_Be_Determined_Using_Relaxation_Techniques) for first-order reversible relaxation. Tuckerman and Lower are the listed contributors. |
+| [Thermodynamic cycle](thermodynamic_coupling.md) | [Fenton (2008)](https://doi.org/10.1016/j.tibs.2008.05.009) for evaluating linkage across four complexes. |
+| [Communication routes](../src/allomt/communication.py) | [Sethi and colleagues (2009)](https://doi.org/10.1073/pnas.0810961106) for contact networks weighted by correlation. Requests for multiple paths also credit [Van Wart and colleagues (2014)](https://doi.org/10.1021/ct4008603) for considering alternative routes. |
+
+The last operation uses the supplied graph backend. When NetworkX performs
+the search its version is recorded as `executed_software`. WISP's paper
+describes a scientific criterion. Its implementation is never invoked here.
+
+A `data_source` use requires a recognized DOI URL as the first field of
+the original provenance, separated from locators by ` | `. The curated
+kinetic records cite Gilburt and colleagues in [2017](https://doi.org/10.1002/anie.201704654)
+and [2019](https://doi.org/10.1039/C8SC03669A). The equilibrium replays
+cite [Ruff and colleagues (2018)](https://doi.org/10.7554/eLife.32766)
+for [Figure 2](https://doi.org/10.7554/eLife.32766.006) and
+[Vuckovic and colleagues (2023)](https://doi.org/10.7554/eLife.83477)
+for M4. The original observation retains its exact locator and derivation.
+Unknown sources remain in the input provenance. No text mining or network
+lookup fills gaps.
+
+## Read the recording status
+
+- `offline` means that the calculation retained its references locally.
+- `recorded` adds the portable `ackredit.attribution@1` capture from
+  Ackredit. The application controls sessions and exports.
+- `unavailable` means recording was requested and Ackredit was absent.
+- `failed` preserves the completed result and reports `ALLOMT-W001`.
+  An interrupted recording can leave partial credit in an outer session.
+  Inspect individual statuses before relying on the combined bibliography.
+
+`version` is the original AlloMT distribution metadata value or null if
+unavailable. An editable installation may describe a different revision
+from the source on `PYTHONPATH`. Keep the source commit separately for
+reproducible work. The portable capture also records the Ackredit version.
+Offline and captured records are independent of result equality and hashing.
+
+## Adding a literature method
+
+Verify the bibliography against the original work and identify the exact
+criterion, data or software used. Add its offline record to
+[the reference catalog](../src/allomt/_references.py) and use
+[the recorder](../src/allomt/_ackredit.py) once at completion of that
+operation. Include evaluated empty outcomes. Preserve existing provider
+references when composing workflows. A cited background study, a library
+import and a failed calculation earn no completion credit.
+
+Test the selected branch, a branch that excludes it and the references
+observed by a real enclosing capture. See [the credit tests](../tests/test_method_credit.py)
+and [the client guide](../ACKREDIT_GUIDE.md). This source integration
+does not add an installation requirement or establish coverage of older
+operations outside the table.

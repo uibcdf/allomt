@@ -6,6 +6,8 @@ from itertools import combinations, islice, pairwise
 from math import fsum, isclose, isfinite, isnan, log
 from statistics import median
 
+from ._ackredit import CitedResult, record
+from ._references import NETWORK, WISP
 from .site_assessment import ReceptorContext, _atoms, _index, _project
 
 _START, _END = -1, -2
@@ -95,7 +97,7 @@ class RoutePerturbation:
 
 
 @dataclass(frozen=True)
-class CommunicationAnalysis:
+class CommunicationAnalysis(CitedResult):
     """Candidate routes, model sensitivity and perturbation hypotheses."""
 
     receptor: ReceptorContext
@@ -403,6 +405,11 @@ def compare_communication_routes(
         )
     configurations = tuple(configurations)
     routes = _routes(configurations, contacts, reference)
+    criteria = [
+        (NETWORK, "contact network weighted by negative log absolute correlation")
+    ]
+    if limit > 1:
+        criteria.append((WISP, "alternative paths on a filtered correlation network"))
     return CommunicationAnalysis(
         reference,
         site_id,
@@ -424,4 +431,7 @@ def compare_communication_routes(
         ),
         limit,
         min_abs_correlation,
+        attribution=record(
+            "compare_communication_routes", *criteria, graph_backend=graph_backend
+        ),
     )

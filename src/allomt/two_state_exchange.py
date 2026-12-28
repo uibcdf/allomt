@@ -1,10 +1,13 @@
 """Separate occupancy and relaxation changes for a two-state intervention."""
 
+from copy import deepcopy
 from dataclasses import dataclass, replace
 from fractions import Fraction
 from math import exp, expm1
 from typing import Literal
 
+from ._ackredit import CitedResult, record
+from ._references import RATE_SOURCES, RELAXATION, data_sources
 from .functional_modulation import _difference, _direction, _finite, _neutral_margin
 from .state_kinetics import StateKineticEstimate, StateKineticShift
 from .state_population import (
@@ -39,7 +42,7 @@ class TwoStateExchange:
 
 
 @dataclass(frozen=True)
-class TwoStateExchangeComparison:
+class TwoStateExchangeComparison(CitedResult):
     """Joint comparison with original directed estimates and their provenance."""
 
     forward: StateKineticShift
@@ -96,12 +99,27 @@ class TwoStateExchangeComparison:
             observations.append(
                 StatePopulation(context, a.modulator, estimate, _source(a, b))
             )
-        return compare_state_populations(
+        prediction = compare_state_populations(
             context,
             modulator=self.forward.modulator,
             observations=observations,
             neutral_margin=self.population.neutral_margin,
         )
+        return replace(
+            prediction,
+            attribution=_credit(
+                "TwoStateExchangeComparison.compare_at_time", self.forward, self.reverse
+            ),
+        )
+
+
+def _credit(operation, forward, reverse):
+    rates = (forward.reference, forward.treated, reverse.reference, reverse.treated)
+    return record(
+        operation,
+        (RELAXATION, "first-order relaxation of a reversible two-state system"),
+        sources=data_sources(rates, RATE_SOURCES),
+    )
 
 
 def _source(forward, reverse):
@@ -236,15 +254,21 @@ def compare_two_state_exchange(
         treated.relaxation_time if treated else None,
         reference.relaxation_time if reference else None,
     )
+    time_change = (
+        ThermodynamicQuantity(change.value, change.unit, change.bounds)
+        if change
+        else None
+    )
+    direction = _direction(change, margin)
+    credit = _credit("compare_two_state_exchange", forward, reverse)
     return TwoStateExchangeComparison(
         forward,
         reverse,
         reference,
         treated,
-        population,
-        ThermodynamicQuantity(change.value, change.unit, change.bounds)
-        if change
-        else None,
+        replace(population, attribution=deepcopy(credit)),
+        time_change,
         relaxation_time_margin,
-        _direction(change, margin),
+        direction,
+        attribution=credit,
     )

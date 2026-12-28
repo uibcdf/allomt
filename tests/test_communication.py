@@ -3,7 +3,12 @@ from math import log
 
 import pytest
 
-from allomt import CommunicationModel, ReceptorContext, compare_communication_routes
+from allomt import (
+    CommunicationModel,
+    ReceptorContext,
+    attribution,
+    compare_communication_routes,
+)
 
 
 def _matrix(order, strengths):
@@ -100,6 +105,34 @@ def test_disconnected_model_has_no_ranked_route(branched_case):
         == analysis.perturbations
         == ()
     )
+
+
+def test_path_credit_follows_requested_search_and_executed_backend(branched_case):
+    nx = pytest.importorskip("networkx")
+    ackredit = pytest.importorskip("ackredit")
+    models, options = branched_case
+    empty = {"empty": replace(models["first"], contacts=())}
+    with ackredit.session("application"), attribution():
+        one = compare_communication_routes(models, graph_backend=nx, **options)
+        several = compare_communication_routes(
+            empty, graph_backend=nx, **(options | {"max_paths": 2})
+        )
+    network = "doi:10.1073/pnas.0810961106"
+    wisp = "doi:10.1021/ct4008603"
+    software = f"software:networkx:{nx.__version__}"
+    assert not several.routes
+    for result, expected in (
+        (one, {network, software}),
+        (several, {network, wisp, software}),
+    ):
+        captured = result.attribution["ackredit"]
+        assert {item["id"] for item in captured["items"]} == expected
+        assert len(captured["uses"]) == len(expected)
+        executed = [
+            use for use in captured["uses"] if use["roles"] == ["executed_software"]
+        ]
+        assert [use["item_id"] for use in executed] == [software]
+        assert executed[0]["context"]["version"] == nx.__version__
 
 
 def test_cross_model_mask_can_disconnect_a_single_retained_route(branched_case):

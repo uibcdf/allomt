@@ -181,7 +181,7 @@ uses the same contacts and the same protein and ligand selections.
 | [ArgDigest](https://github.com/uibcdf/argdigest) | Public argument contracts, validation and normalization; keep heavy provider imports lazy. |
 | [DepDigest](https://github.com/uibcdf/depdigest) | Declared dependencies, optional-route guards and installer hints. Availability does not prove compatible execution. |
 | [PyUnitWizard](https://github.com/uibcdf/pyunitwizard) | Shared physical-quantity policy and explicit conversions; preserve the application's active policy. |
-| [Ackredit](https://github.com/uibcdf/ackredit) | Optional scientific attribution with application-owned capture. References remain distinct from scientific evidence and diagnostic events. |
+| [Ackredit](https://github.com/uibcdf/ackredit) | [Method and data credit](scientific_credit.md) uses application-owned captures. DepDigest checks availability on request. SMonitor reports recording failures. |
 | [Recorda](https://github.com/uibcdf/recorda) | Experimental semantic execution recording under direct MolI governance. It is not introduced as a scaffold dependency or integration. |
 | [PytestReceptor](https://github.com/uibcdf/pytest-receptor) | Test reporting; preserve actual collection, test results and native exit status. The starter pins a published tool version. |
 | [GHRunReceptor](https://github.com/uibcdf/gh-run-receptor) | Read-only CI capture/inspection. Native GitHub run, attempt, job and executed-step outcomes determine the claim. |

@@ -1,0 +1,207 @@
+"""Offline bibliographic records for the methods in devguide/scientific_credit.md."""
+
+ENSEMBLE = {
+    "id": "doi:10.1073/pnas.1120519109",
+    "type": "article",
+    "title": "Agonism/antagonism switching in allosteric ensembles",
+    "authors": ["Motlagh, Hesam N.", "Hilser, Vincent J."],
+    "journal": "Proceedings of the National Academy of Sciences",
+    "year": 2012,
+    "volume": "109",
+    "pages": "4134--4139",
+    "doi": "10.1073/pnas.1120519109",
+}
+
+LINKAGE = {
+    "id": "doi:10.1016/j.tibs.2008.05.009",
+    "type": "article",
+    "title": "Allostery: an illustrated definition for the ‘second secret of life’",
+    "authors": ["Fenton, Aron W."],
+    "journal": "Trends in Biochemical Sciences",
+    "year": 2008,
+    "volume": "33",
+    "pages": "420--425",
+    "doi": "10.1016/j.tibs.2008.05.009",
+}
+
+SHAPLEY = {
+    "id": "doi:10.1515/9781400881970-018",
+    "type": "other",
+    "title": "A Value for n-Person Games",
+    "authors": ["Shapley, Lloyd S."],
+    "howpublished": "Chapter 17 in Contributions to the Theory of Games, Volume II",
+    "publisher": "Princeton University Press",
+    "year": 1953,
+    "doi": "10.1515/9781400881970-018",
+}
+
+RELAXATION = {
+    "id": "allomt:libretexts:physical-chemistry:28.6",
+    "type": "web",
+    "title": "28.6: The Rate Constants of a Reversible Reaction Can Be "
+    "Determined Using Relaxation Techniques",
+    "authors": ["Tuckerman, Mark", "Lower, Stephen"],
+    "note": "Physical Chemistry, Chemistry LibreTexts. Contributors listed by the section.",
+    "url": "https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/"
+    "Physical_Chemistry_%28LibreTexts%29/28%3A_Chemical_Kinetics_I_-_Rate_Laws/"
+    "28.06%3A_The_Rate_Constants_of_a_Reversible_Reaction_Can_Be_Determined_Using_Relaxation_Techniques",
+}
+
+NETWORK = {
+    "id": "doi:10.1073/pnas.0810961106",
+    "type": "article",
+    "title": "Dynamical networks in tRNA:protein complexes",
+    "authors": [
+        "Sethi, Anurag",
+        "Eargle, John",
+        "Black, Alexis A.",
+        "Luthey-Schulten, Zaida",
+    ],
+    "journal": "Proceedings of the National Academy of Sciences",
+    "year": 2009,
+    "volume": "106",
+    "pages": "6620--6625",
+    "doi": "10.1073/pnas.0810961106",
+}
+
+WISP = {
+    "id": "doi:10.1021/ct4008603",
+    "type": "article",
+    "title": "Weighted Implementation of Suboptimal Paths (WISP): An Optimized "
+    "Algorithm and Tool for Dynamical Network Analysis",
+    "authors": [
+        "Van Wart, Adam T.",
+        "Durrant, Jacob",
+        "Votapka, Lane",
+        "Amaro, Rommie E.",
+    ],
+    "journal": "Journal of Chemical Theory and Computation",
+    "year": 2014,
+    "volume": "10",
+    "pages": "511--517",
+    "doi": "10.1021/ct4008603",
+}
+
+# These studies supplied rate estimates. Match the DOI field in the
+# replay provenance explicitly, never keywords in a free-text description.
+RATE_SOURCES = (
+    {
+        "id": "doi:10.1002/anie.201704654",
+        "type": "article",
+        "title": "Dynamic Equilibrium of the Aurora A Kinase Activation Loop "
+        "Revealed by Single-Molecule Spectroscopy",
+        "authors": [
+            "Gilburt, James A. H.",
+            "Sarkar, Hajrah",
+            "Sheldrake, Peter",
+            "Blagg, Julian",
+            "Ying, Liming",
+            "Dodson, Charlotte A.",
+        ],
+        "journal": "Angewandte Chemie International Edition",
+        "year": 2017,
+        "volume": "56",
+        "pages": "11409--11414",
+        "doi": "10.1002/anie.201704654",
+    },
+    {
+        "id": "doi:10.1039/c8sc03669a",
+        "type": "article",
+        "title": "Ligand discrimination between active and inactive activation "
+        "loop conformations of Aurora-A kinase is unmodified by phosphorylation",
+        "authors": [
+            "Gilburt, James A. H.",
+            "Girvan, Paul",
+            "Blagg, Julian",
+            "Ying, Liming",
+            "Dodson, Charlotte A.",
+        ],
+        "journal": "Chemical Science",
+        "year": 2019,
+        "volume": "10",
+        "pages": "4069--4076",
+        "doi": "10.1039/C8SC03669A",
+    },
+)
+
+BINDING_SOURCES = (
+    {
+        "id": "doi:10.7554/elife.32766",
+        "type": "article",
+        "title": "A dynamic mechanism for allosteric activation of Aurora kinase A "
+        "by activation loop phosphorylation",
+        "authors": [
+            "Ruff, Emily F.",
+            "Muretta, Joseph M.",
+            "Thompson, Andrew R.",
+            "Lake, Eric W.",
+            "Cyphers, Soreen",
+            "Albanese, Steven K.",
+            "Hanson, Sonya M.",
+            "Behr, Julie M.",
+            "Thomas, David D.",
+            "Chodera, John D.",
+            "Levinson, Nicholas M.",
+        ],
+        "journal": "eLife",
+        "year": 2018,
+        "volume": "7",
+        "pages": "e32766",
+        "doi": "10.7554/eLife.32766",
+    },
+    {
+        "id": "doi:10.7554/elife.83477",
+        "type": "article",
+        "title": "Pharmacological hallmarks of allostery at the M4 muscarinic "
+        "receptor elucidated through structure and dynamics",
+        "authors": [
+            "Vuckovic, Ziva",
+            "Wang, Jinan",
+            "Pham, Vi",
+            "Mobbs, Jesse I.",
+            "Belousoff, Matthew J.",
+            "Bhattarai, Apurba",
+            "Burger, Wessel A. C.",
+            "Thompson, Geoff",
+            "Yeasmin, Mahmuda",
+            "Nawaratne, Vindhya",
+            "Leach, Katie",
+            "van der Westhuizen, Emma T.",
+            "Khajehali, Elham",
+            "Liang, Yi-Lynn",
+            "Glukhova, Alisa",
+            "Wootten, Denise",
+            "Lindsley, Craig W.",
+            "Tobin, Andrew",
+            "Sexton, Patrick",
+            "Danev, Radostin",
+            "Valant, Celine",
+            "Miao, Yinglong",
+            "Christopoulos, Arthur",
+            "Thal, David M.",
+        ],
+        "journal": "eLife",
+        "year": 2023,
+        "volume": "12",
+        "pages": "e83477",
+        "doi": "10.7554/eLife.83477",
+    },
+)
+
+
+def data_sources(observations, studies):
+    """Resolve only curated DOI URLs in the leading provenance field."""
+    origins = {
+        row.provenance.partition(" | ")[0].strip().casefold()
+        for row in observations
+        if row is not None
+    }
+    # The Aurora A equilibrium replay reports the figure DOI. Preserve
+    # that locator in the input and cite the article that contains it.
+    if "https://doi.org/10.7554/elife.32766.006" in origins:
+        origins.add("https://doi.org/10.7554/elife.32766")
+    return [
+        work
+        for work in studies
+        if f"https://doi.org/{work['doi']}".casefold() in origins
+    ]

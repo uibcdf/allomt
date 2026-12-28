@@ -45,6 +45,12 @@ LandscapeMT. AlloMT develops allostery-specific science, interpretation and
 composition. Acceptance of goals/method families does not adopt a particular
 third-party library, waive licensing or claim implementation/qualification.
 
+When implementing or revising an approach from the literature, verify its
+original reference and register its credit through the AlloMT Ackredit
+integration. Test that the executed method earns the correct citation and
+unrelated branches do not. Distinguish method, data and executed software.
+See [scientific credit](devguide/scientific_credit.md).
+
 ## Canonical integration guides
 
 Read the relevant synchronized guide before changing a tool integration:

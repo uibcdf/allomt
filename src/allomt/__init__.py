@@ -1,5 +1,6 @@
 """Prediction and characterization of allosteric mechanisms."""
 
+from ._ackredit import attribution
 from .allosteric_selection import (
     AllostericCandidateDecision,
     AllostericCandidateEvidence,
@@ -604,6 +605,7 @@ __all__ = [
     "assess_thermodynamic_coupling",
     "assemble_conformational_design_evidence",
     "attach_state_kinetics",
+    "attribution",
     "capture_ensemble_site_features",
     "capture_site_features",
     "combine_site_ranks",

@@ -10,7 +10,8 @@ mechanisms, being developed as a MolSysSuite scientific component within MolI.
 
 [Resume development](devguide/CHECKPOINT.md) ·
 [Implemented capabilities](devguide/CAPABILITIES.md) ·
-[Sample cases and benchmarks](devguide/COOKBOOK.md)
+[Sample cases and benchmarks](devguide/COOKBOOK.md) ·
+[Scientific credit and BibTeX export](devguide/scientific_credit.md)
 
 Use `allomt.analyze_candidate_sites` to compare geometric and mechanical
 rankings, retain the original candidate selections and assess communication

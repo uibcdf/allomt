@@ -46,6 +46,13 @@ source, the limits of the latest applications and open questions.
 [Joint design objectives](allosteric_selection.md) ·
 [Measurement planning](measurement_planning.md)
 
+## Scientific credit
+
+Use `attribution` to include completed calculations in the current Ackredit
+session. The [credit guide](scientific_credit.md#which-references-appear)
+lists the operations that retain offline references, data sources and
+software versions.
+
 ## Scientific inputs and component boundaries
 
 AlloMT owns the allosteric comparisons, objectives, interpretation and

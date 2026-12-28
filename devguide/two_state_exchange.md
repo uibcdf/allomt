@@ -119,6 +119,10 @@ inside the inclusive margin or wholly beyond one side. Read
 - `missing_rates` retains a complete condition and both supplied comparisons.
   A missing direction prevents calculation for the affected condition.
 
+The [credit record](scientific_credit.md) follows the comparison and each
+finite-time prediction. The two Gilburt papers appear as data sources only
+when their estimates are supplied.
+
 ## Offline checks
 
 Run the [example](../examples/compare_two_state_exchange.py) from the

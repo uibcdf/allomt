@@ -106,6 +106,10 @@ state means  = [B(p,n)   − B(p,m)   + B(q,n)   − B(q,m)]   / 2
 sum          = V(q,n,w) − V(p,m,v)
 ```
 
+This is the [Shapley value](https://doi.org/10.1515/9781400881970-018)
+for a game whose value is the variance change after replacing a subset of
+inputs. [Method credit](scientific_credit.md) identifies this specific rule.
+
 The averaging rule shares interactions equally between the changing
 inputs. Reversal changes the sign of each contribution. A uniform
 translation can change the overall mean while preserving the variance.

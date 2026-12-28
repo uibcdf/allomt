@@ -1,5 +1,11 @@
 # AlloMT development checkpoint
 
+**2026-12-27 · Method credit.**
+[#59](scientific_credit.md) adds offline references and optional Ackredit
+recording for the comparisons below, thermodynamic linkage and weighted
+paths. Use `PYTHONPATH=src python -B examples/cite_methods.py --bibtex --aurora`
+to export the five references used in the example.
+
 **2026-12-27 · Comparing methods across mechanisms.**
 The [#58 comparison](two_state_exchange.md) separates a stationary
 population shift from a change in relaxation time. Quadrupling both
@@ -167,8 +173,8 @@ minimum gain and method for estimating uncertainty remain open.
 
 ## What changed since December 5
 
-The [capability guide](CAPABILITIES.md) maps 59 public functions to their
-inputs and outputs. The [cookbook](COOKBOOK.md) covers 61 runnable examples.
+The [capability guide](CAPABILITIES.md) maps 60 public functions to their
+inputs and outputs. The [cookbook](COOKBOOK.md) covers 62 runnable examples.
 Start with the [component boundaries](COMPONENT_RESPONSIBILITIES.md) when a
 case needs structural, binding or state data from another package.
 
