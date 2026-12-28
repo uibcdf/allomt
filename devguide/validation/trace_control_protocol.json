@@ -1,0 +1,16 @@
+{
+  "issue": "MolI/allomt#53",
+  "parent": "MolI/allomt#41",
+  "source": "MolI/allomt#52",
+  "source_commit": "59bf5de9f47c0e27baea695dddd2278f8b82e11d",
+  "source_protocol_sha256": "c1b46f1133661bba169a4694a6262bdecc28bac15b9acc370a5f8126802f7c7a",
+  "source_norms_sha256": "05cb0cc7a6179525746d6d790dfc3d9f413337172376ccbde3503382b676fab6",
+  "scope": "Exploratory model comparison. Retain all #50 to #52 decisions and the experimental mask. Use no observations to select positions, strengths, models or cutoffs. No experimental scoring.",
+  "maps": "Reuse the twelve #52 occupied settings, with location A and the longer span primary. Use all positive modes and unit cross weight. Keep both SBD2 spans and the isolated-chain assembly caveat. Preserve the ordered three reporter panels with ten matched controls each. Use both 12 and 14 angstrom cutoffs. Alternatives are sensitivity checks.",
+  "models": "B is the occupied receptor alone. I adds L/m to each of m existing internal contacts in the footprint of L ligand springs. C has an explicit mobile ligand. For each map compute t = trace(K_C - K_B) after ligand relaxation. T adds t/(2m) to the very same contacts. Require K_T - K_B = t/(2L) times (K_I - K_B), and trace(K_T - K_B) = t. Use no reporter information for this choice.",
+  "checks": "Recover the #52 norms, spring map, atom order, force balance, shared receptor projector and all #50 projections at unit weight within absolute tolerance 1e-8. Verify the new projections against direct distance fluctuations. Check that every T variance lies between I and B.",
+  "response": "Use the #52 Frobenius norm of each compliance operator and the Euclidean norm of each displacement field under the original balanced load. For each reinforcement R in I and T compare a = norm(R-B)/norm(B), c = norm(C-B)/norm(B), g = norm(C-R)/norm(B) and the cosine between R-B and C-B. A zero change leaves the cosine undefined.",
+  "decomposition": "Split g squared into the size term (a-c) squared and the directional term g squared minus (a-c) squared. The latter equals 2ac times one minus the cosine when both changes are nonzero. Report both terms and the cosine because the directional term also depends on the sizes. This geometric identity does not assign causal effects.",
+  "pairing": "Compute T minus I on each identical map and load before taking the median over the ten controls of each reporter. Classify a smaller gap when g_T - g_I < -1e-8, a larger gap when above 1e-8 and otherwise a numerical tie. Report operators, reporters, controls and sensitivity settings separately.",
+  "distance": "As a secondary check of the link to #51, compare the projected width gain ceilings sqrt(max(v_C / v_R, v_R / v_C)) against each reinforcement on the same reporter and cutoff. The original factor of 1.02 applies to widths only. Neither a larger gap nor a surviving bound establishes experimental discrimination."
+}
