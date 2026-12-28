@@ -1,9 +1,9 @@
-"""Reconstruct the receptor responses in AlloMT #52 with MolSysSuite."""
+"""Reconstruct the receptor responses in AlloMT #52 and #53 with MolSysSuite."""
 
 import molsysmt as msm
 import numpy as np
 import pyunitwizard as puw
-from _partner_mechanics import compare
+from _partner_mechanics import compare, projected_variances, reinforced_network
 from _remote_reporters import _clearance, _crop, _load
 from scan_remote_pairs import _sites
 
@@ -31,7 +31,41 @@ def _norms(b, i, c):
     return [float(np.linalg.norm(x)) for x in (b, i - b, c - b, c - i)]
 
 
-def _measure_map(source, model, pairs, remote, expected):
+def _trace_control(source, model, sites, loads, out, results, project):
+    """Match relaxed added stiffness using the original footprint and no fitted data."""
+    (kb, gb, xb), (ki, _, _), (kc, gc, xc) = results
+    increment = np.trace(kc - kb)
+    patch = [source.ca[n] for n in out["footprint"]]
+    extra = increment / (2 * out["internal_edges"])
+    matched = reinforced_network(source, (), out["cutoff"], model, patch, extra)
+    stiffness, operator, fields = project(matched, sites, len(source.ca), model)
+    added = stiffness - kb
+    tol = model["tolerance"]
+    np.testing.assert_allclose(np.trace(added), increment, atol=tol, rtol=0)
+    # Matching the trace alone would miss a change of reinforced edges.
+    scale = increment / (2 * out["cross_edges"])
+    np.testing.assert_allclose(added, scale * (ki - kb), atol=tol, rtol=0)
+    variances = projected_variances(matched, sites, model)
+    np.testing.assert_allclose(
+        np.sum(fields * loads, axis=0), variances, atol=tol, rtol=0
+    )
+    return {
+        "added_trace": float(np.trace(added)),
+        "operator": [float(np.linalg.norm(operator - ref)) for ref in (gb, gc)],
+        "loads": [
+            [int(x), int(y), float(change), float(gap), float(v)]
+            for (x, y), change, gap, v in zip(
+                np.array(list(source.ca))[sites],
+                np.linalg.norm(fields - xb, axis=0),
+                np.linalg.norm(fields - xc, axis=0),
+                variances,
+                strict=True,
+            )
+        ],
+    }
+
+
+def _measure_map(source, model, pairs, remote, expected, *, trace_control=False):
     """Eliminate the mobile ligand before defining the receptor reference frame."""
     first = next(iter(source.ca))
     sites = np.array(pairs) - first
@@ -68,7 +102,7 @@ def _measure_map(source, model, pairs, remote, expected):
             )
         fields = compliance @ loads
         np.testing.assert_allclose(stiffness @ fields, loads, atol=tol, rtol=0)
-        return np.trace(stiffness), compliance, fields
+        return stiffness, compliance, fields
 
     out = compare(
         source,
@@ -85,7 +119,7 @@ def _measure_map(source, model, pairs, remote, expected):
         raise ValueError("unexpected spring map")
     mobile = next(x["values"] for x in expected["C"] if x["weight"] == 1)
     results = out["B"], out["I"], out["C"][0]["values"]
-    traces, operators, fields = zip(*results, strict=True)
+    matrices, operators, fields = zip(*results, strict=True)
     for response, variances in zip(
         fields, (expected["B"], expected["I"], mobile), strict=True
     ):
@@ -110,14 +144,19 @@ def _measure_map(source, model, pairs, remote, expected):
                 float(np.linalg.norm(gap[other & remote_mask])),
             ]
         )
-    return {
-        "added_trace": float(traces[2] - traces[0]),
+    record = {
+        "added_trace": float(np.trace(matrices[2]) - np.trace(matrices[0])),
         "operator": _norms(*operators),
         "loads": rows,
     }
+    if trace_control:
+        record["matched"] = _trace_control(
+            source, model, sites, loads, out, results, project
+        )
+    return record
 
 
-def measure(plan, previous, structures):
+def measure(plan, previous, structures, *, trace_control=False):
     """Check the four PDBs and #50 contacts, then reuse the original ordered panels."""
     systems = {}
     for name, spec in plan["systems"].items():
@@ -146,6 +185,7 @@ def measure(plan, previous, structures):
                     pairs,
                     _sites(spec, reference, last),
                     item["bound"][alt],
+                    trace_control=trace_control,
                 )
         systems[name] = maps
     return {
@@ -155,9 +195,7 @@ def measure(plan, previous, structures):
     }
 
 
-def verify(plan, previous, record, structures):
-    """Verify the statistics on their original axes before replaying the report."""
-    rebuilt = measure(plan, previous, structures)
+def _check_norms(record, rebuilt, tolerance):
     for name, maps in record["systems"].items():
         for key, expected in maps.items():
             observed = rebuilt["systems"][name][key]
@@ -166,5 +204,21 @@ def verify(plan, previous, record, structures):
                     observed[field],
                     expected[field],
                     rtol=0,
-                    atol=plan["model"]["tolerance"],
+                    atol=tolerance,
                 )
+
+
+def verify(plan, previous, record, structures):
+    """Verify the statistics on their original axes before replaying the report."""
+    rebuilt = measure(plan, previous, structures)
+    _check_norms(record, rebuilt, plan["model"]["tolerance"])
+
+
+def measure_trace_control(plan, previous, original, structures):
+    """Verify #52 in the same calculation and return only the additional statistics."""
+    rebuilt = measure(plan, previous, structures, trace_control=True)
+    _check_norms(original, rebuilt, plan["model"]["tolerance"])
+    for maps in rebuilt["systems"].values():
+        for key, row in maps.items():
+            maps[key] = row["matched"]
+    return rebuilt

@@ -81,6 +81,15 @@ def projected_variances(net, pairs, model):
     return net.get_distance_fluctuations(pairs, n_modes=model["modes"])
 
 
+def reinforced_network(bound, background, cutoff, model, patch_atoms, extra):
+    """Add the same spring increment to each existing edge inside the footprint."""
+
+    def reinforce(distances, atom_pairs):
+        return 1.0 + extra * np.isin(atom_pairs, patch_atoms).all(axis=1)
+
+    return network(bound, list(background), cutoff, model, reinforce)
+
+
 def compare(
     bound, partner, pairs, cutoff, model, project, *, background=(), weights=None
 ):
@@ -106,10 +115,7 @@ def compare(
     extra = float(links.sum()) / inside
     patch_atoms = b.atom_indices[patch]
 
-    def reinforce(distances, atom_pairs):
-        return 1.0 + extra * np.isin(atom_pairs, patch_atoms).all(axis=1)
-
-    implicit = network(bound, list(background), cutoff, model, reinforce)
+    implicit = reinforced_network(bound, background, cutoff, model, patch_atoms, extra)
     np.testing.assert_array_equal(implicit.contacts, b.contacts)
     increment = (
         np.trace(implicit.get_force_constant_matrix() - b.get_force_constant_matrix())
