@@ -24,8 +24,10 @@ The detailed choices remain open to evidence.
    driver, state composition and reversal on analytical controls with
    whole-block permutations. [#62](reporter_sampling.md) measures bias,
    incomplete coverage and detection probabilities on known distributions.
-   Recheck state coverage and block assumptions on saved observations
-   before interpreting molecular contrasts.
+   [#63](cards.md) resolves the CARDS channels in analytical controls.
+   The saved peptide lacks variation in dynamic labels on common frames.
+   Seek independently sampled traces with both regimes represented
+   before comparing disorder coupling across conditions.
 4. **Transfer across mechanisms.** Choose small, independent systems by
    the evidence they offer for these contrasts. Score each observable
    against its own baseline. Keep mutation, assembly, evolutionary and

@@ -1,5 +1,14 @@
 # AlloMT development checkpoint
 
+**2026-12-27 · Structural and dynamic coupling.**
+[#63](cards.md) isolates four CARDS correlations with analytical
+traces. Synchronizing bursts changes the normalized disorder term
+from zero to one while leaving the structural correlation at zero.
+The [pentalanine replay](cards.md#saved-pentalanine-replay) verifies
+MolSysMT geometry and coverage. Neither tested core width yields a pair
+with two varying dynamic labels. Run
+`PYTHONPATH=src python -B -S examples/compare_cards.py`.
+
 **2026-12-27 · Sampling limits.**
 The [#62 study](reporter_sampling.md) finds a mean apparent increase
 of 0.041 bits at common weights under independence when state counts
@@ -163,7 +172,8 @@ Compare the [pending proposals](pending_proposals/README.md) and
 | Work and status | First action | Decision to record |
 | --- | --- | --- |
 | [#55 · Analytical controls complete](ensemble_linkage.md) | Run the [optional check](ensemble_linkage.md#landscapemt-handoff) with a built LandscapeMT. | Verify mapped and unassigned samples before testing joint uncertainty on an analytical landscape. |
-| [#62 · Sampling controls](reporter_sampling.md) complete | Use the [saved peptide trajectory](simulation_budget.md#what-is-available) for a state assignment and frame mapping check once the provider is available. | Record state coverage and dependence on block choice. A single trajectory supplies no paired intervention test. |
+| [#62 · Sampling controls](reporter_sampling.md) complete | Follow [LandscapeMT #7](https://git.uibcdf.org/MolI/landscapemt/issues/7) for equilibrium diagnostics. | Check reference agreement, incomplete coverage and sensitivity to independent starts. |
+| [#63 · CARDS](cards.md) verified on controls | Identify independent segments with repeated switches between both dynamic regimes. | Check variation on common frames and stability across replicas before scoring a condition contrast. |
 | [#41 · Paused](pending_proposals/aurora_a_partner.md#r15-pause) | Preserve the [two controls](trace_control.md#reproduction), panels and experimental mask. | Resume with a discriminating observable or independent evidence. |
 | [#42 · Protein comparison complete](archive/ttr_protein_alternates.md) | [Replay the 24 changes](ttr_protein_alternates.md#reproduce) against the four ligand positions. | For interface recovery, report the reference size per side and any tie spanning the rank cutoff. |
 | [#3 · Continuing design discussion](https://git.uibcdf.org/MolI/allomt/issues/3) | For the proposed uncertainty study, look for experiment identifiers linking the four observations within each independent replicate. | Specify the endpoint, the acceptable error and the smallest useful gain over the control before scoring. [Open question Q02](DESIGN_QUESTIONS.md#q02--functional-reference-and-modulation-direction) |
@@ -191,8 +201,8 @@ minimum gain and method for estimating uncertainty remain open.
 
 ## What changed since December 5
 
-The [capability guide](CAPABILITIES.md) maps 61 public functions to their
-inputs and outputs. The [cookbook](COOKBOOK.md) covers 64 runnable examples.
+The [capability guide](CAPABILITIES.md) maps 62 public functions to their
+inputs and outputs. The [cookbook](COOKBOOK.md) covers 65 runnable examples.
 Start with the [component boundaries](COMPONENT_RESPONSIBILITIES.md) when a
 case needs structural, binding or state data from another package.
 

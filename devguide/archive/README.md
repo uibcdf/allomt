@@ -4,7 +4,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 
 <!-- generated: devguide_index -->
 
-### Resolved (56)
+### Resolved (57)
 
 - [`a2a_minigs.md`](a2a_minigs.md) — [#45](https://git.uibcdf.org/MolI/allomt/issues/45) — Test a remote agonist site after adding mobile mini-Gs to two A2A receptor copies. *(resolved, reproduced)*
 - [`allosteric_dose_selectivity.md`](allosteric_dose_selectivity.md) — [#10](https://github.com/uibcdf/allomt/issues/10) — Select tested modulator concentrations against target and comparator receptor objectives. *(resolved, reproduced)*
@@ -16,6 +16,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`aurora_a_response_scales.md`](aurora_a_response_scales.md) — [#32](https://git.uibcdf.org/MolI/allomt/issues/32) — Compare TPX2 effect scales for Aurora A fractions and two catalytic readouts. *(resolved, reproduced)*
 - [`aurora_a_tpx2_pilot.md`](aurora_a_tpx2_pilot.md) — [#30](https://git.uibcdf.org/MolI/allomt/issues/30) — Test transfer of the TPX2 population shift across Aurora A phosphorylation states. *(resolved, reproduced)*
 - [`aurora_a_transfer_validation.md`](aurora_a_transfer_validation.md) — [#31](https://git.uibcdf.org/MolI/allomt/issues/31) — Evaluate two reserved Aurora A observations against fixed TPX2 forecasts. *(resolved, reproduced)*
+- [`cards.md`](cards.md) — [#63](https://git.uibcdf.org/MolI/allomt/issues/63) — Resolve structural and disorder-mediated correlations between dihedrals with CARDS. *(resolved, reproduced)*
 - [`conformational_candidate_selection.md`](conformational_candidate_selection.md) — [#8](https://github.com/uibcdf/allomt/issues/8) — Select candidates against declared conformational population and kinetic goals. *(resolved, reproduced)*
 - [`conformational_kinetics.md`](conformational_kinetics.md) — [#7](https://github.com/uibcdf/allomt/issues/7) — Compare supplied conformational rates and dwell times across an intervention. *(resolved, reproduced)*
 - [`conformational_populations.md`](conformational_populations.md) — [#6](https://github.com/uibcdf/allomt/issues/6) — Compare supplied conformational populations and connect compatible design evidence. *(resolved, reproduced)*

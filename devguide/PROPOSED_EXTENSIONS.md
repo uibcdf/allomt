@@ -146,6 +146,8 @@ software functions remain distinguished from demonstrated upstream results.
 - The [dependence comparison](reporter_dependence.md) measures how
   much association persists within a shared state and provides exact
   tests for exchangeable observations in blocks.
+- The [CARDS analysis](cards.md) separates rotamer and disorder-mediated
+  correlations on complete intervals in supplied dihedral time series.
 
 ## P09 — Additional intervention types and association mechanisms
 

@@ -247,6 +247,43 @@ LACI = {
 }
 
 
+TRANSITION_ASSIGNMENT = {
+    "id": "doi:10.1021/jp0761665",
+    "type": "article",
+    "title": "Coarse Master Equations for Peptide Folding Dynamics",
+    "authors": ["Buchete, Nicolae-Viorel", "Hummer, Gerhard"],
+    "journal": "The Journal of Physical Chemistry B",
+    "year": 2008,
+    "volume": "112",
+    "pages": "6057--6069",
+    "doi": "10.1021/jp0761665",
+}
+
+PERSISTENCE_EXCHANGE = {
+    "id": "doi:10.1063/1.2001629",
+    "type": "article",
+    "title": "Dynamical exchanges in facilitated models of supercooled liquids",
+    "authors": ["Jung, YounJoon", "Garrahan, Juan P.", "Chandler, David"],
+    "journal": "The Journal of Chemical Physics",
+    "year": 2005,
+    "volume": "123",
+    "pages": "084509",
+    "doi": "10.1063/1.2001629",
+}
+
+CARDS = {
+    "id": "doi:10.1021/acs.jctc.6b01181",
+    "type": "article",
+    "title": "Quantifying Allosteric Communication via Both Concerted Structural "
+    "Changes and Conformational Disorder with CARDS",
+    "authors": ["Singh, Sukrit", "Bowman, Gregory R."],
+    "journal": "Journal of Chemical Theory and Computation",
+    "year": 2017,
+    "volume": "13",
+    "pages": "1507--1517",
+    "doi": "10.1021/acs.jctc.6b01181",
+}
+
 INFORMATION = {
     "id": "doi:10.1002/047174882x.ch2",
     "type": "other",

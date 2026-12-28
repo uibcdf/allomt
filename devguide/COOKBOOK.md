@@ -91,6 +91,10 @@ the input pairs and acceptance criteria.
 
 ## Assays, conformational observations and design decisions
 
+[Run CARDS](../examples/compare_cards.py) to isolate each structural
+and disorder-mediated channel. The [pentalanine replay](cards.md#saved-pentalanine-replay)
+uses MolSysMT for the ten backbone angles. Add `--bibtex` for method credit.
+
 [Check sampling limits](../examples/check_reporter_sampling.py)
 before interpreting a change in dependence. The [study](reporter_sampling.md)
 reports exact bias, coverage, false positives and detection probabilities.

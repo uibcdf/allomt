@@ -40,6 +40,16 @@ from .assembly_selection import (
     AssemblyDesignObjective,
     select_assembly_candidates,
 )
+from .cards import (
+    CardsAnalysis,
+    CardsAssignment,
+    CardsChannel,
+    CardsDihedral,
+    CardsDynamics,
+    CardsPair,
+    CardsTrajectory,
+    analyze_cards,
+)
 from .communication import (
     CommunicationAnalysis,
     CommunicationConfiguration,
@@ -416,6 +426,13 @@ __all__ = [
     "CandidateCommunication",
     "CandidateOverlap",
     "CandidatePose",
+    "CardsAnalysis",
+    "CardsAssignment",
+    "CardsChannel",
+    "CardsDihedral",
+    "CardsDynamics",
+    "CardsPair",
+    "CardsTrajectory",
     "CommunicationAnalysis",
     "CommunicationConfiguration",
     "CommunicationModel",
@@ -607,6 +624,7 @@ __all__ = [
     "VariantInterventionResponse",
     "SiteStateComparison",
     "analyze_candidate_sites",
+    "analyze_cards",
     "assess_assembly_function",
     "assess_functional_dose_profile",
     "assess_functional_modulation",

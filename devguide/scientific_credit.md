@@ -76,6 +76,19 @@ to export both references. The offline JSON groups original method
 records by reference set and recording status, retaining one example
 and the comparison count for each group.
 
+## CARDS method credit
+
+[CARDS](cards.md) credits [Singh and Bowman (2017)](https://doi.org/10.1021/acs.jctc.6b01181)
+and [Buchete and Hummer (2008)](https://doi.org/10.1021/jp0761665)
+for the method and transition-based core assignment. A complete exchange
+interval adds [Jung, Garrahan and Chandler (2005)](https://doi.org/10.1063/1.2001629)
+for the persistence and exchange statistics. Calculating mutual information
+on any supported pair adds [Cover and Thomas (2005)](https://doi.org/10.1002/047174882X.ch2).
+Run `PYTHONPATH=src python -B examples/compare_cards.py --bibtex` for the
+combined method bibliography. AlloMT implements the published equations
+directly. The peptide example identifies the geometry provider and input
+in its trajectory provenance.
+
 ## Criteria in earlier operations
 
 | Operation | Scope of credit |

@@ -86,6 +86,10 @@ retained replay artifacts from any checkout.
 [Credit the methods and data used in a calculation](scientific_credit.md)
 and export a combined bibliography with Ackredit.
 
+[Measure dihedral coupling with CARDS](cards.md) using periodic cores
+and complete intervals between transitions. Inspect the coverage of
+the four channels on synthetic traces and a saved peptide trajectory.
+
 [Compare dependence between reporters](reporter_dependence.md) with
 and without conditioning on a shared state. Check the role of state
 frequencies and test whole blocks under explicit exchangeability assumptions.

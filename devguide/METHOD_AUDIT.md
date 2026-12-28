@@ -18,6 +18,8 @@ tests how the initial preparation affects a finite-time contrast.
 It tests a common state, reversal and composition with intact blocks.
 [#62](reporter_sampling.md) quantifies how sparse sampling, state trapping
 and independent pair counts affect that comparison.
+[#63](cards.md) isolates structural, mixed and dynamic correlations
+and checks whether a saved peptide trace can resolve these channels.
 The inventory below preserves the earlier baseline.
 
 ## Evidence at the decision
