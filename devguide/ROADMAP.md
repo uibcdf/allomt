@@ -537,9 +537,12 @@ all 25,431 remote pairs on the primary maps. The
 [response comparison](ligand_response.md) shows that most of the
 displacement difference is outside the two loaded sites. The two
 models add different amounts to the trace of receptor stiffness.
-Next compare the original reinforcement with one that matches the
-relaxed trace increment. Keep both controls, the original panels
-and the experimental mask.
+The [second control](trace_control.md) matches the relaxed trace
+increment. It narrows the gap for one reporter and widens it for
+the other two. Next test where the added stiffness acts. Keep the
+same total trace and existing footprint edges when changing the
+distribution of weights. Specify the comparison first and preserve
+both uniform controls, the original panels and the experimental mask.
 
 **Proposed follow-up under [Q02](DESIGN_QUESTIONS.md#q02--functional-reference-and-modulation-direction).**
 Can paired observations establish how much a transferred response

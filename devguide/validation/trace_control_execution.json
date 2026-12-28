@@ -1,0 +1,77 @@
+{
+  "issue": "MolI/allomt#53",
+  "execution_date": "2026-12-27",
+  "protocol_commit": "bf772bd3790910d94793ac5f618ed89bacfc6584",
+  "source_commit": "1ccddaec5b7064dc0bfe3498334d9ea9467c3ea2",
+  "scope": "Paired comparison of the #52 reinforcement with a second control matched on the increase in receptor stiffness trace after ligand relaxation. Same contacts, maps, forces and scope as #52. The SBD2 assembly limitation remains. Experimental outcomes masked.",
+  "sha256": {
+    "devguide/validation/trace_control_protocol.json": "eb4e4265ba6595c058c3ddbd51aa4a26db0ab64f9971cd823db3d28c0a058a3d",
+    "devguide/validation/trace_control_norms.json": "d3c9ccbc4bea200672dcb2bf81eac04a18a9b97f4d9d0f7a0e01dc2926cd105b",
+    "examples/compare_trace_control.py": "fc4de79fd5f480c6c516ed55ad87c9304510b7b29ca69b70cda9e7b43798f43d",
+    "tests/test_trace_control.py": "7f8066abdb956227e69811eb230331bd8243a229e30445097a7f1a6cd9f02429",
+    "devguide/validation/ligand_response_protocol.json": "c1b46f1133661bba169a4694a6262bdecc28bac15b9acc370a5f8126802f7c7a",
+    "devguide/validation/ligand_response_norms.json": "05cb0cc7a6179525746d6d790dfc3d9f413337172376ccbde3503382b676fab6",
+    "devguide/validation/remote_reporters_protocol.json": "a52b64d317e3d677782a0572e088bdfdf3dcdae871e1e3d4e541b612b8917b83",
+    "devguide/validation/remote_reporters_mechanics.json": "e7c7fd12f8da24c508d730a631030aed44819ee6510d17be2e94bc4ecec01de9",
+    "examples/compare_ligand_response.py": "57d3908287ffd1b915a056fc9cf1e086fc8078e246332ad52c74a039852001a4",
+    "examples/_ligand_response.py": "c6e2cfc994964d7dbb6ee677275781bfdc3d7f4fe36108cd43a5d42f1c738fcc",
+    "examples/scan_remote_pairs.py": "6cf6c9ad5ced60ef7807f65eec19ae233e0054abf0b6870f79c25d46f91e83e0",
+    "examples/_remote_reporters.py": "c95f1cb8743c708dcff13b30002dc83403f7c58da991e474b330a055798aafff",
+    "examples/_partner_mechanics.py": "91b783feae2d75da283115cfdc64e05730ab67ed5d09857e30fd6389af4f0b89",
+    "examples/_mbp_maltose.py": "df865a1c43e37183fb13c5f1f8a9528e29598915043a2e97aedd0461ce1a6c23"
+  },
+  "report_sha256": "4b64aa3eca6fd246fd27e8f092cc49b4bd4fd4cd38c80144bfe2e3fbfb66f758",
+  "shared_inputs": {
+    "root": "/fast_data_2/MolI/allomt/local_data",
+    "structure_url": "https://files.rcsb.org/download/{code}.pdb",
+    "sha256": {
+      "structures/4KR5.pdb": "791c45026d7d1ffc1568e16761719035bd8e61f8e0380e65784383290152acc4",
+      "structures/4KQP.pdb": "bfd9ff661a5416c4fcff033e4ce4ce4823a6fb7d9288efa657b4ac8098e7efa0",
+      "structures/3B50.pdb": "dcd4b500f574962e84683c7f6f8c468e350c3a768570c0fa46059c35a78a9daf",
+      "structures/2CEY.pdb": "3bbd9278e7c30632fbe3a5f2c0a8e4204b4138845c6c634f8409bbc5e1b6145b"
+    },
+    "retention": "AlloMT maintainers retain these four #50 structures for reproducibility. Revisit if the coordinates, model or provider revisions change."
+  },
+  "environment": {
+    "profile": "MolI_dev@3.14",
+    "python": "3.14.10",
+    "platform": "Linux x86_64",
+    "molsysmt_commit": "942c8483cfcd63ad5dc864c6caf76323359f27c1",
+    "molsysmt_runtime_version": "0.23.0+1045.gbe9aadc06",
+    "molsysmt_rust_sha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce",
+    "pyunitwizard_commit": "e26492d6eace02d64307b99e214d533be41fffe6",
+    "pyunitwizard_runtime_version": "0.29.5+5.g4b68ca4",
+    "elastnetmt_archive": "ef376ef07f1d6bdc6edf22191d323d86a8744622",
+    "elastnetmt_rust_sha256": "0af3a8168f86540a06598e55db39ca2360256bee46c46f4c4cb2293f000cf449",
+    "native_threads": 1,
+    "elastnetmt_runtime_version": "0.3.1",
+    "bindingmt_runtime_version": "0.4.0+106.gdca11bff",
+    "ackredit_commit": "a95a95beece69748e1d5c5d936a7d4e58a1e786a",
+    "ackredit_runtime_version": "0.12.2+6.g7b4814d",
+    "numpy": "2.5.5",
+    "note": "Source receiving in MolI_dev. Imported clean package archives of BindingMT and ElastNetMT with the local ElastNetMT native extension. The other providers came from the shared environment. Existing sibling working trees were preserved.",
+    "bindingmt_archive": "48aa084d0b800b33ed439eac2fa70a3b44d109e6"
+  },
+  "verification": {
+    "portable": "python -B -S examples/compare_trace_control.py <new.json>",
+    "source": "python -B examples/compare_trace_control.py <new.json> --structures <root>/structures",
+    "classification": "All positive modes at unit cross weight. Fixed angstrom coordinates and cutoffs. Normalized forces, dimensionless stiffness, compliance, displacements, distance variances and width gain ceilings. Author positions, occupied alternate and cutoff retain the #52 axes.",
+    "reconstruction": "Verified the #50 maps and contacts with MolSysMT and BindingMT. Used ElastNetMT to compare B, I, C and T on the receptor frame. Checked K_T - K_B against the full rescaled reinforcement increment as well as the relaxed trace. Checked the common projector, atom order, force balance, earlier 660 products of force and displacement, the #52 norms and all 220 new projections against direct distance fluctuations. Absolute tolerance 1e-8. Every T variance was between I and B to tolerance.",
+    "portable_checks": "The #51 and #52 portable reports retained their original hashes. Verified the 18 table rows, paired control counts and the effect on size for every reporter setting against the replay.",
+    "local_commands": [
+      "ruff check --no-cache .",
+      "ruff format --check --no-cache .",
+      "python -B devtools/devguide_index.py --check",
+      "python -B -m pytest --receptor=llm -p no:cacheprovider tests/test_trace_control.py tests/test_ligand_response.py tests/test_remote_pairs.py tests/test_remote_reporters.py tests/test_sthk.py tests/*mbp*py tests/test_reporting_protocol.py tests/test_pdz3_partner.py tests/test_aurora_a_partner.py tests/test_a2a_minigs.py"
+    ],
+    "tests": "100 focused tests passed on a clean archive of the source commit with pytest-receptor 1.2.2. Includes the partner studies and reporting. No complete-suite claim.",
+    "resources": {
+      "site_profile": "MolI-Infraestructura/operations/ixtlilton-local-ci.md",
+      "profile_sha256": "45231302dee94e758f4437be91cf1692f9b8b65b8969b846b841f7ca1346cf3d",
+      "scope": "Focused checks in the existing shared development environment. One native computation thread, serial coordinate checks, no GPU. Each reconstruction was limited to 540 seconds and 4 GiB virtual memory. First calculation after imports completed in 340 seconds with peak RSS below 449 MiB. The application run took 359.5 seconds including the additional direct comparisons with peak RSS below 458 MiB."
+    },
+    "units": "Rebuilt all four models from a clean archive of the source commit with angstrom and fs set in PyUnitWizard before imports. The default form, parser, units and provenance stayed unchanged. The verified portable report was byte-identical under both policies.",
+    "direct_checks": "Compared the strength ratio derived from stiffness matrix inner products with t/(2L). Recomputed magnitudes, gaps, angles and their squared contributions from response arrays, and evaluated the width ceilings through log differences of force projections. The maximum absolute discrepancy across 12 operators and 220 loads was below 3e-11."
+  },
+  "decision": "The operator gap fell in 10 of 12 maps. The reporter gap fell only for SBD2 319\u2013392, in all eight of its settings. HiSiaP 58\u2013134 and SBD2 369\u2013451 moved further from the ligand. The largest reporter width gain bound against T was 1.01847. Keep both controls and the outcome mask. Placement of reinforcement at a fixed trace remains open."
+}

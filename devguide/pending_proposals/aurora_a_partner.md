@@ -213,3 +213,18 @@ as the relaxed ligand. Next compare a second control matched on
 the trace increment. Retain the old control, the fixed reporters
 and the mask. Compare the magnitude and direction of each response
 change before proposing a new measurement.
+
+## Matching added stiffness on 27 December 2026
+
+The [#53 control](../trace_control.md) matches the added receptor
+stiffness trace without fitting to the reporters. Across all maps
+the gap shrinks at SBD2 319–392 and grows at HiSiaP 58–134 and
+SBD2 369–451. Every reporter still falls below the original width
+gain margin. The [archive](../archive/trace_control.md) records the
+comparison. Keep the outcomes masked.
+
+The next question concerns placement. Define a control with the same
+total added trace on the same edges, using local contributions of
+the relaxed ligand to vary the spring increments. Specify the
+allocation and a comparison for the placement before evaluating
+responses. Retain both uniform controls and the same panels.

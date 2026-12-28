@@ -108,6 +108,16 @@ size of the displacement difference relative to the receptor alone
 alongside the fraction of its squared norm visible in that direction.
 Even a tiny difference can lie entirely outside a chosen direction.
 
+## Check what the control holds fixed
+
+An internal spring acts on two receptor positions. A cross spring
+acts on one receptor position and one ligand atom. Even equal total
+spring weights can add different stiffness to the receptor.
+The [trace comparison](trace_control.md) applies both reinforcement
+budgets to the same contacts. A closer response over all loads
+can coincide with a larger difference at a specific reporter.
+Compare controls on each identical load before taking medians.
+
 ## Separate the reporter from the intervention
 
 When a measured distance involves mobile labels, compare the mean

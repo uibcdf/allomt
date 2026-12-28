@@ -57,6 +57,8 @@ The [all-pairs scan](remote_pairs.md) tests whether changing positions
 could distinguish those models on the same structures.
 The [response comparison](ligand_response.md) shows how much of the
 difference in receptor motion appears along a single distance.
+The [stiffness control](trace_control.md) separates differences
+of response size and direction when reinforcement strength changes.
 
 The [Aurora A application pilot](aurora_a_tpx2_pilot.md) compares two
 predictions for a published loop population and shows how to repeat the

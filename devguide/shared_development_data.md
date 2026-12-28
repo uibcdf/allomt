@@ -51,6 +51,9 @@ The [ligand response replay](ligand_response.md#reproduction) uses
 the same four PDB files for coordinate verification. Its
 [response norms](validation/ligand_response_norms.json) are in Git.
 The replay requires neither the projection table nor the article.
+The [stiffness control](trace_control.md#reproduction) uses those same
+structures and adds only [compact norms and variances](validation/trace_control_norms.json)
+in Git.
 
 The owning protocols and receipts in [validation/](validation/) provide the
 input identities and expected hashes. Use the shared structures with existing

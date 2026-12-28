@@ -1,6 +1,13 @@
 # AlloMT development checkpoint
 
-**2026-12-27 · After the receptor response comparison.**
+**2026-12-27 · After the stiffness control.**
+The [second reinforcement](trace_control.md) matches the added
+stiffness trace of the relaxed ligand. It reduces the displacement
+gap at SBD2 319–392 and increases it at HiSiaP 58–134 and SBD2
+369–451 across all settings. The [#53 receipt](validation/trace_control_execution.json)
+records the checks on both controls and the original projections.
+All three reporters remain below the width gain margin.
+
 The [three remote reporters](ligand_response.md) capture less than
 1% of the squared displacement difference between models along
 their measured directions. The [#52 receipt](validation/ligand_response_execution.json)
@@ -103,7 +110,7 @@ Compare the [pending proposals](pending_proposals/README.md) and
 
 | Work and status | First action | Decision to record |
 | --- | --- | --- |
-| [#41 · Receptor response compared](pending_proposals/aurora_a_partner.md) | [Reproduce the responses](ligand_response.md#reproduction). Match the trace of added receptor stiffness as a second reinforcement control. | Check which differences persist under the new control using the same loads and maps. Keep the outcomes masked. |
+| [#41 · Stiffness control complete](pending_proposals/aurora_a_partner.md) | [Replay both controls](trace_control.md#reproduction). Define a redistribution of the same added trace over the existing footprint edges. | Test the effect of where the reinforcement acts under identical loads. Keep both uniform controls and the outcome mask. |
 | [#42 · Protein comparison complete](archive/ttr_protein_alternates.md) | [Replay the 24 changes](ttr_protein_alternates.md#reproduce) against the four ligand positions. | For interface recovery, report the reference size per side and any tie spanning the rank cutoff. |
 | [#3 · Continuing design discussion](https://git.uibcdf.org/MolI/allomt/issues/3) | For the proposed uncertainty study, look for experiment identifiers linking the four observations within each independent replicate. | Specify the endpoint, the acceptable error and the smallest useful gain over the control before scoring. [Open question Q02](DESIGN_QUESTIONS.md#q02--functional-reference-and-modulation-direction) |
 | [#4 · UI review overdue](https://git.uibcdf.org/MolI/allomt/issues/4) | Diego's December 15 review date has passed. Check Announcements and Ideas formats and the General and Ideas forms while signed in. | Record what rendered in #4 and update the [catalog follow-up](discussions.md#observation-limits-and-remaining-receiving). |
@@ -131,7 +138,7 @@ minimum gain and method for estimating uncertainty remain open.
 ## What changed since December 5
 
 The [capability guide](CAPABILITIES.md) maps 56 public functions to their
-inputs and outputs. The [cookbook](COOKBOOK.md) covers 57 runnable examples.
+inputs and outputs. The [cookbook](COOKBOOK.md) covers 58 runnable examples.
 Start with the [component boundaries](COMPONENT_RESPONSIBILITIES.md) when a
 case needs structural, binding or state data from another package.
 

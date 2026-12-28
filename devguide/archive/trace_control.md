@@ -1,14 +1,14 @@
 ---
 summary: Test reinforcement matched to the added receptor stiffness of a relaxed ligand.
 issue: MolI/allomt#53
-status: open
+status: resolved
 opened: 2026-12-27
-closed:
+closed: 2026-12-27
 severity: medium
-verification: asserted
+verification: reproduced
 area: [mechanics, validation]
-guard:
-normative:
+guard: tests/test_trace_control.py
+normative: devguide/trace_control.md
 blocked_by: []
 supersedes: []
 ---
@@ -54,3 +54,20 @@ Check the stiffness matrices, original norms and variances, ordered
 pairs and projections. Retain a portable replay, reconstruction from
 coordinates, tests of matched comparisons and degenerate inputs, and
 a record of the executed checks.
+
+## Outcome
+
+The [comparison](../trace_control.md) gave a smaller gap for SBD2
+319–392 and larger gaps for HiSiaP 58–134 and SBD2 369–451. Both
+cutoffs and all occupied alternatives and spans agreed on the
+direction at each reporter. The maximum width gain bound against
+the new control was 1.01847 over reporter settings. The earlier
+decisions and outcome mask stand.
+
+The [guard](../../tests/test_trace_control.py) checks the two
+endpoints per reinforced spring, response geometry, ordered controls
+and distinct operator and single-load outcomes. The
+[receipt](../validation/trace_control_execution.json) records the
+reconstruction from the same structures and the check against #52.
+The remaining question for #41 is the distribution of reinforcement
+over the footprint at a fixed total trace.

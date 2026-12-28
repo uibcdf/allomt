@@ -131,13 +131,12 @@ the increment for I. This trace sums stiffness over receptor
 coordinates. The response to a particular force also depends on
 the directions of those constraints.
 
-For the next comparison, define a second reinforcement control.
-If the relaxed increment is T and the footprint contains m internal
-edges, add T / (2m) to each edge weight. This matches the trace
-without fitting to the reporters. Compare the gap and alignment for
-both controls on the same panels to see what persists after matching
-the trace. Keep the earlier width margin specific to the original
-observable.
+The [second reinforcement control](trace_control.md) adds t / (2m)
+to each of m internal edges for a relaxed trace increment t. This
+matches the trace without fitting to the reporters. Under the same
+loads, SBD2 319–392 moves closer to the explicit model while the
+other two reporters move further away. The earlier width margin
+remains specific to the original observable.
 
 ## Checking the receptor frame
 
