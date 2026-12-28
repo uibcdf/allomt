@@ -299,6 +299,13 @@ from .site_assessment import (
     SiteScore,
     assess_sites,
 )
+from .site_coevolution import (
+    AlignmentColumn,
+    ProteinAlignment,
+    ResidueCovariation,
+    SiteCoevolution,
+    assess_site_coevolution,
+)
 from .site_comparison import ReceiverChange, SiteStateComparison, compare_site_states
 from .site_motion import ReceiverMotion, SiteMotionComparison, compare_site_motion
 from .site_pharmacophores import (
@@ -391,6 +398,7 @@ from .two_state_exchange import (
 )
 
 __all__ = [
+    "AlignmentColumn",
     "AllostericCandidateDecision",
     "AllostericCandidateEvidence",
     "AllostericCandidateSelection",
@@ -541,6 +549,7 @@ __all__ = [
     "PoseEvaluation",
     "ProbeCapacityCheck",
     "ProbeResponse",
+    "ProteinAlignment",
     "RankingRecovery",
     "ReceiverChange",
     "ReceiverMotion",
@@ -557,6 +566,7 @@ __all__ = [
     "ReporterPairContext",
     "ResidueContacts",
     "ResidueControlSet",
+    "ResidueCovariation",
     "ResidueIdentity",
     "ResidueMatchedPocket",
     "ResidueMatchedPriorities",
@@ -580,6 +590,7 @@ __all__ = [
     "RouteStep",
     "RouteSupportChange",
     "SiteAssessment",
+    "SiteCoevolution",
     "SiteFeatureInventory",
     "SiteFrameAvailability",
     "SiteMotionComparison",
@@ -638,6 +649,7 @@ __all__ = [
     "assess_mutation_rescue",
     "assess_mutation_sensitivity",
     "assess_sites",
+    "assess_site_coevolution",
     "assess_spectral_site_evidence",
     "assess_thermodynamic_coupling",
     "assemble_conformational_design_evidence",

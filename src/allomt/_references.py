@@ -295,6 +295,45 @@ INFORMATION = {
     "doi": "10.1002/047174882X.ch2",
 }
 
+AVERAGE_PRODUCT = {
+    "id": "doi:10.1093/bioinformatics/btm604",
+    "type": "article",
+    "title": "Mutual information without the influence of phylogeny or entropy "
+    "dramatically improves residue contact prediction",
+    "authors": ["Dunn, S. D.", "Wahl, L. M.", "Gloor, G. B."],
+    "journal": "Bioinformatics",
+    "year": 2008,
+    "volume": "24",
+    "number": "3",
+    "pages": "333--340",
+    "doi": "10.1093/bioinformatics/btm604",
+}
+
+SEQUENCE_WEIGHTING = {
+    "id": "doi:10.1073/pnas.1111471108",
+    "type": "article",
+    "title": "Direct-coupling analysis of residue coevolution captures native "
+    "contacts across many protein families",
+    "authors": [
+        "Morcos, Faruck",
+        "Pagnani, Andrea",
+        "Lunt, Bryan",
+        "Bertolino, Arianna",
+        "Marks, Debora S.",
+        "Sander, Chris",
+        "Zecchina, Riccardo",
+        "Onuchic, José N.",
+        "Hwa, Terence",
+        "Weigt, Martin",
+    ],
+    "journal": "Proceedings of the National Academy of Sciences",
+    "year": 2011,
+    "volume": "108",
+    "number": "49",
+    "pages": "E1293--E1301",
+    "doi": "10.1073/pnas.1111471108",
+}
+
 BOOTSTRAP = {
     "id": "doi:10.1214/aos/1176344552",
     "type": "article",

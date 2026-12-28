@@ -30,7 +30,12 @@ The detailed choices remain open to evidence.
    maximal DD for every pairing. Seek independently sampled traces
    with both regimes represented. Check the recording cadence and
    whether pairing matters before comparing conditions.
-4. **Transfer across mechanisms.** Choose small, independent systems by
+4. **Evolution and dynamics.** [#65](site_coevolution.md) tests alignment
+   covariation and redundancy on synthetic controls. Compare the result
+   with conservation, distance and lineage controls before assessing a
+   family. The [violin model](research/violin_model.md) suggests testing
+   changes in community membership against a contact-only baseline.
+5. **Transfer across mechanisms.** Choose small, independent systems by
    the evidence they offer for these contrasts. Score each observable
    against its own baseline. Keep mutation, assembly, evolutionary and
    learning approaches in scope. Return to #41 when a new measurement

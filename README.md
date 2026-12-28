@@ -164,6 +164,10 @@ residue routes and test a route-specific perturbation in the model.
 [Communication routes](devguide/archive/first_scientific_workflow.md#comparing-communication-routes-and-perturbations) ·
 [Provider example](examples/site_to_pharmacophore.py)
 
+Use `assess_site_coevolution` to compare positions in a candidate site
+with a functional region across homologs. [Sequence controls](devguide/site_coevolution.md)
+show how redundancy and shared lineage can influence the result.
+
 Use `analyze_cards` to measure structural and disorder-mediated correlations
 between dihedral angles. The [five controls and peptide replay](devguide/cards.md)
 show how to distinguish synchronized bursts from structural association.

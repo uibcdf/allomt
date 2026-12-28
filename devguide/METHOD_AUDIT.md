@@ -22,6 +22,9 @@ and independent pair counts affect that comparison.
 and checks whether a saved peptide trace can resolve these channels.
 [#64](cards_sampling.md) tests whether synchrony depends on pairing
 and estimates sampling spread on independent trajectory controls.
+[#65](site_coevolution.md) compares aligned sequence positions with
+explicit redundancy and lineage controls. A [literature note](research/violin_model.md)
+distinguishes the violin model of dynamic communities.
 The inventory below preserves the earlier baseline.
 
 ## Evidence at the decision

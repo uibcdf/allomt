@@ -91,6 +91,11 @@ the input pairs and acceptance criteria.
 
 ## Assays, conformational observations and design decisions
 
+[Compare site covariation](../examples/compare_site_coevolution.py)
+across synthetic alignments. The [sequence controls](site_coevolution.md#what-the-controls-show)
+isolate redundant rows and show why a shared lineage can remain
+indistinguishable from a pair-specific association.
+
 [Run CARDS](../examples/compare_cards.py) to isolate each structural
 and disorder-mediated channel. The [pentalanine replay](cards.md#saved-pentalanine-replay)
 uses MolSysMT for the ten backbone angles. Add `--bibtex` for method credit.

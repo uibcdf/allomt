@@ -15,6 +15,12 @@ These distinctions motivate the review rather than selecting a result schema.
 
 ## Established method families
 
+The [violin model review](research/violin_model.md) links the
+community analysis of protein kinase A to dynamic allostery.
+The [sequence comparison](site_coevolution.md) uses average product
+correction on mutual information across homologs. SCA remains a
+separate method family.
+
 | Method family | Useful inputs and outputs | Interpretation/validation needed | References |
 | --- | --- | --- | --- |
 | MWC/KNF and related state/occupancy models | Functional/binding measurements interpreted with explicit state and interaction assumptions | Model fit and identifiable parameters; alternative mechanisms may fit limited observations. | [S25](RESEARCH_REFERENCES.md#s25), [S26](RESEARCH_REFERENCES.md#s26) |

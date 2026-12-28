@@ -1,23 +1,18 @@
 """Native CARDS analysis of synchronized dihedrals in continuous segments."""
 
 from collections import Counter
-from collections.abc import Iterable, Mapping, Set
+from collections.abc import Iterable
 from dataclasses import dataclass
 from itertools import combinations, pairwise
 from math import fsum, log, log2, remainder
 from numbers import Integral
 
 from ._ackredit import CitedResult, record
+from ._private.validation import _sequence
 from ._references import CARDS, INFORMATION, PERSISTENCE_EXCHANGE, TRANSITION_ASSIGNMENT
 from .functional_modulation import _finite, _text
 from .reporter_dependence import _information
 from .thermodynamic_coupling import ThermodynamicQuantity, _fixed_quantity
-
-
-def _sequence(values, label):
-    if isinstance(values, (str, bytes, Set, Mapping)):
-        raise TypeError(f"supply ordered {label}")
-    return tuple(values)
 
 
 def _indices(values, label):

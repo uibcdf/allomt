@@ -102,6 +102,18 @@ Skipped branches earn no resampling citation. An incomplete enumeration
 summary retains credit for the calculations performed.
 Run `PYTHONPATH=src python -B examples/check_cards_sampling.py --bibtex`.
 
+## Sequence covariation
+
+[Site coevolution](site_coevolution.md) credits
+[Cover and Thomas](https://doi.org/10.1002/047174882X.ch2) for entropy
+and information on complete columns. When enabled and evaluated,
+sequence weighting credits [Morcos and colleagues](https://doi.org/10.1073/pnas.1111471108)
+for the identity neighborhood rule only. Calculating the average product
+correction for any requested pair adds [Dunn, Wahl and Gloor](https://doi.org/10.1093/bioinformatics/btm604).
+The control alignment is synthetic. The [violin review](research/violin_model.md)
+provides context and earns no runtime citation in this calculation.
+Run `PYTHONPATH=src python -B examples/compare_site_coevolution.py --bibtex`.
+
 ## Criteria in earlier operations
 
 | Operation | Scope of credit |
