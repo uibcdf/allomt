@@ -11,6 +11,10 @@ The [ensemble model](ensemble_linkage.md) predicts conditional fractions
 from the reference distribution and binding preferences. The comparison
 below takes observations at both conditions.
 
+For a reporter measured within each state, the
+[fluctuation comparison](reporter_fluctuations.md) uses both sets of
+fractions to separate redistribution from changes in conditional moments.
+
 ## Population comparison
 
 Declare the receptor construct, state and population definition, shared

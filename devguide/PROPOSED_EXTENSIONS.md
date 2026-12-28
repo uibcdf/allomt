@@ -138,6 +138,8 @@ software functions remain distinguished from demonstrated upstream results.
 - Implemented increment: compare declared structural conditions with fixed
   routes and incomplete-frame bounds.
   [PTP1B case and scope](ensemble_site_selection.md#ptp1b-replay)
+- The [reporter variance comparison](reporter_fluctuations.md) separates
+  population and conditional changes using matched state moments.
 
 ## P09 — Additional intervention types and association mechanisms
 

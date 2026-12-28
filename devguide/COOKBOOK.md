@@ -87,6 +87,10 @@ the input pairs and acceptance criteria.
 
 ## Assays, conformational observations and design decisions
 
+[Separate changes in reporter fluctuations](../examples/compare_reporter_fluctuations.py)
+using matched state populations and conditional moments. [Analytical results](reporter_fluctuations.md#offline-checks)
+include three explanations for an unchanged mean and fourfold variance.
+
 The [five analytical controls](../examples/compare_mechanism_controls.py)
 compare equilibrium linkage with a mechanical change, fluctuations at
 fixed mean, kinetics at fixed equilibrium and a null. [Run offline](ensemble_linkage.md#reproduce-the-five-controls)

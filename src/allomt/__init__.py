@@ -251,6 +251,12 @@ from .recovery_panel import (
     RecoveryPanelSummary,
     summarize_recovery_panel,
 )
+from .reporter_fluctuations import (
+    ReporterFluctuationChange,
+    ReporterMoments,
+    StateReporterMoments,
+    decompose_reporter_fluctuations,
+)
 from .residue_matched_sites import (
     ResidueControlSet,
     ResidueMatchedPocket,
@@ -507,6 +513,8 @@ __all__ = [
     "RecoveryPanelSummary",
     "ReferenceMapping",
     "RegionContrast",
+    "ReporterFluctuationChange",
+    "ReporterMoments",
     "ResidueContacts",
     "ResidueControlSet",
     "ResidueIdentity",
@@ -562,6 +570,7 @@ __all__ = [
     "StatePopulation",
     "StatePopulationContext",
     "StatePopulationShift",
+    "StateReporterMoments",
     "StateResponses",
     "StateResidueContrast",
     "StateResidueSourceContrasts",
@@ -603,6 +612,7 @@ __all__ = [
     "compare_site_states",
     "compare_state_kinetics",
     "compare_state_populations",
+    "decompose_reporter_fluctuations",
     "evaluate_design_decision_panel",
     "evaluate_dose_selectivity_panel",
     "evaluate_ensemble_site_panel",

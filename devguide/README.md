@@ -83,6 +83,10 @@ retained replay artifacts from any checkout.
 
 ## Implemented workflows and evidence
 
+[Decompose a change in reporter variance](reporter_fluctuations.md)
+into state redistribution, fluctuations within states and differences
+between state means. The offline example includes cancelling changes.
+
 [Predict equilibrium linkage](ensemble_linkage.md) from state-specific
 preferences. Run the five analytical controls offline and compare their
 observable changes before choosing a molecular system.

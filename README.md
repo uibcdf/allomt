@@ -163,6 +163,10 @@ residue routes and test a route-specific perturbation in the model.
 [Communication routes](devguide/archive/first_scientific_workflow.md#comparing-communication-routes-and-perturbations) ·
 [Provider example](examples/site_to_pharmacophore.py)
 
+Use `decompose_reporter_fluctuations` to separate changes in state
+populations, fluctuations within states and the separation of state means.
+[Three explanations for the same variance change](devguide/reporter_fluctuations.md)
+
 Use `predict_ensemble_linkage` to predict conditional state fractions and
 binding cooperativity from a ligand-free distribution and state-specific
 association preferences. The [five analytical controls](devguide/ensemble_linkage.md)

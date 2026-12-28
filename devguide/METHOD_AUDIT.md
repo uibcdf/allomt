@@ -10,7 +10,9 @@ can then expose its blind spot. Defer another round of spring placement
 on HiSiaP and SBD2.
 
 **Follow-up.** [#55](ensemble_linkage.md) implements the first forecast
-and the five controls. The inventory below preserves the earlier baseline.
+and the five controls. [#56](reporter_fluctuations.md) extends F to
+state-dependent reporters and cancelling effects. The inventory below
+preserves the earlier baseline.
 
 ## Evidence at the decision
 

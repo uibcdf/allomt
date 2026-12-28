@@ -15,9 +15,12 @@ The detailed choices remain open to evidence.
    then test independent draws and a trapped trajectory against a known
    distribution. Use [saved data first](simulation_budget.md). Require
    matched inputs and an independent measurement before molecular validation.
-3. **Fluctuation and kinetic alternatives.** Test variance at fixed mean
-   and exchange at fixed equilibrium. Compare conditional dependence with
-   block-preserving controls. Use time-resolved estimates for kinetics.
+3. **Fluctuation and kinetic alternatives.** The [#56 decomposition](reporter_fluctuations.md)
+   distinguishes three sources of reporter variance at fixed mean. Its
+   analytical controls include paired exchanges and cancellation. Next,
+   separate changes in stationary populations from changes in exchange
+   time using matched forward and reverse rates. Compare conditional
+   dependence with block-preserving controls in a separate study.
 4. **Transfer across mechanisms.** Choose small, independent systems by
    the evidence they offer for these contrasts. Score each observable
    against its own baseline. Keep mutation, assembly, evolutionary and
