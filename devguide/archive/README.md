@@ -4,7 +4,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 
 <!-- generated: devguide_index -->
 
-### Resolved (67)
+### Resolved (68)
 
 - [`a2a_minigs.md`](a2a_minigs.md) — [#45](https://git.uibcdf.org/MolI/allomt/issues/45) — Test a remote agonist site after adding mobile mini-Gs to two A2A receptor copies. *(resolved, reproduced)*
 - [`allosteric_dose_selectivity.md`](allosteric_dose_selectivity.md) — [#10](https://github.com/uibcdf/allomt/issues/10) — Select tested modulator concentrations against target and comparator receptor objectives. *(resolved, reproduced)*
@@ -67,6 +67,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`tafamidis_poses.md`](tafamidis_poses.md) — [#40](https://git.uibcdf.org/MolI/allomt/issues/40) — Test interface recovery across the deposited tafamidis positions in 3TCT. *(resolved, reproduced)*
 - [`temporary_development_resources.md`](temporary_development_resources.md) — [#22](https://github.com/uibcdf/allomt/issues/22) — Retire disposable caches, build outputs and environments. *(resolved, reproduced)*
 - [`tested_dose_selectivity_panel.md`](tested_dose_selectivity_panel.md) — [#13](https://github.com/uibcdf/allomt/issues/13) — Validate tested-dose selectivity with frozen receptor references and a matched baseline. *(resolved, reproduced)*
+- [`three_site_linkage.md`](three_site_linkage.md) — [#75](https://git.uibcdf.org/MolI/allomt/issues/75) — Test thermodynamic linkage among three sites against a pairwise prediction and separate evidence for paths. *(resolved, reproduced)*
 - [`trace_control.md`](trace_control.md) — [#53](https://git.uibcdf.org/MolI/allomt/issues/53) — Test reinforcement matched to the added receptor stiffness of a relaxed ligand. *(resolved, reproduced)*
 - [`ttr_protein_alternates.md`](ttr_protein_alternates.md) — [#42](https://git.uibcdf.org/MolI/allomt/issues/42) — Test alternate protein coordinates around the four 3TCT tafamidis positions. *(resolved, reproduced)*
 - [`two_state_exchange.md`](two_state_exchange.md) — [#58](https://git.uibcdf.org/MolI/allomt/issues/58) — Compare stationary populations and relaxation times from paired two-state rates. *(resolved, reproduced)*

@@ -151,6 +151,9 @@ Use `compare_site_motion` to compare a specified directional perturbation
 with an aligned structural change at the functional region.
 Use `compare_communication_routes` to compare alternative contact-supported
 residue routes and test a route-specific perturbation in the model.
+The [four-residue example](devguide/communication_routes.md) checks
+rerouting and shows how contacts with identical frequencies can yield
+opposite conclusions about the presence of an entire path.
 [AlloMT #2](https://git.uibcdf.org/MolI/allomt/issues/2) ·
 [Usage and validation](devguide/archive/first_scientific_workflow.md#using-the-site-assessment) ·
 [Site prioritization](devguide/archive/first_scientific_workflow.md#prioritizing-sites-for-a-functional-region) ·
@@ -215,6 +218,12 @@ binding cooperativity from a ligand-free distribution and state-specific
 association preferences. The [five analytical controls](devguide/ensemble_linkage.md)
 show how equilibrium redistribution differs from changes in fluctuations
 and kinetics.
+
+Use `predict_pairwise_triple_weight` to withhold the triply occupied
+state of three distinct sites. With all eight weights,
+`assess_three_site_linkage` measures how occupying one site changes the
+coupling of the other two. [Seven analytical cases](devguide/three_site_linkage.md)
+include a reversal and a mixture of independent binding models.
 
 Use `compare_state_populations` to quantify a modulator-induced change in a
 declared conformational population. `assemble_conformational_design_evidence`

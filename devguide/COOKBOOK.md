@@ -45,6 +45,15 @@ data root containing the documented files and validate their checksums.
 
 ## Structures, pockets and mechanical routes
 
+Start with [two competing paths on four residues](communication_routes.md).
+The [example](../examples/check_communication_routes.py) uses NetworkX.
+Check how changing correlations swaps the leader, then compare two
+frame sets with the same edge frequencies and different joint support.
+
+```bash
+PYTHONPATH=src python -B examples/check_communication_routes.py
+```
+
 | System and inputs | Workflow and evidence | Recipe |
 | --- | --- | --- |
 | Ethylbenzene, analytic provider-boundary control | Receives native pharmacophore features from a prepared chemical input. [Provider check](archive/first_scientific_workflow.md#provider-boundary-checks) | [Site to pharmacophore](../examples/site_to_pharmacophore.py) |
@@ -222,6 +231,15 @@ compare equilibrium linkage with a mechanical change, fluctuations at
 fixed mean, kinetics at fixed equilibrium and a null. [Run offline](ensemble_linkage.md#reproduce-the-five-controls)
 or [check LandscapeMT](ensemble_linkage.md#landscapemt-handoff) with
 a built provider.
+
+Use the [three-site controls](three_site_linkage.md#test-cases) to
+predict the missing triple weight and then compare all eight patterns.
+The [example](../examples/compare_three_site_linkage.py) includes a
+change in coupling direction and two indistinguishable bulk curves.
+
+```bash
+PYTHONPATH=src python -B -S examples/compare_three_site_linkage.py
+```
 
 | System and inputs | Workflow and evidence | Recipe |
 | --- | --- | --- |

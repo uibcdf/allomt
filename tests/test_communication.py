@@ -1,5 +1,6 @@
 from dataclasses import replace
 from math import log
+from pathlib import Path
 
 import pytest
 
@@ -9,6 +10,40 @@ from allomt import (
     attribution,
     compare_communication_routes,
 )
+
+
+def test_alternative_routes_can_have_identical_edge_frequencies_and_opposite_support(
+    monkeypatch,
+):
+    pytest.importorskip("networkx")
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "examples"))
+    import check_communication_routes
+
+    search, support = check_communication_routes.run()
+    via_one, via_two = (0, 1, 3), (0, 2, 3)
+    assert [c.paths for c in search.configurations] == [
+        (via_one, via_two),
+        (via_two, via_one),
+    ]
+    assert support.routes == {"via 1": via_one, "via 2": via_two}
+    top = next(route for route in search.routes if route.atoms == via_one)
+    assert top.evidence[0].cost == pytest.approx(-2 * log(0.4))
+    assert top.evidence[0].steps[0].correlation == -0.4
+    assert {
+        p.atom: {r.after_path for r in p.outcomes} for p in search.perturbations
+    } == {1: {via_two}, 2: {via_one}}
+    for name, expected in (("coincident", 1.0), ("staggered", 0.0)):
+        sample = support.ensembles[name]
+        assert [edge.support.support_in_observed for edge in sample.edge_support] == [
+            0.5
+        ] * 4
+        assert all(
+            r.support_in_observed == expected / 2 for r in sample.route_support.values()
+        )
+        family = support.route_families["alternatives"].ensembles[name]
+        assert family.any_route.support_bounds == (expected, expected)
+        assert family.multiple_routes.support_in_observed == 0
+        assert family.masks[1].lost.support_in_observed == expected / 2
 
 
 def _matrix(order, strengths):

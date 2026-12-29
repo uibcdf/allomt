@@ -393,6 +393,13 @@ from .thermodynamic_coupling import (
     ThermodynamicQuantity,
     assess_thermodynamic_coupling,
 )
+from .three_site_linkage import (
+    ConditionalPairLinkage,
+    PairwiseTriplePrediction,
+    ThreeSiteLinkage,
+    assess_three_site_linkage,
+    predict_pairwise_triple_weight,
+)
 from .two_state_exchange import (
     TwoStateExchange,
     TwoStateExchangeComparison,
@@ -496,6 +503,7 @@ __all__ = [
     "ConformationalDesignEvidence",
     "ConformationalDesignObjective",
     "ConditionalBinding",
+    "ConditionalPairLinkage",
     "ConditionalStateFractions",
     "ConsensusChange",
     "ContactSupport",
@@ -589,6 +597,7 @@ __all__ = [
     "PairedRankComparison",
     "PairedFunctionalEffect",
     "PairedFunctionalModulation",
+    "PairwiseTriplePrediction",
     "PanelMethodRecovery",
     "PerturbationOutcome",
     "PocketFootprints",
@@ -683,6 +692,7 @@ __all__ = [
     "SubstitutionEvidence",
     "ThermodynamicCoupling",
     "ThermodynamicQuantity",
+    "ThreeSiteLinkage",
     "TwoStateExchange",
     "TwoStateExchangeComparison",
     "VariantInterventionResponse",
@@ -710,6 +720,7 @@ __all__ = [
     "assess_site_coevolution",
     "assess_spectral_site_evidence",
     "assess_thermodynamic_coupling",
+    "assess_three_site_linkage",
     "assess_violin_consensus",
     "assemble_conformational_design_evidence",
     "attach_state_kinetics",
@@ -748,6 +759,7 @@ __all__ = [
     "map_mutation_hypothesis",
     "plan_measurements",
     "predict_ensemble_linkage",
+    "predict_pairwise_triple_weight",
     "prioritize_apop_size_adjusted",
     "prioritize_matched_sites",
     "prioritize_residue_matched_sites",

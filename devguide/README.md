@@ -133,6 +133,9 @@ between state means. The offline example includes cancelling changes.
 [Predict equilibrium linkage](ensemble_linkage.md) from state-specific
 preferences. Run the five analytical controls offline and compare their
 observable changes before choosing a molecular system.
+[Test three-site linkage](three_site_linkage.md) against a pairwise
+prediction. Check why an effective interaction can arise from mixing
+two independent binding models.
 
 The installed MVP replay reproduced the 1TCD/1SUX handoff controls and the
 three held-out cases in a fresh Linux x86-64 Conda prefix with Python 3.14.10.
@@ -273,6 +276,8 @@ for those objectives, with matched-arm and uncertainty evidence.
 structural change at atom-matched functional receivers.
 `compare_communication_routes` combines mapped contacts and correlations to
 compare residue routes across models and test route-specific node masking.
+[Follow two alternatives](communication_routes.md) through graph search,
+simultaneous contacts and comparison with a simpler structural criterion.
 `capture_site_features` and `generate_site_pharmacophores` preserve that site
 through feature capture and bounded hypothesis enumeration. `evaluate_site_poses`
 links the ligand pose evaluation to the same site and records the hypothesis

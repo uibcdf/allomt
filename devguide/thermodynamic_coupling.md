@@ -11,6 +11,8 @@ inference remains with LandscapeMT.
 To predict a binding ratio from ligand-free populations and relative
 state preferences, see the [ensemble model](ensemble_linkage.md).
 A measured cycle can test that prediction if its data were held out.
+To compare two cycles with a third site vacant and occupied, use
+[three-site linkage](three_site_linkage.md) with site-resolved weights.
 
 ## Input and result contract
 

@@ -12,6 +12,23 @@ ENSEMBLE = {
     "doi": "10.1073/pnas.1120519109",
 }
 
+OCCUPANCY_FACTORS = {
+    "id": "doi:10.1007/s00285-020-01540-8",
+    "type": "article",
+    "title": "Cooperativity, absolute interaction, and algebraic optimization",
+    "authors": [
+        "Kaihnsa, Nidhi",
+        "Ren, Yue",
+        "Safey El Din, Mohab",
+        "Martini, Johannes W. R.",
+    ],
+    "journal": "Journal of Mathematical Biology",
+    "year": 2020,
+    "volume": "81",
+    "pages": "1169--1191",
+    "doi": "10.1007/s00285-020-01540-8",
+}
+
 LINKAGE = {
     "id": "doi:10.1016/j.tibs.2008.05.009",
     "type": "article",

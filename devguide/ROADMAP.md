@@ -7,19 +7,23 @@ moves the focus to methods that answer different questions. The
 [implementation audit](METHOD_AUDIT.md) motivates this working order.
 The detailed choices remain open to evidence.
 
-**Next proposed experiment after [#74](pdz2_contrast.md).** Return to
-thermodynamic cooperativity. Can occupying a third site alter coupling
-between two others? Start with eight synthetic occupancy states and
-hold each two-site coupling with the third site empty fixed. Change
-only the weight of the triply occupied state. Check whether the inferred
-change agrees from all three choices of conditioning site and vanishes
-for a purely pairwise model. This would extend the [two-ligand
-comparison](thermodynamic_coupling.md) without a new simulation.
+**Proposed test of communication paths.** The [four-node example](communication_routes.md)
+separates network rankings from simultaneous contact support. In
+[Abl](ensemble_site_relay_panel.md) a single shared edge accounts for
+the observed structural discrimination. The next question is whether
+a nominated intermediate improves a prediction on withheld evidence.
+Freeze alternatives and a baseline before evaluating independent
+samples. Compare against proximity, degree and a shared relay. Reserve
+functional intervention data before making a causal interpretation.
 
 1. **Equilibrium linkage.** The [#55 forecast](ensemble_linkage.md) covers
    the [five controls](METHOD_AUDIT.md#five-controls), opposite probe
    preferences and redistribution with no affinity change. Analytical
-   checks are complete. Independent molecular accuracy remains open.
+   checks are complete. [#75](three_site_linkage.md) tests the weight
+   of a triply occupied state against a pairwise prediction. Seek
+   site-resolved weights and an independent conditional cycle. A bulk
+   binding curve alone cannot discriminate two of the controls.
+   Independent molecular accuracy remains open.
 2. **Sampling and uncertainty.** Run the [LandscapeMT check](ensemble_linkage.md#landscapemt-handoff),
    then test independent draws and a trapped trajectory against a known
    distribution. Use [saved data first](simulation_budget.md). Require

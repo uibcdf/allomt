@@ -69,11 +69,11 @@ def _weights(state):
     return p, p * m, p * r, p * m * r
 
 
-def _positive_ratio(numerator, denominator):
+def _positive_ratio(numerator, denominator, *, name="association ratio"):
     try:
         value = float(numerator / denominator)
     except OverflowError as exc:
-        raise ValueError("association ratio exceeds floating-point range") from exc
+        raise ValueError(f"{name} exceeds floating-point range") from exc
     if value == 0:
         raise ValueError("positive model result underflows floating-point range")
     return value

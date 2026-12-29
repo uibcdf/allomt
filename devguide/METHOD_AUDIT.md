@@ -47,9 +47,13 @@ against a geometry-matched control. [#74](pdz2_contrast.md) compares
 the condition shift with within-condition variability. The shift
 exceeds that baseline in all six signed comparisons and ten of 24
 community comparisons across the same pairs. These dependent tests
-cannot rank functional accuracy. The [next experiment](ROADMAP.md#current-scientific-priorities)
-would ask whether a third ligand changes thermodynamic coupling
-between the other two.
+cannot rank functional accuracy. [#75](three_site_linkage.md) holds
+seven occupancy weights fixed and reverses a pair interaction by
+varying the eighth. Two independent binding models mixed over
+conformations can also produce an effective three-site term.
+[Communication paths](communication_routes.md) require separate
+evidence. In a four-node control, identical contact frequencies allow
+both full support and zero support for a family of paths.
 The inventory below preserves the earlier baseline.
 
 ## Evidence at the decision

@@ -1,5 +1,15 @@
 # AlloMT development checkpoint
 
+**2026-12-29 · Three-site linkage and communication paths.**
+[#75](three_site_linkage.md) tests a pairwise prediction against seven
+analytical cases. Changing only the triply occupied weight can reverse
+the AB interaction. Mixing independent conformations gives a three-site
+factor of 0.896. The separate [path control](communication_routes.md)
+finds different leading routes and distinguishes two sets of frames
+with identical edge frequencies. The [Abl replay](ensemble_site_relay_panel.md)
+again gives the same four resolved calls for the complete paths and
+the shared terminal edge.
+
 **2026-12-29 · PDZ2 variation within each condition.**
 [#74](pdz2_contrast.md) compares the same 4,560 pairs across three
 splits per starting family. The between-condition difference exceeds
@@ -262,7 +272,8 @@ Compare the [pending proposals](pending_proposals/README.md) and
 | [#67 · Community stability](violin_consensus.md) checked on crossed controls and one GNM geometry | Select matched, independently sampled replicates with common node axes. | Check coverage, disagreement within each condition and the direction of paired changes against a functional readout. |
 | [#68 · Local stiffness](violin_stiffness.md) checked on a three-node path and one GNM geometry | Specify intervention strengths and reporter pairs before examining the contrast. | Check signed correlations, shared endpoints and sensitivity to perturbation size before interpreting a change in membership. |
 | [#69 · Fixed reporters](conformer_stiffness.md) and [#70 · Trajectory sampling](pdz2_sampling.md) checked on PDZ2 | Preserve the input checks, run boundaries and distinct starting families in [#71](pdz2_motion.md). | Keep the opposite Cα distance shifts in the NMR deposits and simulations in view. |
-| [#71 · PDZ2 motion](pdz2_motion.md), [#72 · Withheld runs](pdz2_holdout.md) and [#74 · Balanced splits](pdz2_contrast.md) checked on 40 runs | Retain signed motion for descriptive comparisons. Defer residue ranking. | Revisit with independent functional data. Next explore [cooperativity at three sites](ROADMAP.md#current-scientific-priorities) on analytical controls. |
+| [#71 · PDZ2 motion](pdz2_motion.md), [#72 · Withheld runs](pdz2_holdout.md) and [#74 · Balanced splits](pdz2_contrast.md) checked on 40 runs | Retain signed motion for descriptive comparisons. Defer residue ranking. | Revisit with independent functional data. |
+| [#75 · Three-site linkage](three_site_linkage.md) and [competing paths](communication_routes.md) checked on controls | Look for site-resolved occupancies and a held-out conditional cycle. For paths, freeze alternatives before testing independent observations. | Record the gain over a pairwise model or a shared relay for the corresponding observable. |
 | [#41 · Paused](pending_proposals/aurora_a_partner.md#r15-pause) | Preserve the [two controls](trace_control.md#reproduction), panels and experimental mask. | Resume with a discriminating observable or independent evidence. |
 | [#42 · Protein comparison complete](archive/ttr_protein_alternates.md) | [Replay the 24 changes](ttr_protein_alternates.md#reproduce) against the four ligand positions. | For interface recovery, report the reference size per side and any tie spanning the rank cutoff. |
 | [#3 · Continuing design discussion](https://git.uibcdf.org/MolI/allomt/issues/3) | For the proposed uncertainty study, look for experiment identifiers linking the four observations within each independent replicate. | Specify the endpoint, the acceptable error and the smallest useful gain over the control before scoring. [Open question Q02](DESIGN_QUESTIONS.md#q02--functional-reference-and-modulation-direction) |
