@@ -97,6 +97,11 @@ alternative partitions and `--villin` with the [saved frame](violin_communities.
 to compare two Gaussian network cutoffs. Add `--bibtex` to include both
 AlloMT and ElastNetMT method credit in the replay.
 
+[Assess community stability](../examples/assess_violin_consensus.py)
+using a crossed panel of eight analyses. The [villin replay](violin_consensus.md#one-villin-geometry)
+separates cutoff sensitivity from tie order on a single sample. Pass
+`--villin "$ALLOMT_VILLIN_H5"` and optionally `--bibtex`.
+
 [Compare site covariation](../examples/compare_site_coevolution.py)
 across synthetic alignments. The [sequence controls](site_coevolution.md#what-the-controls-show)
 isolate redundant rows and show why a shared lineage can remain

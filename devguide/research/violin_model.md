@@ -70,7 +70,8 @@ choices and do not by themselves identify the mechanism.
 community comparison with a contact-only control, explicit backbone
 and side-chain pairs and [runtime credit](../scientific_credit.md#dynamic-communities).
 The synthetic controls and single-frame elastic networks show why tie
-handling and the contact definition matter. Testing how often pairs
-share a community across independent replicas remains open. Specify the
-representation, weights and partition rule before examining functional
-outcomes.
+handling and the contact definition matter. [#67](../violin_consensus.md)
+measures how often pairs share a community and how sensitive they are
+to these choices. Its replicate controls are synthetic. An independent
+molecular replicate study remains open. Specify the representation,
+weights and partition rule before examining functional outcomes.

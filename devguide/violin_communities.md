@@ -162,7 +162,10 @@ with the first order. The last order joins 51 and separates 38. The
 two orders agree on 15 joins and 11 separations. Two pairs change in
 opposite directions. Both contact controls agree on 36 joins and 15
 separations. These are two deterministic sensitivity checks. They
-cannot quantify uncertainty over all tied orderings.
+cannot quantify uncertainty over all tied orderings. The
+[consensus analysis](violin_consensus.md#one-villin-geometry) compares
+the 26 unanimous changes against the unit-contact control and identifies
+the sets of atoms that stay together throughout the four maps.
 
 Changing the cutoff changes both topology and the modeled correlations.
 The two models share one structure and provide no evidence for a change

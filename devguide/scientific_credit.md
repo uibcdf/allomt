@@ -134,6 +134,23 @@ Run `PYTHONPATH=src python -B examples/compare_violin_communities.py --bibtex`.
 Adding `--villin "$ALLOMT_VILLIN_H5"` includes the provider's GNM record
 in the workflow. The AlloMT result keeps its own method references.
 
+## Community consensus
+
+When [assessing violin consensus](violin_consensus.md) on at least
+one atom pair, the pairwise index credits [Monti, Tamayo, Mesirov and
+Golub (2003), section 3.2](https://www.cs.utexas.edu/~ml/biodm/papers/MLJ-biodm2.pdf#page=6).
+The network coassignment matrix credits [Lancichinetti and Fortunato
+(2012)](https://doi.org/10.1038/srep00336). The source studies also
+cover resampling or clustering of the consensus matrix. AlloMT uses the
+matrix definitions only. Reachability, crossed comparisons and unanimous
+cores are local choices. A one-node panel evaluates no off-diagonal pairs.
+
+Existing maps keep their original records. Reading them earns no
+new graph software or GNM credit. The [example](../examples/assess_violin_consensus.py)
+builds the inputs and assesses consensus in a shared application session.
+Run `PYTHONPATH=src python -B examples/assess_violin_consensus.py --bibtex`
+and add `--villin "$ALLOMT_VILLIN_H5"` for the GNM calculation.
+
 ## Criteria in earlier operations
 
 | Operation | Scope of credit |

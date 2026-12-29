@@ -4,7 +4,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 
 <!-- generated: devguide_index -->
 
-### Resolved (60)
+### Resolved (61)
 
 - [`a2a_minigs.md`](a2a_minigs.md) — [#45](https://git.uibcdf.org/MolI/allomt/issues/45) — Test a remote agonist site after adding mobile mini-Gs to two A2A receptor copies. *(resolved, reproduced)*
 - [`allosteric_dose_selectivity.md`](allosteric_dose_selectivity.md) — [#10](https://github.com/uibcdf/allomt/issues/10) — Select tested modulator concentrations against target and comparator receptor objectives. *(resolved, reproduced)*
@@ -66,5 +66,6 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`ttr_protein_alternates.md`](ttr_protein_alternates.md) — [#42](https://git.uibcdf.org/MolI/allomt/issues/42) — Test alternate protein coordinates around the four 3TCT tafamidis positions. *(resolved, reproduced)*
 - [`two_state_exchange.md`](two_state_exchange.md) — [#58](https://git.uibcdf.org/MolI/allomt/issues/58) — Compare stationary populations and relaxation times from paired two-state rates. *(resolved, reproduced)*
 - [`violin_communities.md`](violin_communities.md) — [#66](https://git.uibcdf.org/MolI/allomt/issues/66) — Compare dynamic communities and bridging residues against contact-only controls. *(resolved, reproduced)*
+- [`violin_consensus.md`](violin_consensus.md) — [#67](https://git.uibcdf.org/MolI/allomt/issues/67) — Measure consensus and sensitivity of violin community assignments. *(resolved, reproduced)*
 
 <!-- /generated -->

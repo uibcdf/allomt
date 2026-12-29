@@ -34,9 +34,10 @@ The detailed choices remain open to evidence.
    covariation and redundancy on synthetic controls. Compare the result
    with conservation, distance and lineage controls before assessing a
    family. [#66](violin_communities.md) tests the [violin model](research/violin_model.md)
-   against a contact-only baseline. Compare changes that persist across
-   tie orders and cutoffs against variation between independent replicas
-   of the same condition.
+   against a contact-only baseline. [#67](violin_consensus.md) detects
+   parameter, replicate and tie sensitivity in controls. Use independent
+   samples to compare within-condition variability with matched changes
+   between conditions before interpreting a molecular perturbation.
 5. **Transfer across mechanisms.** Choose small, independent systems by
    the evidence they offer for these contrasts. Score each observable
    against its own baseline. Keep mutation, assembly, evolutionary and

@@ -12,8 +12,8 @@ import allomt
 VILLIN = "701372a9749186302717c0c85027e6177bebdeb43a09620f43b930f692898959"
 
 
-def controls(tie_break="first"):
-    """Change the motions of six nodes while keeping every contact fixed."""
+def control_models():
+    """Construct six-node motion models while keeping every contact fixed."""
     nodes = tuple(range(6))
     reference = allomt.ReceptorContext("six nodes", "A", (11, 12, 13, 13, 14, 15))
     contacts = tuple(combinations(nodes, 2))
@@ -38,12 +38,18 @@ def controls(tie_break="first"):
             f"constructed groups, first {group}, tied cross correlations {tied}",
         )
 
+    return reference, {
+        "before": model((0, 1, 2)),
+        "after": model((0, 2, 3)),
+        "tied": model((0, 1, 2), True),
+    }
+
+
+def controls(tie_break="first"):
+    """Compare the fixed-contact controls under the specified tie rule."""
+    reference, models = control_models()
     return allomt.compare_violin_communities(
-        {
-            "before": model((0, 1, 2)),
-            "after": model((0, 2, 3)),
-            "tied": model((0, 1, 2), True),
-        },
+        models,
         reference=reference,
         graph_backend=nx,
         backbone_sidechains=[(2, 3)],

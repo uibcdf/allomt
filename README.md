@@ -168,6 +168,8 @@ Use `compare_violin_communities` to see which atoms move together and
 which residues have their backbone and side chain in different communities.
 The [violin model controls](devguide/violin_communities.md) check contact
 topology, edge ties and sensitivity to the elastic network cutoff.
+Use `assess_violin_consensus` to [find stable groups](devguide/violin_consensus.md)
+and distinguish the effects of parameters, tie order and replicate.
 
 Use `assess_site_coevolution` to compare positions in a candidate site
 with a functional region across homologs. [Sequence controls](devguide/site_coevolution.md)

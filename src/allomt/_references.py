@@ -146,6 +146,31 @@ WEIGHTED_MODULARITY = {
     "doi": "10.1103/PhysRevE.70.056131",
 }
 
+CONSENSUS_INDEX = {
+    "id": "doi:10.1023/a:1023949509487",
+    "type": "article",
+    "title": "Consensus Clustering: A Resampling-Based Method for Class Discovery "
+    "and Visualization of Gene Expression Microarray Data",
+    "authors": ["Monti, Stefano", "Tamayo, Pablo", "Mesirov, Jill", "Golub, Todd"],
+    "journal": "Machine Learning",
+    "year": 2003,
+    "volume": "52",
+    "pages": "91--118",
+    "doi": "10.1023/A:1023949509487",
+}
+
+NETWORK_CONSENSUS = {
+    "id": "doi:10.1038/srep00336",
+    "type": "article",
+    "title": "Consensus clustering in complex networks",
+    "authors": ["Lancichinetti, Andrea", "Fortunato, Santo"],
+    "journal": "Scientific Reports",
+    "year": 2012,
+    "volume": "2",
+    "pages": "336",
+    "doi": "10.1038/srep00336",
+}
+
 WISP = {
     "id": "doi:10.1021/ct4008603",
     "type": "article",

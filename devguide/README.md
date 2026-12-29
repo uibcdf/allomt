@@ -89,6 +89,8 @@ and export a combined bibliography with Ackredit.
 [Compare communities of motion](violin_communities.md) with a contact-only
 control and inspect split residues. The [violin model review](research/violin_model.md)
 describes the kinase studies behind the analysis.
+[Check community stability](violin_consensus.md) across settings,
+tie orders and replicates and inspect which changes agree in direction.
 
 [Compare candidate and functional sites across homologs](site_coevolution.md)
 to examine covariation in sequences.

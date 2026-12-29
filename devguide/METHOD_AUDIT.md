@@ -26,8 +26,10 @@ and estimates sampling spread on independent trajectory controls.
 explicit redundancy and lineage controls. [#66](violin_communities.md)
 tests the [violin model](research/violin_model.md) with contact controls,
 split residue representatives and two tie orders. The saved frame
-measures sensitivity to a GNM cutoff. A comparison of independently
-sampled conditions remains open.
+measures sensitivity to a GNM cutoff. [#67](violin_consensus.md) keeps
+matched changes when the two consensus matrices hide opposing directions.
+The molecular replay separates cutoff and tie effects. A comparison of
+independently sampled conditions remains open.
 The inventory below preserves the earlier baseline.
 
 ## Evidence at the decision
