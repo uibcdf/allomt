@@ -1,7 +1,9 @@
 # AlloMT developer guide
 
-Start with the [method audit](METHOD_AUDIT.md), [simulation budget](simulation_budget.md)
-and [current roadmap](ROADMAP.md#current-scientific-priorities) for the
+Start with the [capability audit](CAPABILITY_AUDIT.md) for the 23 objectives,
+reproducible defects and proposed next experiments. The [earlier method
+audit](METHOD_AUDIT.md), [simulation budget](simulation_budget.md) and
+[current roadmap](ROADMAP.md#current-scientific-priorities) explain the
 shift to independent tests of different mechanisms.
 
 **[Resume from the development checkpoint](CHECKPOINT.md)** for the

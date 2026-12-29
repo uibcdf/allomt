@@ -1,0 +1,73 @@
+function,source,definition,catalogue_line,body_hit,examples
+analyze_candidate_sites,src/allomt/design_workflow.py,79,15,1,evaluate_design_panel.py prioritize_site_states.py site_to_pharmacophore.py
+analyze_cards,src/allomt/cards.py,333,39,1,compare_cards.py
+assemble_conformational_design_evidence,src/allomt/conformational_design.py,105,48,1,replay_aurora_a_state_kinetics.py replay_aurora_a_state_populations.py replay_joint_design_decision_panel.py replay_mglur2_conformational_selection.py replay_mglur2_joint_selection.py replay_mglur2_measurement_planning.py
+assess_assembly_function,src/allomt/assembly_function.py,191,51,1,replay_pkm2_assembly_function.py replay_pkm2_measurement_planning.py
+assess_cards_sampling,src/allomt/cards_sampling.py,173,40,1,check_cards_sampling.py
+assess_functional_dose_profile,src/allomt/functional_dose_profile.py,116,31,1,replay_joint_design_decision_panel.py replay_m4_dose_profile.py replay_m4_functional_design.py replay_mglur2_joint_selection.py
+assess_functional_modulation,src/allomt/functional_modulation.py,152,31,1,replay_aurora_a_tpx2_pilot.py replay_aurora_a_transfer_validation.py replay_laci_mutation_rescue.py replay_m4_functional.py
+assess_mutation_epistasis,src/allomt/functional_mutation.py,375,50,1,
+assess_mutation_rescue,src/allomt/functional_mutation.py,472,50,1,replay_laci_mutation_rescue.py
+assess_mutation_sensitivity,src/allomt/mutation_sensitivity.py,103,50,1,replay_casr_mutation_sensitivity.py
+assess_paired_functional_dose_profile,src/allomt/functional_dose_profile.py,163,31,1,replay_ntsr1_paired_functional.py
+assess_paired_functional_modulation,src/allomt/functional_replicates.py,100,31,1,replay_ntsr1_paired_functional.py
+assess_site_coevolution,src/allomt/site_coevolution.py,177,41,1,compare_site_coevolution.py
+assess_sites,src/allomt/site_assessment.py,242,15,1,replay_m4_design_handoff.py replay_tctim_handoff.py site_to_pharmacophore.py
+assess_spectral_site_evidence,src/allomt/spectral_evidence.py,120,17,1,evaluate_spectral_panel.py
+assess_thermodynamic_coupling,src/allomt/thermodynamic_coupling.py,205,48,1,replay_aurora_a_state_populations.py replay_aurora_a_thermodynamic_coupling.py replay_m4_thermodynamic_coupling.py
+assess_three_site_linkage,src/allomt/three_site_linkage.py,152,35,1,compare_three_site_linkage.py
+assess_violin_consensus,src/allomt/violin_consensus.py,413,45,1,assess_violin_consensus.py compare_pdz2_holdout.py compare_pdz2_motion.py
+attach_state_kinetics,src/allomt/conformational_design.py,166,48,1,replay_aurora_a_state_kinetics.py replay_joint_design_decision_panel.py
+attribution,src/allomt/_ackredit.py,20,62,1,assess_violin_consensus.py check_cards_sampling.py check_communication_routes.py check_reporter_sampling.py cite_methods.py compare_cards.py compare_pdz2_contrast.py compare_pdz2_holdout.py compare_pdz2_motion.py compare_site_coevolution.py compare_three_site_linkage.py compare_violin_communities.py measure_pdz2_contrast.py measure_pdz2_holdout.py measure_pdz2_motion.py partition_pdz2_contrast.py replay_conformer_stiffness.py scan_violin_stiffness.py
+build_motion_network,src/allomt/motion_network.py,83,42,1,measure_pdz2_contrast.py measure_pdz2_holdout.py measure_pdz2_motion.py
+capture_ensemble_site_features,src/allomt/site_pharmacophores.py,133,20,1,replay_ptp1b_ensemble_sites.py
+capture_site_features,src/allomt/site_pharmacophores.py,107,20,1,replay_m4_design_handoff.py replay_tctim_handoff.py site_to_pharmacophore.py
+combine_site_ranks,src/allomt/rank_consensus.py,22,17,1,evaluate_spectral_panel.py
+compare_assembly_distributions,src/allomt/assembly_distributions.py,215,51,1,replay_pkm2_assembly_distributions.py replay_pkm2_assembly_function.py replay_pkm2_assembly_selection.py
+compare_assembly_responses,src/allomt/assembly_distributions.py,253,51,1,replay_pkm2_assembly_distributions.py
+compare_communication_routes,src/allomt/communication.py,337,19,1,check_communication_routes.py compare_communication_routes.py replay_m4_functional.py
+compare_ensemble_routes,src/allomt/ensemble_routes.py,433,19,1,check_communication_routes.py compare_ensemble_routes.py replay_ensemble_site_panel.py replay_ensemble_site_relay_panel.py replay_occupied_site_routes.py replay_ptp1b_ensemble_sites.py
+compare_ensemble_site_availability,src/allomt/ensemble_site_availability.py,118,19,1,compare_ensemble_routes.py
+compare_mutation_modulation,src/allomt/functional_mutation.py,273,50,1,replay_m4_functional.py
+compare_pair_variation,src/allomt/pair_variation.py,88,43,1,compare_pdz2_contrast.py
+compare_reporter_dependence,src/allomt/reporter_dependence.py,281,38,1,check_reporter_sampling.py compare_reporter_dependence.py
+compare_response_scales,src/allomt/response_scales.py,211,32,1,replay_aurora_a_response_scales.py replay_response_transfer_panel.py
+compare_site_motion,src/allomt/site_motion.py,80,18,1,
+compare_site_regions,src/allomt/site_regions.py,65,15,1,compare_site_hypotheses.py
+compare_site_states,src/allomt/site_comparison.py,73,18,1,compare_site_hypotheses.py replay_m4_functional.py
+compare_state_kinetics,src/allomt/state_kinetics.py,91,48,1,compare_mechanism_controls.py compare_two_state_exchange.py replay_aurora_a_state_kinetics.py replay_joint_design_decision_panel.py
+compare_state_populations,src/allomt/state_population.py,105,48,1,compare_mechanism_controls.py replay_aurora_a_state_kinetics.py replay_aurora_a_state_populations.py replay_aurora_a_tpx2_pilot.py replay_joint_design_decision_panel.py replay_mglur2_conformational_selection.py replay_mglur2_joint_selection.py replay_mglur2_measurement_planning.py
+compare_two_state_exchange,src/allomt/two_state_exchange.py,207,37,1,compare_two_state_exchange.py
+compare_violin_communities,src/allomt/violin.py,293,44,1,assess_violin_consensus.py compare_pdz2_holdout.py compare_pdz2_motion.py compare_violin_communities.py partition_pdz2_contrast.py
+decompose_reporter_fluctuations,src/allomt/reporter_fluctuations.py,155,36,1,compare_reporter_fluctuations.py
+evaluate_design_decision_panel,src/allomt/decision_panel.py,289,52,1,replay_joint_design_decision_panel.py
+evaluate_dose_selectivity_panel,src/allomt/dose_decision_panel.py,168,52,1,replay_dose_selectivity_panel.py
+evaluate_ensemble_site_panel,src/allomt/ensemble_site_panel.py,162,21,1,replay_ensemble_site_panel.py replay_occupied_site_routes.py
+evaluate_ensemble_site_relay_panel,src/allomt/ensemble_site_relay_panel.py,141,21,1,replay_ensemble_site_relay_panel.py
+evaluate_site_poses,src/allomt/pose_evaluation.py,79,20,1,replay_m4_design_handoff.py site_to_pharmacophore.py
+evaluate_site_recovery,src/allomt/site_recovery.py,223,21,1,evaluate_apop_size.py evaluate_design_panel.py evaluate_spectral_panel.py replay_interface_site_recovery.py replay_site_recovery_references.py replay_subunit_recall.py
+explain_state_design_site,src/allomt/state_mechanism.py,124,18,1,prioritize_site_states.py
+extract_distal_footprints,src/allomt/distal_footprints.py,109,16,1,evaluate_design_panel.py
+generate_site_pharmacophores,src/allomt/site_pharmacophores.py,167,20,1,replay_tctim_handoff.py site_to_pharmacophore.py
+identify_measurement_gaps,src/allomt/measurement_planning.py,396,52,1,replay_mglur2_measurement_planning.py replay_pkm2_measurement_planning.py
+map_mutation_hypothesis,src/allomt/functional_mutation.py,185,50,1,prioritize_site_states.py
+plan_measurements,src/allomt/measurement_planning.py,540,52,1,replay_mglur2_measurement_planning.py replay_pkm2_measurement_planning.py
+predict_ensemble_linkage,src/allomt/ensemble_linkage.py,82,34,1,compare_mechanism_controls.py
+predict_pairwise_triple_weight,src/allomt/three_site_linkage.py,118,35,1,compare_three_site_linkage.py
+prioritize_apop_size_adjusted,src/allomt/apop_size.py,77,17,1,evaluate_apop_size.py
+prioritize_matched_sites,src/allomt/matched_sites.py,120,16,1,evaluate_design_panel.py
+prioritize_residue_matched_sites,src/allomt/residue_matched_sites.py,160,16,1,evaluate_design_panel.py
+prioritize_residue_matched_state_sites,src/allomt/state_residue_controls.py,201,18,1,prioritize_site_states.py
+prioritize_sites,src/allomt/site_prioritization.py,96,15,1,
+prioritize_state_design_sites,src/allomt/state_design.py,132,18,1,prioritize_site_states.py
+prioritize_state_selective_sites,src/allomt/state_selectivity.py,272,18,1,prioritize_site_states.py
+scan_stiffness_reporters,src/allomt/violin_stiffness.py,382,47,1,measure_pdz2_holdout.py measure_pdz2_motion.py replay_conformer_stiffness.py
+scan_violin_stiffness,src/allomt/violin_stiffness.py,452,46,1,replay_conformer_stiffness.py scan_violin_stiffness.py
+select_allosteric_candidates,src/allomt/allosteric_selection.py,242,49,1,replay_joint_design_decision_panel.py replay_mglur2_joint_selection.py replay_mglur2_measurement_planning.py
+select_allosteric_doses,src/allomt/dose_selectivity.py,357,33,1,replay_dose_selectivity_panel.py replay_mglur2_measurement_planning.py replay_mglur2_mglur3_dose_selectivity.py
+select_assembly_candidates,src/allomt/assembly_selection.py,262,51,1,replay_pkm2_assembly_selection.py replay_pkm2_measurement_planning.py
+select_conformational_candidates,src/allomt/conformational_selection.py,167,49,1,replay_mglur2_conformational_selection.py
+select_ensemble_sites,src/allomt/ensemble_site_selection.py,219,19,1,replay_ptp1b_ensemble_sites.py
+select_functional_candidates,src/allomt/functional_design.py,252,33,1,replay_m4_design_handoff.py replay_m4_functional_design.py
+select_functional_candidates_across_contexts,src/allomt/functional_selectivity.py,201,33,1,replay_m4_functional_selectivity.py replay_ntsr1_paired_functional.py
+summarize_recovery_panel,src/allomt/recovery_panel.py,108,21,1,evaluate_apop_size.py evaluate_design_panel.py evaluate_spectral_panel.py replay_interface_distance.py replay_interface_site_recovery.py replay_subunit_recall.py

@@ -3,6 +3,9 @@
 **27 December 2026 · [#54](https://git.uibcdf.org/MolI/allomt/issues/54) ·
 [R15](DESIGN_DISCUSSION.md#r15--method-breadth-and-computing-cost-2026-12-27)**
 
+For the later inventory, open defects and remaining work across N01–N13
+and P01–P10, see the [29 December capability audit](CAPABILITY_AUDIT.md).
+
 The next experiment should test whether a method can distinguish two
 mechanisms that agree on one observable. Start with an equilibrium
 population prediction. A control with equal populations and faster exchange

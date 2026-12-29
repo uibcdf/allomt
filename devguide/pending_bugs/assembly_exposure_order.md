@@ -1,0 +1,76 @@
+---
+summary: An unordered exposure history can pass an order-sensitive assembly comparison.
+issue: MolI/allomt#79
+status: open
+opened: 2026-12-29
+closed:
+severity: medium
+verification: reproduced
+area: [assembly_distributions, validation]
+guard:
+normative:
+blocked_by: []
+supersedes: []
+---
+
+# An unordered exposure history can pass an order-sensitive assembly comparison
+
+## What
+
+The [history reader](../../src/allomt/assembly_distributions.py#L22) converts a
+set to an ordered history. This can make an arm eligible by accident.
+See [#79](https://git.uibcdf.org/MolI/allomt/issues/79).
+
+## How
+
+Run from the root of [bdb29a7](https://git.uibcdf.org/MolI/allomt/src/commit/bdb29a7c3f4799eec0c386b47260c8b8711de296)
+on CPython 3.14.10. [Audit #76](https://git.uibcdf.org/MolI/allomt/issues/76)
+
+```bash
+for seed in 1 3; do
+PYTHONHASHSEED="$seed" PYTHONPATH=src python -B -S - <<'PY'
+import allomt as a
+
+state = a.AssemblyState("free", (("sample", 1),))
+ctx = a.AssemblyDistributionContext(
+    "sample", (state,), "buffer", "particle_fraction", "all particles"
+)
+def distribution(labels):
+    row = a.AssemblyFraction("free", a.ThermodynamicQuantity(1, "dimensionless"))
+    return a.AssemblyDistribution(ctx, labels, (row,), "toy")
+
+for history in [("A", "B"), ("B", "A"), {"A", "B"}]:
+    try:
+        final = distribution(history)
+        result = a.compare_assembly_responses(
+            distribution(()), distribution(("B",)), distribution(("A",)), final
+        )
+        print(final.exposures, "accepted")
+    except (TypeError, ValueError) as err:
+        print(type(err).__name__, err)
+PY
+done
+```
+
+## Why
+
+The final arm constructed from a set fails the background comparison at
+seed 1. At seed 3 it passes as A followed by B. The same history reader
+also feeds assembly activity, candidate selection and measurement planning.
+
+## What was refuted
+
+The two explicit tuples yield the expected acceptance and rejection
+under both seeds. The decision depends on the supplied exposure sequence
+in this [four-arm design](../assembly_distributions.md).
+
+## Scope and exclusions
+
+This is an input validation defect. Order is material even if two
+experiments have the same measured endpoint. Retain repeated exposures.
+
+## Acceptance criteria
+
+Reject ambiguous sets and mappings before assigning history, exercise the
+downstream consumers, and retain ordered histories and reversed-arm checks.
+Add a regression in [test_assembly_distributions.py](../../tests/test_assembly_distributions.py).

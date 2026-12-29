@@ -2,6 +2,13 @@
 
 ## Current scientific priorities
 
+The [29 December audit](CAPABILITY_AUDIT.md#proposed-work-order) recommends
+repairing the [five reproduced defects](CAPABILITY_AUDIT.md#corrections-to-make-first)
+before extending the affected analyses. Its first scientific proposal asks
+whether intermediates improve on a shared contact. A complementary test
+uses known populations to measure the effect of incomplete sampling on
+linkage forecasts. These proposals await a choice of the next increment.
+
 [R15](DESIGN_DISCUSSION.md#r15--method-breadth-and-computing-cost-2026-12-27)
 moves the focus to methods that answer different questions. The
 [implementation audit](METHOD_AUDIT.md) motivates this working order.

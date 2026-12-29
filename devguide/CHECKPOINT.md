@@ -1,5 +1,13 @@
 # AlloMT development checkpoint
 
+**2026-12-29 · Capability and evidence audit.**
+[#76](CAPABILITY_AUDIT.md) maps N01–N13 and P01–P10 to the source at
+`bdb29a7`. The [local check](validation/capability_audit/README.md)
+exercised all 72 exported functions and reproduced the Abl report.
+Five additional controls exposed two numerical decision errors and
+three input validation gaps. [Defect reports](pending_bugs/README.md) ·
+[Proposed priorities](CAPABILITY_AUDIT.md#proposed-work-order)
+
 **2026-12-29 · Three-site linkage and communication paths.**
 [#75](three_site_linkage.md) tests a pairwise prediction against seven
 analytical cases. Changing only the triply occupied weight can reverse

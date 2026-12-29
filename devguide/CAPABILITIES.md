@@ -75,3 +75,6 @@ come from MolSysMT. General landscape sampling and state estimation are
 coordinated with LandscapeMT. The shipped examples use each provider at its
 declared boundary. Actual compatibility and experimental scope are recorded
 with each case. [Component responsibilities](COMPONENT_RESPONSIBILITIES.md)
+
+The [29 December audit](CAPABILITY_AUDIT.md) maps each research objective
+to the available evidence, remaining limitations and proposed checks.
