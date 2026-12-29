@@ -170,6 +170,27 @@ replay. Use `--bibtex FILE` to write the bibliography next to the CSV.
   site choices. The replay does not execute PDBcor or SenseNet, or load
   the PDZ2 simulation dataset.
 
+## PDZ2 trajectories
+
+The [sampling example](pdz2_sampling.md#full-trajectory-replay) credits
+[Schneider's trajectories](https://doi.org/10.5061/dryad.3r2280gf2),
+[7QCX](https://doi.org/10.2210/pdb7QCX/pdb) for the sequence,
+[Ashkinadze et al.](https://doi.org/10.1038/s41467-022-33687-x) for the
+reporters and [Schneider and Antes](https://doi.org/10.1371/journal.pone.0265194)
+for the simulation protocol. These are four `data_source` uses. The
+block and omission comparisons are descriptive choices in this example.
+It executes no SenseNet, GNM, spring intervention or landscape estimator.
+
+Use `measure --bibtex FILE` for the recorded bibliography. The application
+records the versions of MolSysMT, OpenMM, netCDF4, PyUnitWizard and NumPy
+as `executed_software`. OpenMM reads the topology through MolSysMT.
+The [shared records](../examples/_conformer_sources.py) use the
+[MolSysMT](https://doi.org/10.5281/zenodo.1298752) and
+[PyUnitWizard](https://doi.org/10.5281/zenodo.8092688) software DOIs.
+The [tests](../tests/test_pdz2_sampling.py) check joint registration
+with the conformer workflow. Reading the block table in `summarize`
+does not repeat the coordinate measurements or earn their credit.
+
 ## Local stiffness
 
 [Single-residue stiffness scans](violin_stiffness.md) credit

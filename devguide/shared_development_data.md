@@ -25,6 +25,7 @@ new group-accessible files.
 | Relative path | Contents |
 | --- | --- |
 | `structures/` | Pinned PDB and mmCIF files for the 1TCD/1SUX and PTP1B cases, design and holdout panels, [interface panel](validation/interface_site_protocol.json), [subunit recall study](validation/subunit_recall_protocol.json), [Aurora A and TPX2](validation/aurora_a_partner_execution.json), [PDZ3 mutations](validation/pdz3_partner_execution.json), [MBP and maltose](validation/mbp_maltose_execution.json), [A2A and mini-Gs](validation/a2a_minigs_execution.json) and M4 replay, including the IUE component dictionary. |
+| `trajectories/` | [PDZ2 AMBER archive and checksum](pdz2_sampling.md#full-trajectory-replay) for the sampling checks. |
 | `replays/` | Exact retained reports and artifacts, including the M4 installed design handoff runs and the wheels identified by execution receipts. |
 | `references/` | Pinned primary-source PDFs for equilibrium coupling, the [MBP calibration](validation/mbp_maltose_execution.json) in PDF and XML, the [held-out probe measurements](validation/mbp_probe_execution.json) and [probe chemistry comparison](validation/mbp_covariance_execution.json) in PDF and the [A2A competition study](validation/a2a_minigs_execution.json) in XML. |
 | `SHA256SUMS` | Integrity inventory for the retained snapshot, using paths relative to the data root. |
@@ -34,6 +35,13 @@ pin the uncompressed PDZ2 inputs `structures/7QCX.pdb` and
 `structures/7QCY.pdb` separately from the earlier inventory snapshot.
 AlloMT maintains these two inputs while the [#69 regression](https://git.uibcdf.org/MolI/allomt/issues/69)
 uses them. Recheck them upon an input revision or retirement of that test.
+
+AlloMT also retains `trajectories/pdz2-dryad-3r2280gf2/md-trajectories.zip`
+and reuses `structures/7QCX.pdb` for [#70](https://git.uibcdf.org/MolI/allomt/issues/70).
+The [replay](pdz2_sampling.md#full-trajectory-replay) pins both digests
+separately from the historical inventory. Review the archive and continued
+need for the reference when the dataset changes or this test is retired.
+Keep only the original ZIP in the shared trajectory directory.
 
 The [SthK receipt](validation/sthk_execution.json) inventories the
 16 PDB inputs in `structures/` and the article XML and Figure 4 and 6

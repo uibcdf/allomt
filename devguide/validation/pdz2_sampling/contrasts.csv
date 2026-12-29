@@ -1,0 +1,5 @@
+start,reporter,free_angstrom,peptide_angstrom,delta_angstrom,first_half_angstrom,second_half_angstrom,omit_min_angstrom,omit_max_angstrom,omit_positive,omit_negative
+crystal,CA,14.263441,14.054726,-0.208715,-0.287692,-0.129738,-0.293173,-0.103168,0,100
+crystal,NZ,16.642006,16.856630,0.214624,-0.065233,0.494481,-0.081750,0.468908,90,10
+NMR,CA,14.494479,14.199994,-0.294486,-0.356102,-0.232869,-0.537427,-0.059837,0,100
+NMR,NZ,16.707517,17.277625,0.570109,0.524499,0.615718,0.289087,1.042527,100,0

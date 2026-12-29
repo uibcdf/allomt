@@ -296,13 +296,11 @@ replay. It does not qualify an installed distribution.
 
 ## Next comparison
 
-The [PDZ2 simulation archive](https://doi.org/10.5061/dryad.3r2280gf2)
-is a separate source. A read of the [archive directory and NetCDF headers](https://zenodo.org/records/6363003)
-showed four AMBER topologies and four merged trajectories of 18,000 frames
-each. The [authors](https://doi.org/10.1371/journal.pone.0265194) describe
-separate starts from crystal and NMR structures and exclusion of the
-initial 100 ns. Before comparing replicas, verify the actual time axes,
-replica boundaries, atom mapping and choice of construct. Preserve
-independent starts and use within-replica checks. The replay here uses
-none of those simulation frames. Its NMR observations alone establish
-neither equilibrium sampling nor a causal biological effect.
+The [PDZ2 sampling study](pdz2_sampling.md) checks the time axes,
+run boundaries and receptor maps in a separate
+[simulation archive](https://doi.org/10.5061/dryad.3r2280gf2). It
+finds a shorter mean Lys38–Lys72 Cα distance with peptide in both
+simulation families. The deposited models above show a longer distance.
+Compare the [sampling limits](pdz2_sampling.md#decision-for-method-comparisons)
+before interpreting this difference. The NMR replay here uses no simulation
+frames.

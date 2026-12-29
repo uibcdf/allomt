@@ -33,8 +33,10 @@ The molecular replay separates cutoff and tie effects.
 opposite changes in the pair correlation under two local interventions.
 [#69](conformer_stiffness.md) tests that observation on the other
 villin frames and shows how equal sign counts in PDZ2 can conceal
-reversals within individual models.
-A comparison of independently sampled conditions remains open.
+reversals within individual models. [#70](pdz2_sampling.md) finds opposite
+Cα distance shifts in the deposited NMR models and the simulations.
+The NZ shift for crystal starts depends on one run. A comparison of
+mechanical responses across independent runs remains open.
 The inventory below preserves the earlier baseline.
 
 ## Evidence at the decision

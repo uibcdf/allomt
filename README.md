@@ -176,6 +176,9 @@ outside the affected contacts.
 Use `scan_stiffness_reporters` to follow fixed signed correlations on
 every conformer. The [test cases](devguide/conformer_stiffness.md) cover
 villin, Trp-cage and 80 PDZ2 models with downloadable inputs and saved tables.
+The [PDZ2 trajectory example](devguide/pdz2_sampling.md) checks the same
+lysines in 40 simulation runs. Its [offline replay](devguide/pdz2_sampling.md#reproduce)
+shows how a single run can change the sign of a distance contrast.
 
 Use `assess_site_coevolution` to compare positions in a candidate site
 with a functional region across homologs. [Sequence controls](devguide/site_coevolution.md)

@@ -38,10 +38,11 @@ The detailed choices remain open to evidence.
    parameter, replicate and tie sensitivity in controls. [#68](violin_stiffness.md)
    compares local stiffness changes against uniform scaling and fixed
    contact controls. [#69](conformer_stiffness.md) follows signed reporter
-   responses across NMR models. Verify simulation replica boundaries
-   before comparing free and bound PDZ2 trajectories. Use independent
-   samples to compare within-condition variability with matched changes
-   between conditions before interpreting a molecular perturbation.
+   responses across NMR models. [#70](pdz2_sampling.md) verifies the
+   run boundaries for four PDZ2 trajectories and measures within-run
+   and between-run variation. Compare perturbation responses against
+   contact controls separately for each starting family. Check sampling
+   before interpreting a biological effect.
 5. **Transfer across mechanisms.** Choose small, independent systems by
    the evidence they offer for these contrasts. Score each observable
    against its own baseline. Keep mutation, assembly, evolutionary and

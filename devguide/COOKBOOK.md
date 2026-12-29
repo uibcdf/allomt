@@ -121,6 +121,21 @@ Each case has an expected result and a checked table.
 | [PDZ2 reporters](conformer_stiffness.md#pdz2-reporters) | Count sign changes on matched models within each structure deposit. |
 | [PDZ2 communities](conformer_stiffness.md#pdz2-communities) | Compare pair membership with the direct signed correlation on model 1. |
 
+### PDZ2 trajectory sampling
+
+Use the [sampling test cases](pdz2_sampling.md#test-cases) to check time
+resets, atom identities, periodic breaks and variation across 40 runs.
+The [full replay](pdz2_sampling.md#full-trajectory-replay) reads the four
+archived AMBER trajectories. Recalculate the differences between free and
+peptide conditions offline with the [same program](../examples/replay_pdz2_sampling.py).
+
+```bash
+python -B -S examples/replay_pdz2_sampling.py summarize devguide/validation/pdz2_sampling/runs.csv
+```
+
+Inspect the [influence of one run](pdz2_sampling.md#variation-within-and-between-runs)
+before interpreting the change at the lysine side chains.
+
 ### Other assays and conformational observations
 
 [Compare site covariation](../examples/compare_site_coevolution.py)
