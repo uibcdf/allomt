@@ -93,6 +93,9 @@ describes the kinase studies behind the analysis.
 tie orders and replicates and inspect which changes agree in direction.
 [Perturb one residue at a time](violin_stiffness.md) and compare
 membership changes with the underlying signed correlations.
+[Test the same intervention across conformations](conformer_stiffness.md)
+on villin, Trp-cage and PDZ2. Check the input hashes and expected outcomes
+against the example and evidence tables.
 
 [Compare candidate and functional sites across homologs](site_coevolution.md)
 to examine covariation in sequences.

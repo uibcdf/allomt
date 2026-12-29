@@ -11,6 +11,8 @@ in CAP. Here the intervention is applied to a Gaussian network model
 (GNM) from ElastNetMT. The response is measured by community membership
 and signed correlations. Estimating a binding free energy or mapping a
 specific chemical substitution to a spring factor lies outside this scan.
+The [conformer test cases](conformer_stiffness.md) repeat the villin
+experiment and show how to follow fixed reporters across PDZ2 models.
 
 ## Reproduce the example
 

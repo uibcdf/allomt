@@ -1,0 +1,5 @@
+sample,group_index,factor,joined,separated,outside_joined,outside_separated,reporter_change,reporter_outside
+7QCX model 1,8,0.5,85,103,79,77,unchanged,1
+7QCX model 1,8,2.0,176,244,140,180,joined,1
+7QCY model 1,8,0.5,167,35,123,22,joined,1
+7QCY model 1,8,2.0,26,0,26,0,unchanged,1

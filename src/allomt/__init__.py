@@ -418,9 +418,12 @@ from .violin_consensus import (
 from .violin_stiffness import (
     StiffnessEvaluation,
     StiffnessPairEvidence,
+    StiffnessReporterEffect,
+    StiffnessReporterScan,
     ViolinNetwork,
     ViolinStiffnessEffect,
     ViolinStiffnessScan,
+    scan_stiffness_reporters,
     scan_violin_stiffness,
 )
 
@@ -668,6 +671,8 @@ __all__ = [
     "StateSiteProjection",
     "StiffnessEvaluation",
     "StiffnessPairEvidence",
+    "StiffnessReporterEffect",
+    "StiffnessReporterScan",
     "SubstitutionEvidence",
     "ThermodynamicCoupling",
     "ThermodynamicQuantity",
@@ -740,6 +745,7 @@ __all__ = [
     "prioritize_sites",
     "prioritize_state_design_sites",
     "prioritize_state_selective_sites",
+    "scan_stiffness_reporters",
     "scan_violin_stiffness",
     "select_allosteric_candidates",
     "select_allosteric_doses",

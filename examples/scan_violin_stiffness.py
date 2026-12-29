@@ -6,33 +6,35 @@ from pathlib import Path
 
 import elastnetmt as enm
 import molsysmt as msm
-import networkx as nx
 from compare_violin_communities import villin_system
 
 import allomt
 
 
-def network(system, nodes, cutoff):
+def network(system, nodes, cutoff, *, index=0, sample="frame 0"):
     """Fix every GNM setting except the spring law."""
     build = partial(
         enm.GaussianNetworkModel,
         system,
         selection=f"atom_index in {list(nodes)}",
+        structure_index=index,
         cutoff=cutoff,
         pbc=False,
         engine="vectorized",
     )
     return allomt.ViolinNetwork(
-        "frame 0",
+        sample,
         cutoff,
         build,
-        f"MolSysMT {msm.__version__}, frame 0, CA, no PBC, {cutoff}, "
+        f"MolSysMT {msm.__version__}, {sample}, structure index {index}, CA, no PBC, {cutoff}, "
         f"ElastNetMT {enm.__version__}, vectorized GNM",
     )
 
 
 def villin(path, *, sensitivity=False):
     """Use two primary factors or repeat with moderate and near-unit changes."""
+    import networkx as nx
+
     system, reference = villin_system(path)
     nodes = tuple(map(int, msm.select(system, selection='atom_name=="CA"')))
     names = msm.get(system, element="atom", selection=nodes, group_name=True)

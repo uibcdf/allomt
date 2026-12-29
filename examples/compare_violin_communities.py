@@ -5,8 +5,6 @@ import hashlib
 from itertools import combinations
 from pathlib import Path
 
-import networkx as nx
-
 import allomt
 
 VILLIN = "701372a9749186302717c0c85027e6177bebdeb43a09620f43b930f692898959"
@@ -47,6 +45,8 @@ def control_models():
 
 def controls(tie_break="first"):
     """Compare the fixed-contact controls under the specified tie rule."""
+    import networkx as nx
+
     reference, models = control_models()
     return allomt.compare_violin_communities(
         models,
@@ -111,6 +111,8 @@ def villin_models(path):
 
 def run(path=None, tie_break="first", *, recording=False):
     """Reuse identical input models when reversing the edge order."""
+    import networkx as nx
+
     orders = ("first", "last") if tie_break == "both" else (tie_break,)
     results = [tuple(controls(order) for order in orders)]
     if path is not None:

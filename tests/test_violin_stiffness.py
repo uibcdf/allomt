@@ -355,3 +355,142 @@ def test_saved_villin_stiffness_and_provider_attribution(monkeypatch):
         f"software:networkx:{nx.__version__}",
     } <= combined
     assert "doi:10.1073/pnas.1418402111" not in combined
+
+
+def _report(*networks, pairs=((4, 1), (6, 4)), groups=(11, 12)):
+    return allomt.scan_stiffness_reporters(
+        networks or (CHAIN,),
+        reference=REFERENCE,
+        groups=groups,
+        factors=(4,),
+        pairs=pairs,
+    )
+
+
+def test_reporters_keep_changed_and_unchanged_pairs_without_partition_selection(
+    monkeypatch,
+):
+    def forbidden(*args, **kwargs):
+        pytest.fail("a fixed reporter must not invoke a community search")
+
+    monkeypatch.setattr(nx.community, "girvan_newman", forbidden)
+    scan = _report()
+    assert scan.reference == REFERENCE
+    assert len(scan.evaluations) == 4
+    assert {v.provenance for v in scan.evaluations} == {CHAIN.provenance}
+    assert scan.evaluations[1].max_abs_correlation_change == 0
+    end, center = scan.effects
+    assert (end.group, end.atom, end.factor, end.outside_atoms) == (11, 4, 4, (6,))
+    left, far = end.correlations
+    assert left.atoms == (1, 4) and left.contact
+    assert left.before == pytest.approx(-1 / sqrt(10))
+    assert left.difference == pytest.approx(2 / sqrt(10))
+    assert not far.contact and far.atoms == (4, 6)
+    assert far.before == pytest.approx(-0.8)
+    assert far.after == pytest.approx(-5 / sqrt(34))
+    assert len(center.correlations) == 2 and all(
+        x.difference == 0 for x in center.correlations
+    )
+
+
+@pytest.mark.parametrize(
+    "pairs",
+    [
+        (),
+        ((1, 4), (4, 1)),
+        ((4, 4),),
+        ((1,),),
+        ((4, 1, 6),),
+        ((1, 7),),
+        ((1, 5),),
+        ((True, 4),),
+    ],
+)
+def test_reporter_atoms_must_be_distinct_modeled_pairs(pairs):
+    with pytest.raises(ValueError, match="reporter"):
+        _report(pairs=pairs)
+
+
+def test_reporter_panel_aligns_reordered_atom_indices_and_keeps_samples_distinct():
+    class Reordered(Chain):
+        def __init__(self, *, reverse=False, spring):
+            super().__init__(spring=spring)
+            self.order = (2, 0, 1) if reverse else (0, 1, 2)
+            self.atom_indices = tuple(Chain.atom_indices[i] for i in self.order)
+            self.contacts = self.reorder(Chain.contacts)
+
+        def node_map(self):
+            return {
+                "atom_index": self.atom_indices,
+                "group_index": tuple(
+                    REFERENCE.atom_groups[a] for a in self.atom_indices
+                ),
+            }
+
+        def reorder(self, matrix):
+            return tuple(tuple(matrix[i][j] for j in self.order) for i in self.order)
+
+        def get_force_constant_matrix(self):
+            return self.reorder(super().get_force_constant_matrix())
+
+        def get_cross_correlations(self, *, n_modes):
+            return self.reorder(super().get_cross_correlations(n_modes=n_modes))
+
+    panel = (
+        replace(CHAIN, build=Reordered),
+        replace(
+            CHAIN, replicate="two", build=lambda **kw: Reordered(reverse=True, **kw)
+        ),
+    )
+    scan = _report(*panel)
+    for e in scan.effects:
+        a, b, c, d = e.correlations
+        assert (a.replicate, c.replicate) == ("one", "two")
+        assert (replace(a, replicate="two"), replace(b, replicate="two")) == (c, d)
+    with pytest.raises(TypeError, match="same GNM provider"):
+        _report(CHAIN, panel[1])
+
+
+def test_reporter_rejects_disconnected_network_without_isolated_nodes():
+    class Dimers:
+        atom_indices = (4, 1, 6, 0)
+        contacts = ((0, 1, 0, 0), (1, 0, 0, 0), (0, 0, 0, 1), (0, 0, 1, 0))
+        last_attribution = {}
+
+        def __init__(self, *, spring):
+            self.weights = (
+                spring(None, [(4, 1), (6, 0)]) if callable(spring) else (spring, spring)
+            )
+
+        def node_map(self):
+            return {"atom_index": self.atom_indices, "group_index": (11, 12, 13, 0)}
+
+        def get_force_constant_matrix(self):
+            a, b = self.weights
+            return ((a, -a, 0, 0), (-a, a, 0, 0), (0, 0, b, -b), (0, 0, -b, b))
+
+        def get_cross_correlations(self, *, n_modes):
+            return ((1, -1, 0, 0), (-1, 1, 0, 0), (0, 0, 1, -1), (0, 0, -1, 1))
+
+    with pytest.raises(ValueError, match="connected"):
+        _report(replace(CHAIN, build=Dimers))
+
+
+def test_reporter_method_credit_excludes_graph_and_unexecuted_provider():
+    ackredit = pytest.importorskip("ackredit")
+    offline = _report()
+    assert offline.attribution["status"] == "offline"
+    with ackredit.session("fixed pairs"), allomt.attribution():
+        with pytest.raises(ValueError):
+            _report(pairs=((0, 1),))
+        assert not ackredit.get_attribution().to_dict()["items"]
+        with ackredit.capture("repeated observations") as run:
+            a, b = _report(), _report()
+    assert a == b == offline
+    for attribution in (a.attribution, b.attribution):
+        assert _ids(attribution) == {RODGERS}
+    assert {i["id"] for i in run.attribution.to_dict()["items"]} == {RODGERS}
+    assert (
+        run.attribution.report("bibtex").count("doi = {10.1371/journal.pbio.1001651}")
+        == 1
+    )

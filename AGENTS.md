@@ -51,6 +51,11 @@ integration. Test that the executed method earns the correct citation and
 unrelated branches do not. Distinguish method, data and executed software.
 See [scientific credit](devguide/scientific_credit.md).
 
+Document scientific test cases in `devguide/` and link them from the
+[case catalogue](devguide/COOKBOOK.md). Explain the question, inputs,
+controls, how to reproduce the test, expected observations and limits
+on their interpretation.
+
 ## Canonical integration guides
 
 Read the relevant synchronized guide before changing a tool integration:

@@ -1,5 +1,13 @@
 # AlloMT development checkpoint
 
+**2026-12-28 · Stiffness across conformations.**
+[#69](conformer_stiffness.md) follows fixed atom pairs even when
+community membership stays unchanged. On doubling the Val9 spring
+weights in 7QCY, 28 of 40 models showed a positive change in the
+Lys38–Lys72 correlation at each cutoff. Only 17 increased at both.
+The [test cases](conformer_stiffness.md#test-cases) include all 20
+saved villin frames, four Trp-cage models and both PDZ2 entries.
+
 **2026-12-28 · Local stiffness.**
 [#68](violin_stiffness.md) scales existing springs around one residue
 and compares the resulting communities at fixed contact topology.
@@ -219,6 +227,7 @@ Compare the [pending proposals](pending_proposals/README.md) and
 | [#66 · Violin model](violin_communities.md) checked on controls and one GNM geometry | Fix node identities, contact criteria and tie rules before testing matched conditions. | Compare changes across independent replicas and contact controls before attributing differences to a perturbation. |
 | [#67 · Community stability](violin_consensus.md) checked on crossed controls and one GNM geometry | Select matched, independently sampled replicates with common node axes. | Check coverage, disagreement within each condition and the direction of paired changes against a functional readout. |
 | [#68 · Local stiffness](violin_stiffness.md) checked on a three-node path and one GNM geometry | Specify intervention strengths and reporter pairs before examining the contrast. | Check signed correlations, shared endpoints and sensitivity to perturbation size before interpreting a change in membership. |
+| [#69 · Fixed reporters](conformer_stiffness.md) checked on two NMR deposits | Verify the four merged PDZ2 trajectories, replica boundaries and receptor correspondence. | Separate within-replica variation and sensitivity to starting structure from any contrast between conditions. |
 | [#41 · Paused](pending_proposals/aurora_a_partner.md#r15-pause) | Preserve the [two controls](trace_control.md#reproduction), panels and experimental mask. | Resume with a discriminating observable or independent evidence. |
 | [#42 · Protein comparison complete](archive/ttr_protein_alternates.md) | [Replay the 24 changes](ttr_protein_alternates.md#reproduce) against the four ligand positions. | For interface recovery, report the reference size per side and any tie spanning the rank cutoff. |
 | [#3 · Continuing design discussion](https://git.uibcdf.org/MolI/allomt/issues/3) | For the proposed uncertainty study, look for experiment identifiers linking the four observations within each independent replicate. | Specify the endpoint, the acceptable error and the smallest useful gain over the control before scoring. [Open question Q02](DESIGN_QUESTIONS.md#q02--functional-reference-and-modulation-direction) |

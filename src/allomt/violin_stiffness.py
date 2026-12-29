@@ -62,11 +62,12 @@ class StiffnessEvaluation:
     modified_contacts: tuple[_Pair, ...]
     max_abs_correlation_change: float
     provider_attribution: dict = field(compare=False, repr=False)
+    provenance: str = ""
 
 
 @dataclass(frozen=True)
 class StiffnessPairEvidence:
-    """Signed correlations for a unanimous change, including noncontact pairs."""
+    """Signed correlations in a matched comparison, including noncontact pairs."""
 
     atoms: _Pair
     replicate: str
@@ -106,6 +107,27 @@ class ViolinStiffnessScan(CitedResult):
     def uniform_control(self) -> ConsensusChange:
         """Changes after doubling every spring across all matched maps."""
         return self.consensus.changes(_BASE, _GLOBAL)
+
+
+@dataclass(frozen=True)
+class StiffnessReporterEffect:
+    """A single intervention observed on the same pairs throughout the panel."""
+
+    group: int
+    atom: int
+    factor: float
+    label: str
+    outside_atoms: tuple[int, ...]
+    correlations: tuple[StiffnessPairEvidence, ...]
+
+
+@dataclass(frozen=True)
+class StiffnessReporterScan(CitedResult):
+    """Prespecified signed responses, including zero responses and both controls."""
+
+    reference: ReceptorContext
+    evaluations: tuple[StiffnessEvaluation, ...]
+    effects: tuple[StiffnessReporterEffect, ...]
 
 
 def _local_spring(atom, factor):
@@ -237,13 +259,13 @@ def _models(network, reference, interventions, expected_type):
                 modified,
                 delta,
                 deepcopy(model.last_attribution),
+                network.provenance,
             )
         )
     return models, evaluations, labels, type(base)
 
 
-def _evidence(samples, label, changes):
-    pairs = changes.joined + changes.separated
+def _evidence(samples, label, pairs):
     for (replicate, setting), models in samples.items():
         original, perturbed = models[_BASE], models[label]
         position = {a: i for i, a in enumerate(original.node_atoms)}
@@ -258,6 +280,17 @@ def _evidence(samples, label, changes):
                 original.correlations[i][j],
                 perturbed.correlations[i][j],
             )
+
+
+def _outside_atoms(nodes, evaluations, label):
+    touched = {
+        a
+        for e in evaluations
+        if e.label == label
+        for pair in e.modified_contacts
+        for a in pair
+    }
+    return nodes - touched
 
 
 def _outside(change, atoms):
@@ -311,6 +344,109 @@ def _inputs(networks, groups, factors):
             "supply distinct positive factors other than the unit reference"
         )
     return panel, tuple(product(targets, scales))
+
+
+def _reporters(pairs, reference):
+    result = []
+    for pair in _sequence(pairs, "reporter pairs"):
+        atoms = _atoms(
+            _sequence(pair, "reporter atoms"),
+            "reporter atoms",
+            len(reference.atom_groups),
+        )
+        if len(atoms) != 2:
+            raise ValueError("each reporter requires two atoms")
+        result.append(tuple(sorted(atoms)))
+    if not result or len(set(result)) != len(result):
+        raise ValueError("supply distinct reporter pairs")
+    return tuple(result)
+
+
+def _check_connected(model):
+    # Positive diagonal entries alone cannot exclude separate components.
+    neighbours = {a: [] for a in model.node_atoms}
+    for a, b in model.contacts:
+        neighbours[a].append(b)
+        neighbours[b].append(a)
+    pending = [model.node_atoms[0]]
+    seen = set(pending)
+    while pending:
+        for b in neighbours[pending.pop()]:
+            if b not in seen:
+                seen.add(b)
+                pending.append(b)
+    if len(seen) != len(neighbours):
+        raise ValueError("a stiffness scan needs a connected physical network")
+
+
+def scan_stiffness_reporters(
+    networks: Iterable[ViolinNetwork],
+    *,
+    reference: ReceptorContext,
+    groups: Sequence[int],
+    pairs: Sequence[_Pair],
+    factors: Sequence[float] = (0.5, 2.0),
+) -> StiffnessReporterScan:
+    """Measure the signed response of fixed atom pairs to local stiffness changes.
+
+    Use the same complete panel of connected scalar Gaussian networks and
+    single-group factors as scan_violin_stiffness. Specify unordered pairs
+    of reference atom indices in advance. Preserve every observation in
+    network then pair order, including noncontacts and unchanged pairs.
+    All cells must model the same atoms. Matrix order may differ by cell.
+
+    Both atoms must belong to an effect's outside_atoms for a pair to
+    exclude the endpoints of modified springs throughout the panel.
+    The replicate field is an identifier. No sample independence, weights
+    or state populations are inferred. Only the requested correlations
+    and the control measurements survive each network calculation.
+    """
+    if not isinstance(reference, ReceptorContext):
+        raise TypeError("supply a ReceptorContext")
+    reporters = _reporters(pairs, reference)
+    panel, interventions = _inputs(networks, groups, factors)
+    provider = nodes = None
+    evaluations = []
+    evidence = {key: [] for key in interventions}
+    for network in panel:
+        models, measurements, labels, provider = _models(
+            network, reference, interventions, provider
+        )
+        base = models[_BASE]
+        current = set(base.node_atoms)
+        if nodes is None:
+            nodes = current
+            if any(a not in nodes for pair in reporters for a in pair):
+                raise ValueError("each reporter atom must be a modeled node")
+        elif current != nodes:
+            raise ValueError("all networks must cover the same reference atoms")
+        _check_connected(base)
+        evaluations.extend(measurements)
+        sample = {(network.replicate, network.setting): models}
+        for key, (_, label) in labels.items():
+            evidence[key].extend(_evidence(sample, label, reporters))
+
+    effects = tuple(
+        StiffnessReporterEffect(
+            group,
+            atom,
+            factor,
+            label,
+            tuple(sorted(_outside_atoms(nodes, evaluations, label))),
+            tuple(evidence[group, factor]),
+        )
+        for (group, factor), (atom, label) in labels.items()
+    )
+    return StiffnessReporterScan(
+        reference,
+        tuple(evaluations),
+        effects,
+        attribution=record(
+            "scan_stiffness_reporters",
+            (RESIDUE_STIFFNESS, "scale existing springs incident on a single residue"),
+            gnm_type=provider,
+        ),
+    )
 
 
 def scan_violin_stiffness(
@@ -381,14 +517,7 @@ def scan_violin_stiffness(
     nodes = {a for a, _ in runs[0].comparison.configurations[0].atom_map}
     effects = []
     for (group, factor), (atom, label) in labels.items():
-        touched = {
-            a
-            for e in evaluations
-            if e.label == label
-            for pair in e.modified_contacts
-            for a in pair
-        }
-        outside = nodes - touched
+        outside = _outside_atoms(nodes, evaluations, label)
         changes = consensus.changes(_BASE, label)
         effects.append(
             ViolinStiffnessEffect(
@@ -399,7 +528,7 @@ def scan_violin_stiffness(
                 changes,
                 tuple(sorted(outside)),
                 _outside(changes, outside),
-                tuple(_evidence(samples, label, changes)),
+                tuple(_evidence(samples, label, changes.joined + changes.separated)),
             )
         )
     return ViolinStiffnessScan(

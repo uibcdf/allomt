@@ -29,6 +29,12 @@ new group-accessible files.
 | `references/` | Pinned primary-source PDFs for equilibrium coupling, the [MBP calibration](validation/mbp_maltose_execution.json) in PDF and XML, the [held-out probe measurements](validation/mbp_probe_execution.json) and [probe chemistry comparison](validation/mbp_covariance_execution.json) in PDF and the [A2A competition study](validation/a2a_minigs_execution.json) in XML. |
 | `SHA256SUMS` | Integrity inventory for the retained snapshot, using paths relative to the data root. |
 
+The [conformer cases](conformer_stiffness.md#reproduce-the-four-molecular-cases)
+pin the uncompressed PDZ2 inputs `structures/7QCX.pdb` and
+`structures/7QCY.pdb` separately from the earlier inventory snapshot.
+AlloMT maintains these two inputs while the [#69 regression](https://git.uibcdf.org/MolI/allomt/issues/69)
+uses them. Recheck them upon an input revision or retirement of that test.
+
 The [SthK receipt](validation/sthk_execution.json) inventories the
 16 PDB inputs in `structures/` and the article XML and Figure 4 and 6
 workbooks in `references/sthk/`. Use only the structures for the

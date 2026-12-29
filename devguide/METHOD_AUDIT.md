@@ -31,6 +31,9 @@ matched changes when the two consensus matrices hide opposing directions.
 The molecular replay separates cutoff and tie effects.
 [#68](violin_stiffness.md) produces a shared community change with
 opposite changes in the pair correlation under two local interventions.
+[#69](conformer_stiffness.md) tests that observation on the other
+villin frames and shows how equal sign counts in PDZ2 can conceal
+reversals within individual models.
 A comparison of independently sampled conditions remains open.
 The inventory below preserves the earlier baseline.
 

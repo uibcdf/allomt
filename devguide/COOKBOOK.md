@@ -107,6 +107,22 @@ with `--villin "$ALLOMT_VILLIN_H5"`. Inspect the [analytical control and
 villin observations](violin_stiffness.md) for changes outside the modified
 springs. Use `--sensitivity` to repeat with smaller changes in stiffness.
 
+### Stiffness test cases across conformations
+
+Use the [input list and replay commands](conformer_stiffness.md#reproduce-the-four-molecular-cases)
+with [replay_conformer_stiffness.py](../examples/replay_conformer_stiffness.py).
+Each case has an expected result and a checked table.
+
+| Case | Test |
+| --- | --- |
+| [Three-node path](conformer_stiffness.md#three-node-path) | Verify a correlation sign reversal without a community change. |
+| [Villin](conformer_stiffness.md#villin) | Repeat the frame-zero observation on all 20 saved frames. |
+| [Trp-cage](conformer_stiffness.md#trp-cage) | Preserve model identities and empty outcomes in four NMR models. |
+| [PDZ2 reporters](conformer_stiffness.md#pdz2-reporters) | Count sign changes on matched models within each structure deposit. |
+| [PDZ2 communities](conformer_stiffness.md#pdz2-communities) | Compare pair membership with the direct signed correlation on model 1. |
+
+### Other assays and conformational observations
+
 [Compare site covariation](../examples/compare_site_coevolution.py)
 across synthetic alignments. The [sequence controls](site_coevolution.md#what-the-controls-show)
 isolate redundant rows and show why a shared lineage can remain

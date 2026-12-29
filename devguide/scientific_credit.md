@@ -151,6 +151,25 @@ builds the inputs and assesses consensus in a shared application session.
 Run `PYTHONPATH=src python -B examples/assess_violin_consensus.py --bibtex`
 and add `--villin "$ALLOMT_VILLIN_H5"` for the GNM calculation.
 
+## Conformer cases
+
+The [conformer replay](conformer_stiffness.md) records the intervention
+below in both scans. The fixed-pair branch uses the public ElastNetMT
+correlations and skips graph analysis. Only the community cases credit
+NetworkX, the graph criteria and the consensus methods. The application
+adds MolSysMT and the case inputs to the shared session after a successful
+replay. Use `--bibtex FILE` to write the bibliography next to the CSV.
+
+- Villin uses a MolSysMT simulation identified by its input hash.
+- Trp-cage uses the [1L2Y deposition](https://doi.org/10.2210/pdb1L2Y/pdb).
+- PDZ2 uses [7QCX](https://doi.org/10.2210/pdb7QCX/pdb) and
+  [7QCY](https://doi.org/10.2210/pdb7QCY/pdb). The authors of the PDB
+  records and the primary article differ. [Ashkinadze et al.](https://doi.org/10.1038/s41467-022-33687-x)
+  motivate the two lysine reporters. [Schneider and Antes](https://doi.org/10.1371/journal.pone.0265194)
+  identify the first β strand containing Val9. These papers supply the
+  site choices. The replay does not execute PDBcor or SenseNet, or load
+  the PDZ2 simulation dataset.
+
 ## Local stiffness
 
 [Single-residue stiffness scans](violin_stiffness.md) credit

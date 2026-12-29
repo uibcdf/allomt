@@ -4,7 +4,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 
 <!-- generated: devguide_index -->
 
-### Resolved (62)
+### Resolved (63)
 
 - [`a2a_minigs.md`](a2a_minigs.md) — [#45](https://git.uibcdf.org/MolI/allomt/issues/45) — Test a remote agonist site after adding mobile mini-Gs to two A2A receptor copies. *(resolved, reproduced)*
 - [`allosteric_dose_selectivity.md`](allosteric_dose_selectivity.md) — [#10](https://github.com/uibcdf/allomt/issues/10) — Select tested modulator concentrations against target and comparator receptor objectives. *(resolved, reproduced)*
@@ -21,6 +21,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`conformational_candidate_selection.md`](conformational_candidate_selection.md) — [#8](https://github.com/uibcdf/allomt/issues/8) — Select candidates against declared conformational population and kinetic goals. *(resolved, reproduced)*
 - [`conformational_kinetics.md`](conformational_kinetics.md) — [#7](https://github.com/uibcdf/allomt/issues/7) — Compare supplied conformational rates and dwell times across an intervention. *(resolved, reproduced)*
 - [`conformational_populations.md`](conformational_populations.md) — [#6](https://github.com/uibcdf/allomt/issues/6) — Compare supplied conformational populations and connect compatible design evidence. *(resolved, reproduced)*
+- [`conformer_stiffness.md`](conformer_stiffness.md) — [#69](https://git.uibcdf.org/MolI/allomt/issues/69) — Test local spring perturbations across saved villin, Trp-cage and PDZ2 conformations. *(resolved, reproduced)*
 - [`ensemble_linkage.md`](ensemble_linkage.md) — [#55](https://git.uibcdf.org/MolI/allomt/issues/55) — Predict equilibrium linkage and test which contrasts five analytical controls distinguish. *(resolved, reproduced)*
 - [`ensemble_pose_identity.md`](ensemble_pose_identity.md) — [#28](https://git.uibcdf.org/MolI/allomt/issues/28) — Carry the original ensemble frame and scientific site through pose evaluation. *(resolved, reproduced)*
 - [`ensemble_site_panel.md`](ensemble_site_panel.md) — [#23](https://github.com/uibcdf/allomt/issues/23) — Compare same-frame route support with a paired pocket-accessibility baseline. *(resolved, reproduced)*
