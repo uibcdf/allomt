@@ -1,13 +1,13 @@
 ---
 summary: Exactly equivalent Kd ratios can fail reciprocal closure.
 issue: MolI/allomt#78
-status: open
+status: resolved
 opened: 2026-12-29
-closed:
+closed: 2026-12-29
 severity: medium
 verification: reproduced
 area: [thermodynamic_coupling, validation]
-guard:
+guard: tests/test_thermodynamic_coupling.py::test_equal_kd_ratios_close_exactly_at_every_scale
 normative:
 blocked_by: []
 supersedes: []
@@ -72,3 +72,14 @@ Equivalent ratios must give zero closure regardless of scale or ligand
 order. Retain sensitivity to real differences, enclosing intervals, accuracy
 near unity and finite behavior across extreme representable inputs.
 Add a regression in [test_thermodynamic_coupling.py](../../tests/test_thermodynamic_coupling.py).
+
+## Resolution
+
+The calculation now forms exact products and ratios of the binary
+inputs. The logarithm uses a local 50-digit context. For two Kd paths
+closure is evaluated directly from their cross products. The guard
+checks zero residual and identical path energies in both ligand orders
+across scales, including products outside the floating-point range.
+Additional tests distinguish a real one-step change from equality and
+retain incomplete interval evidence. The declared tolerance is unchanged.
+[Controls and limits](../decision_boundaries.md#reciprocal-binding)

@@ -35,8 +35,18 @@ from a shared fit carry that dependence in their provenance.
 [CODATA molar gas constant](https://physics.nist.gov/cuu/pdf/wallet_2022.pdf) ·
 [Method and measurement credit](scientific_credit.md)
 
-Supply jointly enclosing bounds for direction and closure decisions. The
-operation propagates them by monotonic interval subtraction. Set practical
+For two Kd paths, the residual uses the logarithm of the ratio of the
+two binding ratios. Both cross products are exact for the supplied binary
+inputs. This avoids subtracting independently rounded energies, which can
+give a different answer at a zero tolerance. Equal ratios give zero even
+when the two vacant affinities differ by orders of magnitude. The residual
+can retain a difference smaller than the precision of the reported path
+energies. [Numerical controls](decision_boundaries.md#reciprocal-binding)
+
+Supply jointly enclosing bounds for direction and closure decisions. Use
+the lowest numerators and highest denominators for the lower Kd result
+and the reverse for the upper result. Energy differences use the
+corresponding interval subtraction. Set practical
 decision margins with explicit kJ/mol units. Point estimates remain available
 with unresolved decisions when bounds are unavailable. Missing observations
 retain the available path and produce a missing-path result. An out-of-tolerance

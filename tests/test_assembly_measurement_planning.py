@@ -2,6 +2,8 @@ from dataclasses import replace
 from pathlib import Path
 from runpy import run_path
 
+import pytest
+
 from allomt import (
     AssemblyActivityModel,
     AssemblyDesignCandidate,
@@ -63,6 +65,18 @@ def _distribution(exposures, dimer, bounds):
 
 def _function(value, bounds):
     return FunctionalReadout(value, "1/s", "analytic functional readout", bounds)
+
+
+def test_assembly_decisions_require_order_even_before_matching_evidence():
+    history = {BACKGROUND, LOW}
+    with pytest.raises(TypeError, match="ordered"):
+        AssemblyFunctionalContrast(FUNCTION, (), history, None, None)
+    with pytest.raises(TypeError, match="ordered"):
+        AssemblyDesignObjective(CONTEXT, history, (FUNCTIONAL_CRITERION,), FUNCTION)
+    with pytest.raises(TypeError, match="ordered"):
+        AssemblyDesignCandidate("ligand", history)
+    with pytest.raises(TypeError, match="ordered"):
+        AssemblyMeasurementExposure("ligand", history, (HIGH,))
 
 
 def test_assembly_gaps_preserve_exact_histories_when_one_compound_recurs():

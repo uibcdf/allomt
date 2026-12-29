@@ -1,11 +1,18 @@
 # AlloMT development checkpoint
 
+**2026-12-29 · [Decision boundaries](decision_boundaries.md).**
+The fixes for #77–#81 preserve equal contact frequencies and reciprocal
+Kd ratios, reject ambiguous path and exposure order and exclude Boolean
+or text correlations. The PDZ2 check covered 255,360 decisions including
+discarded pairs. None changed at 0.75. M4, Aurora A and Abl retained
+their previous scientific outcomes.
+
 **2026-12-29 · Capability and evidence audit.**
 [#76](CAPABILITY_AUDIT.md) maps N01–N13 and P01–P10 to the source at
 `bdb29a7`. The [local check](validation/capability_audit/README.md)
 exercised all 72 exported functions and reproduced the Abl report.
 Five additional controls exposed two numerical decision errors and
-three input validation gaps. [Defect reports](pending_bugs/README.md) ·
+three input validation gaps. [Defect reports](archive/README.md) ·
 [Proposed priorities](CAPABILITY_AUDIT.md#proposed-work-order)
 
 **2026-12-29 · Three-site linkage and communication paths.**

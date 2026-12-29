@@ -23,6 +23,30 @@ def _ensemble(frames, **options):
     )
 
 
+@pytest.mark.parametrize("container", [set, frozenset, dict.fromkeys])
+def test_reject_ambiguous_paths_before_consuming_frames(container):
+    path = (0, 2, 1, 3)
+    frame = RouteContactFrame(0, ((0, 2), (2, 1), (1, 3)))
+    frames = iter((frame,))
+    with pytest.raises(TypeError, match="ordered"):
+        compare_ensemble_routes(
+            {"sample": _ensemble(frames)},
+            reference=REFERENCE,
+            routes={"other": (0, 3), "via": container(path)},
+            route_families={"pair": RouteFamily(("other", "via"))},
+        )
+    result = compare_ensemble_routes(
+        {"sample": _ensemble(frames)},
+        reference=REFERENCE,
+        routes={"via": iter(path)},
+        route_families={"family": RouteFamily(("via",))},
+    )
+    assert result.routes["via"] == path
+    assert result.ensembles["sample"].route_support["via"].support_in_observed == 1
+    family = result.route_families["family"].ensembles["sample"]
+    assert family.any_route.support_in_observed == 1
+
+
 def test_route_support_requires_simultaneous_contacts_and_tracks_weighted_coverage():
     early = _ensemble(
         iter(

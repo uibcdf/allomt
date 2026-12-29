@@ -5,6 +5,7 @@ from math import fsum, isclose
 from numbers import Integral
 from typing import Literal
 
+from ._private.validation import _sequence
 from .functional_modulation import (
     FunctionalChange,
     _difference,
@@ -20,9 +21,7 @@ _UNIT = "dimensionless"
 
 
 def _exposure_history(labels):
-    if isinstance(labels, str):
-        raise TypeError("exposures must be an ordered sequence of labels")
-    exposures = tuple(labels)
+    exposures = _sequence(labels, "exposure labels")
     for exposure in exposures:
         _text(exposure, "exposure")
     return exposures

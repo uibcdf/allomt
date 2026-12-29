@@ -1,13 +1,13 @@
 ---
 summary: Contact masks and numeric strings can become perfect path correlations.
 issue: MolI/allomt#81
-status: open
+status: resolved
 opened: 2026-12-29
-closed:
+closed: 2026-12-29
 severity: low
 verification: reproduced
 area: [communication, validation]
-guard:
+guard: tests/test_communication.py::test_contact_strength_requires_real_non_boolean_entries
 normative:
 blocked_by: []
 supersedes: []
@@ -66,3 +66,13 @@ Reject Boolean and text entries in either direction. Cover numerical
 array scalars, both unit signs, paired NaN and invalid thresholds. Test
 the [violin consumer](../../tests/test_violin.py) as well.
 Add a regression in [test_communication.py](../../tests/test_communication.py).
+
+## Resolution
+
+The shared reader checks both directions for real non-Boolean scalars
+before conversion. The guard places each invalid scalar on both sides
+in turn, paired with the number that would previously have matched it.
+The route threshold uses the same finite-number rule as the violin
+analysis. Additional controls cover unit magnitudes, undefined numerical
+observations, array scalars and both graph consumers.
+[Controls and limits](../decision_boundaries.md#path-order-and-correlation-type)

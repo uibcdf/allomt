@@ -51,10 +51,14 @@ tests. The review made no scientific implementation changes.
 
 ## Corrections to make first
 
+**Follow-up on 29 December 2026.** The [regression cases](decision_boundaries.md)
+now cover all five defects. The PDZ2 replay checks the previously discarded
+pairs as well. The table below preserves the original audit findings.
+
 The first two failures use valid numerical inputs. The last three expose
 acceptance of inputs that lack the declared scientific meaning. Each
-[local defect record](pending_bugs/README.md) includes an executable control
-and a proposed regression. The issues remain open.
+[archived defect record](archive/README.md) includes an executable control
+and a regression selector.
 
 | Issue | Reproduction at bdb29a7 | Consequence and guard |
 | --- | --- | --- |

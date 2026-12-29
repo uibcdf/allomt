@@ -210,6 +210,40 @@ def test_projected_endpoint_overlap_is_rejected(branched_case):
         compare_communication_routes(models, graph_backend=None, **options)
 
 
+@pytest.mark.parametrize("bad", [True, False, "1", b"1", "nan"])
+@pytest.mark.parametrize("reverse", [False, True])
+def test_contact_strength_requires_real_non_boolean_entries(
+    branched_case, bad, reverse
+):
+    nx = pytest.importorskip("networkx")
+    models, options = branched_case
+    model = models["first"]
+    rows = [list(row) for row in model.correlations]
+    pair = bad, float(bad)
+    rows[0][1], rows[1][0] = pair[::-1] if reverse else pair
+    with pytest.raises(ValueError, match="correlation"):
+        compare_communication_routes(
+            {"first": replace(model, correlations=rows)}, graph_backend=nx, **options
+        )
+
+
+def test_route_strength_accepts_unit_signs_and_rejects_boolean_threshold(branched_case):
+    nx = pytest.importorskip("networkx")
+    models, options = branched_case
+    model = models["first"]
+    rows = _matrix(model.node_atoms, {(0, 1): -1, (1, 3): 1})
+    models = {"first": replace(model, correlations=rows)}
+    with pytest.raises(ValueError, match="min_abs_correlation"):
+        compare_communication_routes(
+            models, graph_backend=nx, **(options | {"min_abs_correlation": True})
+        )
+    result = compare_communication_routes(
+        models, graph_backend=nx, **(options | {"min_abs_correlation": 1.0})
+    )
+    assert result.routes[0].evidence[0].cost == 0
+    assert [s.correlation for s in result.routes[0].evidence[0].steps] == [-1, 1]
+
+
 def test_asymmetric_edge_evidence_is_rejected(branched_case):
     models, options = branched_case
     model = models["first"]

@@ -84,6 +84,20 @@ def test_missing_fraction_distinguishes_explicit_zero_and_withholds_total_variat
     assert known.total_variation.value == 0.75
 
 
+@pytest.mark.parametrize(
+    "history",
+    [{ADDED, BACKGROUND}, frozenset((ADDED, BACKGROUND)), {ADDED: 1, BACKGROUND: 2}],
+)
+def test_exposure_history_rejects_ambiguous_order(history):
+    with pytest.raises(TypeError, match="ordered"):
+        _distribution(history, 0.25)
+
+
+def test_repeated_exposures_keep_the_declared_order():
+    history = (BACKGROUND, ADDED, BACKGROUND)
+    assert _distribution(iter(history), 0.25).exposures == history
+
+
 def test_response_difference_compares_two_effects_with_the_same_appended_exposure():
     reference = _distribution((), 0.25)
     treated = _distribution((ADDED,), 0.5)

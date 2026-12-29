@@ -1,5 +1,6 @@
 from dataclasses import replace
-from math import log, nextafter
+from decimal import localcontext
+from math import log, log1p, nextafter
 
 import pytest
 
@@ -168,6 +169,77 @@ def test_dissociation_constant_ratio_preserves_the_sign_near_equality(binding_cy
     )
     assert result.probe_path.coupling_free_energy.value < 0
     assert result.probe_path.affinity == "stronger_binding"
+
+
+def _kd_cycle(binding_cycle, x, y, *, occupied=None, bounds=None, **options):
+    observation, assess = binding_cycle
+
+    def kd(ligand, partner, value, interval=None):
+        return observation(
+            ligand, partner, value, interval or (value, value), endpoint="kd"
+        )
+
+    return assess(
+        kd("A", None, x),
+        kd("A", "B", x / 4 if occupied is None else occupied, bounds),
+        kd("B", None, y),
+        kd("B", "A", y / 4),
+        **options,
+    )
+
+
+@pytest.mark.parametrize(
+    ("x", "y"), [(1e-6, 1e-8), (1e300, 1e290), (1e-300, 1e-290), (1e-300, 1e300)]
+)
+def test_equal_kd_ratios_close_exactly_at_every_scale(binding_cycle, x, y):
+    for first, second in ((x, y), (y, x)):
+        result = _kd_cycle(binding_cycle, first, second)
+        assert result.probe_path.coupling_free_energy == (
+            result.modulator_path.coupling_free_energy
+        )
+        assert result.cycle_residual == _energy(0, (0, 0))
+        assert result.closure == "within_tolerance"
+
+
+def test_kd_closure_preserves_one_step_changes_and_interval_endpoints(binding_cycle):
+    x, y = 1e-6, 1e-8
+    low, high = nextafter(x / 4, 0), nextafter(x / 4, x)
+    rt = 0.00831446261815324 * 300
+    for occupied in (low, high):
+        result = _kd_cycle(binding_cycle, x, y, occupied=occupied)
+        expected = rt * log1p((occupied - x / 4) / (x / 4))
+        assert result.cycle_residual.value == pytest.approx(expected, abs=0, rel=1e-14)
+        assert result.closure == "inconsistent"
+        relaxed = _kd_cycle(
+            binding_cycle, x, y, occupied=occupied, closure_tolerance=_energy(1e-12)
+        )
+        assert relaxed.closure == "within_tolerance"
+    bounded = _kd_cycle(binding_cycle, x, y, bounds=(x / 4, high))
+    assert bounded.cycle_residual.value == bounded.cycle_residual.bounds[0] == 0
+    assert bounded.cycle_residual.bounds[1] > 0
+    assert bounded.closure == "unresolved"
+
+
+def test_kd_residual_resolves_a_difference_lost_in_rounded_path_energies(binding_cycle):
+    observation, assess = binding_cycle
+    n = 2**52
+    # Ratio of ratios = (n+1)(n-1)/n**2. All four values are exact.
+    rows = [
+        observation("A", None, n, (n, n), endpoint="kd"),
+        observation("A", "B", n + 1, (n + 1, n + 1), endpoint="kd"),
+        observation("B", None, n - 1, (n - 1, n - 1), endpoint="kd"),
+        observation("B", "A", n, (n, n), endpoint="kd"),
+    ]
+    with localcontext(prec=6):
+        result = assess(*rows)
+    expected = 0.00831446261815324 * 300 * log1p(-1 / n**2)
+    assert result.cycle_residual.value == pytest.approx(expected, abs=0, rel=1e-14)
+    assert result.closure == "inconsistent"
+    rows[0] = replace(rows[0], estimate=replace(rows[0].estimate, bounds=None))
+    unbounded = assess(*rows)
+    assert unbounded.cycle_residual.value == result.cycle_residual.value
+    assert unbounded.cycle_residual.bounds is None
+    assert unbounded.closure == "unresolved"
 
 
 def test_cycle_rejects_crossed_metadata_and_duplicate_conditions(binding_cycle):

@@ -43,6 +43,12 @@ group indices from deposited residue identifiers. Use one representative
 per group and inspect unmapped selections. The search connects source
 0 to receiver 3 through residues 1 or 2.
 
+Supply numerical correlations on both sides of each contact. Use paired
+NaNs for an undefined observation. A Boolean mask cannot supply edge
+strengths. For fixed routes supply an ordered sequence or iterator of
+atoms. A set identifies membership but loses adjacency.
+[Input controls](decision_boundaries.md#path-order-and-correlation-type)
+
 ```text
          1
        /   \

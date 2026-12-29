@@ -1,13 +1,13 @@
 ---
 summary: Equal mean contact fractions can yield different graph edges.
 issue: MolI/allomt#77
-status: open
+status: resolved
 opened: 2026-12-29
-closed:
+closed: 2026-12-29
 severity: medium
 verification: reproduced
 area: [motion_network, validation]
-guard:
+guard: tests/test_motion_network.py::test_inclusive_threshold_rounds_the_equal_run_mean_once
 normative:
 blocked_by: []
 supersedes: []
@@ -67,3 +67,12 @@ Compare with a once-rounded mean from integer counts. Exercise permutations,
 zero support, unequal lengths and thresholds immediately on both sides of
 the mean. Recheck downstream route and community controls.
 Add a regression in [test_motion_network.py](../../tests/test_motion_network.py).
+
+## Resolution
+
+Each positive count is accumulated as an exact rational fraction of
+its run length. An omitted count contributes zero. One conversion to
+float at the mean gives all three 0.4 controls the same edge. The guard
+compares both run orders at the inclusive and adjacent thresholds and
+distinguishes unequal-length weighting from pooled frames.
+[Controls and limits](../decision_boundaries.md#contact-frequency)

@@ -4,11 +4,13 @@ from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from itertools import combinations, islice, pairwise
 from math import fsum, isclose, isfinite, isnan, log
+from numbers import Real
 from statistics import median
 
 from ._ackredit import CitedResult, record
 from ._private.validation import _sequence
 from ._references import NETWORK, WISP
+from .functional_modulation import _finite
 from .site_assessment import ReceptorContext, _atoms, _index, _project
 
 _START, _END = -1, -2
@@ -20,7 +22,11 @@ class _EndpointOverlapError(ValueError):
 
 @dataclass(frozen=True)
 class CommunicationModel:
-    """Contact pairs in original atom indices and correlations in node order."""
+    """Contact pairs in original atom indices and correlations in node order.
+
+    Supply real numerical correlations at each contact in both directions.
+    Paired NaNs indicate an undefined value. Boolean masks and text are invalid.
+    """
 
     receptor: ReceptorContext
     node_atoms: Sequence[int]
@@ -154,6 +160,8 @@ def _aligned_axis(model, reference):
 
 
 def _contact_step(atoms, forward, reverse, threshold):
+    if any(isinstance(x, bool) or not isinstance(x, Real) for x in (forward, reverse)):
+        raise ValueError("contact correlations must be real numbers")
     left, right = float(forward), float(reverse)
     if isnan(left) and isnan(right):
         return RouteStep(atoms, None, None, "undefined_correlation")
@@ -376,6 +384,7 @@ def compare_communication_routes(
     limit = _index(max_paths, "max_paths")
     if not limit:
         raise ValueError("max_paths must be positive")
+    min_abs_correlation = _finite(min_abs_correlation, "min_abs_correlation")
     if not 0.0 <= min_abs_correlation <= 1.0:
         raise ValueError("min_abs_correlation must be between zero and one")
 

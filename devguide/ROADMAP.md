@@ -2,9 +2,9 @@
 
 ## Current scientific priorities
 
-The [29 December audit](CAPABILITY_AUDIT.md#proposed-work-order) recommends
-repairing the [five reproduced defects](CAPABILITY_AUDIT.md#corrections-to-make-first)
-before extending the affected analyses. Its first scientific proposal asks
+The [five defects](CAPABILITY_AUDIT.md#corrections-to-make-first) from the
+29 December audit have [regression cases and replay results](decision_boundaries.md).
+The [first scientific proposal](CAPABILITY_AUDIT.md#proposed-work-order) asks
 whether intermediates improve on a shared contact. A complementary test
 uses known populations to measure the effect of incomplete sampling on
 linkage forecasts. These proposals await a choice of the next increment.

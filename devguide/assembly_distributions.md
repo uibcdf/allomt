@@ -25,6 +25,10 @@ Choose a basis explicitly.
 Use `AssemblyFraction` to attach a dimensionless estimate in [0, 1] and
 optional enclosing bounds. `AssemblyDistribution` retains the source and
 ordered exposures, with agent, level and relevant timing in the labels.
+Use a tuple, list or ordered iterator. Repeated labels remain distinct
+steps. Sets and mappings cannot supply an exposure history in distribution,
+function, selection or measurement records.
+[Order control](decision_boundaries.md#assembly-history)
 Include a measured zero explicitly. Omitting a fraction leaves the state
 unobserved. `unreported_fraction` records the point remainder of the original
 denominator. The comparison preserves the reported fractions without

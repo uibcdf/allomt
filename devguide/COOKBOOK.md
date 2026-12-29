@@ -261,6 +261,10 @@ PYTHONPATH=src python -B -S examples/compare_three_site_linkage.py
 
 ## Regression tests and execution records
 
+- [Decision boundaries](decision_boundaries.md) tests contact frequencies,
+  reciprocal binding ratios, exposure and path order, and the difference
+  between a contact mask and a correlation matrix. It includes the PDZ2
+  contact replay and the molecular limits of the controls.
 - The [regression suite](../tests/) covers stable result identity, control
   selections, incompatible or missing evidence and provider boundaries.
   The [mutation tests](../tests/test_functional_mutation.py) exercise synthetic

@@ -39,6 +39,12 @@ all nodes. This dimensionless matrix has unit trace. Following
 by the geometric mean of its two diagonal entries to obtain the signed
 displacement correlation. The common scale cancels.
 
+For contact support, form each run's exact fraction of contacting frames,
+including a zero for every run in which the pair never contacted. Round
+their equally weighted mean once to a float. An edge qualifies when that
+reported value equals or exceeds the specified threshold.
+[Threshold control and replay](decision_boundaries.md#contact-frequency)
+
 ### Cancellation control
 
 ```python

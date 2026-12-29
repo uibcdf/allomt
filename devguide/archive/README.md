@@ -4,12 +4,13 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 
 <!-- generated: devguide_index -->
 
-### Resolved (69)
+### Resolved (74)
 
 - [`a2a_minigs.md`](a2a_minigs.md) — [#45](https://git.uibcdf.org/MolI/allomt/issues/45) — Test a remote agonist site after adding mobile mini-Gs to two A2A receptor copies. *(resolved, reproduced)*
 - [`allosteric_dose_selectivity.md`](allosteric_dose_selectivity.md) — [#10](https://github.com/uibcdf/allomt/issues/10) — Select tested modulator concentrations against target and comparator receptor objectives. *(resolved, reproduced)*
 - [`allosteric_measurement_planning.md`](allosteric_measurement_planning.md) — [#11](https://github.com/uibcdf/allomt/issues/11) — Plan measurements under a budget to resolve allosteric design decisions. *(resolved, reproduced)*
 - [`assembly_distributions.md`](assembly_distributions.md) — [#16](https://github.com/uibcdf/allomt/issues/16) — Compare assembly distributions under matched and ordered allosteric exposures. *(resolved, reproduced)*
+- [`assembly_exposure_order.md`](assembly_exposure_order.md) — [#79](https://git.uibcdf.org/MolI/allomt/issues/79) — An unordered exposure history can pass an order-sensitive assembly comparison. *(resolved, reproduced)*
 - [`assembly_function.md`](assembly_function.md) — [#17](https://github.com/uibcdf/allomt/issues/17) — Test whether assembly redistribution accounts for an observed functional contrast. *(resolved, reproduced)*
 - [`assembly_measurement_planning.md`](assembly_measurement_planning.md) — [#19](https://github.com/uibcdf/allomt/issues/19) — Plan measurements for unresolved assembly and matched functional decisions. *(resolved, reproduced)*
 - [`assembly_selection.md`](assembly_selection.md) — [#18](https://github.com/uibcdf/allomt/issues/18) — Select exact allosteric exposures against assembly and optional functional objectives. *(resolved, reproduced)*
@@ -23,8 +24,11 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`conformational_kinetics.md`](conformational_kinetics.md) — [#7](https://github.com/uibcdf/allomt/issues/7) — Compare supplied conformational rates and dwell times across an intervention. *(resolved, reproduced)*
 - [`conformational_populations.md`](conformational_populations.md) — [#6](https://github.com/uibcdf/allomt/issues/6) — Compare supplied conformational populations and connect compatible design evidence. *(resolved, reproduced)*
 - [`conformer_stiffness.md`](conformer_stiffness.md) — [#69](https://git.uibcdf.org/MolI/allomt/issues/69) — Test local spring perturbations across saved villin, Trp-cage and PDZ2 conformations. *(resolved, reproduced)*
+- [`contact_correlation_type.md`](contact_correlation_type.md) — [#81](https://git.uibcdf.org/MolI/allomt/issues/81) — Contact masks and numeric strings can become perfect path correlations. *(resolved, reproduced)*
+- [`cycle_closure_scale.md`](cycle_closure_scale.md) — [#78](https://git.uibcdf.org/MolI/allomt/issues/78) — Exactly equivalent Kd ratios can fail reciprocal closure. *(resolved, reproduced)*
 - [`ensemble_linkage.md`](ensemble_linkage.md) — [#55](https://git.uibcdf.org/MolI/allomt/issues/55) — Predict equilibrium linkage and test which contrasts five analytical controls distinguish. *(resolved, reproduced)*
 - [`ensemble_pose_identity.md`](ensemble_pose_identity.md) — [#28](https://git.uibcdf.org/MolI/allomt/issues/28) — Carry the original ensemble frame and scientific site through pose evaluation. *(resolved, reproduced)*
+- [`ensemble_route_order.md`](ensemble_route_order.md) — [#80](https://git.uibcdf.org/MolI/allomt/issues/80) — An unordered atom selection can be interpreted as a fixed path. *(resolved, reproduced)*
 - [`ensemble_site_panel.md`](ensemble_site_panel.md) — [#23](https://github.com/uibcdf/allomt/issues/23) — Compare same-frame route support with a paired pocket-accessibility baseline. *(resolved, reproduced)*
 - [`ensemble_site_relay_panel.md`](ensemble_site_relay_panel.md) — [#25](https://github.com/uibcdf/allomt/issues/25) — Compare allosteric route decisions with a shared-relay baseline. *(resolved, reproduced)*
 - [`ensemble_site_selection.md`](ensemble_site_selection.md) — [#20](https://github.com/uibcdf/allomt/issues/20) — State-dependent pocket selection with same-frame route support. *(resolved, reproduced)*
@@ -43,6 +47,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`mbp_probe.md`](mbp_probe.md) — [#46](https://git.uibcdf.org/MolI/allomt/issues/46) — Predict a withheld MBP distance width ratio for two new acceptor chemistries. *(resolved, reproduced)*
 - [`method_audit.md`](method_audit.md) — [#54](https://git.uibcdf.org/MolI/allomt/issues/54) — Audit implemented methods and choose a resource-aware benchmark across mechanisms. *(resolved, measured)*
 - [`method_credit.md`](method_credit.md) — [#59](https://git.uibcdf.org/MolI/allomt/issues/59) — Record literature methods, executed software and data sources with optional Ackredit. *(resolved, reproduced)*
+- [`motion_contact_threshold.md`](motion_contact_threshold.md) — [#77](https://git.uibcdf.org/MolI/allomt/issues/77) — Equal mean contact fractions can yield different graph edges. *(resolved, reproduced)*
 - [`mutation_rescue.md`](mutation_rescue.md) — [#14](https://github.com/uibcdf/allomt/issues/14) — Assess functional recovery in an exact double-mutant cycle. *(resolved, reproduced)*
 - [`mutation_sensitivity.md`](mutation_sensitivity.md) — [#15](https://github.com/uibcdf/allomt/issues/15) — Test for reduced allosteric sensitivity with matched probe-function controls. *(resolved, reproduced)*
 - [`occupied_site_route_panel.md`](occupied_site_route_panel.md) — [#24](https://github.com/uibcdf/allomt/issues/24) — Test route discrimination among experimentally occupied allosteric pockets. *(resolved, reproduced)*

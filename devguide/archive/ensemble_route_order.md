@@ -1,13 +1,13 @@
 ---
 summary: An unordered atom selection can be interpreted as a fixed path.
 issue: MolI/allomt#80
-status: open
+status: resolved
 opened: 2026-12-29
-closed:
+closed: 2026-12-29
 severity: medium
 verification: reproduced
 area: [ensemble_routes, validation]
-guard:
+guard: tests/test_ensemble_routes.py::test_reject_ambiguous_paths_before_consuming_frames
 normative:
 blocked_by: []
 supersedes: []
@@ -65,3 +65,11 @@ Use the [ordered input check](../../src/allomt/_private/validation.py) or an
 equivalent contract. Preserve ordered generators, reject ambiguous path
 containers before frame consumption and check individual and family support.
 Add a regression in [test_ensemble_routes.py](../../tests/test_ensemble_routes.py).
+
+## Resolution
+
+The route reader checks order before mapping atoms or visiting any
+frames. The guard rejects sets, frozen sets and mappings, then reuses
+the untouched stream with an ordered iterator. The resulting route and
+its family both have full support on the intended three contacts.
+[Controls and limits](../decision_boundaries.md#path-order-and-correlation-type)

@@ -2,8 +2,9 @@
 
 from collections.abc import Iterable
 from dataclasses import dataclass
-from math import log, log1p
-from operator import sub
+from decimal import Context, Decimal, localcontext
+from fractions import Fraction
+from math import prod
 from typing import Literal
 
 from ._ackredit import CitedResult, record
@@ -154,25 +155,36 @@ class ThermodynamicCoupling(CitedResult):
     closure_tolerance: ThermodynamicQuantity
 
 
-def _log_ratio(after, before):
-    relative_change = (after - before) / before
-    if -0.5 <= relative_change <= 0.5:
-        return log1p(relative_change)
-    return log(after) - log(before)
+def _kd_energy(thermal_energy, numerators, denominators):
+    """Evaluate RT log of a Kd ratio or a ratio of two ratios."""
+
+    def product(terms, endpoint):
+        return prod(
+            Fraction(q.value if endpoint is None else q.bounds[endpoint]) for q in terms
+        )
+
+    def energy(top=None, bottom=None):
+        ratio = product(numerators, top) / product(denominators, bottom)
+        value = Decimal(ratio.numerator) / Decimal(ratio.denominator)
+        return thermal_energy * float(value.ln())
+
+    # Two binary64 significands give up to 106 bits per product. Keep
+    # extra digits for nearly equal products and avoid float range limits.
+    with localcontext(Context(prec=50)):
+        bounds = None
+        if all(q.bounds is not None for q in (*numerators, *denominators)):
+            bounds = (energy(0, 1), energy(1, 0))
+        return ThermodynamicQuantity(energy(), _ENERGY_UNIT, bounds)
 
 
-def _difference(after, before, *, factor=1.0, subtract=sub):
+def _difference(after, before):
     bounds = None
     if after.bounds is not None and before.bounds is not None:
         bounds = (
-            factor * subtract(after.bounds[0], before.bounds[1]),
-            factor * subtract(after.bounds[1], before.bounds[0]),
+            after.bounds[0] - before.bounds[1],
+            after.bounds[1] - before.bounds[0],
         )
-    return ThermodynamicQuantity(
-        factor * subtract(after.value, before.value),
-        _ENERGY_UNIT,
-        bounds,
-    )
+    return ThermodynamicQuantity(after.value - before.value, _ENERGY_UNIT, bounds)
 
 
 def _assess_path(ligand, partner, records, thermal_energy, margin):
@@ -184,12 +196,7 @@ def _assess_path(ligand, partner, records, thermal_energy, margin):
                 "one binding path requires the same endpoint in both states"
             )
         if free.endpoint == "dissociation_constant":
-            energy = _difference(
-                bound.estimate,
-                free.estimate,
-                factor=thermal_energy,
-                subtract=_log_ratio,
-            )
+            energy = _kd_energy(thermal_energy, (bound.estimate,), (free.estimate,))
         else:
             energy = _difference(bound.estimate, free.estimate)
     return CouplingPath(
@@ -217,7 +224,9 @@ def assess_thermodynamic_coupling(
     occupancy cycle. Each path measures occupied minus vacant binding free
     energy, or `RT * ln(Kd_occupied / Kd_vacant)`. Negative energy indicates
     stronger binding. Reciprocal closure is probe coupling minus modulator
-    coupling in kJ/mol. The original estimates and missing observations are
+    coupling in kJ/mol. For two Kd paths the residual uses the log of
+    their ratio of ratios before rounding the individual energies.
+    The original estimates and missing observations are
     retained. The closure residual is available when both paths are available.
 
     The caller's optional bounds must jointly enclose the contributing
@@ -273,9 +282,20 @@ def assess_thermodynamic_coupling(
         forward.coupling_free_energy is not None
         and reciprocal.coupling_free_energy is not None
     ):
-        residual = _difference(
-            forward.coupling_free_energy, reciprocal.coupling_free_energy
-        )
+        if (
+            forward.partner_free.endpoint
+            == reciprocal.partner_free.endpoint
+            == "dissociation_constant"
+        ):
+            residual = _kd_energy(
+                thermal_energy,
+                (forward.partner_bound.estimate, reciprocal.partner_free.estimate),
+                (forward.partner_free.estimate, reciprocal.partner_bound.estimate),
+            )
+        else:
+            residual = _difference(
+                forward.coupling_free_energy, reciprocal.coupling_free_energy
+            )
     return ThermodynamicCoupling(
         context,
         forward,

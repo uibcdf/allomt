@@ -120,7 +120,7 @@ cmp "$work/abl.json" "$ALLOMT_PDZ2_STRUCTURES/../replays/ensemble-site-relay-pan
   every column containing `occupancy` in the [motion](../pdz2_motion/edges.csv)
   and [holdout](../pdz2_holdout/edges.csv) CSVs. The counts are 0/642 and
   0/6,512. Neither file retains every discarded pair.
-- Each [defect report](../../pending_bugs/README.md) provides its own
+- Each [archived defect report](../../archive/README.md) provides its own
   minimal command, observed output, controls and intended regression.
   These checks expose behaviors outside the passing selection.
 

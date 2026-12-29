@@ -154,6 +154,20 @@ def test_contact_control_retains_exclusions_and_isolates():
     assert _run(_model((1e-200,))).configurations[0].weighted.selected.modularity == 0
 
 
+@pytest.mark.parametrize("bad", [True, "1"])
+def test_violin_rejects_contact_masks_and_text_as_correlations(bad):
+    with pytest.raises(ValueError, match="correlation"):
+        _run(_model((bad,)))
+
+
+def test_violin_accepts_numeric_array_correlations():
+    np = pytest.importorskip("numpy")
+    result = _run(_model((np.float32(-0.5), np.int64(1))))
+    assert [s.correlation for s in result.configurations[0].contacts] == [-0.5, 1]
+    with pytest.raises(ValueError, match="correlation"):
+        _run(_model((np.bool_(True),)))
+
+
 def test_perfect_correlation_cycle_has_finite_equal_shortest_paths():
     model = _model((1, 1, 1))
     cycle = replace(

@@ -2,6 +2,7 @@
 
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
+from fractions import Fraction
 from math import fsum, isclose, sqrt
 from statistics import fmean
 
@@ -93,8 +94,9 @@ def build_motion_network(
     one complete MotionRun per distinct sampling unit. Atom order may
     differ. The output uses the first run's order. Average signed
     correlations and contact fractions separately, weighting each run
-    equally regardless of length. Include an undirected edge at or above
-    min_contact_fraction in (0, 1], including zero mean correlation.
+    equally regardless of length. Round the mean contact fraction once
+    before comparing it to min_contact_fraction in (0, 1]. Include edges
+    at equality, including those with zero mean correlation.
     A fixed node has undefined correlation and invalidates the input.
     No centering across runs, partial observations or imputation.
     """
@@ -141,12 +143,13 @@ def build_motion_network(
                 raise ValueError("invalid or duplicate contact on the run axis")
             seen.add((a, b))
             if count:
-                fractions.setdefault((a, b), []).append(count / frames)
+                pair = (a, b)
+                fractions[pair] = fractions.get(pair, 0) + Fraction(count, frames)
     if nodes is None:
         raise ValueError("supply at least one motion run")
 
     occupancy = {
-        pair: fsum(values) / len(sizes) for pair, values in sorted(fractions.items())
+        pair: float(total / len(sizes)) for pair, total in sorted(fractions.items())
     }
     contacts = tuple(pair for pair, value in occupancy.items() if value >= threshold)
     mean = tuple(

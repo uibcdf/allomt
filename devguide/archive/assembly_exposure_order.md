@@ -1,13 +1,13 @@
 ---
 summary: An unordered exposure history can pass an order-sensitive assembly comparison.
 issue: MolI/allomt#79
-status: open
+status: resolved
 opened: 2026-12-29
-closed:
+closed: 2026-12-29
 severity: medium
 verification: reproduced
 area: [assembly_distributions, validation]
-guard:
+guard: tests/test_assembly_distributions.py::test_exposure_history_rejects_ambiguous_order
 normative:
 blocked_by: []
 supersedes: []
@@ -74,3 +74,13 @@ experiments have the same measured endpoint. Retain repeated exposures.
 Reject ambiguous sets and mappings before assigning history, exercise the
 downstream consumers, and retain ordered histories and reversed-arm checks.
 Add a regression in [test_assembly_distributions.py](../../tests/test_assembly_distributions.py).
+
+## Resolution
+
+The shared history reader now applies the same ordered-input check
+as other scientific axes. The guard rejects sets, frozen sets and
+mappings independently of hash iteration order. The neighboring test
+preserves repeated labels in an ordered iterator. The [downstream
+test](../../tests/test_assembly_measurement_planning.py) covers activity,
+selection and planning records before any evidence match.
+[Controls and limits](../decision_boundaries.md#assembly-history)

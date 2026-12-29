@@ -1,6 +1,7 @@
 """Averaging signed fluctuations across runs and composing the violin model."""
 
 from dataclasses import replace
+from math import nextafter
 
 import pytest
 
@@ -39,6 +40,32 @@ def motion(*runs, threshold=0.75):
         min_contact_fraction=threshold,
         provenance="controlled alignments",
     )
+
+
+@pytest.mark.parametrize(
+    ("counts", "frames"), [((1, 7), (10, 10)), ((4, 4), (10, 10)), ((1, 14), (10, 20))]
+)
+def test_inclusive_threshold_rounds_the_equal_run_mean_once(counts, frames):
+    pair = (0, 1)
+    runs = [
+        replace(A, label=str(i), frames=n, contact_counts={pair: count})
+        for i, (count, n) in enumerate(zip(counts, frames, strict=True))
+    ]
+    for order in (runs, runs[::-1]):
+        result = motion(*order, threshold=0.4)
+        assert result.contact_fractions == {pair: 0.4}
+        assert result.model.contacts == (pair,)
+        assert motion(*order, threshold=nextafter(0.4, 0)).model.contacts == (pair,)
+        assert motion(*order, threshold=nextafter(0.4, 1)).model.contacts == ()
+
+
+def test_omitted_and_zero_contacts_still_count_in_the_run_denominator():
+    for counts in ({}, {(0, 1): 0}):
+        absent = replace(A, contact_counts=counts)
+        present = replace(B, contact_counts={(0, 1): 8})
+        result = motion(absent, present, threshold=0.4)
+        assert result.contact_fractions == {(0, 1): 0.4}
+        assert result.model.contacts == ((0, 1),)
 
 
 def test_align_before_equal_run_mean_and_keep_cancelling_contact():

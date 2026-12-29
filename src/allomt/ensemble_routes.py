@@ -8,6 +8,7 @@ from math import fsum, isclose, isfinite, nextafter, ulp
 from numbers import Real
 from typing import Literal
 
+from ._private.validation import _sequence
 from .communication import _aligned_axis, _check_residue_axis
 from .site_assessment import ReceptorContext, _atoms, _index
 
@@ -440,8 +441,9 @@ def compare_ensemble_routes(
 ) -> EnsembleRouteComparison:
     """Compare simultaneous contact support of fixed routes across conditions.
 
-    Define loopless routes on the original reference atom axis with one node
-    per residue. Supply each condition's original node axis, its partial
+    Define each loopless route as ordered atom indices on the reference
+    axis, one node per residue. Sets and mappings cannot define a path.
+    Supply each condition's original node axis, its partial
     correspondence to the reference when needed, and frames with the same
     declared contact definition. ``observed_atoms=None`` means every node on
     that ensemble's axis was observed in a frame. An empty selection means
@@ -471,7 +473,11 @@ def compare_ensemble_routes(
     if baseline is not None and baseline not in ensembles:
         raise ValueError("the baseline must identify a declared ensemble")
     paths = {
-        label: _atoms(atoms, f"route {label!r}", len(reference.atom_groups))
+        label: _atoms(
+            _sequence(atoms, f"route {label!r}"),
+            f"route {label!r}",
+            len(reference.atom_groups),
+        )
         for label, atoms in routes.items()
     }
     for path in paths.values():
