@@ -47,6 +47,18 @@ RELAXATION = {
     "28.06%3A_The_Rate_Constants_of_a_Reversible_Reaction_Can_Be_Determined_Using_Relaxation_Techniques",
 }
 
+DISPLACEMENT_CORRELATION = {
+    "id": "doi:10.1002/prot.340110305",
+    "type": "article",
+    "title": "Collective motions in proteins: a covariance analysis of atomic fluctuations in molecular dynamics and normal mode simulations",
+    "authors": ["Ichiye, T.", "Karplus, M."],
+    "journal": "Proteins",
+    "year": 1991,
+    "volume": "11",
+    "pages": "205--217",
+    "doi": "10.1002/prot.340110305",
+}
+
 NETWORK = {
     "id": "doi:10.1073/pnas.0810961106",
     "type": "article",

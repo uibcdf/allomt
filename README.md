@@ -179,6 +179,10 @@ villin, Trp-cage and 80 PDZ2 models with downloadable inputs and saved tables.
 The [PDZ2 trajectory example](devguide/pdz2_sampling.md) checks the same
 lysines in 40 simulation runs. Its [offline replay](devguide/pdz2_sampling.md#reproduce)
 shows how a single run can change the sign of a distance contrast.
+Use `build_motion_network` to combine signed displacement correlations
+and contact frequencies across runs. In [PDZ2](devguide/pdz2_motion.md)
+the lysine correlation changes while the two residues stay in separate
+communities in every map.
 
 Use `assess_site_coevolution` to compare positions in a candidate site
 with a functional region across homologs. [Sequence controls](devguide/site_coevolution.md)

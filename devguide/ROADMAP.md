@@ -40,9 +40,10 @@ The detailed choices remain open to evidence.
    contact controls. [#69](conformer_stiffness.md) follows signed reporter
    responses across NMR models. [#70](pdz2_sampling.md) verifies the
    run boundaries for four PDZ2 trajectories and measures within-run
-   and between-run variation. Compare perturbation responses against
-   contact controls separately for each starting family. Check sampling
-   before interpreting a biological effect.
+   and between-run variation. [#71](pdz2_motion.md) compares signed MD
+   motion, local stiffness and communities on shared contacts. Test
+   community changes on held-out runs, vary contact support and compare
+   the local response with matched sites before ranking methods.
 5. **Transfer across mechanisms.** Choose small, independent systems by
    the evidence they offer for these contrasts. Score each observable
    against its own baseline. Keep mutation, assembly, evolutionary and

@@ -128,7 +128,7 @@ def run_rows(system, run, start, stop, values):
         }
 
 
-def trajectory_rows(dataset, system, nodes, n_atoms, seen):
+def trajectory_runs(dataset, system, nodes, n_atoms, seen):
     import numpy as np
 
     time = dataset["time"]
@@ -153,11 +153,12 @@ def trajectory_rows(dataset, system, nodes, n_atoms, seen):
         if fingerprint in seen:
             raise ValueError(f"duplicate receptor coordinates in {system} run {run}")
         seen.add(fingerprint)
-        yield from run_rows(system, run, start, stop, distances(coordinates))
+        rows = tuple(run_rows(system, run, start, stop, distances(coordinates)))
+        yield system, run, coordinates[:, :96, :], rows
 
 
-def measure(root, structures):
-    """Keep one uncompressed trajectory on disk and read one run at a time."""
+def verified_runs(root, structures):
+    """Yield each checked run with receptor Cα coordinates in Å and reporter rows."""
     archive = root / "md-trajectories.zip"
     pdb = structures / "7QCX.pdb"
     verify_digest(archive, ARCHIVE_SHA256)
@@ -165,7 +166,6 @@ def measure(root, structures):
     import netCDF4
 
     reference, _, _ = topology(pdb)
-    rows = []
     seen = set()
     with ZipFile(archive) as bundle, TemporaryDirectory() as scratch:
         top = Path(scratch) / "system.prmtop"
@@ -183,5 +183,8 @@ def measure(root, structures):
                 ):
                     shutil.copyfileobj(src, dest, length=1024**2)
                 with netCDF4.Dataset(nc) as dataset:
-                    rows.extend(trajectory_rows(dataset, system, nodes, n_atoms, seen))
-    return rows
+                    yield from trajectory_runs(dataset, system, nodes, n_atoms, seen)
+
+
+def measure(root, structures):
+    return [row for _, _, _, rows in verified_runs(root, structures) for row in rows]

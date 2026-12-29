@@ -217,6 +217,10 @@ control. Specify how the peptide enters the model. A receptor-only
 calculation can miss direct peptide contacts. A distance change in the
 binding groove alone establishes no remote causal mechanism.
 
+The [motion comparison](pdz2_motion.md) applies those choices to all
+40 runs. It reports signed displacements, a two-snapshot mechanical
+comparison per run and community changes on shared receptor contacts.
+
 The [LandscapeMT source](https://git.uibcdf.org/MolI/landscapemt/commit/3807806f00b53fb2769acdbf1f404b8888c08d15)
 could not import its native `_rust` extension here. The public
 autocorrelation operation could not run. Keep the run boundaries

@@ -93,7 +93,7 @@ def summarize(rows):
             }
 
 
-def credit_inputs(ackredit):
+def credit_inputs(ackredit, *, motion=False):
     import molsysmt
     import netCDF4
     import numpy
@@ -114,18 +114,33 @@ def credit_inputs(ackredit):
         "10.1038/s41467-022-33687-x": "choice of Lys38 and Lys72",
         "10.1371/journal.pone.0265194": "starting structures and simulation protocol",
     }
-    with ackredit.scope("pdz2_sampling.measure"):
+    if motion:
+        uses["10.2210/pdb7QCX/pdb"] = "sequence, residue map and fit to model 1"
+        uses["10.1371/journal.pone.0265194"] += ", location of Val9"
+    with ackredit.scope("pdz2_motion.measure" if motion else "pdz2_sampling.measure"):
         for item in (dataset, *pdz2_sources("7QCX")):
             ackredit.register_item(**item)
             ackredit.track_item(
                 item["id"], roles=["data_source"], context={"use": uses[item["doi"]]}
             )
         for title, module, use in (
-            ("MolSysMT", molsysmt, "atom selection and pair distances"),
+            (
+                "MolSysMT",
+                molsysmt,
+                "atom selection, distances, least-RMSD fit and PCA"
+                if motion
+                else "atom selection and pair distances",
+            ),
             ("OpenMM", openmm, "AMBER topology reader used by MolSysMT"),
             ("netCDF4", netCDF4, "time and coordinate reader"),
             ("PyUnitWizard", pyunitwizard, "angstrom conversion"),
-            ("NumPy", numpy, "frame checks and block means"),
+            (
+                "NumPy",
+                numpy,
+                "frame checks, covariance traces and contacts"
+                if motion
+                else "frame checks and block means",
+            ),
         ):
             credit_software(ackredit, title, module.__version__, use)
 

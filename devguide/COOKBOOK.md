@@ -136,6 +136,22 @@ python -B -S examples/replay_pdz2_sampling.py summarize devguide/validation/pdz2
 Inspect the [influence of one run](pdz2_sampling.md#variation-within-and-between-runs)
 before interpreting the change at the lysine side chains.
 
+### PDZ2 motion and stiffness
+
+Start with the [cancellation control](pdz2_motion.md#cancellation-control).
+The [molecular test cases](pdz2_motion.md#test-cases) compare the lysines
+under two fits and two elastic network cutoffs. Recompute the signed
+condition differences from the saved runs with Python alone.
+
+```bash
+python -B -S examples/summarize_pdz2_motion.py devguide/validation/pdz2_motion
+```
+
+[Replay the communities](pdz2_motion.md#reproduce) with NetworkX on the
+stored contacts or regenerate the inputs from all 40 runs. Inspect
+the [pairs that change together](pdz2_motion.md#community-changes)
+before interpreting a single map.
+
 ### Other assays and conformational observations
 
 [Compare site covariation](../examples/compare_site_coevolution.py)

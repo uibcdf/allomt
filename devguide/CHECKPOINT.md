@@ -1,5 +1,14 @@
 # AlloMT development checkpoint
 
+**2026-12-28 · PDZ2 motion networks.**
+[#71](pdz2_motion.md) compares 40 trajectory correlations with
+two GNM snapshots per run at each cutoff. Lys38 and Lys72 correlate
+positively in 30 runs. Every two-snapshot GNM mean is negative.
+The lysines stay in separate communities in all 20 maps. All seven
+unanimous pair changes shared by the two starting families reverse
+direction. The [replay](pdz2_motion.md#reproduce) includes a Python-only
+comparison and a separate reconstruction of communities from saved edges.
+
 **2026-12-28 · PDZ2 trajectory sampling.**
 [#70](pdz2_sampling.md) verifies ten runs per archived trajectory
 and all 72,000 frames. The peptide condition has a shorter mean
@@ -235,7 +244,8 @@ Compare the [pending proposals](pending_proposals/README.md) and
 | [#66 · Violin model](violin_communities.md) checked on controls and one GNM geometry | Fix node identities, contact criteria and tie rules before testing matched conditions. | Compare changes across independent replicas and contact controls before attributing differences to a perturbation. |
 | [#67 · Community stability](violin_consensus.md) checked on crossed controls and one GNM geometry | Select matched, independently sampled replicates with common node axes. | Check coverage, disagreement within each condition and the direction of paired changes against a functional readout. |
 | [#68 · Local stiffness](violin_stiffness.md) checked on a three-node path and one GNM geometry | Specify intervention strengths and reporter pairs before examining the contrast. | Check signed correlations, shared endpoints and sensitivity to perturbation size before interpreting a change in membership. |
-| [#69 · Fixed reporters](conformer_stiffness.md) and [#70 · Trajectory sampling](pdz2_sampling.md) checked on PDZ2 | Fix reporter identities, Val9 intervention, cutoffs, frame selection and treatment of the peptide before a mechanical comparison. | Compare the response with contact controls and variation across runs and starting structures. Keep the opposite Cα shifts in view. |
+| [#69 · Fixed reporters](conformer_stiffness.md) and [#70 · Trajectory sampling](pdz2_sampling.md) checked on PDZ2 | Preserve the input checks, run boundaries and distinct starting families in [#71](pdz2_motion.md). | Keep the opposite Cα distance shifts in the NMR deposits and simulations in view. |
+| [#71 · PDZ2 motion](pdz2_motion.md) checked on 40 runs and 80 snapshots | Estimate community stability on held-out runs without using them to select contacts. | Test condition-specific topology and alternative fits. Compare Val9 with sites matched for contact count and distance to both reporters. |
 | [#41 · Paused](pending_proposals/aurora_a_partner.md#r15-pause) | Preserve the [two controls](trace_control.md#reproduction), panels and experimental mask. | Resume with a discriminating observable or independent evidence. |
 | [#42 · Protein comparison complete](archive/ttr_protein_alternates.md) | [Replay the 24 changes](ttr_protein_alternates.md#reproduce) against the four ligand positions. | For interface recovery, report the reference size per side and any tie spanning the rank cutoff. |
 | [#3 · Continuing design discussion](https://git.uibcdf.org/MolI/allomt/issues/3) | For the proposed uncertainty study, look for experiment identifiers linking the four observations within each independent replicate. | Specify the endpoint, the acceptable error and the smallest useful gain over the control before scoring. [Open question Q02](DESIGN_QUESTIONS.md#q02--functional-reference-and-modulation-direction) |

@@ -243,6 +243,7 @@ from .measurement_planning import (
     identify_measurement_gaps,
     plan_measurements,
 )
+from .motion_network import MotionNetwork, MotionRun, build_motion_network
 from .mutation_sensitivity import (
     MutationSensitivity,
     ProbeCapacityCheck,
@@ -572,6 +573,8 @@ __all__ = [
     "MeasurementPlan",
     "MeasurementProposal",
     "MechanismResidue",
+    "MotionNetwork",
+    "MotionRun",
     "MutationEpistasis",
     "MutationMechanismHypothesis",
     "MutationModulationComparison",
@@ -706,6 +709,7 @@ __all__ = [
     "assemble_conformational_design_evidence",
     "attach_state_kinetics",
     "attribution",
+    "build_motion_network",
     "capture_ensemble_site_features",
     "capture_site_features",
     "combine_site_ranks",

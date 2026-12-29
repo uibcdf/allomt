@@ -191,6 +191,36 @@ The [tests](../tests/test_pdz2_sampling.py) check joint registration
 with the conformer workflow. Reading the block table in `summarize`
 does not repeat the coordinate measurements or earn their credit.
 
+## PDZ2 motion networks
+
+[`build_motion_network`](pdz2_motion.md#build-a-motion-network) credits
+[Ichiye and Karplus (1991)](https://doi.org/10.1002/prot.340110305)
+for the normalized dot product of atomic displacements. The operation
+records this criterion once in a shared Ackredit bibliography even for
+repeated calls. Equal run weighting and the contact fraction threshold
+are analysis choices. Supplying a correlation matrix to a graph analysis
+does not rerun the displacement calculation.
+
+The [measurement](../examples/measure_pdz2_motion.py) extends the four
+data uses and five software records of the sampling example. It uses
+7QCX for superposition, computes principal components
+([Pearson](https://doi.org/10.1080/14786440109462720)) and adds the
+[local stiffness](#local-stiffness) criterion, ElastNetMT and its GNM
+reference. The CPU path of MolSysMT's `least_rmsd_fit` uses a quaternion
+eigenproblem ([Horn](https://doi.org/10.1364/JOSAA.4.000629) and
+[Kearsley](https://doi.org/10.1107/S0108767388010128)). The public
+docstring names Kabsch. [MolSysMT #815](https://git.uibcdf.org/MolI/molsysmt/issues/815)
+tracks the discrepancy. Recheck the solver when changing provider
+versions or backends.
+
+The [community replay](../examples/compare_pdz2_motion.py) credits the
+SHA-256 identity of its edge table, the [community](#dynamic-communities)
+and [consensus](#community-consensus) methods and NetworkX. It reads no trajectory
+and executes no GNM. Use both [replay commands](pdz2_motion.md#reproduce)
+with `--bibtex` for the two stages of this study. The
+[tests](../tests/test_pdz2_motion.py) check the 16 records in
+`measure.bib` and the 10 in `communities.bib`, including branch exclusions.
+
 ## Local stiffness
 
 [Single-residue stiffness scans](violin_stiffness.md) credit

@@ -222,7 +222,7 @@ def test_invalid_frames_stop_before_any_summary(frames):
 
     def check(seen=None):
         return next(
-            frames.trajectory_rows(
+            frames.trajectory_runs(
                 {"time": times, "coordinates": xyz},
                 "control",
                 [0],

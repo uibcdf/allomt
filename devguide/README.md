@@ -98,6 +98,9 @@ on villin, Trp-cage and PDZ2. Check the input hashes and expected outcomes
 against the example and evidence tables.
 [Check PDZ2 sampling](pdz2_sampling.md) before comparing the two lysine
 distances across the free and peptide conditions in molecular dynamics.
+[Build motion networks](pdz2_motion.md) from the same runs. Compare
+signed displacements, the response to changing stiffness at Val9 and
+the community maps at fixed contacts.
 
 [Compare candidate and functional sites across homologs](site_coevolution.md)
 to examine covariation in sequences.

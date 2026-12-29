@@ -35,8 +35,12 @@ opposite changes in the pair correlation under two local interventions.
 villin frames and shows how equal sign counts in PDZ2 can conceal
 reversals within individual models. [#70](pdz2_sampling.md) finds opposite
 Cα distance shifts in the deposited NMR models and the simulations.
-The NZ shift for crystal starts depends on one run. A comparison of
-mechanical responses across independent runs remains open.
+The NZ shift for crystal starts depends on one run.
+[#71](pdz2_motion.md) finds a negative change in the mean signed
+displacement correlation in both starting families, while a static
+GNM reverses the NMR contrast at 7 Å. No unanimous community change
+has the same direction in both families. Stability of the aggregate
+maps across subsets of runs and functional validation remain open.
 The inventory below preserves the earlier baseline.
 
 ## Evidence at the decision
