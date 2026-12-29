@@ -132,6 +132,18 @@ NETWORK = {
     "doi": "10.1073/pnas.0810961106",
 }
 
+CURRENT_FLOW = {
+    "id": "doi:10.1021/acs.jctc.8b01197",
+    "type": "article",
+    "title": "Robust Determination of Protein Allosteric Signaling Pathways",
+    "authors": ["Botello-Smith, Wesley M.", "Luo, Yun"],
+    "journal": "Journal of Chemical Theory and Computation",
+    "year": 2019,
+    "volume": "15",
+    "pages": "2116--2126",
+    "doi": "10.1021/acs.jctc.8b01197",
+}
+
 VIOLIN = {
     "id": "doi:10.1063/5.0138175",
     "type": "article",

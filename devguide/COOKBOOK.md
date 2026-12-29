@@ -54,6 +54,15 @@ frame sets with the same edge frequencies and different joint support.
 PYTHONPATH=src python -B examples/check_communication_routes.py
 ```
 
+Next compare [two branches with a shared relay](communication_flow.md).
+The [five-node example](../examples/check_communication_flow.py) uses
+NetworkX and NumPy. Ranking by correlation product favors branch 1.
+Branch 2 carries 10/19 of the current. Equal weights give an even split.
+
+```bash
+PYTHONPATH=src python -B examples/check_communication_flow.py
+```
+
 | System and inputs | Workflow and evidence | Recipe |
 | --- | --- | --- |
 | Ethylbenzene, analytic provider-boundary control | Receives native pharmacophore features from a prepared chemical input. [Provider check](archive/first_scientific_workflow.md#provider-boundary-checks) | [Site to pharmacophore](../examples/site_to_pharmacophore.py) |

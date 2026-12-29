@@ -71,7 +71,14 @@ def _capture(provider, payload):
     return run.attribution.to_dict()
 
 
-def record(operation, *criteria, sources=(), graph_backend=None, gnm_type=None):
+def record(
+    operation,
+    *criteria,
+    sources=(),
+    graph_backend=None,
+    array_backend=None,
+    gnm_type=None,
+):
     """Build a detached record and isolate only the optional recorder boundary."""
     operation = f"allomt.{operation}"
     references = []
@@ -103,6 +110,8 @@ def record(operation, *criteria, sources=(), graph_backend=None, gnm_type=None):
 
     if graph_backend is not None and graph_backend is modules.get("networkx"):
         software(graph_backend, "NetworkX", "https://networkx.org")
+    if array_backend is not None and array_backend is modules.get("numpy"):
+        software(array_backend, "NumPy", "https://numpy.org")
     enm = modules.get("elastnetmt")
     if gnm_type is not None and gnm_type is getattr(enm, "GaussianNetworkModel", None):
         software(enm, "ElastNetMT", "https://github.com/uibcdf/elastnetmt")

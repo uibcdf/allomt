@@ -18,8 +18,14 @@ from ._references import (
     VIOLIN,
     WEIGHTED_MODULARITY,
 )
-from .communication import CommunicationModel, RouteStep, _contacts, _mapped_axis
-from .functional_modulation import _finite, _text
+from .communication import (
+    CommunicationModel,
+    RouteStep,
+    _contacts,
+    _correlation_threshold,
+    _mapped_axis,
+)
+from .functional_modulation import _text
 from .site_assessment import ReceptorContext, _atoms
 
 _Pair = tuple[int, int]
@@ -322,9 +328,7 @@ def compare_violin_communities(
         raise TypeError("supply a ReceptorContext")
     if not isinstance(models, Mapping) or not models:
         raise ValueError("supply at least one named communication model")
-    threshold = _finite(min_abs_correlation, "min_abs_correlation")
-    if not 0 <= threshold <= 1:
-        raise ValueError("min_abs_correlation must be between zero and one")
+    threshold = _correlation_threshold(min_abs_correlation)
     if not isinstance(tie_break, str) or tie_break not in ("first", "last"):
         raise ValueError("tie_break must be first or last")
 

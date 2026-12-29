@@ -5,9 +5,11 @@
 The [five defects](CAPABILITY_AUDIT.md#corrections-to-make-first) from the
 29 December audit have [regression cases and replay results](decision_boundaries.md).
 The [first scientific proposal](CAPABILITY_AUDIT.md#proposed-work-order) asks
-whether intermediates improve on a shared contact. A complementary test
-uses known populations to measure the effect of incomplete sampling on
-linkage forecasts. These proposals await a choice of the next increment.
+whether intermediates improve on a shared contact. The
+[five-node control](communication_flow.md) identifies an example where
+current and path ranking favor different intermediates. A complementary
+proposal uses known populations to measure the effect of incomplete
+sampling on linkage forecasts.
 
 [R15](DESIGN_DISCUSSION.md#r15--method-breadth-and-computing-cost-2026-12-27)
 moves the focus to methods that answer different questions. The
@@ -20,7 +22,8 @@ separates network rankings from simultaneous contact support. In
 the observed structural discrimination. The next question is whether
 a nominated intermediate improves a prediction on withheld evidence.
 Freeze alternatives and a baseline before evaluating independent
-samples. Compare against proximity, degree and a shared relay. Reserve
+samples. Compare flow, path and mask scores against proximity, degree
+and a shared relay. Reserve
 functional intervention data before making a causal interpretation.
 
 1. **Equilibrium linkage.** The [#55 forecast](ensemble_linkage.md) covers

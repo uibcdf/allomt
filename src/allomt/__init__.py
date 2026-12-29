@@ -62,6 +62,7 @@ from .communication import (
     RouteStep,
     compare_communication_routes,
 )
+from .communication_flow import CommunicationFlow, assess_communication_flow
 from .conformational_design import (
     ConformationalDesignEvidence,
     EvidenceMatch,
@@ -486,6 +487,7 @@ __all__ = [
     "CardsTrajectory",
     "CommunicationAnalysis",
     "CommunicationConfiguration",
+    "CommunicationFlow",
     "CommunicationModel",
     "CommunicationRoute",
     "CommunityChange",
@@ -709,6 +711,7 @@ __all__ = [
     "analyze_cards",
     "assess_assembly_function",
     "assess_cards_sampling",
+    "assess_communication_flow",
     "assess_functional_dose_profile",
     "assess_functional_modulation",
     "assess_paired_functional_dose_profile",

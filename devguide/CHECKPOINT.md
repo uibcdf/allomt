@@ -1,5 +1,11 @@
 # AlloMT development checkpoint
 
+**2026-12-29 · [Current through competing branches](communication_flow.md).**
+[#82](archive/communication_flow.md) adds a single-pair current calculation.
+The five-node control ranks the path through 1 first by product while
+2 carries 10/19 of the current. Both branches share a final edge with
+unit current. Independent molecular discrimination remains open.
+
 **2026-12-29 · [Decision boundaries](decision_boundaries.md).**
 The fixes for #77–#81 preserve equal contact frequencies and reciprocal
 Kd ratios, reject ambiguous path and exposure order and exclude Boolean
@@ -289,6 +295,7 @@ Compare the [pending proposals](pending_proposals/README.md) and
 | [#69 · Fixed reporters](conformer_stiffness.md) and [#70 · Trajectory sampling](pdz2_sampling.md) checked on PDZ2 | Preserve the input checks, run boundaries and distinct starting families in [#71](pdz2_motion.md). | Keep the opposite Cα distance shifts in the NMR deposits and simulations in view. |
 | [#71 · PDZ2 motion](pdz2_motion.md), [#72 · Withheld runs](pdz2_holdout.md) and [#74 · Balanced splits](pdz2_contrast.md) checked on 40 runs | Retain signed motion for descriptive comparisons. Defer residue ranking. | Revisit with independent functional data. |
 | [#75 · Three-site linkage](three_site_linkage.md) and [competing paths](communication_routes.md) checked on controls | Look for site-resolved occupancies and a held-out conditional cycle. For paths, freeze alternatives before testing independent observations. | Record the gain over a pairwise model or a shared relay for the corresponding observable. |
+| [#82 · Pair-specific currents](communication_flow.md) checked on controls | Specify a remote observation independent of the scored contacts and a replicate split. | Compare intermediates nominated by flow, path ranking and masking to proximity, degree and the shared contact at matched coverage. |
 | [#41 · Paused](pending_proposals/aurora_a_partner.md#r15-pause) | Preserve the [two controls](trace_control.md#reproduction), panels and experimental mask. | Resume with a discriminating observable or independent evidence. |
 | [#42 · Protein comparison complete](archive/ttr_protein_alternates.md) | [Replay the 24 changes](ttr_protein_alternates.md#reproduce) against the four ligand positions. | For interface recovery, report the reference size per side and any tie spanning the rank cutoff. |
 | [#3 · Continuing design discussion](https://git.uibcdf.org/MolI/allomt/issues/3) | For the proposed uncertainty study, look for experiment identifiers linking the four observations within each independent replicate. | Specify the endpoint, the acceptable error and the smallest useful gain over the control before scoring. [Open question Q02](DESIGN_QUESTIONS.md#q02--functional-reference-and-modulation-direction) |

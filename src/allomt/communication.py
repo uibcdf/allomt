@@ -159,6 +159,13 @@ def _aligned_axis(model, reference):
     return atoms, aligned
 
 
+def _correlation_threshold(value):
+    threshold = _finite(value, "min_abs_correlation")
+    if not 0.0 <= threshold <= 1.0:
+        raise ValueError("min_abs_correlation must be between zero and one")
+    return threshold
+
+
 def _contact_step(atoms, forward, reverse, threshold):
     if any(isinstance(x, bool) or not isinstance(x, Real) for x in (forward, reverse)):
         raise ValueError("contact correlations must be real numbers")
@@ -384,9 +391,7 @@ def compare_communication_routes(
     limit = _index(max_paths, "max_paths")
     if not limit:
         raise ValueError("max_paths must be positive")
-    min_abs_correlation = _finite(min_abs_correlation, "min_abs_correlation")
-    if not 0.0 <= min_abs_correlation <= 1.0:
-        raise ValueError("min_abs_correlation must be between zero and one")
+    min_abs_correlation = _correlation_threshold(min_abs_correlation)
 
     groups = reference.atom_groups
     site = _atoms(site_atoms, "site_atoms", len(groups))

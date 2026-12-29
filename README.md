@@ -154,6 +154,11 @@ residue routes and test a route-specific perturbation in the model.
 The [four-residue example](devguide/communication_routes.md) checks
 rerouting and shows how contacts with identical frequencies can yield
 opposite conclusions about the presence of an entire path.
+Use `assess_communication_flow` to measure how unit current divides
+among contacts between two residue representatives. In the
+[five-residue example](devguide/communication_flow.md) the branch with
+more current differs from the one with the largest correlation product.
+
 [AlloMT #2](https://git.uibcdf.org/MolI/allomt/issues/2) ·
 [Usage and validation](devguide/archive/first_scientific_workflow.md#using-the-site-assessment) ·
 [Site prioritization](devguide/archive/first_scientific_workflow.md#prioritizing-sites-for-a-functional-region) ·

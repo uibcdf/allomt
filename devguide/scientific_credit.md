@@ -66,10 +66,18 @@ can read the saved JSON and use `ackredit.Attribution.from_dict` on the
 | [Thermodynamic cycle](thermodynamic_coupling.md) | [Fenton (2008)](https://doi.org/10.1016/j.tibs.2008.05.009) for evaluating linkage across four complexes. |
 | [Three-site linkage](three_site_linkage.md) | Both operations credit [Kaihnsa et al. (2020)](https://doi.org/10.1007/s00285-020-01540-8) for the factorization and inversion of microstate weights. Only `assess_three_site_linkage` adds [Fenton (2008)](https://doi.org/10.1016/j.tibs.2008.05.009) for the conditional four-state cycles. |
 | [Communication routes](../src/allomt/communication.py) | [Sethi and colleagues (2009)](https://doi.org/10.1073/pnas.0810961106) for contact networks weighted by correlation. Requests for multiple paths also credit [Van Wart and colleagues (2014)](https://doi.org/10.1021/ct4008603) for considering alternative routes. |
+| [Communication flow](communication_flow.md) | [Botello-Smith and Luo (2019)](https://doi.org/10.1021/acs.jctc.8b01197) for absolute contact correlations as conductances and, for a connected pair, the edge currents in Eq. 2. |
 
 The route operation uses the supplied graph backend. When NetworkX performs
 the search its version is recorded as `executed_software`. WISP's paper
 describes a scientific criterion. Its implementation is never invoked here.
+
+Run `PYTHONPATH=src python -B examples/check_communication_flow.py --bibtex`
+to compare route and flow credit in one session. Flow records NetworkX
+for connectivity and NumPy only for an executed solve. The synthetic
+control uses no external data. The [tests](../tests/test_communication_flow.py)
+check that each result retains only its own criteria and software, including
+the case where the target is unreachable.
 
 Run `PYTHONPATH=src python -B examples/compare_three_site_linkage.py --bibtex`
 for the two thermodynamic references. The prediction sets the three-site
