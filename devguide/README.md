@@ -91,6 +91,8 @@ control and inspect split residues. The [violin model review](research/violin_mo
 describes the kinase studies behind the analysis.
 [Check community stability](violin_consensus.md) across settings,
 tie orders and replicates and inspect which changes agree in direction.
+[Perturb one residue at a time](violin_stiffness.md) and compare
+membership changes with the underlying signed correlations.
 
 [Compare candidate and functional sites across homologs](site_coevolution.md)
 to examine covariation in sequences.

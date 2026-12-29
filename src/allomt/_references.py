@@ -146,6 +146,29 @@ WEIGHTED_MODULARITY = {
     "doi": "10.1103/PhysRevE.70.056131",
 }
 
+RESIDUE_STIFFNESS = {
+    "id": "doi:10.1371/journal.pbio.1001651",
+    "type": "article",
+    "title": "Modulation of Global Low-Frequency Motions Underlies Allosteric "
+    "Regulation: Demonstration in CRP/FNR Family Transcription Factors",
+    "authors": [
+        "Rodgers, Thomas L.",
+        "Townsend, Philip D.",
+        "Burnell, David",
+        "Jones, Matthew L.",
+        "Richards, Shane A.",
+        "McLeish, Tom C. B.",
+        "Pohl, Ehmke",
+        "Wilson, Mark R.",
+        "Cann, Martin J.",
+    ],
+    "journal": "PLoS Biology",
+    "year": 2013,
+    "volume": "11",
+    "pages": "e1001651",
+    "doi": "10.1371/journal.pbio.1001651",
+}
+
 CONSENSUS_INDEX = {
     "id": "doi:10.1023/a:1023949509487",
     "type": "article",

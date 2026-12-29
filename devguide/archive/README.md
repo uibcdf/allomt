@@ -4,7 +4,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 
 <!-- generated: devguide_index -->
 
-### Resolved (61)
+### Resolved (62)
 
 - [`a2a_minigs.md`](a2a_minigs.md) — [#45](https://git.uibcdf.org/MolI/allomt/issues/45) — Test a remote agonist site after adding mobile mini-Gs to two A2A receptor copies. *(resolved, reproduced)*
 - [`allosteric_dose_selectivity.md`](allosteric_dose_selectivity.md) — [#10](https://github.com/uibcdf/allomt/issues/10) — Select tested modulator concentrations against target and comparator receptor objectives. *(resolved, reproduced)*
@@ -67,5 +67,6 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`two_state_exchange.md`](two_state_exchange.md) — [#58](https://git.uibcdf.org/MolI/allomt/issues/58) — Compare stationary populations and relaxation times from paired two-state rates. *(resolved, reproduced)*
 - [`violin_communities.md`](violin_communities.md) — [#66](https://git.uibcdf.org/MolI/allomt/issues/66) — Compare dynamic communities and bridging residues against contact-only controls. *(resolved, reproduced)*
 - [`violin_consensus.md`](violin_consensus.md) — [#67](https://git.uibcdf.org/MolI/allomt/issues/67) — Measure consensus and sensitivity of violin community assignments. *(resolved, reproduced)*
+- [`violin_stiffness.md`](violin_stiffness.md) — [#68](https://git.uibcdf.org/MolI/allomt/issues/68) — Test community changes under single-residue spring perturbations. *(resolved, reproduced)*
 
 <!-- /generated -->

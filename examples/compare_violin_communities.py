@@ -57,12 +57,11 @@ def controls(tie_break="first"):
     )
 
 
-def villin_models(path):
-    """Use one stored frame. The two cutoffs are alternative model settings."""
+def villin_system(path):
+    """Read frame zero on the checked MolSysMT atom axis."""
     with path.open("rb") as stream:
         if hashlib.file_digest(stream, "sha256").hexdigest() != VILLIN:
             raise ValueError("expected the pinned MolSysMT villin trajectory")
-    import elastnetmt as enm
     import molsysmt as msm
 
     system = msm.convert(str(path), to_form="molsysmt.MolSys", structure_indices=0)
@@ -70,6 +69,15 @@ def villin_models(path):
     receptor = allomt.ReceptorContext(
         f"{path.name} sha256 {VILLIN}", "villin, frame 0", groups
     )
+    return system, receptor
+
+
+def villin_models(path):
+    """Use one stored frame. The two cutoffs are alternative model settings."""
+    import elastnetmt as enm
+    import molsysmt as msm
+
+    system, receptor = villin_system(path)
     models, credits = {}, []
     for cutoff in ("7 angstrom", "8 angstrom"):
         model = enm.GaussianNetworkModel(

@@ -357,18 +357,26 @@ def compare_violin_communities(
         prepared[label] = tuple(edges[e] for e in sorted(edges))
 
     configurations = []
+    controls = {}
     for label, model in models.items():
         atoms, aligned = axes[label]
         contacts = prepared[label]
-        weighted, control = (
-            _community_map(
-                _graph(nodes, contacts, graph_backend, weighted=use_weights),
+        weighted = _community_map(
+            _graph(nodes, contacts, graph_backend, weighted=True),
+            graph_backend,
+            tie_break,
+            representatives,
+        )
+        # A fixed physical topology has the same immutable unit-weight map
+        # for every perturbation in this call, including filtered contacts.
+        topology = tuple(step.atoms for step in contacts)
+        if topology not in controls:
+            controls[topology] = _community_map(
+                _graph(nodes, contacts, graph_backend, weighted=False),
                 graph_backend,
                 tie_break,
                 representatives,
             )
-            for use_weights in (True, False)
-        )
         configurations.append(
             ViolinConfiguration(
                 label,
@@ -377,7 +385,7 @@ def compare_violin_communities(
                 model.provenance,
                 contacts,
                 weighted,
-                control,
+                controls[topology],
             )
         )
 

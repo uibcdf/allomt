@@ -170,6 +170,9 @@ The [violin model controls](devguide/violin_communities.md) check contact
 topology, edge ties and sensitivity to the elastic network cutoff.
 Use `assess_violin_consensus` to [find stable groups](devguide/violin_consensus.md)
 and distinguish the effects of parameters, tie order and replicate.
+Use `scan_violin_stiffness` to [change springs around one residue](devguide/violin_stiffness.md)
+and inspect changes in community membership and signed motion correlations
+outside the affected contacts.
 
 Use `assess_site_coevolution` to compare positions in a candidate site
 with a functional region across homologs. [Sequence controls](devguide/site_coevolution.md)

@@ -1,5 +1,14 @@
 # AlloMT development checkpoint
 
+**2026-12-28 · Local stiffness.**
+[#68](violin_stiffness.md) scales existing springs around one residue
+and compares the resulting communities at fixed contact topology.
+On the saved villin geometry, Leu42 and Ser43 join after either doubling
+the weights at Phe58 or halving them at Lys70. Their correlation decreases
+in the first case and increases in the second. The
+[example](../examples/scan_violin_stiffness.py) includes a separate
+check of perturbation magnitude.
+
 **2026-12-28 · Community stability.**
 [#67](violin_consensus.md) separates changes in setting, edge order
 and replicate in controlled examples. On the same villin frame,
@@ -209,6 +218,7 @@ Compare the [pending proposals](pending_proposals/README.md) and
 | [#65 · Sequence covariation](site_coevolution.md) verified on controls | Keep evolutionary and [community evidence](research/violin_model.md) separate. | Compare against independent functional outcomes and check shared ancestry and spatial proximity. |
 | [#66 · Violin model](violin_communities.md) checked on controls and one GNM geometry | Fix node identities, contact criteria and tie rules before testing matched conditions. | Compare changes across independent replicas and contact controls before attributing differences to a perturbation. |
 | [#67 · Community stability](violin_consensus.md) checked on crossed controls and one GNM geometry | Select matched, independently sampled replicates with common node axes. | Check coverage, disagreement within each condition and the direction of paired changes against a functional readout. |
+| [#68 · Local stiffness](violin_stiffness.md) checked on a three-node path and one GNM geometry | Specify intervention strengths and reporter pairs before examining the contrast. | Check signed correlations, shared endpoints and sensitivity to perturbation size before interpreting a change in membership. |
 | [#41 · Paused](pending_proposals/aurora_a_partner.md#r15-pause) | Preserve the [two controls](trace_control.md#reproduction), panels and experimental mask. | Resume with a discriminating observable or independent evidence. |
 | [#42 · Protein comparison complete](archive/ttr_protein_alternates.md) | [Replay the 24 changes](ttr_protein_alternates.md#reproduce) against the four ligand positions. | For interface recovery, report the reference size per side and any tie spanning the rank cutoff. |
 | [#3 · Continuing design discussion](https://git.uibcdf.org/MolI/allomt/issues/3) | For the proposed uncertainty study, look for experiment identifiers linking the four observations within each independent replicate. | Specify the endpoint, the acceptable error and the smallest useful gain over the control before scoring. [Open question Q02](DESIGN_QUESTIONS.md#q02--functional-reference-and-modulation-direction) |
@@ -236,8 +246,8 @@ minimum gain and method for estimating uncertainty remain open.
 
 ## What changed since December 5
 
-The [capability guide](CAPABILITIES.md) maps 66 public functions to their
-inputs and outputs. The [cookbook](COOKBOOK.md) covers 69 runnable examples.
+The [capability guide](CAPABILITIES.md) maps 67 public functions to their
+inputs and outputs. The [cookbook](COOKBOOK.md) covers 70 runnable examples.
 Start with the [component boundaries](COMPONENT_RESPONSIBILITIES.md) when a
 case needs structural, binding or state data from another package.
 

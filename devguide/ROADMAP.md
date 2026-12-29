@@ -35,7 +35,9 @@ The detailed choices remain open to evidence.
    with conservation, distance and lineage controls before assessing a
    family. [#66](violin_communities.md) tests the [violin model](research/violin_model.md)
    against a contact-only baseline. [#67](violin_consensus.md) detects
-   parameter, replicate and tie sensitivity in controls. Use independent
+   parameter, replicate and tie sensitivity in controls. [#68](violin_stiffness.md)
+   compares local stiffness changes against uniform scaling and fixed
+   contact controls. Preserve the signed reporter response. Use independent
    samples to compare within-condition variability with matched changes
    between conditions before interpreting a molecular perturbation.
 5. **Transfer across mechanisms.** Choose small, independent systems by

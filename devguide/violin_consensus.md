@@ -5,6 +5,8 @@ a parameter, a tie rule or a replicate? [AlloMT #67](https://git.uibcdf.org/MolI
 takes the selected partitions from [violin comparisons](violin_communities.md).
 It measures agreement separately for the correlation graph and the
 unit-contact control. All counts and fractions are dimensionless.
+The [local stiffness scan](violin_stiffness.md) applies these comparisons
+to the effect of reweighting the springs incident on one residue.
 
 ## Start with two tie orders
 

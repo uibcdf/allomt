@@ -151,6 +151,24 @@ builds the inputs and assesses consensus in a shared application session.
 Run `PYTHONPATH=src python -B examples/assess_violin_consensus.py --bibtex`
 and add `--villin "$ALLOMT_VILLIN_H5"` for the GNM calculation.
 
+## Local stiffness
+
+[Single-residue stiffness scans](violin_stiffness.md) credit
+[Rodgers and colleagues (2013)](https://doi.org/10.1371/journal.pbio.1001651)
+for varying the weights of springs incident on a selected residue.
+The GNM community response and outside-pair comparisons are AlloMT
+choices. The scan records the actual ElastNetMT version as executed
+software for its public GaussianNetworkModel. Each evaluation keeps
+the provider's own attribution for the all-mode correlation calculation.
+The synthetic test provider earns no ElastNetMT credit.
+
+The [example](../examples/scan_violin_stiffness.py) uses a shared
+application session with both clients enabled. The provider contributes
+the GNM reference. The graph and consensus steps contribute their own
+methods and NetworkX. The fixture is identified by its source, frame
+and digest. No measurement DOI is inferred from the method paper.
+Use `--bibtex` to inspect the combined references.
+
 ## Criteria in earlier operations
 
 | Operation | Scope of credit |

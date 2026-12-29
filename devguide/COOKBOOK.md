@@ -102,6 +102,11 @@ using a crossed panel of eight analyses. The [villin replay](violin_consensus.md
 separates cutoff sensitivity from tie order on a single sample. Pass
 `--villin "$ALLOMT_VILLIN_H5"` and optionally `--bibtex`.
 
+[Scan single-residue perturbations](../examples/scan_violin_stiffness.py)
+with `--villin "$ALLOMT_VILLIN_H5"`. Inspect the [analytical control and
+villin observations](violin_stiffness.md) for changes outside the modified
+springs. Use `--sensitivity` to repeat with smaller changes in stiffness.
+
 [Compare site covariation](../examples/compare_site_coevolution.py)
 across synthetic alignments. The [sequence controls](site_coevolution.md#what-the-controls-show)
 isolate redundant rows and show why a shared lineage can remain
