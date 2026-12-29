@@ -250,6 +250,7 @@ from .mutation_sensitivity import (
     VariantInterventionResponse,
     assess_mutation_sensitivity,
 )
+from .pair_variation import PairMapSample, PairVariation, compare_pair_variation
 from .pose_evaluation import (
     CandidatePose,
     PoseEvaluation,
@@ -582,6 +583,8 @@ __all__ = [
     "MutationRescue",
     "MutationSensitivity",
     "PairDisagreement",
+    "PairMapSample",
+    "PairVariation",
     "PairedRank",
     "PairedRankComparison",
     "PairedFunctionalEffect",
@@ -721,6 +724,7 @@ __all__ = [
     "compare_ensemble_routes",
     "compare_ensemble_site_availability",
     "compare_mutation_modulation",
+    "compare_pair_variation",
     "compare_reporter_dependence",
     "compare_response_scales",
     "compare_site_motion",

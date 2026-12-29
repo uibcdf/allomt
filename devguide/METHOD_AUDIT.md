@@ -43,8 +43,13 @@ has the same direction in both families. [#72](pdz2_holdout.md)
 withholds five runs per system. Only one weighted community change
 recurs unanimously, with NMR starts and separate contact sets.
 The relative strength of the Val9 effect depends on the cutoff even
-against a geometry-matched control. Compare within-condition variability
-and independent functional measurements before ranking methods.
+against a geometry-matched control. [#74](pdz2_contrast.md) compares
+the condition shift with within-condition variability. The shift
+exceeds that baseline in all six signed comparisons and ten of 24
+community comparisons across the same pairs. These dependent tests
+cannot rank functional accuracy. The [next experiment](ROADMAP.md#current-scientific-priorities)
+would ask whether a third ligand changes thermodynamic coupling
+between the other two.
 The inventory below preserves the earlier baseline.
 
 ## Evidence at the decision

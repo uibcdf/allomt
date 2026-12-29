@@ -103,6 +103,9 @@ signed displacements, the response to changing stiffness at Val9 and
 the community maps at fixed contacts.
 [Withhold complete runs](pdz2_holdout.md) to test which changes recur
 and compare the effect of perturbing Val9 against other residues.
+[Compare within-condition variation with the peptide contrast](pdz2_contrast.md)
+before and after assigning communities. Replay all 84 comparisons
+from portable tables.
 
 [Compare candidate and functional sites across homologs](site_coevolution.md)
 to examine covariation in sequences.

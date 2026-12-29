@@ -167,6 +167,22 @@ python -B -S examples/summarize_pdz2_holdout.py devguide/validation/pdz2_holdout
 The [full replay](pdz2_holdout.md#reproduce) also regenerates the
 partitions and compares Val9 with a control on the same geometry.
 
+### PDZ2 variation within conditions
+
+Start with a [sign reversal](pdz2_contrast.md#compare-four-maps).
+The [test cases](pdz2_contrast.md#test-cases) cover pairing, contact
+selection, sensitivity to tie order and a single reporter. Recompute
+the comparison and the exhaustive Lys38–Lys72 counts from saved tables.
+
+```bash
+work=$(mktemp -d)
+PYTHONPATH=src:examples python -B -S examples/compare_pdz2_contrast.py devguide/validation "$work/scores"
+cat "$work/scores/reporter.csv"
+```
+
+See the [full replay](pdz2_contrast.md#reproduce) to rebuild the
+motion and partition tables and recover each stage's bibliography.
+
 ### Other assays and conformational observations
 
 [Compare site covariation](../examples/compare_site_coevolution.py)

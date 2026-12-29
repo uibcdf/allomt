@@ -47,6 +47,45 @@ RELAXATION = {
     "28.06%3A_The_Rate_Constants_of_a_Reversible_Reaction_Can_Be_Determined_Using_Relaxation_Techniques",
 }
 
+SPLIT_DISTANCE = {
+    "id": "doi:10.1016/j.neuroimage.2015.12.012",
+    "type": "article",
+    "title": "Reliability of dissimilarity measures for multi-voxel pattern analysis",
+    "authors": [
+        "Walther, Alexander",
+        "Nili, Hamed",
+        "Ejaz, Naveed",
+        "Alink, Arjen",
+        "Kriegeskorte, Nikolaus",
+        "Diedrichsen, Jörn",
+    ],
+    "journal": "NeuroImage",
+    "year": 2016,
+    "volume": "137",
+    "pages": "188--200",
+    "doi": "10.1016/j.neuroimage.2015.12.012",
+}
+
+MEAN_SPLIT_DISTANCE = {
+    "id": "doi:10.51628/001c.27664",
+    "type": "article",
+    "title": "Comparing representational geometries using whitened unbiased-distance-matrix similarity",
+    "authors": [
+        "Diedrichsen, Jörn",
+        "Berlot, Eva",
+        "Mur, Marieke",
+        "Schütt, Heiko H.",
+        "Shahbazi, Mahdiyar",
+        "Kriegeskorte, Nikolaus",
+    ],
+    "journal": "Neurons, Behavior, Data Analysis, and Theory",
+    "year": 2021,
+    "volume": "5",
+    "number": "3",
+    "pages": "1--31",
+    "doi": "10.51628/001c.27664",
+}
+
 DISPLACEMENT_CORRELATION = {
     "id": "doi:10.1002/prot.340110305",
     "type": "article",

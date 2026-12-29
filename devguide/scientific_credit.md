@@ -238,6 +238,31 @@ add no new method or executed provider. The [consensus tests](../tests/test_viol
 and [molecular controls](../tests/test_pdz2_holdout.py) check these
 distinctions.
 
+## Pair variation
+
+[`compare_pair_variation`](pdz2_contrast.md#reading-the-result) records
+[Walther et al. (2016), Eq. 8](https://doi.org/10.1016/j.neuroimage.2015.12.012)
+for the product of split contrasts and
+[Diedrichsen et al. (2021), Eq. 5](https://doi.org/10.51628/001c.27664)
+for the squared Euclidean estimate normalized by the number of
+features. AlloMT uses atom pairs as features, retains both assignments
+of the peptide samples and averages the estimates. The operation
+performs no whitening or covariance weighting. The
+[analytical controls](../tests/test_pair_variation.py) check offline
+metadata, failed comparisons and deduplication in a shared session.
+
+The [PDZ2 replay](pdz2_contrast.md#reproduce) keeps three bibliographies.
+
+| File | Distinct records | Scope |
+| --- | ---: | --- |
+| `motion.bib` | 13 | [Coordinate and displacement work](#pdz2-motion-networks) with the original data, fit, PCA and executed software. No stiffness scan. |
+| `partitions.bib` | 8 | SHA-256 of the signed samples, six [community methods](#dynamic-communities) and NetworkX. No consensus analysis. |
+| `contrast.bib` | 6 | Both distance references and the SHA-256 identities of four input tables from #71, #72 and #74. No coordinate or graph calculation. |
+
+The [replay tests](../tests/test_pdz2_contrast.py) check method and
+software exclusions at each step. Split choices, frozen masks and
+enumeration of the lysine comparisons are local study decisions.
+
 ## Local stiffness
 
 [Single-residue stiffness scans](violin_stiffness.md) credit

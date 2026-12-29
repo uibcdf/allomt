@@ -186,6 +186,9 @@ communities in every map.
 Use `ViolinConsensus.replication` to check whether changes recur
 on [withheld simulations](devguide/pdz2_holdout.md). The example also
 compares each Val9 perturbation with one at a geometrically similar site.
+Use `compare_pair_variation` to [compare free and peptide maps](devguide/pdz2_contrast.md)
+against differences between samples of the same condition. The example
+checks signed motion, magnitudes and community membership on the same pairs.
 
 Use `assess_site_coevolution` to compare positions in a candidate site
 with a functional region across homologs. [Sequence controls](devguide/site_coevolution.md)

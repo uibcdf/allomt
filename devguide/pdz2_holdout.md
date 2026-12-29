@@ -266,7 +266,6 @@ stored memberships, without comparing community numbers across rows.
 Treat the weighted community changes as exploratory. The split is
 deterministic, the settings share inputs and each map summarizes five
 runs. This analysis cannot establish significance, equilibrium or
-a functional effect of Val9. Before prioritizing residues, compare
-within-condition variation with the free-to-peptide contrast across
-additional balanced splits. Test whether continuous pair correlations
-retain more information than a binary community assignment.
+a functional effect of Val9. The [balanced comparisons in #74](pdz2_contrast.md)
+test how often the free-to-peptide difference exceeds variation within
+each condition for continuous correlations and community assignments.

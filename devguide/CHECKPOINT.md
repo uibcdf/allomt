@@ -1,5 +1,13 @@
 # AlloMT development checkpoint
 
+**2026-12-29 · PDZ2 variation within each condition.**
+[#74](pdz2_contrast.md) compares the same 4,560 pairs across three
+splits per starting family. The between-condition difference exceeds
+the mean within-condition difference for all six continuous maps
+at both signed and absolute scales. This holds for 10 of 24 community
+comparisons. The [portable replay](pdz2_contrast.md#reproduce) also
+checks 31,752 assignments per family for Lys38–Lys72.
+
 **2026-12-29 · PDZ2 withheld runs and matched perturbations.**
 [#72](pdz2_holdout.md) reserves five of ten simulations per system.
 Under frozen contacts none of 16 unanimous changes for crystal starts
@@ -254,7 +262,7 @@ Compare the [pending proposals](pending_proposals/README.md) and
 | [#67 · Community stability](violin_consensus.md) checked on crossed controls and one GNM geometry | Select matched, independently sampled replicates with common node axes. | Check coverage, disagreement within each condition and the direction of paired changes against a functional readout. |
 | [#68 · Local stiffness](violin_stiffness.md) checked on a three-node path and one GNM geometry | Specify intervention strengths and reporter pairs before examining the contrast. | Check signed correlations, shared endpoints and sensitivity to perturbation size before interpreting a change in membership. |
 | [#69 · Fixed reporters](conformer_stiffness.md) and [#70 · Trajectory sampling](pdz2_sampling.md) checked on PDZ2 | Preserve the input checks, run boundaries and distinct starting families in [#71](pdz2_motion.md). | Keep the opposite Cα distance shifts in the NMR deposits and simulations in view. |
-| [#71 · PDZ2 motion](pdz2_motion.md) and [#72 · Withheld runs](pdz2_holdout.md) checked on 40 runs and 80 snapshots | Compare within-condition variability with condition changes across additional balanced splits. | Check continuous correlations alongside binary assignments. Retain contact controls and test sensitivity to the alignment. |
+| [#71 · PDZ2 motion](pdz2_motion.md), [#72 · Withheld runs](pdz2_holdout.md) and [#74 · Balanced splits](pdz2_contrast.md) checked on 40 runs | Retain signed motion for descriptive comparisons. Defer residue ranking. | Revisit with independent functional data. Next explore [cooperativity at three sites](ROADMAP.md#current-scientific-priorities) on analytical controls. |
 | [#41 · Paused](pending_proposals/aurora_a_partner.md#r15-pause) | Preserve the [two controls](trace_control.md#reproduction), panels and experimental mask. | Resume with a discriminating observable or independent evidence. |
 | [#42 · Protein comparison complete](archive/ttr_protein_alternates.md) | [Replay the 24 changes](ttr_protein_alternates.md#reproduce) against the four ligand positions. | For interface recovery, report the reference size per side and any tie spanning the rank cutoff. |
 | [#3 · Continuing design discussion](https://git.uibcdf.org/MolI/allomt/issues/3) | For the proposed uncertainty study, look for experiment identifiers linking the four observations within each independent replicate. | Specify the endpoint, the acceptable error and the smallest useful gain over the control before scoring. [Open question Q02](DESIGN_QUESTIONS.md#q02--functional-reference-and-modulation-direction) |

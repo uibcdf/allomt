@@ -7,6 +7,15 @@ moves the focus to methods that answer different questions. The
 [implementation audit](METHOD_AUDIT.md) motivates this working order.
 The detailed choices remain open to evidence.
 
+**Next proposed experiment after [#74](pdz2_contrast.md).** Return to
+thermodynamic cooperativity. Can occupying a third site alter coupling
+between two others? Start with eight synthetic occupancy states and
+hold each two-site coupling with the third site empty fixed. Change
+only the weight of the triply occupied state. Check whether the inferred
+change agrees from all three choices of conditioning site and vanishes
+for a purely pairwise model. This would extend the [two-ligand
+comparison](thermodynamic_coupling.md) without a new simulation.
+
 1. **Equilibrium linkage.** The [#55 forecast](ensemble_linkage.md) covers
    the [five controls](METHOD_AUDIT.md#five-controls), opposite probe
    preferences and redistribution with no affinity change. Analytical
@@ -43,9 +52,11 @@ The detailed choices remain open to evidence.
    and between-run variation. [#71](pdz2_motion.md) compares signed MD
    motion, local stiffness and communities on shared contacts.
    [#72](pdz2_holdout.md) tests a disjoint split, contact support
-   and matched perturbations. Compare within-condition variation
-   with the condition contrast across balanced subsets. Check whether
-   continuous motion correlations are more stable than pair membership.
+   and matched perturbations. [#74](pdz2_contrast.md) finds a consistent
+   whole-map excess for continuous correlations across three balanced
+   splits per starting family. Pair membership is sensitive to the
+   split and tie order. Defer further PDZ2 work until an independent
+   observation can test a specific prediction.
 5. **Transfer across mechanisms.** Choose small, independent systems by
    the evidence they offer for these contrasts. Score each observable
    against its own baseline. Keep mutation, assembly, evolutionary and
