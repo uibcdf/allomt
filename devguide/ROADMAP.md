@@ -41,9 +41,11 @@ The detailed choices remain open to evidence.
    responses across NMR models. [#70](pdz2_sampling.md) verifies the
    run boundaries for four PDZ2 trajectories and measures within-run
    and between-run variation. [#71](pdz2_motion.md) compares signed MD
-   motion, local stiffness and communities on shared contacts. Test
-   community changes on held-out runs, vary contact support and compare
-   the local response with matched sites before ranking methods.
+   motion, local stiffness and communities on shared contacts.
+   [#72](pdz2_holdout.md) tests a disjoint split, contact support
+   and matched perturbations. Compare within-condition variation
+   with the condition contrast across balanced subsets. Check whether
+   continuous motion correlations are more stable than pair membership.
 5. **Transfer across mechanisms.** Choose small, independent systems by
    the evidence they offer for these contrasts. Score each observable
    against its own baseline. Keep mutation, assembly, evolutionary and

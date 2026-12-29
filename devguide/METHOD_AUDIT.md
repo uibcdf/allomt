@@ -39,8 +39,12 @@ The NZ shift for crystal starts depends on one run.
 [#71](pdz2_motion.md) finds a negative change in the mean signed
 displacement correlation in both starting families, while a static
 GNM reverses the NMR contrast at 7 Å. No unanimous community change
-has the same direction in both families. Stability of the aggregate
-maps across subsets of runs and functional validation remain open.
+has the same direction in both families. [#72](pdz2_holdout.md)
+withholds five runs per system. Only one weighted community change
+recurs unanimously, with NMR starts and separate contact sets.
+The relative strength of the Val9 effect depends on the cutoff even
+against a geometry-matched control. Compare within-condition variability
+and independent functional measurements before ranking methods.
 The inventory below preserves the earlier baseline.
 
 ## Evidence at the decision

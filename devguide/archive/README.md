@@ -4,7 +4,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 
 <!-- generated: devguide_index -->
 
-### Resolved (65)
+### Resolved (66)
 
 - [`a2a_minigs.md`](a2a_minigs.md) — [#45](https://git.uibcdf.org/MolI/allomt/issues/45) — Test a remote agonist site after adding mobile mini-Gs to two A2A receptor copies. *(resolved, reproduced)*
 - [`allosteric_dose_selectivity.md`](allosteric_dose_selectivity.md) — [#10](https://github.com/uibcdf/allomt/issues/10) — Select tested modulator concentrations against target and comparator receptor objectives. *(resolved, reproduced)*
@@ -45,6 +45,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`mutation_rescue.md`](mutation_rescue.md) — [#14](https://github.com/uibcdf/allomt/issues/14) — Assess functional recovery in an exact double-mutant cycle. *(resolved, reproduced)*
 - [`mutation_sensitivity.md`](mutation_sensitivity.md) — [#15](https://github.com/uibcdf/allomt/issues/15) — Test for reduced allosteric sensitivity with matched probe-function controls. *(resolved, reproduced)*
 - [`occupied_site_route_panel.md`](occupied_site_route_panel.md) — [#24](https://github.com/uibcdf/allomt/issues/24) — Test route discrimination among experimentally occupied allosteric pockets. *(resolved, reproduced)*
+- [`pdz2_holdout.md`](pdz2_holdout.md) — [#72](https://git.uibcdf.org/MolI/allomt/issues/72) — Test PDZ2 community changes on withheld runs and compare Val9 with geometry-matched controls. *(resolved, reproduced)*
 - [`pdz2_motion.md`](pdz2_motion.md) — [#71](https://git.uibcdf.org/MolI/allomt/issues/71) — Compare PDZ2 motion networks, contact controls and the response to a local change in stiffness. *(resolved, reproduced)*
 - [`pdz2_sampling.md`](pdz2_sampling.md) — [#70](https://git.uibcdf.org/MolI/allomt/issues/70) — Verify PDZ2 trajectory boundaries and sampling of the two lysine reporters. *(resolved, reproduced)*
 - [`pdz3_partner.md`](pdz3_partner.md) — [#43](https://git.uibcdf.org/MolI/allomt/issues/43) — Separate atom coverage from the mobile peptide effect in the PSD-95 PDZ3 mutation panel. *(resolved, reproduced)*

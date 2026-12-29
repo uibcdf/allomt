@@ -87,6 +87,53 @@ class ConsensusChange:
 
 
 @dataclass(frozen=True)
+class ViolinReplication:
+    """Directed coassignment changes across two disjoint sets of replicates.
+
+    A candidate joins or separates unanimously in discovery. Evaluating
+    the same pair requires agreement across all validation cells too.
+    Keep the original classifications so missing support and disagreements
+    remain distinguishable, including changes unique to validation.
+    """
+
+    before: str
+    after: str
+    contact_only: bool
+    discovery_replicates: tuple[str, ...]
+    validation_replicates: tuple[str, ...]
+    discovery: ConsensusChange
+    validation: ConsensusChange
+
+    @property
+    def candidates(self) -> tuple[_Pair, ...]:
+        return tuple(sorted(self.discovery.joined + self.discovery.separated))
+
+    @property
+    def repeated(self) -> tuple[_Pair, ...]:
+        a, b = self.discovery, self.validation
+        return tuple(
+            sorted(
+                (set(a.joined) & set(b.joined)) | (set(a.separated) & set(b.separated))
+            )
+        )
+
+    @property
+    def reversed(self) -> tuple[_Pair, ...]:
+        a, b = self.discovery, self.validation
+        return tuple(
+            sorted(
+                (set(a.joined) & set(b.separated)) | (set(a.separated) & set(b.joined))
+            )
+        )
+
+    @property
+    def fraction(self) -> float | None:
+        """Fraction repeated among all discovery candidates, including unsupported ones."""
+        n = len(self.discovery.joined) + len(self.discovery.separated)
+        return len(self.repeated) / n if n else None
+
+
+@dataclass(frozen=True)
 class ViolinConsensus(CitedResult):
     """Pair evidence across a balanced panel, preserving the input analyses."""
 
@@ -123,6 +170,56 @@ class ViolinConsensus(CitedResult):
         indices = tuple((i, i) for i in range(len(self.runs)))
         return _changes(
             self.map_for(label, contact_only=True), self.map_for(label), indices
+        )
+
+    def replication(
+        self,
+        before: str,
+        after: str,
+        *,
+        discovery: Iterable[str],
+        validation: Iterable[str],
+        contact_only: bool = False,
+    ) -> ViolinReplication:
+        """Reassess unanimous changes on withheld replicates of the same panel.
+
+        Partition all replicate labels between two nonempty sets. Every
+        setting and tie order for a replicate stays on its side. The caller
+        must prevent sample overlap and leakage in upstream model selection.
+        This comparison reads stored assignments without refitting graphs.
+        """
+        if before == after:
+            raise ValueError("use distinct conditions")
+        source = self.map_for(before, contact_only=contact_only)
+        target = self.map_for(after, contact_only=contact_only)
+        groups = []
+        for labels in (discovery, validation):
+            if isinstance(labels, (str, bytes)):
+                raise TypeError("supply an iterable of replicate labels")
+            names = tuple(labels)
+            for name in names:
+                _text(name, "replicate")
+            if not names or len(set(names)) != len(names):
+                raise ValueError("each subset needs distinct replicate labels")
+            groups.append(set(names))
+        left, right = groups
+        if left & right or left | right != {r.replicate for r in self.runs}:
+            raise ValueError("partition all replicates without overlap")
+
+        def changes_for(group):
+            indices = tuple(
+                (i, i) for i, run in enumerate(self.runs) if run.replicate in group
+            )
+            return _changes(source, target, indices)
+
+        return ViolinReplication(
+            before,
+            after,
+            contact_only,
+            tuple(sorted(left)),
+            tuple(sorted(right)),
+            changes_for(left),
+            changes_for(right),
         )
 
     def setting_changes(

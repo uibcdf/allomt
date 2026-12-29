@@ -119,6 +119,14 @@ weighted graph within runs.
 | `intermittent` | A change in one direction occurs in only some comparisons. |
 | `opposed` | Both directions occur, possibly alongside unchanged observations. |
 
+### Withhold complete replicates
+
+Use `panel.replication("before", "after", discovery=["A"], validation=["B"])`
+to ask which unanimous changes in A recur in B. A change in only one
+setting or tie order cannot qualify. [Examples and scope](pdz2_holdout.md#check-replication-in-a-consensus-panel)
+include an empty discovery set and an unsupported validation pair.
+Choose the split before fitting contact rules or selecting pairs.
+
 ## Constructed controls
 
 ```bash

@@ -183,6 +183,9 @@ Use `build_motion_network` to combine signed displacement correlations
 and contact frequencies across runs. In [PDZ2](devguide/pdz2_motion.md)
 the lysine correlation changes while the two residues stay in separate
 communities in every map.
+Use `ViolinConsensus.replication` to check whether changes recur
+on [withheld simulations](devguide/pdz2_holdout.md). The example also
+compares each Val9 perturbation with one at a geometrically similar site.
 
 Use `assess_site_coevolution` to compare positions in a candidate site
 with a functional region across homologs. [Sequence controls](devguide/site_coevolution.md)

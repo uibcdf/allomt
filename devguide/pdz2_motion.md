@@ -299,3 +299,7 @@ on held-out runs. Derive contact support on the training runs alone.
 Compare fixed and condition-specific contacts and test other fit
 selections. For Val9, compare the same response against perturbations
 at other sites matched for contact count and distance to the reporters.
+
+The [withheld-run study](pdz2_holdout.md) now tests one disjoint
+split with shared and condition-specific contacts and matches one
+control residue on each of the 80 snapshots.

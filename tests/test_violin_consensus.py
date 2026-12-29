@@ -84,6 +84,72 @@ def test_changes_pair_within_each_run_even_when_marginals_agree(panel):
     assert not reverse.gained_bridges + reverse.lost_bridges
 
 
+def test_replication_changes_are_selected_on_discovery_only(panel):
+    split = dict(discovery=["A"], validation=["B"])
+    same = panel.replication("before", "after", **split)
+    assert isinstance(same, allomt.ViolinReplication)
+    assert (same.discovery_replicates, same.validation_replicates) == (("A",), ("B",))
+    assert (same.before, same.after, same.contact_only) == ("before", "after", False)
+    assert same.discovery == same.validation == panel.changes("before", "after")
+    assert len(same.candidates) == 8 and same.candidates == same.repeated
+    assert same.fraction == 1 and not same.reversed
+    reverse = panel.replication("replicate sensitive", "opposite", **split)
+    assert reverse.candidates == reverse.reversed == same.candidates
+    assert reverse.fraction == 0 and not reverse.repeated
+    empty = panel.replication("before", "replicate sensitive", **split)
+    assert not empty.candidates and empty.fraction is None
+    assert empty.validation == same.discovery
+    control = panel.replication("before", "after", contact_only=True, **split)
+    assert control.contact_only and not control.candidates
+    mixed = panel.replication("before", "setting sensitive", **split)
+    assert not mixed.candidates and mixed.discovery.intermittent == same.candidates
+
+
+@pytest.mark.parametrize(
+    "discovery,validation",
+    [
+        ([], ["A", "B"]),
+        (["A"], []),
+        (["A"], ["A", "B"]),
+        (["A", "A"], ["B"]),
+        (["A"], ["unknown"]),
+        (["A"], ["B", "C"]),
+        ("A", ["B"]),
+    ],
+)
+def test_replicates_cannot_be_reused_or_split_by_setting(panel, discovery, validation):
+    with pytest.raises((ValueError, TypeError)):
+        panel.replication("before", "after", discovery=discovery, validation=validation)
+
+
+def test_missing_validation_support_keeps_discovery_denominator(panel):
+    # Remove support only in the validation half of the "after" maps.
+    view = panel.map_for("after")
+    pairs = tuple(
+        replace(p, together=(*p.together[:4], None, None, None, None), supported=4)
+        if p.atoms == (0, 3)
+        else p
+        for p in view.pairs
+    )
+    broken = replace(
+        panel,
+        maps=tuple(replace(m, pairs=pairs) if m is view else m for m in panel.maps),
+    )
+    result = broken.replication("before", "after", discovery=["A"], validation=["B"])
+    assert result.validation.incomplete == ((0, 3),)
+    assert result.fraction == 7 / 8
+    assert not result.reversed
+    with pytest.raises(ValueError, match="distinct conditions"):
+        broken.replication("before", "before", discovery=["A"], validation=["B"])
+
+
+def test_reading_replication_earns_no_new_method_credit(panel):
+    ackredit = pytest.importorskip("ackredit")
+    with ackredit.session("withheld"), allomt.attribution():
+        panel.replication("before", "after", discovery=["A"], validation=["B"])
+        assert not ackredit.get_attribution().to_dict()["uses"]
+
+
 def _chain_run(replicate, c, setting="base", threshold=0):
     nx = pytest.importorskip("networkx")
     ref = allomt.ReceptorContext("chain", "A", (1, 2, 2, 3, 4))

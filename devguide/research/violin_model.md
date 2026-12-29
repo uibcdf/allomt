@@ -76,5 +76,8 @@ to these choices. Its replicate controls are synthetic.
 [#71](../pdz2_motion.md#community-changes) uses signed displacement
 correlations from 40 PDZ2 runs to weight shared Cα contacts. Each map
 summarizes ten runs. The seven unanimous pair changes seen in both
-starting families all reverse direction. Stability across independent
-subsets of runs remains open.
+starting families all reverse direction.
+[#72](../pdz2_holdout.md#community-changes) withholds five runs per
+system. None of the seven changes recurs unanimously across the two
+subsets. One other change repeats on locally selected weighted graphs
+from NMR starts. Functional interpretation remains open.

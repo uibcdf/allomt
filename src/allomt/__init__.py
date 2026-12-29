@@ -413,6 +413,7 @@ from .violin_consensus import (
     ConsensusChange,
     PairDisagreement,
     ViolinConsensus,
+    ViolinReplication,
     ViolinRun,
     assess_violin_consensus,
 )
@@ -686,6 +687,7 @@ __all__ = [
     "ViolinConfiguration",
     "ViolinConsensus",
     "ViolinNetwork",
+    "ViolinReplication",
     "ViolinRun",
     "ViolinStiffnessEffect",
     "ViolinStiffnessScan",

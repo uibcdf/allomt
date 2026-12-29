@@ -101,6 +101,8 @@ distances across the free and peptide conditions in molecular dynamics.
 [Build motion networks](pdz2_motion.md) from the same runs. Compare
 signed displacements, the response to changing stiffness at Val9 and
 the community maps at fixed contacts.
+[Withhold complete runs](pdz2_holdout.md) to test which changes recur
+and compare the effect of perturbing Val9 against other residues.
 
 [Compare candidate and functional sites across homologs](site_coevolution.md)
 to examine covariation in sequences.

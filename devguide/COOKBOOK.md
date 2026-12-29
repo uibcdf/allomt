@@ -152,6 +152,21 @@ stored contacts or regenerate the inputs from all 40 runs. Inspect
 the [pairs that change together](pdz2_motion.md#community-changes)
 before interpreting a single map.
 
+### PDZ2 validation on withheld runs
+
+Try the [six-node example](pdz2_holdout.md#check-replication-in-a-consensus-panel)
+before splitting the PDZ2 runs. The [test cases](pdz2_holdout.md#test-cases)
+cover discovery-only contact selection, missing support and matched
+perturbations. Recompute both summaries from the saved evidence.
+
+```bash
+python -B -S examples/summarize_pdz2_holdout.py devguide/validation/pdz2_holdout --communities
+python -B -S examples/summarize_pdz2_holdout.py devguide/validation/pdz2_holdout
+```
+
+The [full replay](pdz2_holdout.md#reproduce) also regenerates the
+partitions and compares Val9 with a control on the same geometry.
+
 ### Other assays and conformational observations
 
 [Compare site covariation](../examples/compare_site_coevolution.py)

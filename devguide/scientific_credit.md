@@ -221,6 +221,23 @@ with `--bibtex` for the two stages of this study. The
 [tests](../tests/test_pdz2_motion.py) check the 16 records in
 `measure.bib` and the 10 in `communities.bib`, including branch exclusions.
 
+## PDZ2 holdout
+
+The [withheld-run study](pdz2_holdout.md#reproduce) reuses the two
+branches above. [Measuring the subsets](../examples/measure_pdz2_holdout.py)
+uses the same data, displacement, fitting, PCA and perturbation
+references as #71. The [graph replay](../examples/compare_pdz2_holdout.py)
+credits the SHA-256 digest of the new subset table, the community and
+consensus methods and NetworkX. The tested bibliographies contain
+16 and 10 distinct records respectively.
+
+The odd/even split, matching limits and definition of a repeated
+change are AlloMT study choices. Reading `ViolinConsensus.replication`
+and [summarizing the tables](../examples/summarize_pdz2_holdout.py)
+add no new method or executed provider. The [consensus tests](../tests/test_violin_consensus.py)
+and [molecular controls](../tests/test_pdz2_holdout.py) check these
+distinctions.
+
 ## Local stiffness
 
 [Single-residue stiffness scans](violin_stiffness.md) credit
