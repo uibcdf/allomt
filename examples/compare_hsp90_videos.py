@@ -4,6 +4,7 @@ import argparse
 import json
 import re
 from collections import defaultdict
+from dataclasses import dataclass
 from math import isfinite, log
 from pathlib import Path, PurePosixPath
 from statistics import mean
@@ -30,6 +31,35 @@ CONTEXTS = tuple(
 )
 
 
+@dataclass(frozen=True)
+class Study:
+    directory: str
+    arms: tuple[str, str]
+    modulator: str
+    contexts: tuple
+    source_figure: int
+
+
+STUDIES = {
+    "aha1": Study("Aha1", ARMS, MODULATOR, CONTEXTS, 2),
+    "a577i": Study(
+        "pointMut",
+        ("atp", "atp577I"),
+        "A577I",
+        tuple(
+            allomt.StatePopulationContext(
+                context.target,
+                context.state,
+                context.state_definition,
+                "Hsp90 ATP, wild type versus A577I, Schmid and Hugel Figure 3",
+            )
+            for context in CONTEXTS
+        ),
+        3,
+    ),
+}
+
+
 def observed_state(channels):
     donor, acceptor, direct_acceptor = channels
     denominator = donor + acceptor
@@ -43,7 +73,7 @@ def observed_state(channels):
     return None
 
 
-def counts_from_archive(path):
+def counts_from_archive(path, study=STUDIES["aha1"]):
     verify_digest(path, DIGEST)
     videos = {
         arm: defaultdict(
@@ -53,7 +83,7 @@ def counts_from_archive(path):
                 "counts": {lag: [0, 0, 0, 0] for lag in LAGS},
             }
         )
-        for arm in ARMS
+        for arm in study.arms
     }
     with ZipFile(path) as archive:
         seen = set()
@@ -61,7 +91,7 @@ def counts_from_archive(path):
             member = PurePosixPath(name)
             if (
                 len(member.parts) != 4
-                or member.parts[:2] != ("smFRETdatasets", "Aha1")
+                or member.parts[:2] != ("smFRETdatasets", study.directory)
                 or member.parts[2] not in videos
                 or member.suffix != ".dat"
             ):
@@ -111,31 +141,31 @@ def fit(videos):
     return entry / total, -log(1 - total) / FRAME_PERIOD
 
 
-def model(reference, treated):
+def model(reference, treated, study=STUDIES["aha1"]):
     # The rows use jointly fitted point rates. A table of observations
     # alone supplies no joint rate bounds for a direction verdict.
     rates = []
-    for index, origin in enumerate(CONTEXTS):
+    for index, origin in enumerate(study.contexts):
         context = allomt.StateKineticContext(
             origin,
             "transition_rate",
             "projected two-state exchange",
-            CONTEXTS[1 - index],
+            study.contexts[1 - index],
         )
         observations = []
-        for ligand, (p, total) in ((None, reference), (MODULATOR, treated)):
+        for ligand, (p, total) in ((None, reference), (study.modulator, treated)):
             rate = (p if index == 0 else 1 - p) * total
             observations.append(
                 allomt.StateKineticEstimate(
                     context,
                     ligand,
                     allomt.ThermodynamicQuantity(rate, "1/s"),
-                    f"{DOI} Fig. 2 source data, training videos only",
+                    f"{DOI} Fig. {study.source_figure} traces, training videos only",
                 )
             )
         rates.append(
             allomt.compare_state_kinetics(
-                context, modulator=MODULATOR, observations=observations
+                context, modulator=study.modulator, observations=observations
             )
         )
     return allomt.compare_two_state_exchange(*rates)
@@ -149,23 +179,25 @@ def brier(counts, predictions):
     ) / sum(counts)
 
 
-def evaluate(videos):
+def evaluate(videos, study=STUDIES["aha1"]):
     training = {
         arm: [video for number, video in videos[arm].items() if number % 2]
-        for arm in ARMS
+        for arm in study.arms
     }
-    reference, treated = (fit(training[arm]) for arm in ARMS)
+    reference, treated = (fit(training[arm]) for arm in study.arms)
     models = {
-        "unchanged": model(reference, reference),
-        "population": model(reference, (treated[0], reference[1])),
-        "exchange": model(reference, (reference[0], treated[1])),
-        "both": model(reference, treated),
+        "unchanged": model(reference, reference, study),
+        "population": model(reference, (treated[0], reference[1]), study),
+        "exchange": model(reference, (reference[0], treated[1]), study),
+        "both": model(reference, treated, study),
     }
     evaluation = {}
     for lag in LAGS:
         delay = allomt.ThermodynamicQuantity(lag * FRAME_PERIOD, "s")
         heldout = {
-            n: row["counts"][lag] for n, row in videos[ARMS[1]].items() if n % 2 == 0
+            n: row["counts"][lag]
+            for n, row in videos[study.arms[1]].items()
+            if n % 2 == 0
         }
         heldout = {
             n: counts
@@ -198,26 +230,32 @@ def evaluate(videos):
     return {
         "training_fit": {"reference": reference, "treated": treated},
         "videos": dict(
-            zip(ARMS, (dict(sorted(videos[arm].items())) for arm in ARMS), strict=True)
+            zip(
+                study.arms,
+                (dict(sorted(videos[arm].items())) for arm in study.arms),
+                strict=True,
+            )
         ),
         "heldout": evaluation,
     }, models
 
 
-def run(path):
-    return evaluate(counts_from_archive(path))
+def run(path, study=STUDIES["aha1"]):
+    return evaluate(counts_from_archive(path, study), study)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
+    parser.add_argument("--study", choices=STUDIES, default="aha1")
     parser.add_argument("--bibtex", action="store_true")
     args = parser.parse_args()
+    study = STUDIES[args.study]
     if args.bibtex:
         import ackredit
 
         with ackredit.session("Hsp90 video holdout"), allomt.attribution():
-            _, models = run(args.archive)
+            _, models = run(args.archive, study)
             if any(
                 result.attribution["status"] != "recorded" for result in models.values()
             ):
@@ -259,7 +297,7 @@ def main():
             ackredit.track_item(metric, roles=["scientific_criterion"])
             print(ackredit.get_attribution().report("bibtex"))
     else:
-        result, _ = run(args.archive)
+        result, _ = run(args.archive, study)
         print(json.dumps(result, indent=2, allow_nan=False))
 
 

@@ -1,0 +1,537 @@
+{
+  "schema": 1,
+  "protocol": {
+    "detector": "fpocket4",
+    "implementation": "native",
+    "reference_contact_angstrom": 4,
+    "cutoffs_angstrom": [
+      10
+    ],
+    "mode_counts": [
+      10
+    ],
+    "max_paths": 1,
+    "min_abs_correlation": 0.2,
+    "measure_communication": false,
+    "top_k": 3,
+    "min_reference_coverage": 0.5,
+    "min_jaccard": 0.0
+  },
+  "cases": [
+    {
+      "id": "bs_pfk",
+      "role": "held_out",
+      "family": "ATP-dependent bacterial phosphofructokinase",
+      "apo": {
+        "pdb": "3U39",
+        "sha256": "efb1d6e04b0e606d989b28cad0feb9f768a70853a2f58d9d5a5dd33974e4a1e0"
+      },
+      "bound": {
+        "pdb": "6PFK",
+        "sha256": "069d013ae8307a0448d8a4ac7b8b1835d0483559d839231f68bd074a814577dc"
+      },
+      "assembly": 1,
+      "chains": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "ligand": "PGA",
+      "ligand_chain": "A",
+      "ligand_group_ids": [
+        "325"
+      ],
+      "reference_source": "https://www.rcsb.org/structure/6PFK",
+      "reference_groups": [
+        [
+          "A",
+          "154",
+          "ARG"
+        ],
+        [
+          "A",
+          "185",
+          "GLY"
+        ],
+        [
+          "A",
+          "211",
+          "ARG"
+        ],
+        [
+          "A",
+          "213",
+          "LYS"
+        ],
+        [
+          "A",
+          "214",
+          "LYS"
+        ],
+        [
+          "B",
+          "21",
+          "ARG"
+        ],
+        [
+          "B",
+          "25",
+          "ARG"
+        ],
+        [
+          "B",
+          "55",
+          "GLY"
+        ],
+        [
+          "B",
+          "58",
+          "GLY"
+        ],
+        [
+          "B",
+          "59",
+          "ASP"
+        ]
+      ],
+      "chain_maps": {
+        "as_deposited": {
+          "A": "A",
+          "B": "B",
+          "C": "C",
+          "D": "D"
+        }
+      },
+      "functional_source": "https://www.rcsb.org/structure/4PFK",
+      "functional_groups": [
+        [
+          "A",
+          "125",
+          "THR"
+        ],
+        [
+          "A",
+          "126",
+          "ILE"
+        ],
+        [
+          "A",
+          "127",
+          "ASP"
+        ],
+        [
+          "A",
+          "169",
+          "MET"
+        ],
+        [
+          "A",
+          "170",
+          "GLY"
+        ],
+        [
+          "A",
+          "171",
+          "ARG"
+        ],
+        [
+          "A",
+          "222",
+          "GLU"
+        ],
+        [
+          "A",
+          "249",
+          "HIS"
+        ],
+        [
+          "A",
+          "252",
+          "ARG"
+        ]
+      ],
+      "functional_structure": {
+        "pdb": "4PFK",
+        "sha256": "91a6c6bb12c283ca483d295b3eade5626c8cc6b81f07ef44fd9f4ec544162985"
+      },
+      "functional_ligand": "F6P",
+      "functional_ligand_group_ids": [
+        "323"
+      ]
+    },
+    {
+      "id": "androgen_bf3",
+      "role": "held_out",
+      "family": "nuclear androgen receptor",
+      "apo": {
+        "pdb": "1E3G",
+        "sha256": "dc86fcdbd01b4b16336a77fbe3f6e697e3cf6676dd37684f6d255956c068a931"
+      },
+      "bound": {
+        "pdb": "2PIU",
+        "sha256": "4e10669fe49eb0bd6fbcaf7d1275c4c478fcc87c9e60e7e8d7d9036d29dfad38"
+      },
+      "assembly": 1,
+      "chains": [
+        "A"
+      ],
+      "ligand": "4HY",
+      "ligand_chain": "A",
+      "ligand_group_ids": [
+        "933"
+      ],
+      "reference_source": "https://www.rcsb.org/structure/2PIU",
+      "reference_groups": [
+        [
+          "A",
+          "673",
+          "PHE"
+        ],
+        [
+          "A",
+          "724",
+          "GLY"
+        ],
+        [
+          "A",
+          "727",
+          "ASN"
+        ],
+        [
+          "A",
+          "826",
+          "PHE"
+        ],
+        [
+          "A",
+          "833",
+          "ASN"
+        ],
+        [
+          "A",
+          "834",
+          "TYR"
+        ],
+        [
+          "A",
+          "837",
+          "GLU"
+        ],
+        [
+          "A",
+          "840",
+          "ARG"
+        ]
+      ],
+      "chain_maps": {
+        "as_deposited": {
+          "A": "A"
+        }
+      },
+      "functional_source": "https://www.rcsb.org/structure/1T63",
+      "functional_groups": [
+        [
+          "A",
+          "716",
+          "VAL"
+        ],
+        [
+          "A",
+          "717",
+          "LYS"
+        ],
+        [
+          "A",
+          "720",
+          "LYS"
+        ],
+        [
+          "A",
+          "726",
+          "ARG"
+        ],
+        [
+          "A",
+          "730",
+          "VAL"
+        ],
+        [
+          "A",
+          "731",
+          "ASP"
+        ],
+        [
+          "A",
+          "733",
+          "GLN"
+        ],
+        [
+          "A",
+          "734",
+          "MET"
+        ],
+        [
+          "A",
+          "738",
+          "GLN"
+        ],
+        [
+          "A",
+          "893",
+          "GLU"
+        ],
+        [
+          "A",
+          "894",
+          "MET"
+        ],
+        [
+          "A",
+          "897",
+          "GLU"
+        ],
+        [
+          "A",
+          "898",
+          "ILE"
+        ],
+        [
+          "A",
+          "901",
+          "VAL"
+        ],
+        [
+          "A",
+          "902",
+          "GLN"
+        ]
+      ],
+      "functional_footprint_structure": {
+        "pdb": "1T63",
+        "sha256": "0174a064f005737f58e92b5e97136b4f251a95de2769938e50ea963a11900584"
+      },
+      "functional_footprint_partner_chain": "B"
+    },
+    {
+      "id": "hif2_pasb",
+      "role": "held_out",
+      "family": "HIF-2\u03b1/ARNT PAS-B transcription factor",
+      "apo": {
+        "pdb": "3F1P",
+        "sha256": "ef2e4efcb7039633f68f2ddf0a74679eba98e6b2835782301da8bccb41d2491c"
+      },
+      "bound": {
+        "pdb": "4GHI",
+        "sha256": "b3f196fca62ab985e4c65b356fd488dc0f2fb3482929c1c34b5db0542ea5425b"
+      },
+      "assembly": 1,
+      "chains": [
+        "A",
+        "B"
+      ],
+      "ligand": "0X3",
+      "ligand_chain": "A",
+      "ligand_group_ids": [
+        "401"
+      ],
+      "reference_source": "https://www.rcsb.org/structure/4GHI",
+      "reference_groups": [
+        [
+          "A",
+          "244",
+          "PHE"
+        ],
+        [
+          "A",
+          "246",
+          "SER"
+        ],
+        [
+          "A",
+          "248",
+          "HIS"
+        ],
+        [
+          "A",
+          "252",
+          "MET"
+        ],
+        [
+          "A",
+          "254",
+          "PHE"
+        ],
+        [
+          "A",
+          "277",
+          "ALA"
+        ],
+        [
+          "A",
+          "280",
+          "PHE"
+        ],
+        [
+          "A",
+          "281",
+          "TYR"
+        ],
+        [
+          "A",
+          "292",
+          "SER"
+        ],
+        [
+          "A",
+          "293",
+          "HIS"
+        ],
+        [
+          "A",
+          "296",
+          "LEU"
+        ],
+        [
+          "A",
+          "302",
+          "VAL"
+        ],
+        [
+          "A",
+          "304",
+          "SER"
+        ],
+        [
+          "A",
+          "307",
+          "TYR"
+        ],
+        [
+          "A",
+          "309",
+          "MET"
+        ],
+        [
+          "A",
+          "321",
+          "THR"
+        ],
+        [
+          "A",
+          "337",
+          "ILE"
+        ],
+        [
+          "A",
+          "339",
+          "CYS"
+        ],
+        [
+          "A",
+          "341",
+          "ASN"
+        ]
+      ],
+      "chain_maps": {
+        "as_deposited": {
+          "A": "A",
+          "B": "B"
+        }
+      },
+      "functional_source": "https://www.rcsb.org/structure/3F1P",
+      "functional_groups": [
+        [
+          "A",
+          "239",
+          "LEU"
+        ],
+        [
+          "A",
+          "240",
+          "ASP"
+        ],
+        [
+          "A",
+          "245",
+          "LEU"
+        ],
+        [
+          "A",
+          "247",
+          "GLU"
+        ],
+        [
+          "A",
+          "256",
+          "TYR"
+        ],
+        [
+          "A",
+          "258",
+          "ASP"
+        ],
+        [
+          "A",
+          "260",
+          "ARG"
+        ],
+        [
+          "A",
+          "301",
+          "GLN"
+        ],
+        [
+          "A",
+          "322",
+          "GLN"
+        ],
+        [
+          "A",
+          "324",
+          "THR"
+        ],
+        [
+          "A",
+          "326",
+          "ILE"
+        ],
+        [
+          "A",
+          "329",
+          "PRO"
+        ],
+        [
+          "A",
+          "335",
+          "GLN"
+        ],
+        [
+          "A",
+          "336",
+          "CYS"
+        ],
+        [
+          "A",
+          "338",
+          "MET"
+        ],
+        [
+          "A",
+          "340",
+          "VAL"
+        ],
+        [
+          "A",
+          "342",
+          "TYR"
+        ],
+        [
+          "A",
+          "344",
+          "LEU"
+        ]
+      ]
+    }
+  ]
+}

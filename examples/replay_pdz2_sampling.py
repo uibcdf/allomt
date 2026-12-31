@@ -93,7 +93,7 @@ def summarize(rows):
             }
 
 
-def credit_inputs(ackredit, *, motion=False):
+def credit_inputs(ackredit, *, motion=False, cards=False):
     import molsysmt
     import netCDF4
     import numpy
@@ -117,7 +117,8 @@ def credit_inputs(ackredit, *, motion=False):
     if motion:
         uses["10.2210/pdb7QCX/pdb"] = "sequence, residue map and fit to model 1"
         uses["10.1371/journal.pone.0265194"] += ", location of Val9"
-    with ackredit.scope("pdz2_motion.measure" if motion else "pdz2_sampling.measure"):
+    stage = "pdz2_cards" if cards else "pdz2_motion" if motion else "pdz2_sampling"
+    with ackredit.scope(f"{stage}.measure"):
         for item in (dataset, *pdz2_sources("7QCX")):
             ackredit.register_item(**item)
             ackredit.track_item(
@@ -129,11 +130,17 @@ def credit_inputs(ackredit, *, motion=False):
                 molsysmt,
                 "atom selection, distances, least-RMSD fit and PCA"
                 if motion
+                else "atom selection and side-chain dihedrals"
+                if cards
                 else "atom selection and pair distances",
             ),
             ("OpenMM", openmm, "AMBER topology reader used by MolSysMT"),
             ("netCDF4", netCDF4, "time and coordinate reader"),
-            ("PyUnitWizard", pyunitwizard, "angstrom conversion"),
+            (
+                "PyUnitWizard",
+                pyunitwizard,
+                "angle and coordinate units" if cards else "angstrom conversion",
+            ),
             (
                 "NumPy",
                 numpy,

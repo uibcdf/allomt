@@ -7,7 +7,10 @@ maps the workflows to the Python API. Start with the
 response panel before running examples that need shared structures.
 
 The [five follow-up cases](milestone_validation.md) give the public
-inputs, reproduction commands and limits of the latest comparisons.
+inputs, reproduction commands and limits of their comparisons. The
+[independent validation cases](independent_validation.md) add target-level
+Sabueso acquisition, paired LacI dates, A577I movies, PDZ2 trajectories and
+NMR reporters, GCK sequence covariation and a second structural panel.
 
 - [PKLR intervention benchmark](../examples/evaluate_pklr_interventions.py)
 - [LandscapeMT linkage handoff](../examples/check_landscape_linkage_handoff.py)

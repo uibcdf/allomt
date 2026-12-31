@@ -104,6 +104,22 @@ SOFTWARE = {
     "openmm": {"title": "OpenMM", "url": "https://openmm.org"},
     "netcdf4": {"title": "netCDF4", "url": "https://unidata.github.io/netcdf4-python/"},
     "numpy": {"title": "NumPy", "url": "https://numpy.org/"},
+    "biopython": {
+        "title": "Biopython",
+        "doi": "10.1093/bioinformatics/btp163",
+        "url": "https://biopython.org/",
+    },
+    "gemmi": {
+        "title": "GEMMI: A library for structural biology",
+        "authors": ["Wojdyr, Marcin"],
+        "doi": "10.21105/joss.04200",
+        "url": "https://github.com/project-gemmi/gemmi",
+    },
+    "scipy": {
+        "title": "SciPy",
+        "doi": "10.1038/s41592-019-0686-2",
+        "url": "https://scipy.org/",
+    },
 }
 
 

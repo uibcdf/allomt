@@ -1,5 +1,12 @@
 # AlloMT development checkpoint
 
+**2026-12-31 · [Independent validation cases](independent_validation.md).**
+Accession retrieval, paired LacI transfer, an A577I kinetic comparison
+and PDZ2 amide route validation now have runnable cases. The new structural
+panel completes two paired family comparisons and a PFK detector-only
+recovery. CARDS lacks common regime coverage in the selected reporters,
+and the GCK estimate lacks independent evolutionary support.
+
 **2026-12-31 · [Five follow-up cases](milestone_validation.md).**
 PKLR masking trails unit current in both templates. Hsp90's population
 change gives a small held-out prediction benefit. Sabueso acquisition

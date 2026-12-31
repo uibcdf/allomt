@@ -57,6 +57,14 @@ can read the saved JSON and use `ackredit.Attribution.from_dict` on the
 
 ## Which references appear
 
+The [independent validation replays](independent_validation.md#inputs-and-replay)
+exercise target acquisition, paired date resampling, a second Hsp90
+preparation, PDZ2 dihedrals and amide shifts, GCK alignments and structural
+rankings. Forecast-only runs omit held-out source and scoring credits.
+The scored GCK case records the alignment, sequence information, data and
+rank association separately. The site comparisons record the executed
+pocket and mechanical score branches through the provider sessions.
+
 | Calculation | Scientific criterion credited |
 | --- | --- |
 | [Ensemble linkage](ensemble_linkage.md) | [Motlagh and Hilser (2012)](https://doi.org/10.1073/pnas.1120519109) for ligand-dependent reweighting of an ensemble. AlloMT uses supplied factors and conditional independence, without reconstructing the paper's domain model. |

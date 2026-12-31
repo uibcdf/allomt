@@ -132,6 +132,9 @@ def _providers(system, receptor, node_selection, nodes, receivers, protocol):
     node_position = {atom: i for i, atom in enumerate(nodes)}
     receiver_positions = [node_position[atom] for atom in receivers]
     mode_counts = protocol["mode_counts"]
+    measure_communication = protocol.get("measure_communication", True)
+    solver = protocol.get("low_mode_solver")
+    spectral_options = {} if solver is None else {"solver": solver}
     for cutoff in protocol["cutoffs_angstrom"]:
         distance = f"{cutoff} angstrom"
         model = enm.AnisotropicNetworkModel(
@@ -139,17 +142,18 @@ def _providers(system, receptor, node_selection, nodes, receivers, protocol):
         )
         if tuple(model.atom_indices) != nodes:
             raise ValueError("the ENM does not preserve the prepared node order")
-        (pairs,) = msm.structure.get_contacts(
-            system,
-            selection=nodes,
-            structure_indices=0,
-            threshold=distance,
-            pbc=False,
-            output_type="pairs",
-            output_indices="atom",
-        )
+        if measure_communication:
+            (pairs,) = msm.structure.get_contacts(
+                system,
+                selection=nodes,
+                structure_indices=0,
+                threshold=distance,
+                pbc=False,
+                output_type="pairs",
+                output_indices="atom",
+            )
         try:
-            spectrum = model.get_low_modes(max(mode_counts))
+            spectrum = model.get_low_modes(max(mode_counts), **spectral_options)
         except (enm.DegenerateNetworkError, enm.InvalidSpectrumError) as error:
             for count in mode_counts:
                 unavailable[f"{distance}, {count} modes"] = {
@@ -162,13 +166,14 @@ def _providers(system, receptor, node_selection, nodes, receivers, protocol):
             responses[label] = spectrum.perturbation_response(
                 receivers=receiver_positions, n_modes=count
             )
-            communication[label] = CommunicationModel(
-                receptor,
-                nodes,
-                pairs,
-                spectrum.get_cross_correlations(n_modes=count),
-                f"MolSysMT contacts; ElastNetMT ANM; {label}; isolated boundary",
-            )
+            if measure_communication:
+                communication[label] = CommunicationModel(
+                    receptor,
+                    nodes,
+                    pairs,
+                    spectrum.get_cross_correlations(n_modes=count),
+                    f"MolSysMT contacts; ElastNetMT ANM; {label}; isolated boundary",
+                )
     return responses, communication or None, unavailable
 
 
@@ -307,6 +312,7 @@ def _run_case(
         case.get("bound_chains", chains),
         cutoff,
         case.get("ligand_chain"),
+        case.get("ligand_group_ids", ()),
     )
     frozen_reference = {tuple(group) for group in case["reference_groups"]}
     if observed != frozen_reference:
@@ -388,7 +394,7 @@ def _run_case(
     )
     receptor = ReceptorContext(case["apo"]["sha256"], "+".join(chains), tuple(groups))
     responses, communication, unavailable = {}, None, {}
-    if len(topography):
+    if len(topography) and protocol.get("measure_mechanics", True):
         receivers = sorted(set(functional).union(*controls.values()))
         responses, communication, unavailable = _providers(
             apo,
@@ -480,6 +486,7 @@ def main(
     footprint_path=None,
     summarize=False,
     baseline=None,
+    case_id=None,
 ):
     if output.exists():
         raise FileExistsError(output)
@@ -526,8 +533,12 @@ def main(
     case_ids = [case["id"] for case in manifest["cases"]]
     if not case_ids or len(set(case_ids)) != len(case_ids):
         raise ValueError("the panel must contain distinct case IDs")
+    if case_id is not None and case_id not in case_ids:
+        raise ValueError(f"unknown panel case {case_id}")
     failed = False
     for case in manifest["cases"]:
+        if case_id is not None and case["id"] != case_id:
+            continue
         try:
             result, recovery = _run_case(
                 case, manifest["protocol"], structures, matched, residue, footprint
@@ -612,6 +623,10 @@ if __name__ == "__main__":
         "--output", required=True, type=Path, help="new JSON report path"
     )
     parser.add_argument("--manifest", default=_MANIFEST, type=Path)
+    parser.add_argument("--case", help="run one named case in the pinned panel")
+    parser.add_argument(
+        "--bibtex", type=Path, help="save the executed method bibliography"
+    )
     parser.add_argument(
         "--matched-protocol",
         type=Path,
@@ -627,8 +642,9 @@ if __name__ == "__main__":
         help="enabled ranking for paired comparisons with --summarize (default: geometry)",
     )
     args = parser.parse_args()
-    raise SystemExit(
-        main(
+
+    def evaluate():
+        return main(
             args.structures,
             args.output,
             args.manifest,
@@ -637,5 +653,21 @@ if __name__ == "__main__":
             footprint_path=args.footprint_protocol,
             summarize=args.summarize,
             baseline=args.baseline,
+            case_id=args.case,
         )
-    )
+
+    if args.bibtex:
+        import ackredit
+
+        import allomt
+
+        with (
+            ackredit.session("Allosteric site recovery"),
+            allomt.attribution(),
+            enm.attribution(),
+        ):
+            status = evaluate()
+            args.bibtex.write_text(ackredit.get_attribution().report("bibtex"))
+    else:
+        status = evaluate()
+    raise SystemExit(status)

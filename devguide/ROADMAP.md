@@ -2,6 +2,13 @@
 
 ## Current scientific priorities
 
+The [second validation round](independent_validation.md) completes new
+target retrieval, paired functional, kinetic, route and structural
+comparisons. It retains the regime and phylogenetic coverage limits for
+CARDS and sequence covariation. Equilibrium linkage, native LandscapeMT
+receiving and held-out assembly activity still have specific input
+dependencies.
+
 The [five defects](CAPABILITY_AUDIT.md#corrections-to-make-first) from the
 29 December audit have [regression cases and replay results](decision_boundaries.md).
 The [first scientific proposal](CAPABILITY_AUDIT.md#proposed-work-order) asks
