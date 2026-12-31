@@ -63,6 +63,13 @@ Branch 2 carries 10/19 of the current. Equal weights give an even split.
 PYTHONPATH=src python -B examples/check_communication_flow.py
 ```
 
+The [DHFR case](dhfr_communication.md) compares fixed nominations against
+independent light–dark growth measurements. Reproduce the
+[structure screen](../examples/screen_dhfr_communication.py) and the
+[growth comparison](../examples/evaluate_dhfr_communication.py) with
+the two pinned inputs. The primary weighted-current score trails
+unit-weight current.
+
 | System and inputs | Workflow and evidence | Recipe |
 | --- | --- | --- |
 | Ethylbenzene, analytic provider-boundary control | Receives native pharmacophore features from a prepared chemical input. [Provider check](archive/first_scientific_workflow.md#provider-boundary-checks) | [Site to pharmacophore](../examples/site_to_pharmacophore.py) |
@@ -108,6 +115,10 @@ The state-comparison recipes also use glucokinase and PTP1B. See the
 the input pairs and acceptance criteria.
 
 ## Assays, conformational observations and design decisions
+
+The [three-state linkage sampling case](linkage_sampling.md) uses no
+molecular inputs. The [example](../examples/check_linkage_sampling.py)
+compares independent draws with four runs missing the same state.
 
 [Compare communities of motion](../examples/compare_violin_communities.py)
 on six nodes with fixed contacts. Pass `--tie-break both` to inspect

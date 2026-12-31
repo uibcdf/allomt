@@ -129,6 +129,10 @@ predictive accuracy on an unseen molecule.
 
 ## LandscapeMT handoff
 
+The [three-state sampling control](linkage_sampling.md) quantifies
+the effect of missing a state on the association ratio. It uses
+known occupancies and fixed binding preferences.
+
 With a built LandscapeMT, run the optional check in a separate process.
 
 ```bash

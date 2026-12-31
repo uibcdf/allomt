@@ -121,6 +121,11 @@ round trip. The control requires no trajectory, simulation or GPU.
 
 ## What remains open
 
+The [DL121 DHFR comparison](dhfr_communication.md) tested fixed nominees
+against published light–dark growth measurements. Weighted current
+trailed unit current in the primary setting. Two simpler controls had
+incomplete coverage.
+
 The example checks a difference between methods. The input is synthetic.
 Current cannot establish causal transmission, simultaneous contacts,
 the direction in time or the sign of modulation. In the

@@ -1,5 +1,12 @@
 # AlloMT development checkpoint
 
+**2026-12-30 · [Linkage sampling](linkage_sampling.md) and [DHFR communication](dhfr_communication.md).**
+[#83](archive/linkage_sampling.md) shows that four confined runs can
+agree on a ratio of 0.64 when equilibrium yields 1.94. The
+[#84 screen](archive/dhfr_route_screen.md) and [#85 evaluation](archive/dhfr_route_evaluation.md)
+found no primary gain from weighted over unit current on the DL121
+growth readout. Degree and hops had incomplete coverage.
+
 **2026-12-29 · [Current through competing branches](communication_flow.md).**
 [#82](archive/communication_flow.md) adds a single-pair current calculation.
 The five-node control ranks the path through 1 first by product while

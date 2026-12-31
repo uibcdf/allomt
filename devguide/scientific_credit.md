@@ -79,6 +79,14 @@ control uses no external data. The [tests](../tests/test_communication_flow.py)
 check that each result retains only its own criteria and software, including
 the case where the target is unreachable.
 
+The [DL121 DHFR case](dhfr_communication.md) records 1RX2 geometry,
+executed software, GNM, path and current criteria. Running the growth
+evaluation adds [Figure 3 source data 1](https://cdn.elifesciences.org/articles/68346/elife-68346-fig3-data1-v2.csv)
+and credits [McCormick et al. (2021)](https://doi.org/10.7554/eLife.68346)
+for the light–dark growth contrast. The structure screen uses neither
+of those experimental records. The [linkage sampling case](linkage_sampling.md)
+uses the existing ensemble reweighting credit for its synthetic forecasts.
+
 Run `PYTHONPATH=src python -B examples/compare_three_site_linkage.py --bibtex`
 for the two thermodynamic references. The prediction sets the three-site
 term to one in the factorization of Example 2.3. Neither operation fits

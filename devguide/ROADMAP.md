@@ -9,7 +9,9 @@ whether intermediates improve on a shared contact. The
 [five-node control](communication_flow.md) identifies an example where
 current and path ranking favor different intermediates. A complementary
 proposal uses known populations to measure the effect of incomplete
-sampling on linkage forecasts.
+sampling on linkage forecasts. The [three-state study](linkage_sampling.md)
+now quantifies that risk under known equilibrium weights and shows a
+reversed forecast when four runs miss the same state.
 
 [R15](DESIGN_DISCUSSION.md#r15--method-breadth-and-computing-cost-2026-12-27)
 moves the focus to methods that answer different questions. The
@@ -25,6 +27,12 @@ Freeze alternatives and a baseline before evaluating independent
 samples. Compare flow, path and mask scores against proximity, degree
 and a shared relay. Reserve
 functional intervention data before making a causal interpretation.
+
+In [DL121 DHFR](dhfr_communication.md), fixed current nominees had
+different scores from the paths. In the primary experimental comparison
+weighted current trailed unit current and the degree and hop controls
+had incomplete coverage. Keep this outcome in the comparison record
+when choosing a further test.
 
 1. **Equilibrium linkage.** The [#55 forecast](ensemble_linkage.md) covers
    the [five controls](METHOD_AUDIT.md#five-controls), opposite probe

@@ -4,7 +4,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 
 <!-- generated: devguide_index -->
 
-### Resolved (75)
+### Resolved (78)
 
 - [`a2a_minigs.md`](a2a_minigs.md) — [#45](https://git.uibcdf.org/MolI/allomt/issues/45) — Test a remote agonist site after adding mobile mini-Gs to two A2A receptor copies. *(resolved, reproduced)*
 - [`allosteric_dose_selectivity.md`](allosteric_dose_selectivity.md) — [#10](https://github.com/uibcdf/allomt/issues/10) — Select tested modulator concentrations against target and comparator receptor objectives. *(resolved, reproduced)*
@@ -27,6 +27,8 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`conformer_stiffness.md`](conformer_stiffness.md) — [#69](https://git.uibcdf.org/MolI/allomt/issues/69) — Test local spring perturbations across saved villin, Trp-cage and PDZ2 conformations. *(resolved, reproduced)*
 - [`contact_correlation_type.md`](contact_correlation_type.md) — [#81](https://git.uibcdf.org/MolI/allomt/issues/81) — Contact masks and numeric strings can become perfect path correlations. *(resolved, reproduced)*
 - [`cycle_closure_scale.md`](cycle_closure_scale.md) — [#78](https://git.uibcdf.org/MolI/allomt/issues/78) — Exactly equivalent Kd ratios can fail reciprocal closure. *(resolved, reproduced)*
+- [`dhfr_route_evaluation.md`](dhfr_route_evaluation.md) — [#85](https://git.uibcdf.org/MolI/allomt/issues/85) — Determine whether fixed DHFR communication nominees outperform the baselines on independent growth measurements. *(resolved, reproduced)*
+- [`dhfr_route_screen.md`](dhfr_route_screen.md) — [#84](https://git.uibcdf.org/MolI/allomt/issues/84) — Compare unlabeled contact-network scores for the light-regulated DHFR mutation panel. *(resolved, reproduced)*
 - [`ensemble_linkage.md`](ensemble_linkage.md) — [#55](https://git.uibcdf.org/MolI/allomt/issues/55) — Predict equilibrium linkage and test which contrasts five analytical controls distinguish. *(resolved, reproduced)*
 - [`ensemble_pose_identity.md`](ensemble_pose_identity.md) — [#28](https://git.uibcdf.org/MolI/allomt/issues/28) — Carry the original ensemble frame and scientific site through pose evaluation. *(resolved, reproduced)*
 - [`ensemble_route_order.md`](ensemble_route_order.md) — [#80](https://git.uibcdf.org/MolI/allomt/issues/80) — An unordered atom selection can be interpreted as a fixed path. *(resolved, reproduced)*
@@ -42,6 +44,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`joint_allosteric_candidate_selection.md`](joint_allosteric_candidate_selection.md) — [#9](https://github.com/uibcdf/allomt/issues/9) — Select candidate exposures against joint functional and conformational goals. *(resolved, reproduced)*
 - [`joint_design_decision_panel.md`](joint_design_decision_panel.md) — [#12](https://github.com/uibcdf/allomt/issues/12) — Validate joint design decisions on a reference panel with an explicit baseline. *(resolved, reproduced)*
 - [`ligand_response.md`](ligand_response.md) — [#52](https://git.uibcdf.org/MolI/allomt/issues/52) — Resolve the difference between ligand and reinforcement responses along and beyond a reporter distance. *(resolved, reproduced)*
+- [`linkage_sampling.md`](linkage_sampling.md) — [#83](https://git.uibcdf.org/MolI/allomt/issues/83) — Measure how a state missed by sampling changes an equilibrium linkage forecast. *(resolved, reproduced)*
 - [`mbp_covariance.md`](mbp_covariance.md) — [#48](https://git.uibcdf.org/MolI/allomt/issues/48) — Test whether probe and protein motion can jointly account for the MBP widths. *(resolved, reproduced)*
 - [`mbp_labels.md`](mbp_labels.md) — [#47](https://git.uibcdf.org/MolI/allomt/issues/47) — Test how local orientation and steric access affect the MBP width discrepancy. *(resolved, reproduced)*
 - [`mbp_maltose.md`](mbp_maltose.md) — [#44](https://git.uibcdf.org/MolI/allomt/issues/44) — Compare projected MBP distance fluctuations with remote reporters and a separate MCS2 binding assay. *(resolved, reproduced)*
