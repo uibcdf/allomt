@@ -11,6 +11,16 @@ inputs, reproduction commands and limits of their comparisons. The
 [independent validation cases](independent_validation.md) add target-level
 Sabueso acquisition, paired LacI dates, A577I movies, PDZ2 trajectories and
 NMR reporters, GCK sequence covariation and a second structural panel.
+The [predictive-planning cases](predictive_planning.md) add configurable
+target curation, information-based experiment choice, abundance-controlled
+GRB2 interventions, diverse SH3 panels, expanded LacI date blocks and
+site utility with measured resource cost.
+
+- [Choose a discriminating measurement](../examples/plan_mechanism_measurement.py)
+- [Curate target evidence through Sabueso](../examples/find_target_allostery_evidence.py)
+- [Freeze and score GRB2 interventions](../examples/compare_grb2_interventions.py)
+- [Resample source and target LacI dates](../examples/compare_laci_transfer_blocks.py)
+- [Compare site coverage, utility and cost](../examples/compare_fast_site_methods.py)
 
 - [PKLR intervention benchmark](../examples/evaluate_pklr_interventions.py)
 - [LandscapeMT linkage handoff](../examples/check_landscape_linkage_handoff.py)

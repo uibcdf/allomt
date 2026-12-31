@@ -1,0 +1,21 @@
+{
+  "python": "3.14.10",
+  "packages": {
+    "allomt": "0.1.0+142.g260e609",
+    "ackredit": "0.12.2+24.gab80cbb",
+    "depdigest": "0.16.0+2.g00703b0",
+    "sabueso": "0.17.0+159.gcc0a1b7f",
+    "molsysmt": "0.25.0+238.ga76597dd3",
+    "elastnetmt": "0.3.1",
+    "topomt": "0.5.0+581.gf36d4bc.dirty",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "networkx": "3.7",
+    "biopython": "1.88",
+    "pytest-receptor": "1.2.2",
+    "ruff": "0.16.5"
+  },
+  "allomt_source_base": "247d20b36ecbc137c893a37515d5e3b8fe6cff14",
+  "scope": "development executions; distribution metadata do not identify modified source bytes",
+  "provider_caveat": "ElastNetMT checkout advanced from 82b80ef to 421a9bf and acquired unrelated edits during this task; no changes were made to it by AlloMT. The GRB2 replay reproduced the frozen forecast byte-for-byte. No clean provider/artifact qualification is claimed."
+}

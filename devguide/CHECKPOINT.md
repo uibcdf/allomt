@@ -1,5 +1,14 @@
 # AlloMT development checkpoint
 
+**2026-12-31 · [Predictive evidence and mechanism planning](predictive_planning.md).**
+Two public operations now assemble source-checked curated claims and choose
+the next affordable measurement by declared hypothesis information. New
+GRB2 route/sequence comparisons and paired LacI date blocks retain their
+controls and negative outcomes. Q21M alone clears the transfer gain margin.
+The site summary covers nine cases with eight complete paired families.
+CARDS, LandscapeMT, independent molecular linkage, assembly activity and
+PFK mechanics retain explicit dependencies in #93.
+
 **2026-12-31 · [Independent validation cases](independent_validation.md).**
 Accession retrieval, paired LacI transfer, an A577I kinetic comparison
 and PDZ2 amide route validation now have runnable cases. The new structural

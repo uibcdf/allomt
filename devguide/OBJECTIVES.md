@@ -12,6 +12,11 @@ exploration remains open to further needs and applications.
 
 ## Accepted objectives and scientific breadth
 
+The commissioned [R16 work](predictive_planning.md) adds evidence assembly,
+discriminating experiments and controlled validation under the accepted
+objectives. The example likelihoods, systems and thresholds remain study
+choices; observed negative results and missing inputs retain their scope.
+
 The original researcher needs [N01–N13](RESEARCHER_NEEDS.md) remain the source of
 the initial vision. Diego accepted all ten additional objective classes P01–P10
 in R03. Their detailed register retains its historical filename

@@ -1,0 +1,736 @@
+{
+  "schema": "allomt.grb2-forecast@1",
+  "reference": "TYVQALFDFDPQEDGELGFRRGDFIHVMDNSDPNWWKGACHGQTGMFPRNYVTPVN",
+  "digests": {
+    "2vwf.pdb": "1c7a5060f91b00bdfd20fb79c395fcdf55a4b8b9bb507c331ab8575d19a7a508",
+    "PF00018_seed.txt": "1009a01f6d66f74e25aebf4fadd28e185fc0c366c560c9cc4f050fafaafcded1",
+    "PF00018_seed_chicken_human_align.fasta": "03931d8dcb0662b8fb977c4d6205240149c00b8de8eecce5b1c1d50e41e042a6",
+    "model_data.txt": "c48ecb5880b3bd62d520939f76d3cac061a17a5fb00fd4bd9dba6d530caf747c"
+  },
+  "endpoints": [
+    56,
+    12
+  ],
+  "excluded_contacts": [
+    7,
+    9,
+    10,
+    12,
+    13,
+    14,
+    16,
+    32,
+    34,
+    35,
+    37,
+    46,
+    48,
+    50,
+    51
+  ],
+  "excluded_prior_exposure_or_template": [
+    7,
+    46,
+    51,
+    54
+  ],
+  "scores": {
+    "1": {
+      "weighted_current": 0.06426203830411652,
+      "unit_current": 0.100517523597217,
+      "paths": 0,
+      "mask": 0.0,
+      "degree": 6,
+      "proximity": -33.90860372105835
+    },
+    "2": {
+      "weighted_current": 0.45264665885166283,
+      "unit_current": 0.40667976501733233,
+      "paths": 5,
+      "mask": 0.0,
+      "degree": 10,
+      "proximity": -30.656862711263297
+    },
+    "3": {
+      "weighted_current": 0.2206392394554499,
+      "unit_current": 0.18182637260804246,
+      "paths": 0,
+      "mask": 0.0,
+      "degree": 12,
+      "proximity": -29.401942660777237
+    },
+    "4": {
+      "weighted_current": 0.2377270581518615,
+      "unit_current": 0.21278870323676013,
+      "paths": 0,
+      "mask": 0.0,
+      "degree": 13,
+      "proximity": -29.85134844265655
+    },
+    "5": {
+      "weighted_current": 0.14559506657424054,
+      "unit_current": 0.13273713963560482,
+      "paths": 0,
+      "mask": 0.0,
+      "degree": 15,
+      "proximity": -30.47051064762255
+    },
+    "6": {
+      "weighted_current": 0.06691827693108268,
+      "unit_current": 0.06955259223998148,
+      "paths": 0,
+      "mask": 0.0,
+      "degree": 9,
+      "proximity": -32.91228772564837
+    },
+    "8": {
+      "weighted_current": 0.10505915982354809,
+      "unit_current": 0.12055289198616277,
+      "paths": 0,
+      "mask": 0.0,
+      "degree": 9,
+      "proximity": -32.98134742946795
+    },
+    "11": {
+      "weighted_current": 0.29073253087015427,
+      "unit_current": 0.278045731917157,
+      "paths": 0,
+      "mask": 0.0,
+      "degree": 8,
+      "proximity": -29.68519110886695
+    },
+    "15": {
+      "weighted_current": 0.16030319831127846,
+      "unit_current": 0.181193019129239,
+      "paths": 0,
+      "mask": 0.0,
+      "degree": 7,
+      "proximity": -35.186438974471415
+    },
+    "17": {
+      "weighted_current": 0.22429874310378073,
+      "unit_current": 0.18873079838678858,
+      "paths": 2,
+      "mask": 0.0,
+      "degree": 14,
+      "proximity": -30.68539091331986
+    },
+    "18": {
+      "weighted_current": 0.1468427928584669,
+      "unit_current": 0.16524092301387178,
+      "paths": 0,
+      "mask": 0.0,
+      "degree": 9,
+      "proximity": -30.905241073511316
+    },
+    "19": {
+      "weighted_current": 0.13382945346319644,
+      "unit_current": 0.12796055070309204,
+      "paths": 0,
+      "mask": 0.0,
+      "degree": 11,
+      "proximity": -31.342995051289854
+    },
+    "20": {
+      "weighted_current": 0.0852081105267406,
+      "unit_current": 0.0867130574492807,
+      "paths": 0,
+      "mask": 0.0,
+      "degree": 9,
+      "proximity": -33.30122822968886
+    },
+    "21": {
+      "weighted_current": 0.10242165321843934,
+      "unit_current": 0.08904338105506929,
+      "paths": 0,
+      "mask": 0.0,
+      "degree": 10,
+      "proximity": -33.73014833827962
+    },
+    "22": {
+      "weighted_current": 0.04514696313989298,
+      "unit_current": 0.049225757776203555,
+      "paths": 0,
+      "mask": 0.0,
+      "degree": 8,
+      "proximity": -33.57472750034915
+    },
+    "23": {
+      "weighted_current": 0.07754978374467676,
+      "unit_current": 0.07657356824765799,
+      "paths": 0,
+      "mask": 0.0,
+      "degree": 9,
+      "proximity": -32.19746900620663
+    },
+    "24": {
+      "weighted_current": 0.07811674598851165,
+      "unit_current": 0.09867102047101892,
+      "paths": 0,
+      "mask": 0.0,
+      "degree": 9,
+      "proximity": -30.981092211820027
+    },
+    "25": {
+      "weighted_current": 0.13975610557322532,
+      "unit_current": 0.12163974383657555,
+      "paths": 1,
+      "mask": 0.0,
+      "degree": 11,
+      "proximity": -30.525858641491322
+    },
+    "26": {
+      "weighted_current": 0.13782182837863524,
+      "unit_current": 0.12189896170943382,
+      "paths": 2,
+      "mask": 0.0,
+      "degree": 10,
+      "proximity": -32.49563513006879
+    },
+    "27": {
+      "weighted_current": 0.16706793789210572,
+      "unit_current": 0.1464677525625271,
+      "paths": 2,
+      "mask": 0.030379740841,
+      "degree": 12,
+      "proximity": -33.00717161568691
+    },
+    "28": {
+      "weighted_current": 0.05751106903120874,
+      "unit_current": 0.07031505176324201,
+      "paths": 0,
+      "mask": 0.0,
+      "degree": 9,
+      "proximity": -36.73642769845249
+    },
+    "29": {
+      "weighted_current": 0.022751505679130132,
+      "unit_current": 0.0243498578340548,
+      "paths": 0,
+      "mask": 0.0,
+      "degree": 8,
+      "proximity": -38.10834077127554
+    },
+    "30": {
+      "weighted_current": 0.025405246570585523,
+      "unit_current": 0.02460153866812892,
+      "paths": 0,
+      "mask": 0.0,
+      "degree": 9,
+      "proximity": -37.047421956345445
+    },
+    "31": {
+      "weighted_current": 0.0023656700712257014,
+      "unit_current": 0.0028138419396364356,
+      "paths": 0,
+      "mask": 0.0,
+      "degree": 5,
+      "proximity": -41.88468366536024
+    },
+    "33": {
+      "weighted_current": 0.007917351589837595,
+      "unit_current": 0.008483456575786086,
+      "paths": 0,
+      "mask": 0.0,
+      "degree": 7,
+      "proximity": -40.654299785595015
+    },
+    "36": {
+      "weighted_current": 0.05861712784637914,
+      "unit_current": 0.05942417913341702,
+      "paths": 0,
+      "mask": 0.0,
+      "degree": 15,
+      "proximity": -33.53744546383625
+    },
+    "38": {
+      "weighted_current": 0.12012266642957643,
+      "unit_current": 0.11043126415935242,
+      "paths": 1,
+      "mask": 0.0,
+      "degree": 13,
+      "proximity": -33.09416310653943
+    },
+    "39": {
+      "weighted_current": 0.11445431550340487,
+      "unit_current": 0.10695831157041064,
+      "paths": 2,
+      "mask": 0.0,
+      "degree": 13,
+      "proximity": -33.728705777214735
+    },
+    "40": {
+      "weighted_current": 0.11297085568282958,
+      "unit_current": 0.12616727634104904,
+      "paths": 1,
+      "mask": 0.0,
+      "degree": 13,
+      "proximity": -33.111352850084124
+    },
+    "41": {
+      "weighted_current": 0.008669617045361845,
+      "unit_current": 0.013753078776184036,
+      "paths": 0,
+      "mask": 0.0,
+      "degree": 5,
+      "proximity": -36.44858613739754
+    },
+    "42": {
+      "weighted_current": 0.011491204020183044,
+      "unit_current": 0.014621648566947254,
+      "paths": 0,
+      "mask": 0.0,
+      "degree": 5,
+      "proximity": -39.10784307917869
+    },
+    "43": {
+      "weighted_current": 0.03509865163555324,
+      "unit_current": 0.03597220912984059,
+      "paths": 0,
+      "mask": 0.0,
+      "degree": 7,
+      "proximity": -37.09378564792028
+    },
+    "44": {
+      "weighted_current": 0.08638420829759817,
+      "unit_current": 0.08110535617498961,
+      "paths": 0,
+      "mask": 0.0,
+      "degree": 10,
+      "proximity": -35.73797253587993
+    },
+    "45": {
+      "weighted_current": 0.14303882642328045,
+      "unit_current": 0.11697192370045531,
+      "paths": 3,
+      "mask": 0.0,
+      "degree": 10,
+      "proximity": -33.4319746233937
+    },
+    "47": {
+      "weighted_current": 0.12156118396110017,
+      "unit_current": 0.12725829849731168,
+      "paths": 0,
+      "mask": 0.0,
+      "degree": 11,
+      "proximity": -30.496807821672775
+    },
+    "49": {
+      "weighted_current": 0.07127879091659851,
+      "unit_current": 0.06388648060391164,
+      "paths": 0,
+      "mask": 0.0,
+      "degree": 10,
+      "proximity": -32.99140543992324
+    },
+    "52": {
+      "weighted_current": 0.1372582255767884,
+      "unit_current": 0.13585724009643768,
+      "paths": 0,
+      "mask": 0.0,
+      "degree": 11,
+      "proximity": -30.697619286211868
+    },
+    "53": {
+      "weighted_current": 0.14916578596210608,
+      "unit_current": 0.16773929662431433,
+      "paths": 0,
+      "mask": 0.0,
+      "degree": 10,
+      "proximity": -31.447837684465867
+    },
+    "55": {
+      "weighted_current": 0.29638973294832066,
+      "unit_current": 0.3140391142471687,
+      "paths": 0,
+      "mask": 0.0,
+      "degree": 6,
+      "proximity": -29.695757719082323
+    }
+  },
+  "panels": {
+    "animals": {
+      "sequence_ids": [
+        "GRB2_HUMAN",
+        "VAV_HUMAN/788-834",
+        "HCLS1_HUMAN/434-479",
+        "YKA7_CAEEL/197-244",
+        "NCF2_HUMAN/463-508",
+        "YKA7_CAEEL/277-322",
+        "GRAP_DROME/158-203",
+        "SEM5_CAEEL/160-205",
+        "GRB2_CHICK/162-207",
+        "SEM5_CAEEL/4-50",
+        "CSK_CHICK/15-62",
+        "GRAP_DROME/4-50",
+        "SPTA1_HUMAN/983-1028",
+        "SPTCA_DROME/976-1021",
+        "SRC64_DROME/101-148",
+        "ITK_HUMAN/177-223",
+        "TXK_HUMAN/88-134",
+        "TEC_HUMAN/185-231",
+        "BTK_HUMAN/220-266",
+        "BTKL_DROME/348-394",
+        "NCK1_HUMAN/8-53",
+        "LYN_HUMAN/69-115",
+        "HCK_HUMAN/84-130",
+        "LCK_CHICK/66-112",
+        "BLK_MOUSE/58-104",
+        "FGR_HUMAN/83-130",
+        "ABL_DROME/193-240",
+        "ABL1_HUMAN/67-113",
+        "NCF2_HUMAN/246-291",
+        "NCF1_HUMAN/232-277",
+        "LASP1_CAEEL/272-319",
+        "RASA1_BOVIN/282-330",
+        "NCK1_HUMAN/196-244",
+        "CRKL_HUMAN/129-175",
+        "NCF1_HUMAN/162-207",
+        "PLCG2_HUMAN/775-821",
+        "PLCG1_BOVIN/797-843"
+      ],
+      "effective_sequences": 36.0,
+      "complete_columns": 42,
+      "scores": {
+        "4": {
+          "covariation": 0.10370251276255615,
+          "conservation": -2.4526294491367175,
+          "proximity": -13.138367706834819
+        },
+        "5": {
+          "covariation": 0.1083798731818367,
+          "conservation": -0.3650989847058807,
+          "proximity": -10.122857353534132
+        },
+        "6": {
+          "covariation": 0.09584065289784305,
+          "conservation": -1.7351592941159761,
+          "proximity": -7.687653803339481
+        },
+        "8": {
+          "covariation": 0.1521781091376534,
+          "conservation": -1.325981597041933,
+          "proximity": -6.717437457840601
+        },
+        "11": {
+          "covariation": 0.10765965243142817,
+          "conservation": -2.1632095624584444,
+          "proximity": -5.148665263930061
+        },
+        "15": {
+          "covariation": 0.3688990320084551,
+          "conservation": -2.8312385210970934,
+          "proximity": -5.542362853512931
+        },
+        "17": {
+          "covariation": 0.26840683384513886,
+          "conservation": -1.0133601025294494,
+          "proximity": -9.173590899969325
+        },
+        "18": {
+          "covariation": 0.18104651568175356,
+          "conservation": -2.7569244058695848,
+          "proximity": -9.732954433264341
+        },
+        "19": {
+          "covariation": 0.10492562213176082,
+          "conservation": -1.7042480414301346,
+          "proximity": -12.054126057081035
+        },
+        "20": {
+          "covariation": 0.18820073761636746,
+          "conservation": -3.048243323453318,
+          "proximity": -10.568305919114946
+        },
+        "21": {
+          "covariation": 0.12834375195924297,
+          "conservation": -2.1405180562767114,
+          "proximity": -9.346810204556418
+        },
+        "22": {
+          "covariation": 0.19033055107316,
+          "conservation": -1.1244712136405606,
+          "proximity": -12.436049252073587
+        },
+        "23": {
+          "covariation": 0.204941801505361,
+          "conservation": -1.939494345652604,
+          "proximity": -14.437203261019775
+        },
+        "24": {
+          "covariation": 0.11744809934361333,
+          "conservation": -3.069212420735637,
+          "proximity": -16.408427864972317
+        },
+        "25": {
+          "covariation": 0.05410141345147057,
+          "conservation": -2.401651589036177,
+          "proximity": -16.144183039101115
+        },
+        "26": {
+          "covariation": 0.2971410355837427,
+          "conservation": -3.5691141546897933,
+          "proximity": -15.862005579371106
+        },
+        "27": {
+          "covariation": 0.10357322336943164,
+          "conservation": -1.86240618958871,
+          "proximity": -12.894206683623464
+        },
+        "28": {
+          "covariation": 0.09860076404392593,
+          "conservation": -2.038902009158505,
+          "proximity": -11.862172693060915
+        },
+        "29": {
+          "covariation": 0.16267440073465644,
+          "conservation": -2.6649025162372,
+          "proximity": -8.926970370736086
+        },
+        "31": {
+          "covariation": 0.2275038219351424,
+          "conservation": -3.260784558297852,
+          "proximity": -7.802370024550233
+        },
+        "33": {
+          "covariation": 0.17877560729646524,
+          "conservation": -3.0436656279983034,
+          "proximity": -7.738407911192069
+        },
+        "36": {
+          "covariation": 0.16817813573525942,
+          "conservation": -1.7018335501497681,
+          "proximity": -6.550346632049331
+        },
+        "38": {
+          "covariation": 0.08783691156041223,
+          "conservation": -2.0308083023250916,
+          "proximity": -11.111219690025035
+        },
+        "39": {
+          "covariation": 0.10159515974198174,
+          "conservation": -2.8102694238147747,
+          "proximity": -14.29499513815937
+        },
+        "40": {
+          "covariation": 0.1270583442374137,
+          "conservation": -3.5175932387933115,
+          "proximity": -16.232238939838215
+        },
+        "41": {
+          "covariation": 0.28195655957888754,
+          "conservation": -3.484618488579615,
+          "proximity": -17.98762958257702
+        },
+        "44": {
+          "covariation": 0.13163701782620874,
+          "conservation": -2.724394445405986,
+          "proximity": -11.977364025527486
+        },
+        "45": {
+          "covariation": 0.09096184437679819,
+          "conservation": -0.3650989847058807,
+          "proximity": -8.806849720530037
+        },
+        "47": {
+          "covariation": 0.08235448522633187,
+          "conservation": -1.6965383116680062,
+          "proximity": -7.287820044430297
+        },
+        "49": {
+          "covariation": 0.09022126950766594,
+          "conservation": -2.0466316153937774,
+          "proximity": -8.54784148191811
+        }
+      },
+      "credit_recorded": true
+    },
+    "fungi": {
+      "sequence_ids": [
+        "GRB2_HUMAN",
+        "HSE1_YEAST/223-268",
+        "Q6FWR1_CANGA/526-572",
+        "BOI2_YEAST/49-99",
+        "BUD14_YEAST/265-312",
+        "SLA1_YEAST/75-124",
+        "SLA1_YEAST/359-407",
+        "BEM1_YEAST/161-209",
+        "SCD2_SCHPO/129-177",
+        "BEM1_YEAST/78-124",
+        "SCD2_SCHPO/30-78",
+        "BZZ1_SCHPO/590-636",
+        "BZZ1_YEAST/499-547",
+        "SHO1_YEAST/306-353",
+        "MYO3_YEAST/1126-1174",
+        "CDC25_CANAL/36-86",
+        "STE6_SCHPO/6-52",
+        "RV167_YEAST/427-474"
+      ],
+      "effective_sequences": 18.0,
+      "complete_columns": 43,
+      "scores": {
+        "5": {
+          "covariation": 0.22270511653148906,
+          "conservation": -0.7642045065086204,
+          "proximity": -10.122857353534132
+        },
+        "6": {
+          "covariation": 0.2148753715452083,
+          "conservation": -1.9491378652735851,
+          "proximity": -7.687653803339481
+        },
+        "8": {
+          "covariation": 0.21997783501649282,
+          "conservation": -1.5157895841746822,
+          "proximity": -6.717437457840601
+        },
+        "11": {
+          "covariation": 0.29276894723521885,
+          "conservation": -2.2096909728231857,
+          "proximity": -5.148665263930061
+        },
+        "15": {
+          "covariation": 0.2684496635243119,
+          "conservation": -2.752715278979705,
+          "proximity": -5.542362853512931
+        },
+        "17": {
+          "covariation": 0.20789107105639437,
+          "conservation": -1.0975378398419537,
+          "proximity": -9.173590899969325
+        },
+        "18": {
+          "covariation": 0.3423007394273092,
+          "conservation": -2.5521796970665482,
+          "proximity": -9.732954433264341
+        },
+        "19": {
+          "covariation": 0.3393458183299698,
+          "conservation": -2.0566416671474372,
+          "proximity": -12.054126057081035
+        },
+        "20": {
+          "covariation": 0.2027729336904348,
+          "conservation": -3.5032583347756456,
+          "proximity": -10.568305919114946
+        },
+        "21": {
+          "covariation": 0.16107215866571445,
+          "conservation": -2.974937501201927,
+          "proximity": -9.346810204556418
+        },
+        "22": {
+          "covariation": 0.27959791023193237,
+          "conservation": -0.9444885341662054,
+          "proximity": -12.436049252073587
+        },
+        "23": {
+          "covariation": 0.2045489264220407,
+          "conservation": -1.134969974603941,
+          "proximity": -14.437203261019775
+        },
+        "24": {
+          "covariation": 0.16504382992785183,
+          "conservation": -2.8218881955261788,
+          "proximity": -16.408427864972317
+        },
+        "25": {
+          "covariation": 0.023693394047455296,
+          "conservation": -1.838026754162474,
+          "proximity": -16.144183039101115
+        },
+        "26": {
+          "covariation": 0.18167118897600476,
+          "conservation": -3.127986806877675,
+          "proximity": -15.862005579371106
+        },
+        "27": {
+          "covariation": 0.23816017376520793,
+          "conservation": -1.5683182557028437,
+          "proximity": -12.894206683623464
+        },
+        "28": {
+          "covariation": 0.10771464476798132,
+          "conservation": -2.7052290027422967,
+          "proximity": -11.862172693060915
+        },
+        "29": {
+          "covariation": 0.10956749986728676,
+          "conservation": -2.974937501201927,
+          "proximity": -8.926970370736086
+        },
+        "30": {
+          "covariation": 0.1509832344142903,
+          "conservation": -2.6632908081776594,
+          "proximity": -8.513958068959466
+        },
+        "31": {
+          "covariation": 0.17277319714722217,
+          "conservation": -3.127986806877675,
+          "proximity": -7.802370024550233
+        },
+        "33": {
+          "covariation": 0.2621933232027204,
+          "conservation": -3.080500530640267,
+          "proximity": -7.738407911192069
+        },
+        "36": {
+          "covariation": 0.18241091412074728,
+          "conservation": -2.3502090290998976,
+          "proximity": -6.550346632049331
+        },
+        "38": {
+          "covariation": 0.16761289561662318,
+          "conservation": -1.9274512249645188,
+          "proximity": -11.111219690025035
+        },
+        "39": {
+          "covariation": 0.22516324804387478,
+          "conservation": -3.03856233607563,
+          "proximity": -14.29499513815937
+        },
+        "40": {
+          "covariation": 0.20310369770450665,
+          "conservation": -2.747167197306934,
+          "proximity": -16.232238939838215
+        },
+        "41": {
+          "covariation": 0.22949608217592832,
+          "conservation": -3.57243125132212,
+          "proximity": -17.98762958257702
+        },
+        "43": {
+          "covariation": 0.23473524024878933,
+          "conservation": -2.5046934208291405,
+          "proximity": -14.719659167249763
+        },
+        "44": {
+          "covariation": 0.18810936278400847,
+          "conservation": -3.086048612313038,
+          "proximity": -11.977364025527486
+        },
+        "47": {
+          "covariation": 0.14550460780502905,
+          "conservation": -1.9523612813926658,
+          "proximity": -7.287820044430297
+        },
+        "49": {
+          "covariation": 0.2788767038356208,
+          "conservation": -3.044110417748401,
+          "proximity": -8.54784148191811
+        }
+      },
+      "credit_recorded": true
+    }
+  },
+  "runtime": {
+    "molsysmt": "0.25.0+238.ga76597dd3",
+    "elastnetmt": "0.3.1",
+    "networkx": "3.7"
+  },
+  "credit_recorded": [
+    true,
+    true,
+    true
+  ]
+}

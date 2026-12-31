@@ -1,0 +1,841 @@
+{
+  "grb2": {
+    "abundance_filter": "fitness - WT - 1.96 hypot(SE, WT_SE) >= -0.25 native fitness units; zero assay covariance assumed",
+    "routes": {
+      "positions": [
+        1,
+        2,
+        3,
+        4,
+        8,
+        11,
+        15,
+        17,
+        18,
+        20,
+        21,
+        23,
+        24,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        33,
+        36,
+        39,
+        40,
+        41,
+        43,
+        44,
+        49,
+        52,
+        53,
+        55
+      ],
+      "substitutions": 171,
+      "methods": {
+        "weighted_current": {
+          "spearman": 0.10567296996662959,
+          "distinct_scores": 30,
+          "cutoff_tie": false,
+          "top_positions": [
+            2,
+            55,
+            11,
+            4,
+            17
+          ],
+          "top_mean_loss": 0.06614886404377757
+        },
+        "unit_current": {
+          "spearman": 0.0967741935483871,
+          "distinct_scores": 30,
+          "cutoff_tie": false,
+          "top_positions": [
+            2,
+            55,
+            11,
+            4,
+            17
+          ],
+          "top_mean_loss": 0.06614886404377757
+        },
+        "paths": {
+          "spearman": -0.362164012230701,
+          "distinct_scores": 4,
+          "cutoff_tie": false,
+          "top_positions": [
+            2,
+            17,
+            26,
+            27,
+            39
+          ],
+          "top_mean_loss": 0.015726607373307177
+        },
+        "mask": {
+          "spearman": 0.053635432486056484,
+          "distinct_scores": 2,
+          "cutoff_tie": true,
+          "top_positions": [
+            27,
+            1,
+            2,
+            3,
+            4
+          ],
+          "top_mean_loss": 0.046232768420227714
+        },
+        "degree": {
+          "spearman": 0.020930853346680288,
+          "distinct_scores": 11,
+          "cutoff_tie": false,
+          "top_positions": [
+            36,
+            17,
+            4,
+            39,
+            40
+          ],
+          "top_mean_loss": 0.1066579142473804
+        },
+        "proximity": {
+          "spearman": 0.07630700778642936,
+          "distinct_scores": 30,
+          "cutoff_tie": false,
+          "top_positions": [
+            3,
+            11,
+            55,
+            4,
+            2
+          ],
+          "top_mean_loss": 0.07369680834265242
+        }
+      }
+    },
+    "sequence_panels": {
+      "animals": {
+        "positions": [
+          8,
+          11,
+          15,
+          17,
+          18,
+          20,
+          21,
+          23,
+          24,
+          26,
+          27,
+          28,
+          29,
+          31,
+          33,
+          36,
+          39,
+          40,
+          41,
+          44,
+          49
+        ],
+        "substitutions": 102,
+        "methods": {
+          "covariation": {
+            "spearman": 0.006493506493506493,
+            "distinct_scores": 21,
+            "cutoff_tie": false,
+            "top_positions": [
+              15,
+              26,
+              41,
+              17,
+              31
+            ],
+            "top_mean_loss": 0.06838147803063194
+          },
+          "conservation": {
+            "spearman": -0.03506493506493507,
+            "distinct_scores": 21,
+            "cutoff_tie": false,
+            "top_positions": [
+              17,
+              8,
+              36,
+              27,
+              23
+            ],
+            "top_mean_loss": 0.0848590210999112
+          },
+          "proximity": {
+            "spearman": 0.4584415584415585,
+            "distinct_scores": 21,
+            "cutoff_tie": false,
+            "top_positions": [
+              11,
+              15,
+              36,
+              8,
+              33
+            ],
+            "top_mean_loss": 0.16401921589993182
+          }
+        }
+      },
+      "fungi": {
+        "positions": [
+          8,
+          11,
+          15,
+          17,
+          18,
+          20,
+          21,
+          23,
+          24,
+          26,
+          27,
+          28,
+          29,
+          31,
+          33,
+          36,
+          39,
+          40,
+          41,
+          44,
+          49
+        ],
+        "substitutions": 102,
+        "methods": {
+          "covariation": {
+            "spearman": 0.3701298701298701,
+            "distinct_scores": 21,
+            "cutoff_tie": false,
+            "top_positions": [
+              18,
+              11,
+              49,
+              15,
+              33
+            ],
+            "top_mean_loss": 0.11415120215187206
+          },
+          "conservation": {
+            "spearman": 0.12280704346869975,
+            "distinct_scores": 19,
+            "cutoff_tie": false,
+            "top_positions": [
+              17,
+              23,
+              8,
+              27,
+              11
+            ],
+            "top_mean_loss": 0.051744868844893564
+          },
+          "proximity": {
+            "spearman": 0.4584415584415585,
+            "distinct_scores": 21,
+            "cutoff_tie": false,
+            "top_positions": [
+              11,
+              15,
+              36,
+              8,
+              33
+            ],
+            "top_mean_loss": 0.16401921589993182
+          }
+        }
+      }
+    },
+    "position_outcomes": {
+      "1": {
+        "loss": 0.01821703926034623,
+        "substitutions": 12
+      },
+      "2": {
+        "loss": -0.008512957358612192,
+        "substitutions": 9
+      },
+      "3": {
+        "loss": 0.05183203073671661,
+        "substitutions": 3
+      },
+      "4": {
+        "loss": 0.12172063585301836,
+        "substitutions": 6
+      },
+      "8": {
+        "loss": 0.018289838230774815,
+        "substitutions": 1
+      },
+      "11": {
+        "loss": 0.1447072963854862,
+        "substitutions": 3
+      },
+      "15": {
+        "loss": 0.28275652092291315,
+        "substitutions": 4
+      },
+      "17": {
+        "loss": 0.014092309242342315,
+        "substitutions": 1
+      },
+      "18": {
+        "loss": 0.054922207472174925,
+        "substitutions": 7
+      },
+      "20": {
+        "loss": 0.047483407145187215,
+        "substitutions": 5
+      },
+      "21": {
+        "loss": 0.027948904775095675,
+        "substitutions": 6
+      },
+      "23": {
+        "loss": 0.03372780675619492,
+        "substitutions": 1
+      },
+      "24": {
+        "loss": 0.02347309069957175,
+        "substitutions": 8
+      },
+      "26": {
+        "loss": -0.011602807480556847,
+        "substitutions": 11
+      },
+      "27": {
+        "loss": 0.04790709360966956,
+        "substitutions": 2
+      },
+      "28": {
+        "loss": 0.017790208675769335,
+        "substitutions": 8
+      },
+      "29": {
+        "loss": 0.058928610158592416,
+        "substitutions": 1
+      },
+      "30": {
+        "loss": 0.054379772108743354,
+        "substitutions": 7
+      },
+      "31": {
+        "loss": 0.03264338676623041,
+        "substitutions": 5
+      },
+      "33": {
+        "loss": 0.0640643662999106,
+        "substitutions": 11
+      },
+      "36": {
+        "loss": 0.31027805766057437,
+        "substitutions": 2
+      },
+      "39": {
+        "loss": 0.036749398853693056,
+        "substitutions": 5
+      },
+      "40": {
+        "loss": 0.050449169627273915,
+        "substitutions": 2
+      },
+      "41": {
+        "loss": 0.024017980702230667,
+        "substitutions": 5
+      },
+      "43": {
+        "loss": 0.025473033519622868,
+        "substitutions": 9
+      },
+      "44": {
+        "loss": 0.020241286885298162,
+        "substitutions": 7
+      },
+      "49": {
+        "loss": 0.024305619678875463,
+        "substitutions": 7
+      },
+      "52": {
+        "loss": 0.14066913750324742,
+        "substitutions": 1
+      },
+      "53": {
+        "loss": 0.0459039230238111,
+        "substitutions": 10
+      },
+      "55": {
+        "loss": 0.05873703609665313,
+        "substitutions": 12
+      }
+    },
+    "interpretation": "binding fitness with an abundance screen; no direct proof of path causality or unchanged stability"
+  },
+  "laci": {
+    "training_dates": {
+      "20180125": [
+        0.0022401589208109816,
+        0.8526491563511801
+      ],
+      "20180126": [
+        0.019022806038249785,
+        0.9958825109463384
+      ],
+      "20180130": [
+        0.0016694193295445205,
+        0.9686806159586956
+      ],
+      "20180131": [
+        0.00913187750297222,
+        0.9425596094085968
+      ]
+    },
+    "source_effect": 0.9319269077183083,
+    "targets": {
+      "Q21A": {
+        "reserved_dates": [
+          {
+            "date": "20180311",
+            "before": 0.3716195209391743,
+            "measured": 0.9828289451394724,
+            "baseline": 0.3716195209391743,
+            "transfer": 1.3035464286574827,
+            "gain": 0.2904919406822878,
+            "observed_direction": "increased",
+            "predicted_direction": "increased"
+          },
+          {
+            "date": "20180321",
+            "before": 0.3082187317798403,
+            "measured": 0.9341559320500634,
+            "baseline": 0.3082187317798403,
+            "transfer": 1.2401456394981487,
+            "gain": 0.31994749282213775,
+            "observed_direction": "increased",
+            "predicted_direction": "increased"
+          },
+          {
+            "date": "20180322",
+            "before": 0.30665385855214145,
+            "measured": 0.9644974561015367,
+            "baseline": 0.30665385855214145,
+            "transfer": 1.2385807662704498,
+            "gain": 0.3837602873804822,
+            "observed_direction": "increased",
+            "predicted_direction": "increased"
+          },
+          {
+            "date": "20190313",
+            "before": 0.33775641688722347,
+            "measured": 0.9463583301413279,
+            "baseline": 0.33775641688722347,
+            "transfer": 1.269683324605532,
+            "gain": 0.28527691878990036,
+            "observed_direction": "increased",
+            "predicted_direction": "increased"
+          },
+          {
+            "date": "20190314",
+            "before": 0.4586697960494102,
+            "measured": 0.8412845562556087,
+            "baseline": 0.4586697960494102,
+            "transfer": 1.3905967037677187,
+            "gain": -0.1666973873059115,
+            "observed_direction": "increased",
+            "predicted_direction": "increased"
+          },
+          {
+            "date": "20190318",
+            "before": 0.34214934905304395,
+            "measured": 1.0003813750837456,
+            "baseline": 0.34214934905304395,
+            "transfer": 1.2740762567713524,
+            "gain": 0.3845371443430948,
+            "observed_direction": "increased",
+            "predicted_direction": "increased"
+          }
+        ],
+        "mean_gain": 0.24955273278533188,
+        "empirical_central_95_percent": [
+          0.062007006475646186,
+          0.37759508663491054
+        ],
+        "useful_gain_supported_by_resampling": false
+      },
+      "Q21M": {
+        "reserved_dates": [
+          {
+            "date": "20180202",
+            "before": 0.012263601306801116,
+            "measured": 0.7312614381921693,
+            "baseline": 0.012263601306801116,
+            "transfer": 0.9441905090251096,
+            "gain": 0.5060687660524278,
+            "observed_direction": "increased",
+            "predicted_direction": "increased"
+          },
+          {
+            "date": "20180213",
+            "before": 0.011940015457528607,
+            "measured": 0.6399056802005252,
+            "baseline": 0.011940015457528607,
+            "transfer": 0.943866923175837,
+            "gain": 0.32400442176768474,
+            "observed_direction": "increased",
+            "predicted_direction": "increased"
+          },
+          {
+            "date": "20180215",
+            "before": 0.00850646622203498,
+            "measured": 0.6993973617566857,
+            "baseline": 0.00850646622203498,
+            "transfer": 0.9404333739403434,
+            "gain": 0.4498548833509929,
+            "observed_direction": "increased",
+            "predicted_direction": "increased"
+          },
+          {
+            "date": "20180220",
+            "before": -0.006401948853731024,
+            "measured": 0.6974211521749569,
+            "baseline": -0.006401948853731024,
+            "transfer": 0.9255249588645774,
+            "gain": 0.47571929433906746,
+            "observed_direction": "increased",
+            "predicted_direction": "increased"
+          },
+          {
+            "date": "20180323",
+            "before": 0.03985391016308897,
+            "measured": 0.7129529650797647,
+            "baseline": 0.03985391016308897,
+            "transfer": 0.9717808178813974,
+            "gain": 0.4142712021150431,
+            "observed_direction": "increased",
+            "predicted_direction": "increased"
+          },
+          {
+            "date": "20190315",
+            "before": 0.03534609843831353,
+            "measured": 0.7161102272567001,
+            "baseline": 0.03534609843831353,
+            "transfer": 0.9672730061566219,
+            "gain": 0.4296013499184649,
+            "observed_direction": "increased",
+            "predicted_direction": "increased"
+          },
+          {
+            "date": "20190318",
+            "before": -0.0128827777195368,
+            "measured": 0.80058828911043,
+            "baseline": -0.0128827777195368,
+            "transfer": 0.9190441299987716,
+            "gain": 0.6950152259416252,
+            "observed_direction": "increased",
+            "predicted_direction": "increased"
+          },
+          {
+            "date": "20190319",
+            "before": -0.0008532195437146875,
+            "measured": 0.6898469804305135,
+            "baseline": -0.0008532195437146875,
+            "transfer": 0.9310736881745937,
+            "gain": 0.449473492230148,
+            "observed_direction": "increased",
+            "predicted_direction": "increased"
+          }
+        ],
+        "mean_gain": 0.46800107946443176,
+        "empirical_central_95_percent": [
+          0.3903935886640092,
+          0.5590453697166272
+        ],
+        "useful_gain_supported_by_resampling": true
+      },
+      "Y20I": {
+        "reserved_dates": [
+          {
+            "date": "20180223",
+            "before": 0.4499663425570364,
+            "measured": 1.0389258079665116,
+            "baseline": 0.4499663425570364,
+            "transfer": 1.381893250275345,
+            "gain": 0.24599202310064183,
+            "observed_direction": "increased",
+            "predicted_direction": "increased"
+          },
+          {
+            "date": "20180226",
+            "before": 0.433157214256428,
+            "measured": 0.9911455457625892,
+            "baseline": 0.433157214256428,
+            "transfer": 1.3650841219747365,
+            "gain": 0.1840497552940138,
+            "observed_direction": "increased",
+            "predicted_direction": "increased"
+          },
+          {
+            "date": "20190308",
+            "before": 0.5029655340340488,
+            "measured": 0.9476927391901747,
+            "baseline": 0.5029655340340488,
+            "transfer": 1.4348924417523572,
+            "gain": -0.04247249740605652,
+            "observed_direction": "increased",
+            "predicted_direction": "increased"
+          },
+          {
+            "date": "20190312",
+            "before": 0.4721946953208508,
+            "measured": 0.9725995871163543,
+            "baseline": 0.4721946953208508,
+            "transfer": 1.4041216030391592,
+            "gain": 0.06888287587269859,
+            "observed_direction": "increased",
+            "predicted_direction": "increased"
+          }
+        ],
+        "mean_gain": 0.11411303921532442,
+        "empirical_central_95_percent": [
+          -0.006237787905486125,
+          0.23114799911510084
+        ],
+        "useful_gain_supported_by_resampling": false
+      }
+    },
+    "resampling": {
+      "draws": 4096,
+      "seed": 9314,
+      "unit": "paired experiment date, separately on source and target axes"
+    },
+    "limitations": "same publication and assay; shared WT calibration; no cross-laboratory or cross-family independence; uncertainty conditional on observed dates"
+  },
+  "site_utility": {
+    "scope": "structural recovery; retrospective fixed-method comparison, not functional allostery accuracy",
+    "additional_cases": [
+      {
+        "case": "androgen_bf3",
+        "family": "nuclear androgen receptor",
+        "role": "held_out",
+        "ranks": {
+          "geometry": 8,
+          "functional_prs": 10,
+          "control_contrast": 1
+        },
+        "outcomes": {
+          "geometry": "rank_miss",
+          "functional_prs": "rank_miss",
+          "control_contrast": "recovered"
+        },
+        "candidates": 18,
+        "cutoff_ties": {
+          "geometry": false,
+          "functional_prs": false,
+          "control_contrast": false
+        },
+        "measurement": {
+          "status": "completed",
+          "elapsed_seconds": 17.53,
+          "peak_rss_kib": 318500,
+          "exit_status": 0,
+          "threads": 1,
+          "address_space_cap_gib": 4,
+          "wall_cap_seconds": 60
+        },
+        "source": {
+          "case": "androgen_bf3",
+          "path": "replays/predictive-allostery/issue-93/ar.json",
+          "sha256": "3dee2e133ae5a994ae08bc48bbe7ea9cc64554f98c296a19a2a5ed0ebde7c049",
+          "measurement": {
+            "status": "completed",
+            "elapsed_seconds": 17.53,
+            "peak_rss_kib": 318500,
+            "exit_status": 0,
+            "threads": 1,
+            "address_space_cap_gib": 4,
+            "wall_cap_seconds": 60
+          }
+        }
+      },
+      {
+        "case": "hif2_pasb",
+        "family": "HIF-2\u03b1/ARNT PAS-B transcription factor",
+        "role": "held_out",
+        "ranks": {
+          "geometry": 1,
+          "functional_prs": 1,
+          "control_contrast": 11
+        },
+        "outcomes": {
+          "geometry": "recovered",
+          "functional_prs": "recovered",
+          "control_contrast": "rank_miss"
+        },
+        "candidates": 15,
+        "cutoff_ties": {
+          "geometry": false,
+          "functional_prs": false,
+          "control_contrast": false
+        },
+        "measurement": {
+          "status": "completed",
+          "elapsed_seconds": 14.07,
+          "peak_rss_kib": 328484,
+          "exit_status": 0,
+          "threads": 1,
+          "address_space_cap_gib": 4,
+          "wall_cap_seconds": 60
+        },
+        "source": {
+          "case": "hif2_pasb",
+          "path": "replays/predictive-allostery/issue-93/hif2.json",
+          "sha256": "70a24c4baf90019a68aad04bc8b98498160142b4ef0e577d06374b2e50ae3350",
+          "measurement": {
+            "status": "completed",
+            "elapsed_seconds": 14.07,
+            "peak_rss_kib": 328484,
+            "exit_status": 0,
+            "threads": 1,
+            "address_space_cap_gib": 4,
+            "wall_cap_seconds": 60
+          }
+        }
+      },
+      {
+        "case": "bs_pfk",
+        "family": "ATP-dependent bacterial phosphofructokinase",
+        "role": "held_out",
+        "ranks": {
+          "geometry": 80,
+          "functional_prs": null,
+          "control_contrast": null
+        },
+        "outcomes": {
+          "geometry": "rank_miss",
+          "functional_prs": "unranked",
+          "control_contrast": "unranked"
+        },
+        "candidates": 82,
+        "cutoff_ties": {
+          "geometry": false,
+          "functional_prs": null,
+          "control_contrast": null
+        },
+        "measurement": {
+          "status": "previous_full_runs_timed_out_geometry_replay_retained",
+          "previous_full_wall_cap_seconds": 65,
+          "completed_full_elapsed_seconds": null,
+          "peak_rss_kib": null,
+          "prior_issue": "MolI/allomt#92"
+        },
+        "source": {
+          "case": "bs_pfk",
+          "path": "replays/independent-allostery/247d20b/family-pfk-geometry-only.json",
+          "sha256": "46ef2d55bdc338225981ed5bd23df0849a84e4ecb40e25cf803da98fbca3e638",
+          "measurement": {
+            "status": "previous_full_runs_timed_out_geometry_replay_retained",
+            "previous_full_wall_cap_seconds": 65,
+            "completed_full_elapsed_seconds": null,
+            "peak_rss_kib": null,
+            "prior_issue": "MolI/allomt#92"
+          }
+        }
+      }
+    ],
+    "held_out_cases": 9,
+    "coverage": {
+      "geometry": {
+        "ranked": 9,
+        "unavailable_cases": []
+      },
+      "functional_prs": {
+        "ranked": 8,
+        "unavailable_cases": [
+          "bs_pfk"
+        ]
+      },
+      "control_contrast": {
+        "ranked": 8,
+        "unavailable_cases": [
+          "bs_pfk"
+        ]
+      }
+    },
+    "paired_family_utility": {
+      "families": 8,
+      "fixed": {
+        "geometry": {
+          "family_mean_top_three": 0.375,
+          "family_mean_reciprocal_rank": 0.4541235902255639,
+          "paired_top_three_vs_geometry": 0
+        },
+        "functional_prs": {
+          "family_mean_top_three": 0.25,
+          "family_mean_reciprocal_rank": 0.2492312834224599,
+          "paired_top_three_vs_geometry": -0.125
+        },
+        "control_contrast": {
+          "family_mean_top_three": 0.25,
+          "family_mean_reciprocal_rank": 0.23179251304251303,
+          "paired_top_three_vs_geometry": -0.125
+        }
+      },
+      "leave_one_family_out": [
+        {
+          "family": "caspase cysteine protease",
+          "selected": "control_contrast",
+          "top_three": 0,
+          "geometry": 0
+        },
+        {
+          "family": "pyruvate dehydrogenase kinase",
+          "selected": "functional_prs",
+          "top_three": 0,
+          "geometry": 1
+        },
+        {
+          "family": "integrin alpha I domain",
+          "selected": "functional_prs",
+          "top_three": 0,
+          "geometry": 0
+        },
+        {
+          "family": "cyclin-dependent protein kinase",
+          "selected": "functional_prs",
+          "top_three": 0,
+          "geometry": 0
+        },
+        {
+          "family": "class A G protein-coupled receptor",
+          "selected": "functional_prs",
+          "top_three": 0,
+          "geometry": 0
+        },
+        {
+          "family": "ionotropic glutamate receptor",
+          "selected": "functional_prs",
+          "top_three": 0,
+          "geometry": 1
+        },
+        {
+          "family": "nuclear androgen receptor",
+          "selected": "functional_prs",
+          "top_three": 0,
+          "geometry": 0
+        },
+        {
+          "family": "HIF-2\u03b1/ARNT PAS-B transcription factor",
+          "selected": "control_contrast",
+          "top_three": 0,
+          "geometry": 1
+        }
+      ]
+    },
+    "cost_scope": "one Linux process per complete new case; elapsed time and peak RSS include imports and all methods, not marginal per-method timings; previous PFK timeout retained, not rerun"
+  }
+}

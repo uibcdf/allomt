@@ -1,0 +1,44 @@
+{
+  "reports": [
+    {
+      "case": "androgen_bf3",
+      "path": "replays/predictive-allostery/issue-93/ar.json",
+      "sha256": "3dee2e133ae5a994ae08bc48bbe7ea9cc64554f98c296a19a2a5ed0ebde7c049",
+      "measurement": {
+        "status": "completed",
+        "elapsed_seconds": 17.53,
+        "peak_rss_kib": 318500,
+        "exit_status": 0,
+        "threads": 1,
+        "address_space_cap_gib": 4,
+        "wall_cap_seconds": 60
+      }
+    },
+    {
+      "case": "hif2_pasb",
+      "path": "replays/predictive-allostery/issue-93/hif2.json",
+      "sha256": "70a24c4baf90019a68aad04bc8b98498160142b4ef0e577d06374b2e50ae3350",
+      "measurement": {
+        "status": "completed",
+        "elapsed_seconds": 14.07,
+        "peak_rss_kib": 328484,
+        "exit_status": 0,
+        "threads": 1,
+        "address_space_cap_gib": 4,
+        "wall_cap_seconds": 60
+      }
+    },
+    {
+      "case": "bs_pfk",
+      "path": "replays/independent-allostery/247d20b/family-pfk-geometry-only.json",
+      "sha256": "46ef2d55bdc338225981ed5bd23df0849a84e4ecb40e25cf803da98fbca3e638",
+      "measurement": {
+        "status": "previous_full_runs_timed_out_geometry_replay_retained",
+        "previous_full_wall_cap_seconds": 65,
+        "completed_full_elapsed_seconds": null,
+        "peak_rss_kib": null,
+        "prior_issue": "MolI/allomt#92"
+      }
+    }
+  ]
+}

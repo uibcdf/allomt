@@ -249,6 +249,16 @@ from .measurement_planning import (
     identify_measurement_gaps,
     plan_measurements,
 )
+from .mechanism_planning import (
+    AllostericHypothesis,
+    AllostericMechanismQuestion,
+    MeasurementInformation,
+    MeasurementLikelihood,
+    MechanismMeasurement,
+    MechanismMeasurementPlan,
+    MechanismOutcome,
+    plan_mechanism_measurement,
+)
 from .motion_network import MotionNetwork, MotionRun, build_motion_network
 from .mutation_sensitivity import (
     MutationSensitivity,
@@ -391,6 +401,14 @@ from .state_selectivity import (
     StateSiteProjection,
     prioritize_state_selective_sites,
 )
+from .target_evidence import (
+    AllosteryEvidenceContext,
+    AllosteryObservation,
+    EvidenceAgreement,
+    EvidenceSourceReceipt,
+    TargetAllosteryEvidence,
+    assemble_target_evidence,
+)
 from .thermodynamic_coupling import (
     BindingCycleContext,
     ConditionalBinding,
@@ -444,6 +462,20 @@ from .violin_stiffness import (
 )
 
 __all__ = [
+    "AllostericHypothesis",
+    "AllostericMechanismQuestion",
+    "MechanismMeasurement",
+    "MechanismMeasurementPlan",
+    "MechanismOutcome",
+    "MeasurementInformation",
+    "MeasurementLikelihood",
+    "plan_mechanism_measurement",
+    "AllosteryEvidenceContext",
+    "AllosteryObservation",
+    "EvidenceAgreement",
+    "EvidenceSourceReceipt",
+    "TargetAllosteryEvidence",
+    "assemble_target_evidence",
     "AlignmentColumn",
     "AllostericCandidateDecision",
     "AllostericCandidateEvidence",

@@ -57,6 +57,20 @@ can read the saved JSON and use `ackredit.Attribution.from_dict` on the
 
 ## Which references appear
 
+The [mechanism measurement planner](predictive_planning.md#discriminating-the-next-measurement)
+credits [Lindley (1956)](https://doi.org/10.1214/aoms/1177728069) for expected
+information gain, including the uninformative experiment control. It does
+not credit a molecular dataset for supplied analytical likelihoods.
+The target-evidence operation credits only supplied bibliographies of
+source-verified nonsynthetic claims. Neither operation inherits the other's
+references. Tests exercise repeated captures and detached-reader export.
+
+The [GRB2 and LacI examples](predictive_planning.md) distinguish original
+measurements, existing current/path/sequence methods, date resampling and
+executed provider software. GRB2 never credits MoCHI as executed software:
+it reads the authors' saved input measurements. Its prediction and evaluation
+modes keep their bibliographies separate.
+
 The [independent validation replays](independent_validation.md#inputs-and-replay)
 exercise target acquisition, paired date resampling, a second Hsp90
 preparation, PDZ2 dihedrals and amide shifts, GCK alignments and structural

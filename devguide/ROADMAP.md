@@ -2,6 +2,16 @@
 
 ## Current scientific priorities
 
+The [predictive-planning increment](predictive_planning.md) adds reusable
+curated evidence and hypothesis-discriminating experiment choice. GRB2
+supplies functional mutation and diverse SH3 sequence comparisons; neither
+establishes a predictive advantage for the more elaborate route or sequence
+score. Expanded LacI date blocks support the prespecified gain only for
+Q21M. The next work needs eligible CARDS traces, executable LandscapeMT,
+independent microscopic linkage calibration and matched assembly activity.
+The [fast-method summary](predictive_planning.md#fast-site-utility-and-cost)
+retains PFK as an unavailable paired calculation.
+
 The [second validation round](independent_validation.md) completes new
 target retrieval, paired functional, kinetic, route and structural
 comparisons. It retains the regime and phylogenetic coverage limits for

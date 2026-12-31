@@ -1,5 +1,18 @@
 """Offline bibliographic records for the methods in devguide/scientific_credit.md."""
 
+EXPERIMENT_INFORMATION = {
+    "id": "doi:10.1214/aoms/1177728069",
+    "type": "article",
+    "title": "On a Measure of the Information Provided by an Experiment",
+    "authors": ["Lindley, D. V."],
+    "journal": "The Annals of Mathematical Statistics",
+    "year": 1956,
+    "volume": "27",
+    "number": "4",
+    "pages": "986--1005",
+    "doi": "10.1214/aoms/1177728069",
+}
+
 ENSEMBLE = {
     "id": "doi:10.1073/pnas.1120519109",
     "type": "article",

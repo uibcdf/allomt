@@ -1,0 +1,55 @@
+{
+  "publication": "10.1038/s41586-022-04586-4",
+  "source_repository": "https://github.com/lehner-lab/doubledeepms/tree/2ff329ac54505d953495645dd873faf8fc087a33",
+  "scope": "selected entries; no full archive digest claim",
+  "entries": [
+    {
+      "name": "Data/pdb/2vwf.pdb",
+      "compressed": 19068,
+      "size": 85212,
+      "offset": 1375814,
+      "crc": 577477526,
+      "method": 8,
+      "archive_url": "https://www.dropbox.com/s/uwlnnygdr8nc291/Data.zip?dl=1",
+      "archive_size": 575197360,
+      "sha256": "1c7a5060f91b00bdfd20fb79c395fcdf55a4b8b9bb507c331ab8575d19a7a508",
+      "path": "2vwf.pdb"
+    },
+    {
+      "name": "Data/3did/GRB2-SH3/PF00018_seed.txt",
+      "compressed": 2254,
+      "size": 4565,
+      "offset": 514045123,
+      "crc": 3282686598,
+      "method": 8,
+      "archive_url": "https://www.dropbox.com/s/uwlnnygdr8nc291/Data.zip?dl=1",
+      "archive_size": 575197360,
+      "sha256": "1009a01f6d66f74e25aebf4fadd28e185fc0c366c560c9cc4f050fafaafcded1",
+      "path": "PF00018_seed.txt"
+    },
+    {
+      "name": "Data/3did/GRB2-SH3/PF00018_seed_chicken_human_align.fasta",
+      "compressed": 97,
+      "size": 150,
+      "offset": 514037441,
+      "crc": 375101730,
+      "method": 8,
+      "archive_url": "https://www.dropbox.com/s/uwlnnygdr8nc291/Data.zip?dl=1",
+      "archive_size": 575197360,
+      "sha256": "03931d8dcb0662b8fb977c4d6205240149c00b8de8eecce5b1c1d50e41e042a6",
+      "path": "PF00018_seed_chicken_human_align.fasta"
+    },
+    {
+      "name": "Data/mochi/GRB2-SH3/mochi__fit_tmodel_3state_sparse_dimsum128/model_data.txt",
+      "compressed": 4678280,
+      "size": 19728942,
+      "offset": 1677482,
+      "crc": 3260963200,
+      "method": 8,
+      "archive_url": "https://www.dropbox.com/s/uwlnnygdr8nc291/Data.zip?dl=1",
+      "archive_size": 575197360,
+      "sha256": "c48ecb5880b3bd62d520939f76d3cac061a17a5fb00fd4bd9dba6d530caf747c",
+      "path": "model_data.txt"
+    }
+  ]
+}

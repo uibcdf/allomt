@@ -22,6 +22,14 @@ domain class hierarchy, public API, backend or scientific result schema is
 selected by this document. The first public operation assesses mapped candidate
 sites from an ElastNetMT response. [Implementation contract](archive/first_scientific_workflow.md#using-the-site-assessment)
 
+## R16 evidence and experiment choice
+
+The [R16 increment](predictive_planning.md) adds dependency-free domain
+operations for allostery evidence and finite-hypothesis measurement choice.
+Acquisition remains with Sabueso; caller-supplied likelihoods do not create
+a general state/kinetic inference engine in AlloMT. Existing provider
+operations supply the structural and sequence-case inputs.
+
 ## R15 method comparison
 
 Keep a forecast's inputs separate from the measurements that test it.

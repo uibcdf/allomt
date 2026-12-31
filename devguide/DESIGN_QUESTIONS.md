@@ -1,6 +1,6 @@
 # Open design questions
 
-**Status:** updated through R15. P01–P10 and broad objective exploration are
+**Status:** updated through R16. P01–P10 and broad objective exploration are
 accepted; their implementation details remain open. Q12 records that resolution
 and the remaining coordination questions. Q01–Q10 originate in R01; Q11/Q12
 were added in R02.
@@ -84,6 +84,11 @@ set? What must work with supplied/offline knowledge?
 How should predicted pocket/resource annotations remain separate from reported
 experimental modulators, including negative or conflicting results? What source
 coverage is actually known for each retrieval?
+
+R16 implements exact curator-declared contexts and source receipts with
+[explicit limits](predictive_planning.md#target-evidence). Synonym resolution,
+automatic biochemical curation and completeness of literature coverage remain
+open; a successful DOI lookup does not settle them.
 
 ## Q04 — Mechanisms, paths and resolution
 

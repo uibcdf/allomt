@@ -2,11 +2,14 @@
 
 import argparse
 import json
+from dataclasses import asdict
 from pathlib import Path
 from shutil import copyfile
 from tempfile import TemporaryDirectory
 
-from replay_sabueso_allostery_evidence import PKLR, Observation, join, observations
+from replay_sabueso_allostery_evidence import PKLR, Observation, observations
+
+import allomt
 
 PKM2 = "doi:10.7554/elife.45068"
 TARGETS = ("P30613", "P14618")
@@ -31,10 +34,76 @@ def reviewed_observations():
     return {TARGETS[0]: (pklr,), TARGETS[1]: (pkm2,)}
 
 
-def query_target(client, accession, limit):
+def curated_rows(path=None):
+    """Read an explicit curation or adapt the two previously reviewed examples."""
+    if path is not None:
+        payload = json.loads(path.read_text())
+        if payload.get("schema") != "allomt.target-curation@1":
+            raise ValueError("unsupported target-curation schema")
+        result = {}
+        for accession, rows in payload["targets"].items():
+            converted = []
+            for row in rows:
+                item = dict(row)
+                item["context"] = allomt.AllosteryEvidenceContext(**item["context"])
+                converted.append(allomt.AllosteryObservation(**item))
+            result[accession] = tuple(converted)
+        return result
+    return {
+        accession: tuple(
+            allomt.AllosteryObservation(
+                f"{accession}:{index}",
+                allomt.AllosteryEvidenceContext(
+                    accession,
+                    row.construct,
+                    row.site,
+                    row.modulator,
+                    row.assay,
+                    row.condition,
+                    row.endpoint,
+                    row.unit,
+                ),
+                row.direction or "uncertain",
+                row.source,
+                row.location,
+                basis="control" if row.control else "experimental",
+                interval=row.interval,
+            )
+            for index, row in enumerate(rows)
+        )
+        for accession, rows in reviewed_observations().items()
+    }
+
+
+def publication(receipt, source_id):
+    """Map native metadata to a detached bibliography without guessing names."""
+    article = receipt["source_record"]["record"]["articles"][0]
+    result = {
+        "id": source_id,
+        "type": "article",
+        "doi": article["doi"],
+        "title": article["title"],
+    }
+    authors = article.get("authorList", {}).get("author", [])
+    if authors and all(row.get("firstName") and row.get("lastName") for row in authors):
+        result["authors"] = [
+            f"{row['lastName']}, {row['firstName']}" for row in authors
+        ]
+    if str(article.get("pubYear", "")).isdigit():
+        result["year"] = int(article["pubYear"])
+    return result
+
+
+def query_target(client, accession, limit, rows=None):
     from sabueso.core.errors import ConnectorError, RecordNotFoundError
     from sabueso.tools.db.europepmc import get_article, get_mentions
 
+    rows = curated_rows().get(accession, ()) if rows is None else tuple(rows)
+    # Validate target mappings before making any acquisition request.
+    allomt.assemble_target_evidence(accession, observations=rows, sources=())
+    source_ids = {row.source_id for row in rows if row.basis != "control"}
+    if any(not doi.startswith("doi:") for doi in source_ids):
+        raise ValueError("this Europe PMC driver requires explicit doi: source IDs")
     try:
         mentions = get_mentions(accession, limit=limit, client=client)
     except RecordNotFoundError:
@@ -49,9 +118,8 @@ def query_target(client, accession, limit):
         .get("record", {})
         .get("articles", ())
     }
-    rows = reviewed_observations().get(accession, ())
     sources = {}
-    for doi in sorted({row.source for row in rows}):
+    for doi in sorted(source_ids):
         source = {
             "also_in_accession_mentions": doi.removeprefix("doi:") in mention_dois
         }
@@ -71,17 +139,30 @@ def query_target(client, accession, limit):
                 source_record=record,
             )
         sources[doi] = source
-    verified = tuple(
-        row for row in rows if sources[row.source]["status"] == "retrieved"
+    dossier = allomt.assemble_target_evidence(
+        accession,
+        observations=rows,
+        sources=tuple(
+            allomt.EvidenceSourceReceipt(
+                doi, source["status"], doi if source["status"] == "retrieved" else None
+            )
+            for doi, source in sources.items()
+        ),
+        bibliography=tuple(
+            publication(source, doi)
+            for doi, source in sources.items()
+            if source["status"] == "retrieved"
+        ),
     )
     return {
         "accession": accession,
         "mention_lookup": acquisition,
         "reviewed_sources": sources,
-        "assertions": join(sources, verified),
+        "assertions": [asdict(row) for row in dossier.comparisons],
+        "dossier": asdict(dossier),
         "review_status": (
             "verified"
-            if rows and len(verified) == len(rows)
+            if dossier.status == "curated_evidence"
             else "incomplete"
             if rows
             else "no_curated_observations"
@@ -89,7 +170,7 @@ def query_target(client, accession, limit):
     }
 
 
-def study(path, accessions=TARGETS, *, limit=12, live=False):
+def study(path, accessions=TARGETS, *, limit=12, live=False, curations=None):
     import sabueso
     from sabueso.tools.db.europepmc import OnlineEuropePMCClient
 
@@ -106,7 +187,13 @@ def study(path, accessions=TARGETS, *, limit=12, live=False):
         client = OnlineEuropePMCClient(timeout=12)
         with mode:
             results = [
-                query_target(client, accession, limit) for accession in accessions
+                query_target(
+                    client,
+                    accession,
+                    limit,
+                    None if curations is None else curations.get(accession, ()),
+                )
+                for accession in accessions
             ]
     return {"sabueso": sabueso.__version__, "targets": results}
 
@@ -116,14 +203,26 @@ def main():
     parser.add_argument("archive", type=Path)
     parser.add_argument("--target", action="append")
     parser.add_argument("--record", action="store_true")
+    parser.add_argument(
+        "--curation", type=Path, help="explicit allomt.target-curation@1 JSON"
+    )
     parser.add_argument("--bibtex", action="store_true")
     args = parser.parse_args()
     if args.bibtex:
         import ackredit
         import sabueso
 
-        with ackredit.session("Target allostery evidence"), sabueso.attribution():
-            result = study(args.archive, args.target or TARGETS, live=args.record)
+        with (
+            ackredit.session("Target allostery evidence"),
+            sabueso.attribution(),
+            allomt.attribution(),
+        ):
+            result = study(
+                args.archive,
+                args.target or TARGETS,
+                live=args.record,
+                curations=curated_rows(args.curation),
+            )
             if any(
                 row["review_status"] == "incomplete"
                 or row["mention_lookup"]["status"] == "retrieval_failed"
@@ -132,7 +231,12 @@ def main():
                 raise RuntimeError("incomplete bibliography for the reviewed targets")
             print(ackredit.get_attribution().report("bibtex"))
     else:
-        report = study(args.archive, args.target or TARGETS, live=args.record)
+        report = study(
+            args.archive,
+            args.target or TARGETS,
+            live=args.record,
+            curations=curated_rows(args.curation),
+        )
         print(json.dumps(report, indent=2, allow_nan=False))
 
 

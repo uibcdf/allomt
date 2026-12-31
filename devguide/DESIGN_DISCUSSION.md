@@ -367,6 +367,23 @@ are working proposals. N04, N05, N07, N08 and N11 keep their original
 scope. Q05, Q06, Q10 and Q11 remain open for molecular validation.
 [AlloMT #54](https://git.uibcdf.org/MolI/allomt/issues/54)
 
+## R16 — Predictive evidence and discriminating experiments, 2026-12-31
+
+The researcher commissioned the ten next milestones proposed after #92.
+The [#93 increment](predictive_planning.md) addresses N01/N03 with reusable
+curated evidence, N05/P08 with experiment choice between explicit hypotheses,
+and N02/N04/N13 with controlled predictive comparisons. This authorizes the
+bounded work; it does not adopt one universal allostery model or establish
+that a method is predictive simply because its implementation executes.
+
+The assistant selected GRB2 and the expanded LacI dates, froze criteria and
+recorded two input-calibration corrections before aggregate evaluation.
+These system choices, abundance tolerance, prior probabilities and example
+cost units are study decisions, not general researcher requirements.
+Q03/Q04/Q05/Q06/Q11 remain open for broader coverage, causality, empirical
+likelihood calibration and independent validation. Provider ownership and
+the full N01–N13/P01–P10 scope remain intact.
+
 ## Continuing the discussion
 
 For each later round, record its date, the researcher's new or corrected

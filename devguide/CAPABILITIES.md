@@ -8,10 +8,12 @@ diagnostics that support a decision. The
 examples. The [development checkpoint](CHECKPOINT.md) identifies the tested
 source, the limits of the latest applications and open questions.
 
-## Structural and mechanistic workflows
+## Evidence, structural and mechanistic workflows
 
 | Workflow | Public operations | Inputs and results |
 | --- | --- | --- |
+| [Assemble target evidence](predictive_planning.md#target-evidence) | `assemble_target_evidence` | Curated observations, exact molecular/assay contexts and source receipts. Retains unverified claims, unknown contexts, synthetic controls and compatible opposing directions; no inference from retrieval silence. |
+| [Choose a discriminating measurement](predictive_planning.md#discriminating-the-next-measurement) | `plan_mechanism_measurement` | Declared allostery hypotheses, priors, categorical likelihoods and comparable costs. Returns expected information, conditional outcomes and one affordable choice, or no informative choice. |
 | Compare candidate sites | `analyze_candidate_sites`, `assess_sites`, `prioritize_sites`, `compare_site_regions` | Prepared receptor, candidate selections, geometry scores, perturbation–response results and functional regions. Returns mapped responses, rankings, model sensitivity and contrasts against controls. |
 | Build structural controls | `prioritize_matched_sites`, `prioritize_residue_matched_sites`, `extract_distal_footprints` | Supplied pockets, residue contacts and spatial or size criteria. Returns matched comparisons and distal, contact-connected footprints linked to their parent pockets. |
 | Compare spectral evidence | `assess_spectral_site_evidence`, `prioritize_apop_size_adjusted`, `combine_site_ranks` | Provider ESSA or mechanical APOP observations. Returns mapped shifts, size-adjusted comparisons and rank combinations on shared candidates. |
