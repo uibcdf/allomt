@@ -36,10 +36,15 @@ weighted current trailed unit current and the degree and hop controls
 had incomplete coverage. Keep this outcome in the comparison record
 when choosing a further test.
 
-The [hLPYK intervention review](pending_proposals/pklr_interventions.md)
-identifies measured coupling, basal-response fields and structural
-templates. The public measurements overlap earlier benchmarks. Freeze
-the intervention and matched controls before opening variant outcomes.
+The [hLPYK intervention comparison](milestone_validation.md#pklr-intermediate-interventions)
+finds lower scores for masking than for unit contact current in both
+tested templates. The public measurements overlap earlier benchmarks.
+Keep fixed interventions and matched controls for further targets.
+
+The [Hsp90, Sabueso and family comparisons](milestone_validation.md)
+now supply held-out kinetic readouts, replayable literature acquisition
+and a retrospective transfer result. The next molecular forecast needs
+matched population and association inputs independently of its endpoint.
 
 1. **Equilibrium linkage.** The [#55 forecast](ensemble_linkage.md) covers
    the [five controls](METHOD_AUDIT.md#five-controls), opposite probe

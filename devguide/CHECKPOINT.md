@@ -1,10 +1,18 @@
 # AlloMT development checkpoint
 
+**2026-12-31 · [Five follow-up cases](milestone_validation.md).**
+PKLR masking trails unit current in both templates. Hsp90's population
+change gives a small held-out prediction benefit. Sabueso acquisition
+is reproducible offline and retains a zero-match lookup separately from
+curated claims. Geometry leads the mechanical alternatives in the
+six-family structural replay. The LandscapeMT consumer checks are
+complete. Its live import still requires the native extension.
+
 **2026-12-30 · [Population sensitivity](ensemble_linkage_sensitivity.md).**
 [#86](archive/ensemble_linkage_sensitivity.md) bounds linkage on a joint
 population segment. The three-state control changes direction when the
 previously unvisited state reaches 1/81 of the mass. The interval includes
-an internal maximum of 49/24. A [PKLR source review](pending_proposals/pklr_interventions.md)
+an internal maximum of 49/24. A [PKLR source review](archive/pklr_interventions.md)
 verified the public biochemical workbook for a subsequent intervention comparison.
 
 **2026-12-30 · [Linkage sampling](linkage_sampling.md) and [DHFR communication](dhfr_communication.md).**

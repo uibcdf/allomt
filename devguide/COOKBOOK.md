@@ -6,6 +6,15 @@ maps the workflows to the Python API. Start with the
 [offline restart check](CHECKPOINT.md#offline-restart-check) to verify the
 response panel before running examples that need shared structures.
 
+The [five follow-up cases](milestone_validation.md) give the public
+inputs, reproduction commands and limits of the latest comparisons.
+
+- [PKLR intervention benchmark](../examples/evaluate_pklr_interventions.py)
+- [LandscapeMT linkage handoff](../examples/check_landscape_linkage_handoff.py)
+- [Hsp90 video holdout](../examples/compare_hsp90_videos.py)
+- [Sabueso acquisition and replay](../examples/replay_sabueso_allostery_evidence.py)
+- [Family-held-out site rankings](../examples/compare_family_holdouts.py)
+
 Each execution receipt describes a bounded run. Structural panels use declared
 pockets, reference mappings and scoring criteria. Assay replays use supplied
 observations and report decisions at the tested conditions. Analytic controls

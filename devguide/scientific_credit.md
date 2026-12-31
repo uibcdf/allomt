@@ -88,6 +88,15 @@ for the light–dark growth contrast. The structure screen uses neither
 of those experimental records. The [linkage sampling case](linkage_sampling.md)
 uses the existing ensemble reweighting credit for its synthetic forecasts.
 
+The [five follow-up cases](milestone_validation.md) document new
+application bibliographies. PKLR records its structural template,
+ElastNetMT and the executed graph criteria separately from the
+original assay and PYK-SubstitutionOME data. The Hsp90 holdout records
+the relaxation criterion and the acquired traces. The Sabueso replay
+inherits the provider's original source metadata and its distinct
+offline execution trace. The family comparison reuses archived scores
+without attributing a new execution of the ranking algorithms.
+
 Run `PYTHONPATH=src python -B examples/compare_three_site_linkage.py --bibtex`
 for the two thermodynamic references. The prediction sets the three-site
 term to one in the factorization of Example 2.3. Neither operation fits

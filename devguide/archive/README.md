@@ -4,7 +4,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 
 <!-- generated: devguide_index -->
 
-### Resolved (79)
+### Resolved (83)
 
 - [`a2a_minigs.md`](a2a_minigs.md) — [#45](https://git.uibcdf.org/MolI/allomt/issues/45) — Test a remote agonist site after adding mobile mini-Gs to two A2A receptor copies. *(resolved, reproduced)*
 - [`allosteric_dose_selectivity.md`](allosteric_dose_selectivity.md) — [#10](https://github.com/uibcdf/allomt/issues/10) — Select tested modulator concentrations against target and comparator receptor objectives. *(resolved, reproduced)*
@@ -37,9 +37,11 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`ensemble_site_relay_panel.md`](ensemble_site_relay_panel.md) — [#25](https://github.com/uibcdf/allomt/issues/25) — Compare allosteric route decisions with a shared-relay baseline. *(resolved, reproduced)*
 - [`ensemble_site_selection.md`](ensemble_site_selection.md) — [#20](https://github.com/uibcdf/allomt/issues/20) — State-dependent pocket selection with same-frame route support. *(resolved, reproduced)*
 - [`ensemble_weight_precision.md`](ensemble_weight_precision.md) — [#27](https://git.uibcdf.org/MolI/allomt/issues/27) — Keep weighted route and pocket decisions stable under common rescaling. *(resolved, reproduced)*
+- [`family_holdout_transfer.md`](family_holdout_transfer.md) — [#91](https://git.uibcdf.org/MolI/allomt/issues/91) — Compare geometric and mechanical site ranking by held-out family. *(resolved, reproduced)*
 - [`first_scientific_workflow.md`](first_scientific_workflow.md) — [#2](https://github.com/uibcdf/allomt/issues/2) — Deliver reusable allosteric site assessment for pharmacophore-guided design. *(resolved, reproduced)*
 - [`frozen_dose_objectives.md`](frozen_dose_objectives.md) — [#29](https://git.uibcdf.org/MolI/allomt/issues/29) — Keep scored dose objectives fixed across reports and panel references. *(resolved, reproduced)*
 - [`historical_credit.md`](historical_credit.md) — [#60](https://git.uibcdf.org/MolI/allomt/issues/60) — Review earlier scientific operations and credit overlap, ranking and epistasis criteria. *(resolved, reproduced)*
+- [`hsp90_video_holdout.md`](hsp90_video_holdout.md) — [#89](https://git.uibcdf.org/MolI/allomt/issues/89) — Test population and exchange hypotheses on held-out Hsp90 videos. *(resolved, reproduced)*
 - [`interface_distance.md`](interface_distance.md) — [#39](https://git.uibcdf.org/MolI/allomt/issues/39) — Measure how the bound contact distance changes interface recovery on fixed pockets. *(resolved, reproduced)*
 - [`interface_site_recovery.md`](interface_site_recovery.md) — [#37](https://git.uibcdf.org/MolI/allomt/issues/37) — Evaluate interface pockets with optional coverage of every reference subunit. *(resolved, reproduced)*
 - [`joint_allosteric_candidate_selection.md`](joint_allosteric_candidate_selection.md) — [#9](https://github.com/uibcdf/allomt/issues/9) — Select candidate exposures against joint functional and conformational goals. *(resolved, reproduced)*
@@ -61,6 +63,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`pdz2_motion.md`](pdz2_motion.md) — [#71](https://git.uibcdf.org/MolI/allomt/issues/71) — Compare PDZ2 motion networks, contact controls and the response to a local change in stiffness. *(resolved, reproduced)*
 - [`pdz2_sampling.md`](pdz2_sampling.md) — [#70](https://git.uibcdf.org/MolI/allomt/issues/70) — Verify PDZ2 trajectory boundaries and sampling of the two lysine reporters. *(resolved, reproduced)*
 - [`pdz3_partner.md`](pdz3_partner.md) — [#43](https://git.uibcdf.org/MolI/allomt/issues/43) — Separate atom coverage from the mobile peptide effect in the PSD-95 PDZ3 mutation panel. *(resolved, reproduced)*
+- [`pklr_interventions.md`](pklr_interventions.md) — [#87](https://git.uibcdf.org/MolI/allomt/issues/87) — Qualify human liver pyruvate kinase interventions for comparison with modeled communication. *(resolved, reproduced)*
 - [`post_pilot_checkpoint.md`](post_pilot_checkpoint.md) — [#36](https://git.uibcdf.org/MolI/allomt/issues/36) — Bring the restart instructions up to date after the application pilot. *(resolved, reproduced)*
 - [`pre_pilot_checkpoint.md`](pre_pilot_checkpoint.md) — [#26](https://github.com/uibcdf/allomt/issues/26) — Document the implemented library and reproducible cases before the pilot pause. *(resolved, reproduced)*
 - [`remote_pairs.md`](remote_pairs.md) — [#51](https://git.uibcdf.org/MolI/allomt/issues/51) — Count remote pairs that could distinguish a mobile ligand from local reinforcement. *(resolved, reproduced)*
@@ -70,6 +73,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`reporter_sampling.md`](reporter_sampling.md) — [#62](https://git.uibcdf.org/MolI/allomt/issues/62) — Quantify sampling bias, incomplete coverage and exact paired detection probabilities. *(resolved, reproduced)*
 - [`response_scales.md`](response_scales.md) — [#33](https://git.uibcdf.org/MolI/allomt/issues/33) — Compare probe responses across scales with explicit assay matching and uncertainty. *(resolved, reproduced)*
 - [`response_transfer_panel.md`](response_transfer_panel.md) — [#34](https://git.uibcdf.org/MolI/allomt/issues/34) — Test probe response transfer across published M4, mGluR2 and PKM2 backgrounds. *(resolved, reproduced)*
+- [`sabueso_allostery_receiving.md`](sabueso_allostery_receiving.md) — [#90](https://git.uibcdf.org/MolI/allomt/issues/90) — Receive traceable publications and evidence with Sabueso. *(resolved, reproduced)*
 - [`shared_development_data.md`](shared_development_data.md) — [#21](https://github.com/uibcdf/allomt/issues/21) — Centralize shared development data on Ixtlilton. *(resolved, reproduced)*
 - [`site_coevolution.md`](site_coevolution.md) — [#65](https://git.uibcdf.org/MolI/allomt/issues/65) — Compare candidate and functional residues across homologs and distinguish dynamic communities. *(resolved, reproduced)*
 - [`site_recovery_references.md`](site_recovery_references.md) — [#35](https://git.uibcdf.org/MolI/allomt/issues/35) — Assess how the reference site affects two-chain recovery in 1SUX. *(resolved, reproduced)*

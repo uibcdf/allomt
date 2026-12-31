@@ -1,13 +1,13 @@
 ---
 summary: Qualify human liver pyruvate kinase interventions for comparison with modeled communication.
 issue: MolI/allomt#87
-status: active
+status: resolved
 opened: 2026-12-30
-closed:
+closed: 2026-12-31
 severity: medium
-verification: measured
+verification: reproduced
 area: [communication, validation]
-guard:
+guard: tests/test_milestone_cases.py::test_pklr_masks_do_not_outperform_the_structural_controls
 normative:
 blocked_by: []
 supersedes: []
@@ -88,3 +88,12 @@ how missing or inactive cases are retained. Credit the original assay,
 the database, data inputs, software and any executed published criteria
 through Ackredit. The input acquisition and metadata checks are complete.
 The scoring and comparison against the mutation results remain open.
+
+## Outcome on 31 December 2026
+
+The [executed first comparison](../milestone_validation.md#pklr-intermediate-interventions)
+uses the matched FBP–PEP assay and both tetramer templates. The masked
+path scores do not clear the gain criterion in either template.
+Only seven scored positions affect the 4IMA leading path cost.
+The guard checks the declared endpoint, coverage and comparison with
+unit current. A separate alanine-specific map can be studied later.
