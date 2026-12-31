@@ -4,7 +4,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 
 <!-- generated: devguide_index -->
 
-### Resolved (78)
+### Resolved (79)
 
 - [`a2a_minigs.md`](a2a_minigs.md) — [#45](https://git.uibcdf.org/MolI/allomt/issues/45) — Test a remote agonist site after adding mobile mini-Gs to two A2A receptor copies. *(resolved, reproduced)*
 - [`allosteric_dose_selectivity.md`](allosteric_dose_selectivity.md) — [#10](https://github.com/uibcdf/allomt/issues/10) — Select tested modulator concentrations against target and comparator receptor objectives. *(resolved, reproduced)*
@@ -30,6 +30,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`dhfr_route_evaluation.md`](dhfr_route_evaluation.md) — [#85](https://git.uibcdf.org/MolI/allomt/issues/85) — Determine whether fixed DHFR communication nominees outperform the baselines on independent growth measurements. *(resolved, reproduced)*
 - [`dhfr_route_screen.md`](dhfr_route_screen.md) — [#84](https://git.uibcdf.org/MolI/allomt/issues/84) — Compare unlabeled contact-network scores for the light-regulated DHFR mutation panel. *(resolved, reproduced)*
 - [`ensemble_linkage.md`](ensemble_linkage.md) — [#55](https://git.uibcdf.org/MolI/allomt/issues/55) — Predict equilibrium linkage and test which contrasts five analytical controls distinguish. *(resolved, reproduced)*
+- [`ensemble_linkage_sensitivity.md`](ensemble_linkage_sensitivity.md) — [#86](https://git.uibcdf.org/MolI/allomt/issues/86) — Bound an equilibrium linkage forecast along a supplied joint population segment. *(resolved, reproduced)*
 - [`ensemble_pose_identity.md`](ensemble_pose_identity.md) — [#28](https://git.uibcdf.org/MolI/allomt/issues/28) — Carry the original ensemble frame and scientific site through pose evaluation. *(resolved, reproduced)*
 - [`ensemble_route_order.md`](ensemble_route_order.md) — [#80](https://git.uibcdf.org/MolI/allomt/issues/80) — An unordered atom selection can be interpreted as a fixed path. *(resolved, reproduced)*
 - [`ensemble_site_panel.md`](ensemble_site_panel.md) — [#23](https://github.com/uibcdf/allomt/issues/23) — Compare same-frame route support with a paired pocket-accessibility baseline. *(resolved, reproduced)*

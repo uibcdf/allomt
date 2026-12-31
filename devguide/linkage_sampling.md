@@ -55,6 +55,10 @@ and defer a full-ensemble interpretation. The manifest of known states is
 available in this control. A molecular analysis may also miss an unknown
 state and cannot infer its occupancy from agreement among runs alone.
 
+The [population sensitivity control](ensemble_linkage_sensitivity.md)
+propagates a declared range of C's mass. It finds a change of direction
+at 1/81 when A and B retain equal shares of the remaining population.
+
 ## Provider and credit
 
 Reuse the existing [Motlagh and Hilser attribution](https://doi.org/10.1073/pnas.1120519109)

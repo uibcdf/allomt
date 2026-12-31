@@ -126,6 +126,11 @@ from .ensemble_linkage import (
     EnsembleLinkage,
     predict_ensemble_linkage,
 )
+from .ensemble_linkage_sensitivity import (
+    EnsembleLinkageSensitivity,
+    EnsemblePopulationState,
+    assess_ensemble_linkage_sensitivity,
+)
 from .ensemble_routes import (
     ActiveRoutePattern,
     ContactSupport,
@@ -529,7 +534,9 @@ __all__ = [
     "DoseSelectivityReference",
     "EnsembleBindingState",
     "EnsembleLinkage",
+    "EnsembleLinkageSensitivity",
     "EnsemblePocketFootprint",
+    "EnsemblePopulationState",
     "EnsembleRouteComparison",
     "EnsembleRouteSupport",
     "EnsembleSiteCandidate",
@@ -712,6 +719,7 @@ __all__ = [
     "assess_assembly_function",
     "assess_cards_sampling",
     "assess_communication_flow",
+    "assess_ensemble_linkage_sensitivity",
     "assess_functional_dose_profile",
     "assess_functional_modulation",
     "assess_paired_functional_dose_profile",

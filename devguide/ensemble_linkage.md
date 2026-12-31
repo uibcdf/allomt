@@ -132,6 +132,8 @@ predictive accuracy on an unseen molecule.
 The [three-state sampling control](linkage_sampling.md) quantifies
 the effect of missing a state on the association ratio. It uses
 known occupancies and fixed binding preferences.
+For a supplied population range, [bound the association ratio](ensemble_linkage_sensitivity.md)
+over all mixtures of two complete population vectors.
 
 With a built LandscapeMT, run the optional check in a separate process.
 

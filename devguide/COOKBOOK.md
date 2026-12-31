@@ -119,6 +119,10 @@ the input pairs and acceptance criteria.
 The [three-state linkage sampling case](linkage_sampling.md) uses no
 molecular inputs. The [example](../examples/check_linkage_sampling.py)
 compares independent draws with four runs missing the same state.
+The [population sensitivity control](ensemble_linkage_sensitivity.md)
+then bounds the forecast when that state's mass can vary. The
+[example](../examples/check_linkage_population_bounds.py) checks an
+internal maximum and a range that touches neutrality exactly.
 
 [Compare communities of motion](../examples/compare_violin_communities.py)
 on six nodes with fixed contacts. Pass `--tie-break both` to inspect

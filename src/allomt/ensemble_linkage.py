@@ -79,6 +79,15 @@ def _positive_ratio(numerator, denominator, *, name="association ratio"):
     return value
 
 
+def _validate_binding_context(context, modulator, probe):
+    if not isinstance(context, BindingCycleContext):
+        raise TypeError("ensemble linkage requires a BindingCycleContext")
+    _text(modulator, "modulator")
+    _text(probe, "probe")
+    if modulator == probe:
+        raise ValueError("probe and modulator must be distinct")
+
+
 def predict_ensemble_linkage(
     context: BindingCycleContext,
     *,
@@ -101,12 +110,7 @@ def predict_ensemble_linkage(
     tolerance. Input order and provenance are retained. No treated
     measurements, concentrations or transition rates enter this forecast.
     """
-    if not isinstance(context, BindingCycleContext):
-        raise TypeError("ensemble linkage requires a BindingCycleContext")
-    _text(modulator, "modulator")
-    _text(probe, "probe")
-    if modulator == probe:
-        raise ValueError("probe and modulator must be distinct")
+    _validate_binding_context(context, modulator, probe)
 
     records = tuple(states)
     if not records:

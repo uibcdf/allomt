@@ -1,5 +1,12 @@
 # AlloMT development checkpoint
 
+**2026-12-30 · [Population sensitivity](ensemble_linkage_sensitivity.md).**
+[#86](archive/ensemble_linkage_sensitivity.md) bounds linkage on a joint
+population segment. The three-state control changes direction when the
+previously unvisited state reaches 1/81 of the mass. The interval includes
+an internal maximum of 49/24. A [PKLR source review](pending_proposals/pklr_interventions.md)
+verified the public biochemical workbook for a subsequent intervention comparison.
+
 **2026-12-30 · [Linkage sampling](linkage_sampling.md) and [DHFR communication](dhfr_communication.md).**
 [#83](archive/linkage_sampling.md) shows that four confined runs can
 agree on a ratio of 0.64 when equilibrium yields 1.94. The

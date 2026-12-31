@@ -12,6 +12,8 @@ proposal uses known populations to measure the effect of incomplete
 sampling on linkage forecasts. The [three-state study](linkage_sampling.md)
 now quantifies that risk under known equilibrium weights and shows a
 reversed forecast when four runs miss the same state.
+The [population sensitivity calculation](ensemble_linkage_sensitivity.md)
+then gives the range and direction across a declared population segment.
 
 [R15](DESIGN_DISCUSSION.md#r15--method-breadth-and-computing-cost-2026-12-27)
 moves the focus to methods that answer different questions. The
@@ -34,6 +36,11 @@ weighted current trailed unit current and the degree and hop controls
 had incomplete coverage. Keep this outcome in the comparison record
 when choosing a further test.
 
+The [hLPYK intervention review](pending_proposals/pklr_interventions.md)
+identifies measured coupling, basal-response fields and structural
+templates. The public measurements overlap earlier benchmarks. Freeze
+the intervention and matched controls before opening variant outcomes.
+
 1. **Equilibrium linkage.** The [#55 forecast](ensemble_linkage.md) covers
    the [five controls](METHOD_AUDIT.md#five-controls), opposite probe
    preferences and redistribution with no affinity change. Analytical
@@ -43,8 +50,9 @@ when choosing a further test.
    binding curve alone cannot discriminate two of the controls.
    Independent molecular accuracy remains open.
 2. **Sampling and uncertainty.** Run the [LandscapeMT check](ensemble_linkage.md#landscapemt-handoff),
-   then test independent draws and a trapped trajectory against a known
-   distribution. Use [saved data first](simulation_budget.md). Require
+   then verify how the estimated population support maps to a downstream
+   linkage forecast using the [known-state controls](linkage_sampling.md).
+   Use [saved data first](simulation_budget.md). Require
    matched inputs and an independent measurement before molecular validation.
 3. **Fluctuation and kinetic alternatives.** The [#56 decomposition](reporter_fluctuations.md)
    distinguishes three sources of reporter variance at fixed mean. Its
