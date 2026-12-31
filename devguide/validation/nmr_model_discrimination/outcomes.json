@@ -1,0 +1,101 @@
+{
+  "milestones": {
+    "implemented": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      10
+    ],
+    "diagnosed_with_incomplete_mechanics": [
+      8
+    ],
+    "blocked_provider_receiving": [
+      9
+    ]
+  },
+  "chesca_scope": "residue correlations/single linkage only; original SVD and functional assignment remain pending",
+  "scientific_tests": {
+    "passed": 185,
+    "seconds": 14.31
+  },
+  "reporting_tests": {
+    "passed": 1
+  },
+  "standalone_and_catalogue": {
+    "standalone": "passed with site disabled and Ackredit unavailable",
+    "catalogue_public_functions": 91,
+    "uncatalogued_functions": [],
+    "control_kind": "analytical controls, not molecular validation"
+  },
+  "hcn4": {
+    "transition_forecast": 9.59896203299866,
+    "observed_gamma": 19.584821428571427,
+    "states": [
+      {
+        "state": "P1",
+        "transition_weight": 9.32448434210524,
+        "observed_double_population": 0.6685906882591093,
+        "state_nonadditivity": 1.404284543568011,
+        "contribution": 13.094229238360322,
+        "status": "resolved"
+      },
+      {
+        "state": "P2",
+        "transition_weight": 0.27447769089342017,
+        "observed_double_population": 0.3314093117408907,
+        "state_nonadditivity": 23.6470664303694,
+        "contribution": 6.490592190211105,
+        "status": "resolved"
+      }
+    ]
+  },
+  "laci": {
+    "candidate_double_cycles": 9,
+    "eligible_same_date_cycles": 0,
+    "outcomes_read": false
+  },
+  "controls": {
+    "chespa_half_axis": 0.49999999999999994,
+    "chesca_signed_pair": -1.0,
+    "paired_epistasis": 2.0,
+    "paired_interval": [
+      2.0,
+      2.0
+    ],
+    "two_step_selected_first": "A",
+    "two_step_bits": 1.0,
+    "brier_gain": -0.5,
+    "assembly_change_bounds": [
+      -1.75,
+      -0.5
+    ]
+  },
+  "pfk": {
+    "exit": 124,
+    "elapsed_seconds": 60.06,
+    "peak_rss_kib": 631044,
+    "pocket_seconds": 49.75531947601121,
+    "enm_construction_seconds": 0.06816512899240479,
+    "last_started": "mode_solution",
+    "nodes": 1275,
+    "pockets": 82,
+    "owner_issue": "MolI/topomt#206"
+  },
+  "landscape": {
+    "source_head": "3807806f00b53fb2769acdbf1f404b8888c08d15",
+    "source_status": "",
+    "installed_version": null,
+    "installed_import": "ModuleNotFoundError: No module named 'landscapemt'",
+    "discarded_probe": {
+      "path": "../landscapemt/src",
+      "result": "ModuleNotFoundError: No module named 'landscapemt'",
+      "reason": "consumer probe initially assumed a src layout; corrected to the actual flat provider package"
+    },
+    "source_import": "ImportError: cannot import name '_rust' from partially initialized module 'landscapemt' (most likely due to a circular import) (/fast_data/home/liliana/repos@MolI/landscapemt/landscapemt/__init__.py)",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 9, in <module>\n  File \"/fast_data/home/liliana/repos@MolI/landscapemt/landscapemt/__init__.py\", line 57, in <module>\n    from . import benchlab, diagnostics, equilibrium\n  File \"/fast_data/home/liliana/repos@MolI/landscapemt/landscapemt/benchlab/__init__.py\", line 3, in <module>\n    from .langevin import (\n    ...<3 lines>...\n    )\n  File \"/fast_data/home/liliana/repos@MolI/landscapemt/landscapemt/benchlab/langevin.py\", line 14, in <module>\n    from .. import _rust\nImportError: cannot import name '_rust' from partially initialized module 'landscapemt' (most likely due to a circular import) (/fast_data/home/liliana/repos@MolI/landscapemt/landscapemt/__init__.py)\n"
+  }
+}

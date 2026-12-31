@@ -1,0 +1,10 @@
+{
+  "owned_scratch": "/tmp/allomt-r18.kFjr6L",
+  "status": "removed after retained artifact checksum verification",
+  "owned_running_processes": "all exec sessions exited before cleanup",
+  "retained_files": 15,
+  "retained_bytes": 110559,
+  "retention_owner": "MolI/allomt#95",
+  "next_review": "provider/empirical receiving or next release qualification",
+  "preserved": "shared development environment, provider worktrees and preexisting checkout caches"
+}

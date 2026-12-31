@@ -2,6 +2,17 @@
 
 ## Current scientific priorities
 
+The [R18 NMR/model-discrimination increment](nmr_model_discrimination.md) adds
+seven public operations and documented cases. Priority follow-ups are molecular
+NMR shifts with functional labels, complete independent mutant-cycle blocks,
+calibrated experiment likelihoods and matched assembly activities. CHESCA's
+functional assignment/SVD stage remains explicit pending scope. HCN4 reproduces
+state-specific nonadditivity retrospectively; LacI has no eligible same-date
+four-construct cycle under the frozen rule. PFK timing now isolates native
+fpocket4 as the dominant completed stage (TopoMT #206), while full mechanics and
+actual LandscapeMT receiving remain open. #95 retains these empirical/provider
+gates alongside R17's CARDS, phylogenetic and prospective transfer needs.
+
 The [sequential-validation increment](sequential_validation.md) now supplies
 observed hypothesis updates, scenario robustness, paired prediction gain,
 direct-response epistasis, lineage sensitivity, CARDS eligibility, population

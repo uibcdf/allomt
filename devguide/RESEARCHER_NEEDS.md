@@ -1,6 +1,10 @@
 # Researcher needs
 
 **Current phase** — Exploratory applications and continued needs elicitation.
+The [R18 increment](nmr_model_discrimination.md) follows the renewed request for
+ten milestones: broaden NMR methods and resolve dependence, calibration and
+provider gaps. The assistant selected these concrete increments; their numerical
+assumptions and first cases do not narrow the researcher-stated needs.
 The [R17 increment](sequential_validation.md) commissions ten follow-ups in
 sequential inference, uncertainty, observed cycles, support and provider receiving.
 Its example systems, model assumptions and thresholds do not redefine the

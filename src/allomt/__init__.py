@@ -1,6 +1,13 @@
 """Prediction and characterization of allosteric mechanisms."""
 
 from ._ackredit import attribution
+from .adaptive_experiments import (
+    AdaptiveExperimentBranch,
+    AdaptiveExperimentCandidate,
+    AdaptiveExperimentPlan,
+    JointMeasurementLikelihood,
+    plan_two_step_mechanism_measurements,
+)
 from .allosteric_selection import (
     AllostericCandidateDecision,
     AllostericCandidateEvidence,
@@ -17,6 +24,11 @@ from .assembly_bounds import (
     AssemblyActivityBounds,
     BoundedAssemblyActivity,
     bound_assembly_activity,
+)
+from .assembly_contrast_bounds import (
+    AssemblyContrastWitness,
+    BoundedAssemblyContrast,
+    bound_assembly_activity_contrast,
 )
 from .assembly_distributions import (
     AssemblyDistribution,
@@ -189,6 +201,11 @@ from .ensemble_site_selection import (
     EnsembleSiteSelection,
     select_ensemble_sites,
 )
+from .experiment_forecasts import (
+    MechanismForecastAssessment,
+    MechanismForecastBlock,
+    assess_mechanism_forecasts,
+)
 from .functional_design import (
     FunctionalCandidateDecision,
     FunctionalCandidateSelection,
@@ -295,6 +312,17 @@ from .mutation_sensitivity import (
     VariantInterventionResponse,
     assess_mutation_sensitivity,
 )
+from .nmr_allostery import (
+    AmideShift,
+    CHESCACorrelations,
+    CHESCAPair,
+    CHESPAAnalysis,
+    CHESPAProjection,
+    NMRShiftContext,
+    NMRShiftProfile,
+    analyze_chesca_correlations,
+    analyze_chespa,
+)
 from .pair_variation import PairMapSample, PairVariation, compare_pair_variation
 from .population_linkage import (
     BindingPopulationState,
@@ -314,6 +342,11 @@ from .recovery_panel import (
     PanelMethodRecovery,
     RecoveryPanelSummary,
     summarize_recovery_panel,
+)
+from .replicate_epistasis import (
+    MutationCycleBlock,
+    ReplicateEpistasis,
+    assess_replicate_epistasis,
 )
 from .reporter_dependence import (
     BlockPermutationTest,
@@ -435,6 +468,11 @@ from .state_selectivity import (
     StateSiteProjection,
     prioritize_state_selective_sites,
 )
+from .substituent_diagnostic import (
+    StateNonadditivity,
+    SubstituentNonadditivityDiagnosis,
+    decompose_substituent_nonadditivity,
+)
 from .substituent_population import (
     SubstituentPopulationLinkage,
     SubstituentPopulationState,
@@ -501,6 +539,32 @@ from .violin_stiffness import (
 )
 
 __all__ = [
+    "NMRShiftContext",
+    "AmideShift",
+    "NMRShiftProfile",
+    "CHESPAProjection",
+    "CHESPAAnalysis",
+    "analyze_chespa",
+    "CHESCAPair",
+    "CHESCACorrelations",
+    "analyze_chesca_correlations",
+    "StateNonadditivity",
+    "SubstituentNonadditivityDiagnosis",
+    "decompose_substituent_nonadditivity",
+    "MutationCycleBlock",
+    "ReplicateEpistasis",
+    "assess_replicate_epistasis",
+    "JointMeasurementLikelihood",
+    "AdaptiveExperimentBranch",
+    "AdaptiveExperimentCandidate",
+    "AdaptiveExperimentPlan",
+    "plan_two_step_mechanism_measurements",
+    "MechanismForecastBlock",
+    "MechanismForecastAssessment",
+    "assess_mechanism_forecasts",
+    "AssemblyContrastWitness",
+    "BoundedAssemblyContrast",
+    "bound_assembly_activity_contrast",
     "SubstituentPopulationState",
     "SubstituentPopulationLinkage",
     "predict_substituent_population_linkage",

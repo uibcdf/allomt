@@ -2,6 +2,10 @@
 
 **Current agreement:** discussion round R03, 2026-11-15.
 **Scope:** broad, open-ended exploration of allostery and its applications.
+The [R18 work](nmr_model_discrimination.md) implements scoped NMR and
+model-discrimination operations under #95. Numerical implementation, original
+method completeness and molecular qualification are separately reported;
+accepted objectives and model plurality remain unchanged.
 **Owner record:** [AlloMT #3](https://github.com/uibcdf/allomt/issues/3).
 
 AlloMT is intended to be a versatile and powerful scientific multitool for

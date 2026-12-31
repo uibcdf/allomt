@@ -80,9 +80,39 @@ def compare(inputs):
             "observed_double_activation": inputs["double"]["activation"],
             "gamma_fraction_explained": predicted["gamma_transition"] / measured_gamma,
         },
+        "state_specific_diagnosis": diagnose(inputs, predicted, measured_gamma),
         "sensitivity": [forecast(inputs, apo) for apo in (0.90, 0.95, 0.99)],
         "limitations": inputs["limitations"],
     }
+
+
+def diagnose(inputs, forecast_result, observed_gamma):
+    """Use the fourth response only in this explicitly retrospective diagnosis."""
+    states = tuple(
+        allo.SubstituentPopulationState(**row) for row in forecast_result["populations"]
+    )
+    prediction = allo.predict_substituent_population_linkage(
+        allo.BindingCycleContext(
+            inputs["target"],
+            "saturated NMR; author's common thermodynamic calibration across assays",
+            allo.ThermodynamicQuantity(inputs["nmr_temperature_K"], "K"),
+            "1 mol/L",
+        ),
+        scaffold="cAMP",
+        first_substitution="adenine to guanine",
+        second_substitution="Rp phosphorothioate",
+        states=states,
+        assumptions="same restricted transition-only model as the separate three-population forecast",
+    )
+    apo = forecast_result["assumed_state1_apo"]
+    x1 = apo * (inputs["double"]["activation"] * (forecast_result["beta"] - 1) + 1)
+    result = allo.decompose_substituent_nonadditivity(
+        prediction,
+        observed_nonadditivity=observed_gamma,
+        observed_double=(("P1", x1), ("P2", 1 - x1)),
+        provenance="Boulton et al. Table S1; observed fourth saturated-ligand response with same Eq. S3 calibration; original population and cross-assay assumptions retained",
+    )
+    return asdict(result)
 
 
 def main():

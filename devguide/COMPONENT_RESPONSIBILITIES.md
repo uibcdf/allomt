@@ -24,6 +24,12 @@ contracts or the central member registry.
 
 ## Distinctions that prevent accidental overlap
 
+- [R18](nmr_model_discrimination.md) owns interpretation of supplied NMR shifts,
+  paired allosteric mutant-cycle evidence, finite experimental decisions and
+  assembly contrasts. It does not acquire spectra, infer general state models
+  or compute binding energies. The observed PFK pocket-detection cost is routed
+  to TopoMT #206; the LandscapeMT import gate stays with LandscapeMT #7.
+
 - [R17](sequential_validation.md) owns allostery-specific hypothesis updates,
   experimental decision sensitivity, functional prediction benefit and comparison
   of supplied populations/activities. It does not implement general landscape

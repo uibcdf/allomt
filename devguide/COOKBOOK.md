@@ -6,6 +6,22 @@ maps the workflows to the Python API. Start with the
 [offline restart check](CHECKPOINT.md#offline-restart-check) to verify the
 response panel before running examples that need shared structures.
 
+The [NMR and model-discrimination cases](nmr_model_discrimination.md) add CHESPA,
+the CHESCA residue-correlation stage, HCN4 state-specific diagnosis, paired
+mutant-cycle uncertainty, dependent experiment choice, probability forecast
+quality and shared-calibration assembly bounds. Each case states its inputs,
+expected result, executed credit and remaining biological qualification.
+The preceding [sequential-validation cases](sequential_validation.md) retain
+observed GRB2 cycles, paired LacI prediction benefit, lineage sensitivity,
+CARDS support, hypothesis updates and population linkage.
+
+- [Run the analytical NMR and decision controls](../examples/compare_nmr_model_controls.py)
+- [Forecast and diagnose the HCN4 cycle](../examples/compare_hcn4_population_cycle.py)
+- [Check eligible paired LacI mutant cycles](../examples/check_laci_cycle_blocks.py)
+- [Replay observed GRB2 epistasis](../examples/compare_grb2_epistasis.py)
+- [Run the sequential support controls](../examples/compare_sequential_controls.py)
+- [Inspect PFK stage timing and provider gates](validation/nmr_model_discrimination/README.md)
+
 The [five follow-up cases](milestone_validation.md) give the public
 inputs, reproduction commands and limits of their comparisons. The
 [independent validation cases](independent_validation.md) add target-level

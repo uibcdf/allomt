@@ -24,6 +24,14 @@ sites from an ElastNetMT response. [Implementation contract](archive/first_scien
 
 ## R17 sequential scientific interpretation
 
+The subsequent [R18 increment](nmr_model_discrimination.md) adds seven independent
+standard-library operations. NMR records preserve assignments and a common panel;
+two-stage planning reuses the existing plan plus explicit pair likelihoods;
+forecast scoring reuses observed outcomes. State diagnosis consumes an existing
+prediction and separately supplied fourth-ligand evidence. Assembly contrasts
+reuse fraction-bound results with one shared calibration. No general solver,
+state-estimation service or new mandatory dependency is introduced.
+
 The [R17 operations](sequential_validation.md) retain exact hypothesis, assay,
 residue, state and normalization identities. Observed updates reuse declared
 likelihoods; finite-scenario comparison reuses evaluated plans. CARDS eligibility

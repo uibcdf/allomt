@@ -1,0 +1,68 @@
+{
+  "recorded_utc": "2026-12-31T21:25:34.569824+00:00",
+  "scope": "closeout snapshot, separate from PFK launch identities; distribution metadata may lag editable source",
+  "base_commit": "abbd8fef1f5c11a33040aecbdb62b16a0e24ae3c",
+  "python": "3.14.10",
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "environment": "MolI_dev@3.14",
+  "distribution_metadata": {
+    "allomt": "0.1.0+142.g260e609",
+    "ackredit": "0.12.2+24.gab80cbb",
+    "molsysmt": "0.25.0+238.ga76597dd3",
+    "elastnetmt": "0.3.1",
+    "topomt": "0.5.0+581.gf36d4bc.dirty",
+    "landscapemt": null,
+    "numpy": "2.5.5",
+    "pytest": "9.2.0",
+    "pytest-receptor": "1.2.2",
+    "ruff": "0.16.5"
+  },
+  "providers": {
+    "molsysmt": {
+      "head": "a76597dd3dd6fb8adf6b5a955085ed9ee2563097",
+      "status": []
+    },
+    "elastnetmt": {
+      "head": "29b110101bfe74f21de609a4c04d933c9039cdcf",
+      "status": []
+    },
+    "topomt": {
+      "head": "40f3c2d85afc9299f0821b056a24f136c427138b",
+      "status": [
+        "M devtools/benchlab/synthetic_profiles.py",
+        " M devtools/tests/test_static_morphology_closeout.py",
+        " M devtools/tests/test_synthetic_profiles.py",
+        "?? devtools/benchlab/shell_panel.py",
+        "?? devtools/benchlab/shell_proposal.py",
+        "?? devtools/benchlab/shell_reference.py",
+        "?? devtools/benchlab/shell_replay.py",
+        "?? devtools/tests/test_shell_panel.py",
+        "?? devtools/tests/test_shell_reference.py",
+        "?? devtools/tests/test_shell_replay.py",
+        "?? docs/content/benchlab/synthetic/hollow_sphere_leaky/",
+        "?? docs/content/benchlab/synthetic/hollow_sphere_pocket/",
+        "?? docs/content/benchlab/synthetic/hollow_sphere_void/",
+        "?? docs/content/benchlab/synthetic/pathological_undersampled_sphere/",
+        "?? docs/content/benchlab/synthetic/two_openings_open/"
+      ]
+    },
+    "ackredit": {
+      "head": "cf7d8951c883126ccd6e25007d8b18fa806eb1d8",
+      "status": []
+    },
+    "landscapemt": {
+      "head": "3807806f00b53fb2769acdbf1f404b8888c08d15",
+      "status": []
+    }
+  },
+  "limits": {
+    "threads": 1,
+    "wall_seconds": 60,
+    "address_space_bytes": 4294967296,
+    "nice": 17
+  },
+  "heavy_work": "no operator turn allocated; no full suite, build or production dynamics",
+  "owned_scratch": "/tmp/allomt-r18.kFjr6L",
+  "retention_owner": "AlloMT #95",
+  "next_review": "empirical/provider receiving or next release qualification"
+}

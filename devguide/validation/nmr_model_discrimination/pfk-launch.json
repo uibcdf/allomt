@@ -1,0 +1,56 @@
+{
+  "time_utc": "2026-12-31T21:17:59.028396+00:00",
+  "providers_at_launch": {
+    "allomt": {
+      "head": "abbd8fef1f5c11a33040aecbdb62b16a0e24ae3c",
+      "tracked_status": "M examples/compare_hcn4_population_cycle.py\n M examples/evaluate_design_panel.py\n M src/allomt/__init__.py\n M src/allomt/_references.py"
+    },
+    "elastnetmt": {
+      "head": "d48c3a650190c76cd6d59594c3601d0d6da4d59b",
+      "tracked_status": "M devtools/conda-build/native_resources.toml\n M devtools/hp35_heating_replicates.py\n M devtools/pdz3_contact_comparison.py\n M devtools/pdz3_mutation_cycle.py\n M devtools/tests/test_clustenm_cutoff.py\n M docs/api/users/models.rst\n M elastnetmt/__init__.py\n M elastnetmt/_ackredit.py\n M elastnetmt/_private/arguments.py\n M elastnetmt/_private/b_factors.py\n M elastnetmt/access.py\n M elastnetmt/archives.py\n M tests/physical/test_sampled_access.py"
+    },
+    "molsysmt": {
+      "head": "a76597dd3dd6fb8adf6b5a955085ed9ee2563097",
+      "tracked_status": ""
+    },
+    "topomt": {
+      "head": "40f3c2d85afc9299f0821b056a24f136c427138b",
+      "tracked_status": ""
+    },
+    "ackredit": {
+      "head": "cf7d8951c883126ccd6e25007d8b18fa806eb1d8",
+      "tracked_status": ""
+    }
+  },
+  "inputs": {
+    "/fast_data/home/liliana/repos@MolI/allomt/examples/evaluate_design_panel.py": {
+      "sha256": "68e088981146786a1bd6bf3f4c9042a9aafd45c6ef86e772b32e0cc517c4a8c7",
+      "bytes": 26175
+    },
+    "/fast_data/home/liliana/repos@MolI/allomt/devguide/validation/sequential_validation/pfk-dense-protocol.json": {
+      "sha256": "8b453042abc660a78631c1569ea1919c24c2a3338764ddf92794db734b354fdd",
+      "bytes": 2945
+    },
+    "/fast_data_2/MolI/allomt/local_data/structures/3U39.pdb": {
+      "sha256": "efb1d6e04b0e606d989b28cad0feb9f768a70853a2f58d9d5a5dd33974e4a1e0",
+      "bytes": 844506
+    },
+    "/fast_data_2/MolI/allomt/local_data/structures/6PFK.pdb": {
+      "sha256": "069d013ae8307a0448d8a4ac7b8b1835d0483559d839231f68bd074a814577dc",
+      "bytes": 844263
+    }
+  },
+  "loadavg": "36.68 38.20 25.34 31/1925 48",
+  "pressure": {
+    "cpu": "some avg10=30.82 avg60=38.65 avg300=40.23 total=4495838855\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+    "memory": "some avg10=0.00 avg60=0.00 avg300=0.00 total=3304406\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=3140584",
+    "io": "some avg10=0.00 avg60=0.00 avg300=0.00 total=236048171\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=217656236"
+  },
+  "limits": {
+    "threads": 1,
+    "wall_seconds": 60,
+    "address_space_bytes": 4294967296,
+    "nice": 17
+  },
+  "admission": "one short sequential diagnostic at low priority; no heavy-work turn allocated; no full suite, production dynamics or build"
+}

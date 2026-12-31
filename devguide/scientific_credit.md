@@ -401,6 +401,23 @@ Offline and captured records are independent of result equality and hashing.
 
 ## Adding a literature method
 
+The [R18 methods](nmr_model_discrimination.md) register original CHESPA
+(Selvaratnam et al., 2012), the implemented CHESCA correlation/single-linkage
+stage (Selvaratnam et al., 2011) and multiclass probability scoring (Brier, 1950).
+They reuse Boulton et al. (2020) for the observed state nonadditivity diagnosis,
+Lindley (1956) for two-step information, and Poelwijk et al. (2016)/Efron (1979)
+for computed epistasis/resampled complete blocks. Unresolved NMR rows earn no
+method citation when no calculation is possible; a single cycle earns epistasis
+but no bootstrap citation. Assembly contrast bounds are a local conditional
+optimization, with no invented literature attribution. Real-session isolation
+and repeated-call controls are in `tests/test_nmr_model_discrimination.py`.
+
+HCN4 records the primary table as data and the decomposition as a method.
+The metadata-only LacI eligibility check records its source but does not claim
+to execute an epistasis analysis. No original EPAC NMR dataset or external NMR
+software was executed in these analytical cases. Provider/software attribution
+remains separate from algorithm and data credit.
+
 Verify the bibliography against the original work and identify the exact
 criterion, data or software used. Add its offline record to
 [the reference catalog](../src/allomt/_references.py) and use

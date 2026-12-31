@@ -1,0 +1,83 @@
+{
+  "owner": "MolI/allomt#95",
+  "review_trigger": "provider/empirical receiving or next release qualification",
+  "shared_root": "/fast_data_2/MolI/allomt/local_data",
+  "files": [
+    {
+      "path": "replays/nmr-model-discrimination/issue-95/analytical-controls.json",
+      "bytes": 65968,
+      "sha256": "ea5301fd0e844e86cdf94908847ab7a5fa4ec81bc84bc10fbc69b3d257f7ef26"
+    },
+    {
+      "path": "replays/nmr-model-discrimination/issue-95/analytical-controls.bib",
+      "bytes": 2097,
+      "sha256": "3e2ed691da5d64c258dc742be5446146df22171597720ed7f2c5907f2134c2f8"
+    },
+    {
+      "path": "replays/nmr-model-discrimination/issue-95/hcn4-diagnosis.json",
+      "bytes": 24614,
+      "sha256": "fe01c84ab4fca6d0dc418d0ce977c83da4b0590a44fe6283e5a5a1d97433a1f9"
+    },
+    {
+      "path": "replays/nmr-model-discrimination/issue-95/hcn4.bib",
+      "bytes": 426,
+      "sha256": "107d714d87db2c21a02f5b54304ae12d61043240bd756469b629cf7c172125d0"
+    },
+    {
+      "path": "replays/nmr-model-discrimination/issue-95/laci-cycle-coverage.json",
+      "bytes": 10418,
+      "sha256": "f0843bf093fe52641e2039e7cb1f61f0acba4483eeb66a2286214cd59f266761"
+    },
+    {
+      "path": "replays/nmr-model-discrimination/issue-95/pfk-launch.json",
+      "bytes": 2715,
+      "sha256": "a98b6880342b655ea88806843a1b1a82163b9344f3fcd4a5c6b049a08878ffc1"
+    },
+    {
+      "path": "replays/nmr-model-discrimination/issue-95/pfk-stages.jsonl",
+      "bytes": 1302,
+      "sha256": "096e9fd0b374af89d9111ae552e9315d2beb9f3e8d23ca2343c2b1c77360233b"
+    },
+    {
+      "path": "replays/nmr-model-discrimination/issue-95/pfk-resource.txt",
+      "bytes": 1240,
+      "sha256": "03fa2f6d7ceaa236a77f56e02bbe919b1ea6887dd1a6c6dce71f5cc26b3dc1d8"
+    },
+    {
+      "path": "replays/nmr-model-discrimination/issue-95/pfk.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "replays/nmr-model-discrimination/issue-95/pfk.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "replays/nmr-model-discrimination/issue-95/landscape-receiving.json",
+      "bytes": 1419,
+      "sha256": "91d308719a6fdefc3f8682db1df36a22cae34561142efc1199b40008adc35e74"
+    },
+    {
+      "path": "replays/nmr-model-discrimination/issue-95/scientific-tests.txt",
+      "bytes": 35,
+      "sha256": "895e4ec3112a8d8f0e3c367b781320b7be82fc3f411123192f6424bb9a25ffa8"
+    },
+    {
+      "path": "replays/nmr-model-discrimination/issue-95/reporting-tests.txt",
+      "bytes": 32,
+      "sha256": "57d91d5b6067f3933968aa795de40a3f9f1589493afa972f8764ae84aa918cdd"
+    },
+    {
+      "path": "replays/nmr-model-discrimination/issue-95/standalone-catalogue.json",
+      "bytes": 208,
+      "sha256": "2fb501efb9a34d0c494e828de5f9b1ac7430973f6717115f13a521d4edadce40"
+    },
+    {
+      "path": "replays/nmr-model-discrimination/issue-95/code-quality.txt",
+      "bytes": 85,
+      "sha256": "01ae9b330bd178d202782dfc8e63774ad9f3cbc9eb0501b271760a1d3d6b7bee"
+    }
+  ],
+  "total_bytes": 110559
+}

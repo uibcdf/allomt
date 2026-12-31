@@ -1,9 +1,12 @@
 # Open design questions
 
-**Status:** updated through R17. P01–P10 and broad objective exploration are
+**Status:** updated through R18. P01–P10 and broad objective exploration are
 accepted; their implementation details remain open. Q12 records that resolution
 and the remaining coordination questions. Q01–Q10 originate in R01; Q11/Q12
 were added in R02.
+The [R18 cases](nmr_model_discrimination.md) add evidence for Q04/Q05/Q06/Q09/Q11
+without closing their causal, calibration, paired-data or provider requirements.
+Raw NMR receiving and CHESCA functional assignment/SVD remain explicit follow-ups.
 They organize future conversations; they are not a questionnaire that must be
 answered at once or a selected architecture. See [the needs](RESEARCHER_NEEDS.md)
 and [the discussion history](DESIGN_DISCUSSION.md).

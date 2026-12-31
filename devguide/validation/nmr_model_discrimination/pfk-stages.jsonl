@@ -1,0 +1,13 @@
+{"stage": "provider_imports", "status": "started", "elapsed_seconds": 0.018367993005085737}
+{"stage": "provider_imports", "status": "completed", "elapsed_seconds": 2.9908411880023777}
+{"stage": "load_apo", "status": "started", "elapsed_seconds": 3.0398625990201253, "case": "bs_pfk"}
+{"stage": "load_apo", "status": "completed", "elapsed_seconds": 4.201254423998762}
+{"stage": "load_bound", "status": "started", "elapsed_seconds": 4.2013424950127956}
+{"stage": "load_bound", "status": "completed", "elapsed_seconds": 5.047674208995886}
+{"stage": "reference_mapping", "status": "started", "elapsed_seconds": 5.047769266995601}
+{"stage": "reference_mapping", "status": "completed", "elapsed_seconds": 5.852592850016663}
+{"stage": "pocket_detection", "status": "started", "elapsed_seconds": 5.852669635001803, "detector": "fpocket4", "implementation": "native"}
+{"stage": "pocket_detection", "status": "completed", "elapsed_seconds": 55.60798911101301, "pockets": 82}
+{"stage": "enm_construction", "status": "started", "elapsed_seconds": 55.61951708100969, "cutoff_angstrom": 10, "nodes": 1275}
+{"stage": "enm_construction", "status": "completed", "elapsed_seconds": 55.687682210002095}
+{"stage": "mode_solution", "status": "started", "elapsed_seconds": 55.68800573900808, "solver": "dense", "modes": 10}

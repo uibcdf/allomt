@@ -8,14 +8,47 @@ from dataclasses import asdict
 from hashlib import sha256
 from pathlib import Path
 from statistics import fmean
+from time import monotonic
 
-import elastnetmt as enm
-import molsysmt as msm
-import networkx as nx
-import pyunitwizard as puw
-import topomt
+# Start the optional journal before provider imports, so a terminated process
+# still identifies its last entered stage. Importing this example creates no file.
+_EVENT_PATH = None
+_EVENT_START = monotonic()
+if __name__ == "__main__":
+    _event_parser = argparse.ArgumentParser(add_help=False)
+    _event_parser.add_argument("--stage-events", type=Path)
+    _event_args, _ = _event_parser.parse_known_args()
+    _EVENT_PATH = _event_args.stage_events
+    if _EVENT_PATH is not None:
+        with _EVENT_PATH.open("x", encoding="utf-8"):
+            pass
 
-from allomt import (
+
+def _event(stage, status, **details):
+    if _EVENT_PATH is not None:
+        with _EVENT_PATH.open("a", encoding="utf-8") as stream:
+            stream.write(
+                json.dumps(
+                    {
+                        "stage": stage,
+                        "status": status,
+                        "elapsed_seconds": monotonic() - _EVENT_START,
+                        **details,
+                    },
+                    allow_nan=False,
+                )
+                + "\n"
+            )
+
+
+_event("provider_imports", "started")
+import elastnetmt as enm  # noqa: E402
+import molsysmt as msm  # noqa: E402
+import networkx as nx  # noqa: E402
+import pyunitwizard as puw  # noqa: E402
+import topomt  # noqa: E402
+
+from allomt import (  # noqa: E402
     CommunicationModel,
     FunctionalDistances,
     ReceptorContext,
@@ -28,6 +61,8 @@ from allomt import (
     prioritize_residue_matched_sites,
     summarize_recovery_panel,
 )
+
+_event("provider_imports", "completed")
 
 _MANIFEST = (
     Path(__file__).resolve().parents[1] / "devguide/validation/design_panel.json"
@@ -137,9 +172,11 @@ def _providers(system, receptor, node_selection, nodes, receivers, protocol):
     spectral_options = {} if solver is None else {"solver": solver}
     for cutoff in protocol["cutoffs_angstrom"]:
         distance = f"{cutoff} angstrom"
+        _event("enm_construction", "started", cutoff_angstrom=cutoff, nodes=len(nodes))
         model = enm.AnisotropicNetworkModel(
             system, selection=node_selection, cutoff=distance, pbc=False
         )
+        _event("enm_construction", "completed")
         if tuple(model.atom_indices) != nodes:
             raise ValueError("the ENM does not preserve the prepared node order")
         if measure_communication:
@@ -153,12 +190,14 @@ def _providers(system, receptor, node_selection, nodes, receivers, protocol):
                 output_indices="atom",
             )
         try:
+            _event("mode_solution", "started", solver=solver, modes=max(mode_counts))
             if solver == "dense":
                 spectrum = model.solve_modes(
                     "all", dense_memory_mib=protocol.get("dense_memory_mib", 256)
                 )
             else:
                 spectrum = model.get_low_modes(max(mode_counts), **spectral_options)
+            _event("mode_solution", "completed")
         except (enm.DegenerateNetworkError, enm.InvalidSpectrumError) as error:
             for count in mode_counts:
                 unavailable[f"{distance}, {count} modes"] = {
@@ -168,9 +207,11 @@ def _providers(system, receptor, node_selection, nodes, receivers, protocol):
             continue
         for count in mode_counts:
             label = f"{distance}, {count} modes"
+            _event("perturbation_response", "started", modes=count)
             responses[label] = spectrum.perturbation_response(
                 receivers=receiver_positions, n_modes=count
             )
+            _event("perturbation_response", "completed")
             if measure_communication:
                 communication[label] = CommunicationModel(
                     receptor,
@@ -303,8 +344,13 @@ def _run_case(
     residue_protocol=None,
     footprint_protocol=None,
 ):
+    _event("load_apo", "started", case=case["id"])
     apo = _load_structure(directory, case["apo"])
+    _event("load_apo", "completed")
+    _event("load_bound", "started")
     bound = _load_structure(directory, case["bound"])
+    _event("load_bound", "completed")
+    _event("reference_mapping", "started")
     atom_fields, keys = _atom_labels(apo)
     bound_fields, bound_keys = _atom_labels(bound)
     cutoff = protocol["reference_contact_angstrom"]
@@ -390,6 +436,13 @@ def _run_case(
     controls = _controls(apo, nodes, functional)
     chain_query = " or ".join(f"chain_id == {json.dumps(chain)}" for chain in chains)
     protein_selection = f'group_type == "amino acid" and ({chain_query})'
+    _event("reference_mapping", "completed")
+    _event(
+        "pocket_detection",
+        "started",
+        detector=protocol["detector"],
+        implementation=protocol["implementation"],
+    )
     topography = topomt.get_topography(
         apo,
         selection=protein_selection,
@@ -397,6 +450,7 @@ def _run_case(
         method=protocol["detector"],
         implementation=protocol["implementation"],
     )
+    _event("pocket_detection", "completed", pockets=len(topography))
     receptor = ReceptorContext(case["apo"]["sha256"], "+".join(chains), tuple(groups))
     responses, communication, unavailable = {}, None, {}
     if len(topography) and protocol.get("measure_mechanics", True):
@@ -412,6 +466,7 @@ def _run_case(
     candidate_atoms = {
         label: pocket.atom_indices for label, pocket in topography.items()
     }
+    _event("site_scoring", "started")
     analysis = analyze_candidate_sites(
         responses,
         receptor=receptor,
@@ -478,6 +533,7 @@ def _run_case(
             geometry,
             residue_protocol,
         )
+    _event("site_scoring", "completed")
     return result, recovery
 
 
@@ -551,6 +607,13 @@ def main(
             encoded = json.dumps(result, allow_nan=False)
             print(f"{case['id']} evaluated", file=sys.stderr)
         except Exception as error:
+            _event(
+                "case",
+                "failed",
+                case=case["id"],
+                error_type=type(error).__name__,
+                error=str(error),
+            )
             recovery = None
             failed = True
             encoded = json.dumps(
@@ -608,6 +671,11 @@ def main(
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--stage-events",
+        type=Path,
+        help="new JSONL path recording completed and unfinished stages",
+    )
     parser.add_argument(
         "--residue-protocol",
         type=Path,

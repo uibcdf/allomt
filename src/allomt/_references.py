@@ -1,5 +1,56 @@
 """Offline bibliographic records for the methods in devguide/scientific_credit.md."""
 
+CHESCA = {
+    "id": "doi:10.1073/pnas.1017311108",
+    "type": "article",
+    "title": "Mapping allostery through the covariance analysis of NMR chemical shifts",
+    "authors": [
+        "Selvaratnam, Rajeevan",
+        "Chowdhury, Somenath",
+        "VanSchouwen, Bryan",
+        "Melacini, Giuseppe",
+    ],
+    "journal": "Proceedings of the National Academy of Sciences",
+    "year": 2011,
+    "volume": "108",
+    "number": "15",
+    "pages": "6133--6138",
+    "doi": "10.1073/pnas.1017311108",
+}
+
+CHESPA = {
+    "id": "doi:10.1016/j.bpj.2011.12.030",
+    "type": "article",
+    "title": "The Projection Analysis of NMR Chemical Shifts Reveals Extended EPAC Autoinhibition Determinants",
+    "authors": [
+        "Selvaratnam, Rajeevan",
+        "VanSchouwen, Bryan",
+        "Fogolari, Federico",
+        "Mazhab-Jafari, Mohammad T.",
+        "Das, Rahul",
+        "Melacini, Giuseppe",
+    ],
+    "journal": "Biophysical Journal",
+    "year": 2012,
+    "volume": "102",
+    "number": "3",
+    "pages": "630--639",
+    "doi": "10.1016/j.bpj.2011.12.030",
+}
+
+BRIER = {
+    "id": "doi:10.1175/1520-0493(1950)078<0001:VOFEIT>2.0.CO;2",
+    "type": "article",
+    "title": "Verification of Forecasts Expressed in Terms of Probability",
+    "authors": ["Brier, Glenn W."],
+    "journal": "Monthly Weather Review",
+    "year": 1950,
+    "volume": "78",
+    "number": "1",
+    "pages": "1--3",
+    "doi": "10.1175/1520-0493(1950)078<0001:VOFEIT>2.0.CO;2",
+}
+
 SUBSTITUENT_POPULATIONS = {
     "id": "doi:10.1016/j.bpj.2020.07.038",
     "type": "article",

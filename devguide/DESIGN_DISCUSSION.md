@@ -403,6 +403,28 @@ for causal evidence, empirical calibration, matched measurements and provider
 receiving. Eight implementation themes have executed controls; PFK's paired
 mechanical result and actual LandscapeMT execution remain pending.
 
+## R18 — NMR and model discrimination, 2026-12-31
+
+The researcher again requests the next ten milestones and implementation without
+unnecessary pauses. The assistant selects [#95's increments](nmr_model_discrimination.md):
+CHESPA, CHESCA residue correlations, observed HCN4 state diagnosis, paired-cycle
+uncertainty, two-stage experiments, probabilistic forecast scoring, shared assembly
+calibration, PFK timing, LandscapeMT receiving and catalogue repair.
+
+Seven scientific operations have analytical controls. HCN4 reproduces published
+state-specific point values under the original calibration; it remains retrospective.
+LacI lacks complete same-date four-construct blocks under the frozen metadata rule.
+CHESCA functional assignment and SVD remain explicitly unimplemented. A PFK journal
+identifies pocket detection as the dominant completed stage, preventing unsupported
+attribution of earlier timeouts to ENM solvers. TopoMT #206 owns further profiling.
+LandscapeMT still fails its source import before equilibrium analysis.
+
+The implementation order is an assistant interpretation of the commissioned
+request. No new universal model, threshold or endpoint is agreed. Q04/Q05/Q06/Q09/Q11
+remain open for empirical likelihoods, independent calibration, eligible replicated
+observations, causal interpretation and actual provider receiving. Catalogues now
+include R17/R18 cases as well as their limits.
+
 ## Continuing the discussion
 
 For each later round, record its date, the researcher's new or corrected

@@ -1,0 +1,36 @@
+{
+  "python_sources_sha256": {
+    "examples/check_laci_cycle_blocks.py": "4cdc0946fa66b32f90b4af179fc59f7a617186e2ce0cea6e464c96a543bfec97",
+    "examples/compare_hcn4_population_cycle.py": "82419aa6b72043fe43658e3d5c6abc3d81e910bec953069a832c83a28ad32ba0",
+    "examples/compare_nmr_model_controls.py": "f2f49462c6b6f3a83564c1cd31ba43512e49afe7eca6984c6cb8cd28be9165c3",
+    "examples/evaluate_design_panel.py": "68e088981146786a1bd6bf3f4c9042a9aafd45c6ef86e772b32e0cc517c4a8c7",
+    "src/allomt/__init__.py": "f07dd267c8d0bc861d533bcb1911d8060e6fab03eae0cc3ef121a8932af88b85",
+    "src/allomt/_references.py": "89b796bf188b6f4378eb5fa5ce323a57b4172c8c877ae5011e856031a935109e",
+    "src/allomt/adaptive_experiments.py": "604d7e16ac2d1362c51a92bbd5da814fb11daa69c612011fc38d0b639299d0af",
+    "src/allomt/assembly_contrast_bounds.py": "d51aefc58817444a7d4e2b589302a6b09df056651570ecc2c9205b4604432918",
+    "src/allomt/experiment_forecasts.py": "3d1ded5e6898ec836c9530aa1160a546287136dd3b13506083594cd363a57b55",
+    "src/allomt/nmr_allostery.py": "f971b4737ae8f93cc4f223b8de5f60159101cf78290ebbdd58494910c376be49",
+    "src/allomt/replicate_epistasis.py": "00933c657f06ca0721061500e2b642647f2539b9b81324a55dfda6e9ac23cdfe",
+    "src/allomt/substituent_diagnostic.py": "c45988843ecb42519cb941310d98e728a1617d52dbbb83340d977e484f2e9075",
+    "tests/test_nmr_model_discrimination.py": "b0f9a55139e5c06c4e0ca870eb6b46bd08d02e8c039fe0a40d1e946678cbafd7"
+  },
+  "molecular_inputs": {
+    "HCN4": "../sequential_validation/hcn4-inputs.json",
+    "LacI_sha256": "69bb8960329ae7a40e36f61f7df931a68c417214a9519b18ba10682ae5d96aa9",
+    "PFK": "pfk-launch.json"
+  },
+  "retained_input_identities": {
+    "devguide/validation/sequential_validation/hcn4-inputs.json": {
+      "sha256": "9c3e48fe736c74a095e9d595c45e802fa047c140bd5d3097ff4b9bad98986054",
+      "bytes": 1715
+    },
+    "/fast_data_2/MolI/allomt/local_data/references/sequential_allostery/hcn4-supplement.pdf": {
+      "sha256": "8d23ba626f82ed67f2963a94a039d91d0f5672cc82f60bbcc92e1e1cbd210bf2",
+      "bytes": 1782495
+    },
+    "/fast_data_2/MolI/allomt/local_data/references/independent_allostery/laci-compiled.csv": {
+      "sha256": "69bb8960329ae7a40e36f61f7df931a68c417214a9519b18ba10682ae5d96aa9",
+      "bytes": 260711
+    }
+  }
+}
