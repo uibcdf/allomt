@@ -1,0 +1,481 @@
+{
+  "grb2": {
+    "binding": {
+      "summary": {
+        "cycles": 32258,
+        "median_epistasis": 0.016673011270660454,
+        "range": [
+          -0.8361811870751342,
+          1.7406586587148913
+        ],
+        "directions": {
+          "unresolved": 28881,
+          "within_margin": 1379,
+          "decreased": 292,
+          "increased": 1706
+        }
+      },
+      "abundance_preserved": {
+        "cycles": 602,
+        "median_epistasis": 0.006864628966900672,
+        "range": [
+          -0.5250883329675193,
+          1.1642898516394844
+        ],
+        "directions": {
+          "unresolved": 523,
+          "within_margin": 73,
+          "increased": 4,
+          "decreased": 2
+        }
+      },
+      "missing_single_cycles": 528
+    },
+    "abundance": {
+      "summary": {
+        "cycles": 62189,
+        "median_epistasis": 0.003681540691628904,
+        "range": [
+          -1.4152782135980506,
+          2.1378525827198755
+        ],
+        "directions": {
+          "decreased": 2942,
+          "unresolved": 50995,
+          "increased": 8163,
+          "within_margin": 89
+        }
+      },
+      "abundance_preserved": {
+        "cycles": 6237,
+        "median_epistasis": 0.010383123924736323,
+        "range": [
+          -0.34234189872571524,
+          0.7327018711531449
+        ],
+        "directions": {
+          "unresolved": 6059,
+          "increased": 120,
+          "within_margin": 45,
+          "decreased": 13
+        }
+      },
+      "missing_single_cycles": 143
+    }
+  },
+  "lineage": {
+    "support": [
+      [
+        "amoebozoa",
+        2,
+        2.0
+      ],
+      [
+        "animals",
+        37,
+        36.0
+      ],
+      [
+        "fungi",
+        17,
+        17.0
+      ]
+    ],
+    "pairs": 1035,
+    "complete": 820,
+    "reduced": 94,
+    "unchanged": 40
+  },
+  "planning": {
+    "observations": {
+      "slow": {
+        "status": "updated",
+        "predictive_probability": 0.39999999999999997,
+        "posterior": [
+          0.9,
+          0.1
+        ]
+      },
+      "fast": {
+        "status": "updated",
+        "predictive_probability": 0.39999999999999997,
+        "posterior": [
+          0.1,
+          0.9
+        ]
+      },
+      "acquisition_failed": {
+        "status": "updated",
+        "predictive_probability": 0.2,
+        "posterior": [
+          0.5,
+          0.5
+        ]
+      }
+    },
+    "robustness": {
+      "stable": true,
+      "choice": "resolved_time",
+      "candidates": [
+        {
+          "measurement_id": "steady_panel",
+          "information_range_bits": [
+            0.0,
+            0.0
+          ],
+          "worst_regret_bits": 0.4248035251285749,
+          "selected_in": [],
+          "affordable": true
+        },
+        {
+          "measurement_id": "resolved_time",
+          "information_range_bits": [
+            0.28620062312266925,
+            0.4248035251285749
+          ],
+          "worst_regret_bits": 0.0,
+          "selected_in": [
+            "population-prior-0.2",
+            "population-prior-0.5",
+            "population-prior-0.8"
+          ],
+          "affordable": true
+        }
+      ]
+    }
+  },
+  "laci": {
+    "Q21A": {
+      "mean": 0.2495527327853319,
+      "percentile_interval": [
+        0.07657283082248931,
+        0.3578390494919299
+      ],
+      "useful_gain": false,
+      "resampling": "monte_carlo",
+      "draws": 4096,
+      "limitation": "fixed WT training fit; compare with the separate two-axis uncertainty above"
+    },
+    "Q21M": {
+      "mean": 0.46800107946443176,
+      "percentile_interval": [
+        0.40780968972020337,
+        0.5424965155903198
+      ],
+      "useful_gain": true,
+      "resampling": "monte_carlo",
+      "draws": 4096,
+      "limitation": "fixed WT training fit; compare with the separate two-axis uncertainty above"
+    },
+    "Y20I": {
+      "mean": 0.11411303921532442,
+      "percentile_interval": [
+        0.013205189233321035,
+        0.2150208891973278
+      ],
+      "useful_gain": false,
+      "resampling": "exact",
+      "draws": 256,
+      "limitation": "fixed WT training fit; compare with the separate two-axis uncertainty above"
+    }
+  },
+  "hcn4": {
+    "kind": "retrospective reproduction from rounded published estimates",
+    "forecast": {
+      "assumed_state1_apo": 0.99,
+      "beta": 0.016194331983805668,
+      "populations": [
+        {
+          "state": "P1",
+          "definition": "inhibitory conformation",
+          "scaffold_bound": 0.016032388663967653,
+          "first_bound": 0.23030526315789474,
+          "second_bound": 0.6491113360323887,
+          "provenance": "Boulton et al. Table S1, Eq. S3; explicit apo-population assumption"
+        },
+        {
+          "state": "P2",
+          "definition": "active conformation",
+          "scaffold_bound": 0.9839676113360324,
+          "first_bound": 0.7696947368421052,
+          "second_bound": 0.3508886639676113,
+          "provenance": "Boulton et al. Table S1, Eq. S3; explicit apo-population assumption"
+        }
+      ],
+      "gamma_transition": 9.59896203299866,
+      "predicted_double_kd_micromolar": 114.25714532776223,
+      "predicted_double_activation": 0.01909151557224153,
+      "attribution": {
+        "producer": "AlloMT",
+        "version": "0.1.0+142.g260e609",
+        "version_source": "distribution_metadata",
+        "operation": "allomt.predict_substituent_population_linkage",
+        "references": [
+          {
+            "id": "doi:10.1016/j.bpj.2020.07.038",
+            "type": "article",
+            "title": "Allosteric Mechanisms of Nonadditive Substituent Contributions to Protein-Ligand Binding",
+            "authors": [
+              "Boulton, Stephen",
+              "Van, Katherine",
+              "VanSchouwen, Bryan",
+              "Augustine, Jerry",
+              "Akimoto, Madoka",
+              "Melacini, Giuseppe"
+            ],
+            "journal": "Biophysical Journal",
+            "year": 2020,
+            "volume": "119",
+            "number": "6",
+            "pages": "1135--1146",
+            "doi": "10.1016/j.bpj.2020.07.038"
+          }
+        ],
+        "uses": [
+          {
+            "item_id": "doi:10.1016/j.bpj.2020.07.038",
+            "roles": [
+              "scientific_criterion"
+            ],
+            "context": {
+              "criterion": "transition-only substituent nonadditivity, Eq. 3"
+            }
+          }
+        ],
+        "status": "recorded",
+        "ackredit": {
+          "schema": "ackredit.attribution@1",
+          "name": "allomt.predict_substituent_population_linkage",
+          "context": {
+            "producer": "AlloMT",
+            "version": "0.1.0+142.g260e609",
+            "version_source": "distribution_metadata",
+            "ackredit_version": "0.12.2+24.gab80cbb"
+          },
+          "items": [
+            {
+              "id": "doi:10.1016/j.bpj.2020.07.038",
+              "type": "article",
+              "title": "Allosteric Mechanisms of Nonadditive Substituent Contributions to Protein-Ligand Binding",
+              "authors": [
+                "Boulton, Stephen",
+                "Van, Katherine",
+                "VanSchouwen, Bryan",
+                "Augustine, Jerry",
+                "Akimoto, Madoka",
+                "Melacini, Giuseppe"
+              ],
+              "journal": "Biophysical Journal",
+              "year": 2020,
+              "volume": "119",
+              "number": "6",
+              "pages": "1135--1146",
+              "doi": "10.1016/j.bpj.2020.07.038"
+            }
+          ],
+          "uses": [
+            {
+              "item_id": "doi:10.1016/j.bpj.2020.07.038",
+              "used_by": "allomt.predict_substituent_population_linkage",
+              "roles": [
+                "scientific_criterion"
+              ],
+              "context": {
+                "criterion": "transition-only substituent nonadditivity, Eq. 3"
+              }
+            }
+          ],
+          "usage_tree": {
+            "allomt.predict_substituent_population_linkage": {
+              "items": [
+                "doi:10.1016/j.bpj.2020.07.038"
+              ],
+              "children": []
+            }
+          }
+        }
+      }
+    },
+    "comparison": {
+      "gamma_from_affinities": 19.584821428571427,
+      "observed_double_kd_micromolar": 56.0,
+      "observed_double_activation": 0.33,
+      "gamma_fraction_explained": 0.49012252003457946
+    },
+    "limitations": "NMR saturation is reported at 300 K and 100 micromolar protein; fluorescence uses 5 micromolar protein. Shared thermodynamic calibration follows the authors; fluorescence temperature is not separately specified in the inspected Methods. Errors and covariance are not reinterpreted as independent population confidence intervals. Fourth-response summaries were known before this reproduction."
+  },
+  "cards": {
+    "synthetic": {
+      "status": "supported",
+      "frames": null,
+      "interval_ps": null,
+      "pair_statuses": []
+    },
+    "1": {
+      "status": null,
+      "frames": 5000,
+      "interval_ps": 10.0,
+      "pair_statuses": [
+        "insufficient_regime_support"
+      ]
+    },
+    "2": {
+      "status": null,
+      "frames": 2500,
+      "interval_ps": 20.0,
+      "pair_statuses": [
+        "insufficient_regime_support"
+      ]
+    }
+  },
+  "assembly": {
+    "bounded": {
+      "context": {
+        "target": "synthetic receptor",
+        "conditions": "matched",
+        "endpoint": "activity",
+        "unit": "1/s",
+        "basis": "particle_fraction",
+        "normalization": "per total particle"
+      },
+      "exposures": [
+        "M"
+      ],
+      "states": [
+        {
+          "state": {
+            "assembly_id": "monomer",
+            "stoichiometry": [
+              [
+                "A",
+                1
+              ]
+            ]
+          },
+          "fraction_bounds": [
+            0.2,
+            0.6
+          ],
+          "activity_bounds": [
+            1.0,
+            2.0
+          ],
+          "provenance": "analytic intervals"
+        },
+        {
+          "state": {
+            "assembly_id": "dimer",
+            "stoichiometry": [
+              [
+                "A",
+                2
+              ]
+            ]
+          },
+          "fraction_bounds": [
+            0.4,
+            0.8
+          ],
+          "activity_bounds": [
+            4.0,
+            6.0
+          ],
+          "provenance": "analytic intervals"
+        }
+      ],
+      "assumptions": "exhaustive states; interval box and simplex constraints; invariant linear activities",
+      "status": "bounded",
+      "activity_bounds": [
+        2.2,
+        5.2
+      ],
+      "lower_fractions": [
+        0.6,
+        0.4
+      ],
+      "upper_fractions": [
+        0.2,
+        0.8
+      ],
+      "missing_activities": []
+    },
+    "missing": {
+      "context": {
+        "target": "synthetic receptor",
+        "conditions": "matched",
+        "endpoint": "activity",
+        "unit": "1/s",
+        "basis": "particle_fraction",
+        "normalization": "per total particle"
+      },
+      "exposures": [
+        "M"
+      ],
+      "states": [
+        {
+          "state": {
+            "assembly_id": "monomer",
+            "stoichiometry": [
+              [
+                "A",
+                1
+              ]
+            ]
+          },
+          "fraction_bounds": [
+            0.2,
+            0.6
+          ],
+          "activity_bounds": [
+            1.0,
+            2.0
+          ],
+          "provenance": "analytic intervals"
+        },
+        {
+          "state": {
+            "assembly_id": "dimer",
+            "stoichiometry": [
+              [
+                "A",
+                2
+              ]
+            ]
+          },
+          "fraction_bounds": [
+            0.4,
+            0.8
+          ],
+          "activity_bounds": null,
+          "provenance": "analytic intervals"
+        }
+      ],
+      "assumptions": "exhaustive states; interval box and simplex constraints; invariant linear activities",
+      "status": "missing_activity",
+      "activity_bounds": null,
+      "lower_fractions": null,
+      "upper_fractions": null,
+      "missing_activities": [
+        "dimer"
+      ]
+    }
+  },
+  "pfk": {
+    "status": "timeout",
+    "exit_code": 124,
+    "wall_seconds": 60.1,
+    "max_rss_kib": 744856,
+    "result_available": false,
+    "launch_source_snapshot": "not captured; provider worktrees changing concurrently"
+  },
+  "landscapemt": {
+    "status": "import_blocked",
+    "source_commit": "3807806f00b53fb2769acdbf1f404b8888c08d15",
+    "proposal": "https://git.uibcdf.org/MolI/landscapemt/issues/7#issuecomment-23540"
+  },
+  "validation": {
+    "scientific": "PASS exit=0 | 169 passed | 13.35s",
+    "reporting": "PASS exit=0 | 1 passed | 0.16s",
+    "standalone": "PASS: standalone core, no site packages or Ackredit required"
+  }
+}

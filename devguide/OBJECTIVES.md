@@ -12,7 +12,10 @@ exploration remains open to further needs and applications.
 
 ## Accepted objectives and scientific breadth
 
-The commissioned [R16 work](predictive_planning.md) adds evidence assembly,
+The commissioned [R17 work](sequential_validation.md) adds observed hypothesis
+updates, robust experiment choice and uncertainty/support controls. Its molecular
+reproductions and provider limits are implementation evidence, not new limits
+on the scientific objectives. The preceding [R16 work](predictive_planning.md) adds evidence assembly,
 discriminating experiments and controlled validation under the accepted
 objectives. The example likelihoods, systems and thresholds remain study
 choices; observed negative results and missing inputs retain their scope.

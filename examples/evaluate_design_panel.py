@@ -153,7 +153,12 @@ def _providers(system, receptor, node_selection, nodes, receivers, protocol):
                 output_indices="atom",
             )
         try:
-            spectrum = model.get_low_modes(max(mode_counts), **spectral_options)
+            if solver == "dense":
+                spectrum = model.solve_modes(
+                    "all", dense_memory_mib=protocol.get("dense_memory_mib", 256)
+                )
+            else:
+                spectrum = model.get_low_modes(max(mode_counts), **spectral_options)
         except (enm.DegenerateNetworkError, enm.InvalidSpectrumError) as error:
             for count in mode_counts:
                 unavailable[f"{distance}, {count} modes"] = {

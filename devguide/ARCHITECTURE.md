@@ -22,6 +22,18 @@ domain class hierarchy, public API, backend or scientific result schema is
 selected by this document. The first public operation assesses mapped candidate
 sites from an ElastNetMT response. [Implementation contract](archive/first_scientific_workflow.md#using-the-site-assessment)
 
+## R17 sequential scientific interpretation
+
+The [R17 operations](sequential_validation.md) retain exact hypothesis, assay,
+residue, state and normalization identities. Observed updates reuse declared
+likelihoods; finite-scenario comparison reuses evaluated plans. CARDS eligibility
+consumes existing labels. Population linkage uses supplied state fractions and
+does not infer states, kinetics or equilibrium. Two-ligand binding and chemical
+substituent cycles have separate public contracts despite a shared algebraic sum.
+Assembly bounds preserve missing activities and feasible normalized fractions.
+The new core modules use the standalone standard-library profile and the existing
+optional Ackredit integration; no provider dependency or backend is newly adopted.
+
 ## R16 evidence and experiment choice
 
 The [R16 increment](predictive_planning.md) adds dependency-free domain

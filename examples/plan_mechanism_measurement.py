@@ -7,7 +7,7 @@ from dataclasses import asdict
 import allomt as allo
 
 
-def run():
+def mechanism_plan():
     # Both hypotheses predict the same steady assay signal. A time-resolved
     # measurement can distinguish their proposed exchange responses. All
     # probabilities and costs below are synthetic design assumptions.
@@ -58,6 +58,11 @@ def run():
         budget=1,
         cost_unit="slots",
     )
+    return plan
+
+
+def run():
+    plan = mechanism_plan()
     goals = {
         key: allo.FixedProbeResponseObjective(
             key,

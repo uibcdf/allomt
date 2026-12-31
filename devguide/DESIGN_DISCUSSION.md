@@ -384,6 +384,25 @@ Q03/Q04/Q05/Q06/Q11 remain open for broader coverage, causality, empirical
 likelihood calibration and independent validation. Provider ownership and
 the full N01–N13/P01–P10 scope remain intact.
 
+## R17 — Sequential inference and validation, 2026-12-31
+
+The researcher commissioned the next ten milestones and implementation without
+unnecessary pauses. The [#94 increment](sequential_validation.md) advances observed
+hypothesis updating, finite-scenario decision robustness, paired functional
+prediction gain, observed mutation cycles, lineage sensitivity, CARDS eligibility,
+population-only linkage and assembly bounds. It also measures a bounded PFK
+attempt and supplies a concrete LandscapeMT receiving proposal.
+
+These are assistant-selected scientific increments within N01/N02/N04/N05/N07/N13
+and P07/P08. GRB2, LacI, HCN4, thresholds and calibration assumptions are study
+choices, not new universal requirements. HCN4 became executable when its original
+supplement was received; the reproduction is retrospective because published
+outcomes were already known. It tests an explicit model limitation, without
+promoting the model to a universal explanation. Q04/Q05/Q06/Q09/Q11 remain open
+for causal evidence, empirical calibration, matched measurements and provider
+receiving. Eight implementation themes have executed controls; PFK's paired
+mechanical result and actual LandscapeMT execution remain pending.
+
 ## Continuing the discussion
 
 For each later round, record its date, the researcher's new or corrected

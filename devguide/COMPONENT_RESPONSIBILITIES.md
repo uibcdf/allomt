@@ -24,6 +24,11 @@ contracts or the central member registry.
 
 ## Distinctions that prevent accidental overlap
 
+- [R17](sequential_validation.md) owns allostery-specific hypothesis updates,
+  experimental decision sensitivity, functional prediction benefit and comparison
+  of supplied populations/activities. It does not implement general landscape
+  inference. The LandscapeMT lazy-import proposal remains provider-owned;
+  ElastNetMT supplies the dense spectrum through its public operation.
 - In the [mGluR2 transfer example](response_transfer_panel.md), AlloMT
   compares the authors' reported occupancies. The example consumes fitted
   state fractions and leaves state inference with its existing owners.

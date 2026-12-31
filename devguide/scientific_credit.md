@@ -57,6 +57,22 @@ can read the saved JSON and use `ackredit.Attribution.from_dict` on the
 
 ## Which references appear
 
+The [R17 operations](sequential_validation.md) add Savage (1951) for minimax
+regret and Boulton et al. (2020) for transition-only substituent nonadditivity.
+Paired functional resampling reuses Efron; direct-response cycles reuse Poelwijk;
+lineage conditioning reuses Cover/Thomas and, when enabled, Morcos weighting;
+two-ligand population linkage retains Motlagh/Hilser. Empty decision sets,
+single-block non-resampling and missing epistasis do not claim those criteria.
+The observation and CARDS eligibility operations reuse previously calculated
+results without claiming to have executed their underlying methods again.
+
+GRB2 records Faure's measurements as data and never executes MoCHI. HCN4 records
+the original supplement/calibration separately from its executed Eq. 3 forecast.
+The pentalanine replay records its hash-pinned dataset, MolSysMT geometry,
+PyUnitWizard units and NumPy arrays separately from CARDS methods. New tests
+exercise actual Ackredit sessions, repeated references, detached BibTeX and
+exclusion of unrelated methods.
+
 The [mechanism measurement planner](predictive_planning.md#discriminating-the-next-measurement)
 credits [Lindley (1956)](https://doi.org/10.1214/aoms/1177728069) for expected
 information gain, including the uninformative experiment control. It does

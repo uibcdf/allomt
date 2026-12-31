@@ -1,0 +1,112 @@
+{
+  "owner": "AlloMT maintainers, MolI/allomt#94",
+  "review_trigger": "provider receiving, next scientific replay or resolution of #94; retain provenance while cases remain maintained",
+  "shared_root": "/fast_data_2/MolI/allomt/local_data",
+  "artifacts": [
+    {
+      "path": "replays/sequential-allostery/issue-94/grb2-epistasis.json",
+      "sha256": "7936f63b22e578cbe10c7afeb7f75bf567c1aa462e91fea9d626e6b1f8658737",
+      "bytes": 43146810
+    },
+    {
+      "path": "replays/sequential-allostery/issue-94/grb2-epistasis.bib",
+      "sha256": "44b8c7c1222f52876c3ba0003a5b7ac7571b32acc0299baaa81269b28e1018b5",
+      "bytes": 1846
+    },
+    {
+      "path": "replays/sequential-allostery/issue-94/grb2-summary.txt",
+      "sha256": "3213f087b39f59bbbb07a15e9e30231ad2b4f5485a00cf015e8f2b8c7ab9fe2e",
+      "bytes": 980
+    },
+    {
+      "path": "replays/sequential-allostery/issue-94/sequential-controls.json",
+      "sha256": "37fa0620282c2651a585f0249f0fb6e944db9644443486c4cc945512f29e85fc",
+      "bytes": 77662
+    },
+    {
+      "path": "replays/sequential-allostery/issue-94/sequential-controls.bib",
+      "sha256": "83793b741039e1711a47b26dcb9959014e6c25f8141123320fc156438571646a",
+      "bytes": 3379
+    },
+    {
+      "path": "replays/sequential-allostery/issue-94/laci-blocks.json",
+      "sha256": "73db6720796bc7642f5c097c0710232cce8d69c13d3416f68302bed4c03c4556",
+      "bytes": 8830
+    },
+    {
+      "path": "replays/sequential-allostery/issue-94/laci-blocks.bib",
+      "sha256": "4f77bb1286610394cfdc6aeec6e8a1c5090561e217ac274fd5e895b6386c5e7e",
+      "bytes": 559
+    },
+    {
+      "path": "replays/sequential-allostery/issue-94/hcn4-population-cycle.json",
+      "sha256": "f4da4712e932d07a221e7374863b3110d1727cc1638c59f1e6a84ef0690e2c8b",
+      "bytes": 16255
+    },
+    {
+      "path": "replays/sequential-allostery/issue-94/hcn4-population-cycle.bib",
+      "sha256": "107d714d87db2c21a02f5b54304ae12d61043240bd756469b629cf7c172125d0",
+      "bytes": 426
+    },
+    {
+      "path": "replays/sequential-allostery/issue-94/pfk-time.txt",
+      "sha256": "1edb0c9d74ffeaee52a68d15864fdbf29abac9a2c660f453d659ac3202135f5e",
+      "bytes": 1200
+    },
+    {
+      "path": "replays/sequential-allostery/issue-94/pfk-stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "replays/sequential-allostery/issue-94/pfk-stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "replays/sequential-allostery/issue-94/landscape-import.txt",
+      "sha256": "efa97f302480a614a28533f259a202f4fcf0d3383e661f9448b4092cf57a063a",
+      "bytes": 1009
+    },
+    {
+      "path": "replays/sequential-allostery/issue-94/pytest-scientific.txt",
+      "sha256": "bc3ef6d5410eee51be7c48914aa2f0b2b3d2818342893a34f29869269e4cc01f",
+      "bytes": 35
+    },
+    {
+      "path": "replays/sequential-allostery/issue-94/pytest-reporting.txt",
+      "sha256": "b829846b24000d93f7456a92b65b5d423856f7564584cd65d56b5cdbcae529e3",
+      "bytes": 32
+    },
+    {
+      "path": "replays/sequential-allostery/issue-94/ruff-check.txt",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "bytes": 19
+    },
+    {
+      "path": "replays/sequential-allostery/issue-94/ruff-format.txt",
+      "sha256": "d3bcca3aafa473a09e5e53266c364317b259f7b9d423f1c3488bf507673ff665",
+      "bytes": 28
+    },
+    {
+      "path": "replays/sequential-allostery/issue-94/devguide-index.txt",
+      "sha256": "3a525cb88e38e62b2cd78f962eec311aeb1797c9a439b3c7d832b95b00a8d5b5",
+      "bytes": 38
+    },
+    {
+      "path": "replays/sequential-allostery/issue-94/standalone.txt",
+      "sha256": "f16391445fa77659f13518095897487b850b018f95bc5fa2d0ffb688fbd6ac9c",
+      "bytes": 61
+    },
+    {
+      "path": "references/sequential_allostery/hcn4-supplement.pdf",
+      "sha256": "8d23ba626f82ed67f2963a94a039d91d0f5672cc82f60bbcc92e1e1cbd210bf2",
+      "bytes": 1782495
+    },
+    {
+      "path": "replays/sequential-allostery/issue-94/SHA256SUMS",
+      "sha256": "a4fe6dc6bde5925983e014007582ed7c321287326d3bba2f9c75aedec1d61c6f",
+      "bytes": 2457
+    }
+  ]
+}

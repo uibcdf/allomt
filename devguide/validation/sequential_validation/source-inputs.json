@@ -1,0 +1,86 @@
+{
+  "shared_root": "/fast_data_2/MolI/allomt/local_data",
+  "inputs": [
+    {
+      "shared_path": "references/predictive_allostery/model_data.txt",
+      "sha256": "c48ecb5880b3bd62d520939f76d3cac061a17a5fb00fd4bd9dba6d530caf747c",
+      "bytes": 19728942
+    },
+    {
+      "shared_path": "references/predictive_allostery/PF00018_seed.txt",
+      "sha256": "1009a01f6d66f74e25aebf4fadd28e185fc0c366c560c9cc4f050fafaafcded1",
+      "bytes": 4565
+    },
+    {
+      "shared_path": "references/predictive_allostery/PF00018_seed_chicken_human_align.fasta",
+      "sha256": "03931d8dcb0662b8fb977c4d6205240149c00b8de8eecce5b1c1d50e41e042a6",
+      "bytes": 150
+    },
+    {
+      "shared_path": "references/independent_allostery/laci-compiled.csv",
+      "sha256": "69bb8960329ae7a40e36f61f7df931a68c417214a9519b18ba10682ae5d96aa9",
+      "bytes": 260711
+    },
+    {
+      "shared_path": "structures/3U39.pdb",
+      "sha256": "efb1d6e04b0e606d989b28cad0feb9f768a70853a2f58d9d5a5dd33974e4a1e0",
+      "bytes": 844506
+    },
+    {
+      "shared_path": "structures/6PFK.pdb",
+      "sha256": "069d013ae8307a0448d8a4ac7b8b1835d0483559d839231f68bd074a814577dc",
+      "bytes": 844263
+    },
+    {
+      "shared_path": "references/sequential_allostery/hcn4-supplement.pdf",
+      "sha256": "8d23ba626f82ed67f2963a94a039d91d0f5672cc82f60bbcc92e1e1cbd210bf2",
+      "bytes": 1782495
+    },
+    {
+      "provider_path": "../molsysmt/molsysmt/data/h5/traj_pentalanine.h5",
+      "provider_commit": "a76597dd3dd6fb8adf6b5a955085ed9ee2563097",
+      "sha256": "aedcb9817e0a398b7a718104e13dd2d94e7819f0536ccea343cf6faa3dc69475",
+      "bytes": 3271511
+    }
+  ],
+  "final_changed_python_sha256": {
+    "examples/compare_grb2_epistasis.py": "8157639d6b860ee8f55d25db4e64d17c1d6dc67dce3b0fcdb8f9f15941e8f7ed",
+    "examples/compare_hcn4_population_cycle.py": "17dff3570b5b6e45d454524c0f3f19e59399da902118eb2f96684c2e0eb11665",
+    "examples/compare_laci_transfer_blocks.py": "a980af971cfb8d426684f06ee064ae78d2abf5514afd675207d54b60ff73ecf0",
+    "examples/compare_pdz2_cards.py": "0bb3c412f93ee0409c5eedf3fb806565374a58528c7e4982432f31e0b408168e",
+    "examples/compare_sequential_controls.py": "37e4a4a25cdba2b4f6df6deeb2ed4b9530e456e5c3db003ba88a59f251c429f5",
+    "examples/evaluate_design_panel.py": "f3921c07620bf467a5d15bb294b5368a1056fa575ece5afa12bc5ea3733bdca5",
+    "examples/plan_mechanism_measurement.py": "dbbf934336464da7a86631213bc0ec81ba893a03912f0516948bf27a6b440026",
+    "src/allomt/__init__.py": "328d70af990fb3caa8eeec82a920cb2029d2b3d90d644fd4bc8abc65bf985ca9",
+    "src/allomt/_references.py": "6869d2e01fdfbb5581ddd64c08afc60568fc7058c5529f2c37203a9f4e60ffd2",
+    "src/allomt/assembly_bounds.py": "53cc974718a7cbeec326ecbd713a93073645fa5fbdb28f74705e013215b9c0c0",
+    "src/allomt/cards_eligibility.py": "54a3e2efbdecef64451c89a9527e9190557e4440eb8ae19e3847ba0126efaa8b",
+    "src/allomt/functional_mutation.py": "21c2148ad2da0b77e7c4f481ddbac1c44d8c34cb97886fe9c59295dc2bd280e0",
+    "src/allomt/functional_prediction.py": "5f2ab46738574312406065708c307ab954d508d059319257971d6ef4ccae8cf1",
+    "src/allomt/lineage_covariation.py": "0f1df4579b1f708322ff06346265e7969fcf2b596358edb8d6db82d28ccc3d4b",
+    "src/allomt/mechanism_followup.py": "e23859008c17fb5fbd82810b2b2d64e10503d9bef82ffdcb12b8c3ba6389441a",
+    "src/allomt/mechanism_planning.py": "12c22683e8015a22d2d24244e95458dcb943735ac301132cc2c468577f27d92a",
+    "src/allomt/population_linkage.py": "5f47d87d410f62a82785367ac9b3521ecad3ce286743c2171b1e4408b6aa3e5b",
+    "src/allomt/substituent_population.py": "fae328cf7130014c51e68f3c7265f4dd562a5513dd80b6b2dd3c6d59b716e072",
+    "tests/test_sequential_validation.py": "430b4cb163ec841ebf038534cbf5f4aa1d61defb921963c8f2109dba7c7dfc48"
+  },
+  "sources": {
+    "grb2": {
+      "doi": "10.1038/s41586-022-04586-4",
+      "repository": "lehner-lab/doubledeepms",
+      "commit": "2ff329ac54505d953495645dd873faf8fc087a33",
+      "prior_receipt": "../predictive_planning/source-inputs.json",
+      "scope": "original measured fitness and supplied seed; MoCHI not executed"
+    },
+    "laci": {
+      "doi": "10.1073/pnas.1907869116",
+      "data_doi": "10.5281/zenodo.2721798"
+    },
+    "hcn4": {
+      "doi": "10.1016/j.bpj.2020.07.038",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0006349520306342-mmc1.pdf",
+      "location": "Table S1, PDF page 18; Sections S1-S3",
+      "license_scope": "Original published supplement retained unchanged for research; publication notices retained; no relicensing or redistribution in Git"
+    }
+  }
+}

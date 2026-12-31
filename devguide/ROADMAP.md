@@ -2,6 +2,17 @@
 
 ## Current scientific priorities
 
+The [sequential-validation increment](sequential_validation.md) now supplies
+observed hypothesis updates, scenario robustness, paired prediction gain,
+direct-response epistasis, lineage sensitivity, CARDS eligibility, population
+linkage and bounded assembly activity. GRB2 provides observed double-mutant cycles;
+HCN4 reproduces an explicit failure of transition-only substituent additivity.
+The next empirical gates are eligible molecular disorder traces, matched assembly
+activity, independent linkage calibration and broader predictive transfer.
+PFK exceeded its bounded dense replay; LandscapeMT has a concrete import-unblock
+proposal but remains unreceived. Keep these dependencies in #94/#88/#7 rather
+than replacing absent observations with analytical controls.
+
 The [predictive-planning increment](predictive_planning.md) adds reusable
 curated evidence and hypothesis-discriminating experiment choice. GRB2
 supplies functional mutation and diverse SH3 sequence comparisons; neither

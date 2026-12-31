@@ -1,0 +1,17 @@
+{
+  "source_doi": "10.1016/j.bpj.2020.07.038",
+  "supplement_url": "https://ars.els-cdn.com/content/image/1-s2.0-S0006349520306342-mmc1.pdf",
+  "supplement_sha256": "8d23ba626f82ed67f2963a94a039d91d0f5672cc82f60bbcc92e1e1cbd210bf2",
+  "location": "Table S1, PDF page 18; Sections S1-S3",
+  "target": "HCN4 CNBD WT, residues 563-724",
+  "kind": "retrospective reproduction from rounded published estimates",
+  "kd_unit": "micromolar",
+  "nmr_temperature_K": 300,
+  "scaffold": {"ligand": "cAMP", "kd": 0.80, "reported_error": 0.02, "activation": 1.0},
+  "first": {"ligand": "cGMP", "kd": 8.2, "reported_error": 0.5, "activation": 0.78, "activation_reported_error": 0.02},
+  "second": {"ligand": "Rp-cAMPS", "kd": 107.0, "reported_error": 5.0, "activation": 0.35, "activation_reported_error": 0.01},
+  "double": {"ligand": "Rp-cGMPS", "kd": 56.0, "reported_error": 2.0, "activation": 0.33, "activation_reported_error": 0.01},
+  "calibration": {"scaffold_state1_kd": 49.4, "reported_error": 1.5, "state1_apo_assumed": 0.99, "source": "Table S1 state-1 Kd calibrated from 707X; apo population is an explicit author assumption"},
+  "published": {"gamma12": 9.6, "gamma12_reported_error": 0.7, "gamma_experimental": 19.6, "gamma_experimental_reported_error": 1.7, "double_activation_transition_only": 0.02},
+  "limitations": "NMR saturation is reported at 300 K and 100 micromolar protein; fluorescence uses 5 micromolar protein. Shared thermodynamic calibration follows the authors; fluorescence temperature is not separately specified in the inspected Methods. Errors and covariance are not reinterpreted as independent population confidence intervals. Fourth-response summaries were known before this reproduction."
+}

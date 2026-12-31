@@ -13,6 +13,11 @@ from .apop_size import (
     ApopSizePriorities,
     prioritize_apop_size_adjusted,
 )
+from .assembly_bounds import (
+    AssemblyActivityBounds,
+    BoundedAssemblyActivity,
+    bound_assembly_activity,
+)
 from .assembly_distributions import (
     AssemblyDistribution,
     AssemblyDistributionComparison,
@@ -49,6 +54,11 @@ from .cards import (
     CardsPair,
     CardsTrajectory,
     analyze_cards,
+)
+from .cards_eligibility import (
+    CardsComparisonEligibility,
+    CardsRegimeSupport,
+    assess_cards_eligibility,
 )
 from .cards_sampling import CardsResampling, CardsSampling, assess_cards_sampling
 from .communication import (
@@ -216,6 +226,11 @@ from .functional_mutation import (
     compare_mutation_modulation,
     map_mutation_hypothesis,
 )
+from .functional_prediction import (
+    FunctionalPredictionBlock,
+    FunctionalPredictionGain,
+    assess_functional_prediction_gain,
+)
 from .functional_replicates import (
     FunctionalExperiment,
     PairedFunctionalEffect,
@@ -229,6 +244,11 @@ from .functional_selectivity import (
     FunctionalSelectivityDecision,
     FunctionalSelectivitySelection,
     select_functional_candidates_across_contexts,
+)
+from .lineage_covariation import (
+    LineageCovariation,
+    LineageCovariationPair,
+    assess_lineage_covariation,
 )
 from .matched_sites import (
     DistalSitePriorities,
@@ -249,6 +269,15 @@ from .measurement_planning import (
     identify_measurement_gaps,
     plan_measurements,
 )
+from .mechanism_followup import (
+    MeasurementRobustness,
+    MechanismObservation,
+    MechanismPlanningRobustness,
+    MechanismPlanningScenario,
+    MechanismUpdate,
+    assess_mechanism_planning_robustness,
+    update_mechanism_hypotheses,
+)
 from .mechanism_planning import (
     AllostericHypothesis,
     AllostericMechanismQuestion,
@@ -267,6 +296,11 @@ from .mutation_sensitivity import (
     assess_mutation_sensitivity,
 )
 from .pair_variation import PairMapSample, PairVariation, compare_pair_variation
+from .population_linkage import (
+    BindingPopulationState,
+    PopulationLinkage,
+    predict_population_linkage,
+)
 from .pose_evaluation import (
     CandidatePose,
     PoseEvaluation,
@@ -401,6 +435,11 @@ from .state_selectivity import (
     StateSiteProjection,
     prioritize_state_selective_sites,
 )
+from .substituent_population import (
+    SubstituentPopulationLinkage,
+    SubstituentPopulationState,
+    predict_substituent_population_linkage,
+)
 from .target_evidence import (
     AllosteryEvidenceContext,
     AllosteryObservation,
@@ -462,6 +501,31 @@ from .violin_stiffness import (
 )
 
 __all__ = [
+    "SubstituentPopulationState",
+    "SubstituentPopulationLinkage",
+    "predict_substituent_population_linkage",
+    "AssemblyActivityBounds",
+    "BoundedAssemblyActivity",
+    "bound_assembly_activity",
+    "CardsRegimeSupport",
+    "CardsComparisonEligibility",
+    "assess_cards_eligibility",
+    "FunctionalPredictionBlock",
+    "FunctionalPredictionGain",
+    "assess_functional_prediction_gain",
+    "LineageCovariationPair",
+    "LineageCovariation",
+    "assess_lineage_covariation",
+    "MechanismObservation",
+    "MechanismUpdate",
+    "MechanismPlanningScenario",
+    "MeasurementRobustness",
+    "MechanismPlanningRobustness",
+    "update_mechanism_hypotheses",
+    "assess_mechanism_planning_robustness",
+    "BindingPopulationState",
+    "PopulationLinkage",
+    "predict_population_linkage",
     "AllostericHypothesis",
     "AllostericMechanismQuestion",
     "MechanismMeasurement",

@@ -160,11 +160,28 @@ def _evaluate(measurement, ids, prior, entropy, budget):
     predictions, terms = [], []
     for index, outcome in enumerate(measurement.outcomes):
         probabilities = tuple(likelihoods[key][index] for key in ids)
-        joint = tuple(
-            p * likelihood for p, likelihood in zip(prior, probabilities, strict=True)
+        exact_joint = tuple(
+            Fraction(p) * Fraction(likelihood)
+            for p, likelihood in zip(prior, probabilities, strict=True)
         )
-        predictive = fsum(joint)
-        posterior = tuple(p / predictive for p in joint) if predictive else None
+        exact_predictive = sum(exact_joint)
+        predictive = float(exact_predictive)
+        if exact_predictive and not predictive:
+            raise ValueError(
+                "positive predictive probability underflows floating-point range"
+            )
+        joint = tuple(map(float, exact_joint))
+        posterior = (
+            tuple(float(p / exact_predictive) for p in exact_joint)
+            if exact_predictive
+            else None
+        )
+        if posterior is not None and any(
+            mass and not p for mass, p in zip(exact_joint, posterior, strict=True)
+        ):
+            raise ValueError(
+                "positive posterior probability underflows floating-point range"
+            )
         predictions.append(MechanismOutcome(outcome, predictive, posterior))
         if predictive:
             terms.extend(

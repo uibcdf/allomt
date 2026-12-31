@@ -1,10 +1,11 @@
 # Researcher needs
 
 **Current phase** — Exploratory applications and continued needs elicitation.
-The [R16 increment](DESIGN_DISCUSSION.md#r16--predictive-evidence-and-discriminating-experiments-2026-12-31)
-commissions ten predictive follow-ups, including reusable target evidence
-and discriminating measurement choice. Its example systems and thresholds
-do not redefine the researcher-stated needs below.
+The [R17 increment](sequential_validation.md) commissions ten follow-ups in
+sequential inference, uncertainty, observed cycles, support and provider receiving.
+Its example systems, model assumptions and thresholds do not redefine the
+researcher-stated needs below. [R16](predictive_planning.md) remains the preceding
+evidence and measurement-planning checkpoint.
 The [Aurora A pilot](aurora_a_tpx2_pilot.md) illustrates the distinction
 between conformational preference and functional change in N10. The
 [follow-up limits](aurora_a_transfer_validation.md) are exploratory choices

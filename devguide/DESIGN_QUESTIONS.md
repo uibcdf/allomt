@@ -1,6 +1,6 @@
 # Open design questions
 
-**Status:** updated through R16. P01–P10 and broad objective exploration are
+**Status:** updated through R17. P01–P10 and broad objective exploration are
 accepted; their implementation details remain open. Q12 records that resolution
 and the remaining coordination questions. Q01–Q10 originate in R01; Q11/Q12
 were added in R02.
@@ -248,6 +248,12 @@ task? How should target/family, ligand-scaffold and temporal separation limit
 training/test overlap? What calibration, robustness, out-of-domain and cost
 criteria should support comparisons and the goal of improving native methods?
 How should unresolved, failed and contradictory results be presented?
+
+[R17](sequential_validation.md) now preserves unsupported mechanism observations,
+scenario sensitivity, conditional block uncertainty, missing assay arms and
+unvisited/constant regimes explicitly. HCN4 provides an observed counterexample
+to a restricted population model. These controls do not settle cross-family
+predictivity, full phylogenetic correction, causal pathways or general model choice.
 
 ## Q12 — Accepted extensions and remaining coordination
 

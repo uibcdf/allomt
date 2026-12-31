@@ -1,5 +1,38 @@
 """Offline bibliographic records for the methods in devguide/scientific_credit.md."""
 
+SUBSTITUENT_POPULATIONS = {
+    "id": "doi:10.1016/j.bpj.2020.07.038",
+    "type": "article",
+    "title": "Allosteric Mechanisms of Nonadditive Substituent Contributions to Protein-Ligand Binding",
+    "authors": [
+        "Boulton, Stephen",
+        "Van, Katherine",
+        "VanSchouwen, Bryan",
+        "Augustine, Jerry",
+        "Akimoto, Madoka",
+        "Melacini, Giuseppe",
+    ],
+    "journal": "Biophysical Journal",
+    "year": 2020,
+    "volume": "119",
+    "number": "6",
+    "pages": "1135--1146",
+    "doi": "10.1016/j.bpj.2020.07.038",
+}
+
+MINIMAX_REGRET = {
+    "id": "doi:10.1080/01621459.1951.10500768",
+    "type": "article",
+    "title": "The Theory of Statistical Decision",
+    "authors": ["Savage, Leonard J."],
+    "journal": "Journal of the American Statistical Association",
+    "year": 1951,
+    "volume": "46",
+    "number": "253",
+    "pages": "55--67",
+    "doi": "10.1080/01621459.1951.10500768",
+}
+
 EXPERIMENT_INFORMATION = {
     "id": "doi:10.1214/aoms/1177728069",
     "type": "article",

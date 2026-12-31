@@ -137,6 +137,34 @@ def evaluate(path):
             "empirical_central_95_percent": interval,
             "useful_gain_supported_by_resampling": interval[0] >= MARGIN,
         }
+
+        def readout(value):
+            return allomt.FunctionalReadout(value, UNIT, DOI)
+
+        conditional = allomt.assess_functional_prediction_gain(
+            tuple(
+                allomt.FunctionalPredictionBlock(
+                    row["date"],
+                    readout(row["measured"]),
+                    readout(row["baseline"]),
+                    readout(row["transfer"]),
+                )
+                for row in rows
+            ),
+            endpoint=f"{mutant} fold change at 1000 micromolar IPTG",
+            independence="paired experiment dates within this variant; conditional on the four-date WT fit; variants are not independent",
+            minimum_gain=MARGIN,
+            max_draws=DRAWS,
+            seed=SEED,
+        )
+        results[mutant]["conditional_test_block_gain"] = {
+            "mean": conditional.mean_gain,
+            "percentile_interval": conditional.percentile_interval,
+            "useful_gain": conditional.useful_gain,
+            "resampling": conditional.resampling,
+            "draws": conditional.draws,
+            "limitation": "fixed WT training fit; compare with the separate two-axis uncertainty above",
+        }
     return {
         "training_dates": training,
         "source_effect": effect,

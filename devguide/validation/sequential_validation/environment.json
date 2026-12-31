@@ -1,0 +1,83 @@
+{
+  "recorded_utc": "2026-12-31T19:48:13.165764+00:00",
+  "scope": "closeout inventory; dirty provider work is not a qualified distribution",
+  "python": "3.14.10",
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "allomt_base": "70be65d8ee68a52bd87bbcc2a331528cb78cbf1f",
+  "distribution_metadata": {
+    "allomt": "0.1.0+142.g260e609",
+    "ackredit": "0.12.2+24.gab80cbb",
+    "depdigest": "0.16.0+2.g00703b0",
+    "molsysmt": "0.25.0+238.ga76597dd3",
+    "elastnetmt": "0.3.1",
+    "topomt": "0.5.0+581.gf36d4bc.dirty",
+    "numpy": "2.5.5",
+    "pyunitwizard": "0.29.8+1.g0185077",
+    "landscapemt": null,
+    "pytest": "9.2.0",
+    "pytest-receptor": "1.2.2",
+    "ruff": "0.16.5"
+  },
+  "providers": {
+    "molsysmt": {
+      "head": "a76597dd3dd6fb8adf6b5a955085ed9ee2563097",
+      "status": [],
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "elastnetmt": {
+      "head": "fd452db1653ea91aa5926253ad66c274180a87ff",
+      "status": [],
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "topomt": {
+      "head": "2323e3122162c3d03a17305e849d22a38345e392",
+      "status": [
+        "M devguide/evidence/synthetic_source_profiles_v1.json",
+        " M devtools/benchlab/escape_cover.py",
+        " M devtools/benchlab/synthetic_profiles.py",
+        " M devtools/dfnd/build_synthetic_catalog.py",
+        " M devtools/tests/test_static_morphology_closeout.py",
+        " M devtools/tests/test_synthetic_profiles.py",
+        " M docs/content/benchlab/synthetic/edge_cavity/folded_frames.md",
+        " M docs/content/benchlab/synthetic/index.md",
+        " M docs/content/benchlab/synthetic/surface_groove/index.md",
+        " M topomt/data/synthetic/README.md",
+        " M topomt/data/synthetic/surface_cleft.md",
+        " M topomt/data/synthetic/surface_funnel.md",
+        "?? devtools/benchlab/depression_maxima.py",
+        "?? devtools/benchlab/depression_replay.py",
+        "?? devtools/benchlab/depression_sections.py",
+        "?? devtools/benchlab/fold_course.py",
+        "?? devtools/benchlab/nested_well.py",
+        "?? devtools/tests/test_depression_sections.py",
+        "?? devtools/tests/test_fold_course.py",
+        "?? docs/content/benchlab/synthetic/edge_cavity/fold_course_v1.json",
+        "?? docs/content/benchlab/synthetic/pathological_pocket_in_pocket/",
+        "?? docs/content/benchlab/synthetic/surface_cleft/",
+        "?? docs/content/benchlab/synthetic/surface_funnel/",
+        "?? docs/content/benchlab/synthetic/surface_groove/sections_v1.json"
+      ],
+      "tracked_diff_sha256": "21674b2214ccf05516b95e9e0a24399d8aca9cb8d69b266eaa60b411e4c775fa"
+    },
+    "landscapemt": {
+      "head": "3807806f00b53fb2769acdbf1f404b8888c08d15",
+      "status": [],
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ackredit": {
+      "head": "cf7d8951c883126ccd6e25007d8b18fa806eb1d8",
+      "status": [],
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "budget": {
+    "threads": 1,
+    "address_space_bytes": 4294967296,
+    "wall_seconds": 60,
+    "nice": 17
+  },
+  "shared_environment": "MolI_dev@3.14",
+  "full_suite": "not run; no operator heavy-work turn allocated",
+  "native_builds": "none",
+  "new_simulations": "none"
+}

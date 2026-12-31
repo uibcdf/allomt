@@ -148,7 +148,11 @@ class MutationModulationComparison:
 
 @dataclass(frozen=True)
 class MutationEpistasis(CitedResult):
-    """Departure from an additive modulation model for two substitutions."""
+    """Departure from additivity on the explicitly selected response scale.
+
+    ``additive_modulation`` retains its historical name for compatibility; its
+    value follows ``response``. The comparison records still describe modulation.
+    """
 
     first_effect: MutationModulationComparison
     second_effect: MutationModulationComparison
@@ -158,6 +162,12 @@ class MutationEpistasis(CitedResult):
     epistasis_direction: _Direction
     add_first_to_second: FunctionalChange | None
     add_second_to_first: FunctionalChange | None
+    response: str = "modulation"
+
+    @property
+    def additive_response(self) -> FunctionalChange | None:
+        """The additive expectation on the explicitly selected response scale."""
+        return self.additive_modulation
 
 
 @dataclass(frozen=True)
@@ -357,7 +367,11 @@ def _departure_from_additivity(observed_addition, added_single, reference):
 
 
 def _cycle_credit(operation, variants, response, *, assess_epistasis):
-    arms = ("probe_only", "combined")
+    arms = (
+        (response,)
+        if response in ("probe_only", "combined")
+        else ("probe_only", "combined")
+    )
     if response == "modulation":
         arms += ("basal", "intervention_only")
     sources = data_sources(
@@ -369,7 +383,9 @@ def _cycle_credit(operation, variants, response, *, assess_epistasis):
             (EPISTASIS, "pairwise nonadditivity relative to a fixed reference"),
             sources=sources,
         )
-    return record(operation, sources=sources) if sources else {}
+    if sources or operation == "assess_mutation_epistasis":
+        return record(operation, sources=sources)
+    return {}
 
 
 def assess_mutation_epistasis(
@@ -381,14 +397,25 @@ def assess_mutation_epistasis(
     neutral_margin: float,
     desired_change: _Goal | None = None,
     hypothesis: MutationMechanismHypothesis | None = None,
+    response: str = "modulation",
 ) -> MutationEpistasis:
     """Compare two single mutants and their exact double on the assay scale.
 
-    The additive expectation is ``first + second - reference`` modulation.
+    The additive expectation is ``first + second - reference`` on ``response``.
+    Select modulation (default), intervention_at_fixed_probe, probe_only or
+    combined. Direct endpoints do not require or fabricate other assay arms.
+    Their nonadditivity is not by itself evidence for allosteric modulation.
     Epistasis is ``double - first - second + reference``. Each construct
     contributes once to its bounds. Retain partial comparisons and both
     observed effects of adding one substitution to the other single mutant.
     """
+    if response not in (
+        "modulation",
+        "intervention_at_fixed_probe",
+        "probe_only",
+        "combined",
+    ):
+        raise ValueError("unsupported epistasis response")
     _validate_mutation_cycle(reference, first, second, double)
     first_effect, second_effect, double_effect = (
         compare_mutation_modulation(
@@ -401,7 +428,8 @@ def assess_mutation_epistasis(
         for item in (first, second, double)
     )
     base, a, b, ab = (
-        item.modulation.modulation for item in (reference, first, second, double)
+        getattr(item.modulation, response)
+        for item in (reference, first, second, double)
     )
     add_a, add_b = _difference(ab, b), _difference(ab, a)
     departure = _departure_from_additivity(add_b, b, base)
@@ -414,11 +442,12 @@ def assess_mutation_epistasis(
         _direction(departure, first_effect.neutral_margin),
         add_a,
         add_b,
+        response,
         attribution=_cycle_credit(
             "assess_mutation_epistasis",
             (reference, first, second, double),
-            "modulation",
-            assess_epistasis=True,
+            response,
+            assess_epistasis=departure is not None,
         ),
     )
 

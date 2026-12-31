@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "protocol": {
+    "detector": "fpocket4",
+    "implementation": "native",
+    "reference_contact_angstrom": 4,
+    "cutoffs_angstrom": [
+      10
+    ],
+    "mode_counts": [
+      10
+    ],
+    "max_paths": 1,
+    "min_abs_correlation": 0.2,
+    "measure_communication": false,
+    "top_k": 3,
+    "min_reference_coverage": 0.5,
+    "min_jaccard": 0.0,
+    "low_mode_solver": "dense",
+    "dense_memory_mib": 512
+  },
+  "cases": [
+    {
+      "id": "bs_pfk",
+      "role": "held_out",
+      "family": "ATP-dependent bacterial phosphofructokinase",
+      "apo": {
+        "pdb": "3U39",
+        "sha256": "efb1d6e04b0e606d989b28cad0feb9f768a70853a2f58d9d5a5dd33974e4a1e0"
+      },
+      "bound": {
+        "pdb": "6PFK",
+        "sha256": "069d013ae8307a0448d8a4ac7b8b1835d0483559d839231f68bd074a814577dc"
+      },
+      "assembly": 1,
+      "chains": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "ligand": "PGA",
+      "ligand_chain": "A",
+      "ligand_group_ids": [
+        "325"
+      ],
+      "reference_source": "https://www.rcsb.org/structure/6PFK",
+      "reference_groups": [
+        [
+          "A",
+          "154",
+          "ARG"
+        ],
+        [
+          "A",
+          "185",
+          "GLY"
+        ],
+        [
+          "A",
+          "211",
+          "ARG"
+        ],
+        [
+          "A",
+          "213",
+          "LYS"
+        ],
+        [
+          "A",
+          "214",
+          "LYS"
+        ],
+        [
+          "B",
+          "21",
+          "ARG"
+        ],
+        [
+          "B",
+          "25",
+          "ARG"
+        ],
+        [
+          "B",
+          "55",
+          "GLY"
+        ],
+        [
+          "B",
+          "58",
+          "GLY"
+        ],
+        [
+          "B",
+          "59",
+          "ASP"
+        ]
+      ],
+      "chain_maps": {
+        "as_deposited": {
+          "A": "A",
+          "B": "B",
+          "C": "C",
+          "D": "D"
+        }
+      },
+      "functional_source": "https://www.rcsb.org/structure/4PFK",
+      "functional_groups": [
+        [
+          "A",
+          "125",
+          "THR"
+        ],
+        [
+          "A",
+          "126",
+          "ILE"
+        ],
+        [
+          "A",
+          "127",
+          "ASP"
+        ],
+        [
+          "A",
+          "169",
+          "MET"
+        ],
+        [
+          "A",
+          "170",
+          "GLY"
+        ],
+        [
+          "A",
+          "171",
+          "ARG"
+        ],
+        [
+          "A",
+          "222",
+          "GLU"
+        ],
+        [
+          "A",
+          "249",
+          "HIS"
+        ],
+        [
+          "A",
+          "252",
+          "ARG"
+        ]
+      ],
+      "functional_structure": {
+        "pdb": "4PFK",
+        "sha256": "91a6c6bb12c283ca483d295b3eade5626c8cc6b81f07ef44fd9f4ec544162985"
+      },
+      "functional_ligand": "F6P",
+      "functional_ligand_group_ids": [
+        "323"
+      ]
+    }
+  ]
+}

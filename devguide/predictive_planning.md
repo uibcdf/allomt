@@ -1,5 +1,9 @@
 # Predictive evidence and mechanism planning
 
+Follow-up: [R17 sequential inference and validation](sequential_validation.md) adds
+observed updates, robustness, direct mutant cycles and new population controls.
+The outstanding molecular/provider dependencies below retain their own scope.
+
 **31 December 2026.** [AlloMT #93](https://git.uibcdf.org/MolI/allomt/issues/93)
 owns the ten follow-ups commissioned after [#92](independent_validation.md).
 This increment adds two public operations and new experimental comparisons.

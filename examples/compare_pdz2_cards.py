@@ -2,7 +2,6 @@
 
 import argparse
 import json
-from collections import Counter
 from dataclasses import replace
 from pathlib import Path
 from shutil import copyfileobj
@@ -145,17 +144,20 @@ def describe(runs):
                 "regime_counts": score.observed_states,
             }
         )
-    shared = (Counter(), Counter())
-    for a, b in zip(*(d.assignments for d in result.dynamics), strict=True):
-        for first, second in zip(a.disorder, b.disorder, strict=True):
-            if first is not None and second is not None:
-                shared[0][first] += 1
-                shared[1][second] += 1
+    eligibility = allomt.assess_cards_eligibility(
+        (result,),
+        first=result.pairs[0].first,
+        second=result.pairs[0].second,
+        minimum_regime_frames=25,
+    )
+    support = eligibility.support[0]
     return {
         "scores": channels,
         "common_regime_frames": [
-            [counts[label] for label in (0, 1)] for counts in shared
+            list(support.first_counts),
+            list(support.second_counts),
         ],
+        "eligibility": eligibility.status,
         "dynamics": [
             {
                 "reporter": row.name,
