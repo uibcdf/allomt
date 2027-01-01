@@ -80,6 +80,13 @@ when concrete integrations are needed; they do not gate further objective explor
 
 ## Continuing exploration and later implementation
 
+[R19](nmr_functional_validation.md) adds operation-specific NMR interpretation,
+sign epistasis, dependent observation updates, forecast decomposition and paired
+route masks for P03/P04/P06/P07/P08. These executed increments do not equate
+chemical-shift correlation, binding reporter response and graph sensitivity with
+one universal allostery measure. Assignment integrity, empirical calibration and
+matched functional evidence constrain the current cases, not the accepted goals.
+
 The [R15 method audit](METHOD_AUDIT.md) reviews actual coverage and
 suggests inexpensive controls for complementary mechanisms. Resource
 constraints guide the order of testing while the objectives stay broad.

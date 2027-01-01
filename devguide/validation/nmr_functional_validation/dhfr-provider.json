@@ -1,0 +1,10 @@
+{
+  "before_head": "3d20c6b7be933ac628a65921fe0763ad77b7f15e",
+  "after_head": "3d20c6b7be933ac628a65921fe0763ad77b7f15e",
+  "source_files": 83,
+  "sources_unchanged_during_replay": true,
+  "source_tree_digest": "e26f741111cdf15596d8e059298451c12a35df1236fd1ba1738e00778fad86d5",
+  "worktree_before": [],
+  "worktree_after": [],
+  "numerical_results_match_previous_replay": true
+}

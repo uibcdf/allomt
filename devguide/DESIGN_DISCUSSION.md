@@ -425,6 +425,25 @@ remain open for empirical likelihoods, independent calibration, eligible replica
 observations, causal interpretation and actual provider receiving. Catalogues now
 include R17/R18 cases as well as their limits.
 
+## R19 — NMR interpretation and dependent evidence, 2026-12-31
+
+The researcher again requests the next ten milestones and implementation without
+unnecessary pauses. The assistant selects [#96's increment](nmr_functional_validation.md)
+from R18's NMR/uncertainty/planning gaps and earlier mutation/route questions.
+Seven public operations and five runnable cases now execute with original-method
+Ackredit credit. PKA's protocol was recorded before numerical table inspection;
+known published outcomes make this retrospective. Assignment discrepancies were
+preserved, preventing an unsupported residue-level construct comparison.
+
+HCN4's finite shared-calibration grid retains the transition-only model shortfall.
+GRB2 shows why point sign reversals and enclosing-bound classifications differ;
+DHFR shows strong contact-cutoff sensitivity in some paired masks. These findings
+motivate empirical controls rather than new universal thresholds or mechanisms.
+The GRB2 cycle examples also lose incorrectly inherited Spearman/SciPy credits.
+The researcher has commissioned implementation, not adopted every chosen example
+or interpretation as a scientific agreement. Q04/Q05/Q06/Q09/Q11 and provider
+receiving remain open. No provider tree edits or new dynamics were needed.
+
 ## Continuing the discussion
 
 For each later round, record its date, the researcher's new or corrected

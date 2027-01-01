@@ -7,6 +7,11 @@ below is the assistant's commissioned work order, not a claim that the researche
 adopted its model assumptions or a universal allostery pipeline. N01–N13 and
 P01–P10 retain their broad scope.
 
+**Later receiving:** [R19](nmr_functional_validation.md) implements CHESCA SVD
+and condition comparison, receives the published PKA tables and adds dependent
+observation/uncertainty operations. Its records supersede the corresponding open
+implementation statements below; missing empirical and provider evidence remains.
+
 ## Ten milestones and evidence
 
 | Milestone | Delivered operation or finding | Remaining qualification |

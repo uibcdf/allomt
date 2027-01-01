@@ -168,3 +168,13 @@ The [resource catalog](discussions.md) supports open exploration and comparison;
 it is not an extension/plugin registry or a list of runtime dependencies. A
 bounded implementation issue defines that increment's evidence and interfaces
 without limiting the wider scientific objectives.
+
+## R19 received composition
+
+The [R19 implementation](nmr_functional_validation.md) preserves independently
+usable records for NMR matrices, paired shift experiments, mutation backgrounds,
+conditional observations, forecast groups and graph masks. It composes existing
+results and explicitly supplied optional numerical/graph providers. Source
+identities, missing coverage, reference conditions and executed credit remain
+attached. This is a received implementation choice for #96, not agreement on
+one universal model or a new mandatory core dependency.

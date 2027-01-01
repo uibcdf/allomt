@@ -63,17 +63,20 @@ source, the limits of the latest applications and open questions.
 
 ## Recent interpretation and validation operations
 
-The [R17 cases](sequential_validation.md) and [R18 cases](nmr_model_discrimination.md)
+The [R17 cases](sequential_validation.md), [R18 cases](nmr_model_discrimination.md)
+and [R19 cases](nmr_functional_validation.md)
 extend the catalogue below. These operations consume declared observations or
 models; the linked protocols distinguish analytical controls, molecular replays
 and unresolved empirical/provider gates.
 
 | Workflow | Public operations | Output and boundary |
 | --- | --- | --- |
-| Interpret NMR perturbations | `analyze_chespa`, `analyze_chesca_correlations` | Signed shift projections and candidate concerted residue clusters. CHESCA functional assignment/SVD and molecular raw-table receiving remain pending. |
+| Interpret NMR perturbations | `analyze_chespa`, `analyze_chesca_correlations`, `decompose_chesca_shifts`, `compare_chesca_condition_groups`, `assess_chespa_replicates` | Signed projections, residue/condition correlations, reference-relative SVD and paired-experiment uncertainty. PKA raw panels received; conflicting assignments, absent activity labels and independent molecular replicates remain explicit. |
+| Classify mutation-effect reversals | `classify_mutation_sign_epistasis` | Separate strict single/reciprocal sign changes from unresolved bounds and neutral effects on the received response scale. GRB2 has 602 abundance-controlled cycles; shared controls and incomplete uncertainty qualification remain. |
+| Challenge paired route intermediates | `assess_paired_route_masks` | Baseline/single/double masks and strongest-path product interaction on a fixed graph. Analytical redundancy controls and DHFR cutoff sensitivity; no relaxed-mutant or causal interpretation. |
 | Test substituent and occupancy linkage | `predict_substituent_population_linkage`, `predict_population_linkage`, `decompose_substituent_nonadditivity` | Separate three-population forecasts from observed four-ligand state diagnosis. HCN4 illustrates the restricted forecast's failure. |
 | Preserve replicate uncertainty | `assess_functional_prediction_gain`, `assess_replicate_epistasis` | Resample independent paired test blocks or complete mutant cycles. No eligible same-date LacI four-construct cycle was found. |
-| Refine allostery experiment choice | `update_mechanism_hypotheses`, `assess_mechanism_planning_robustness`, `plan_two_step_mechanism_measurements`, `assess_mechanism_forecasts` | Observed posterior updates, finite-scenario regret, dependent two-step plans and held-out probability scores. Likelihoods are supplied, not fitted. |
+| Refine allostery experiment choice | `update_mechanism_hypotheses`, `assess_mechanism_planning_robustness`, `plan_two_step_mechanism_measurements`, `update_two_step_mechanism_hypotheses`, `assess_mechanism_forecasts`, `decompose_mechanism_forecast_quality` | Observed conditional updates, finite-scenario regret, dependent two-step plans, probability scores and an exact reliability/resolution/uncertainty partition. Likelihoods are supplied, not fitted; sparse forecast groups are flagged. |
 | Check trajectory and alignment support | `assess_cards_eligibility`, `assess_lineage_covariation` | Regime coverage and conditional sequence information. Missing support and lineage sensitivity remain distinct from absence of allostery. |
 | Bound assembly activity and changes | `bound_assembly_activity`, `bound_assembly_activity_contrast` | Box/simplex activity ranges and differences with shared calibration, including attaining witnesses, missing data and work budgets. |
 

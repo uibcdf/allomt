@@ -6,6 +6,20 @@ maps the workflows to the Python API. Start with the
 [offline restart check](CHECKPOINT.md#offline-restart-check) to verify the
 response panel before running examples that need shared structures.
 
+The [R19 NMR and dependent-evidence cases](nmr_functional_validation.md) complete
+CHESCA decomposition/condition comparison and add paired NMR uncertainty,
+mutation-effect sign classification, observed conditional experiments, forecast
+partition and paired route masks. Read the [frozen PKA protocol](pka_nmr_receiving.md)
+and [receipt](validation/nmr_functional_validation/README.md): published PKA panels
+contain unresolved assignment discrepancies, and the molecular examples retain
+their uncertainty and calibration limits.
+
+- [Receive the published PKA chemical shifts](../examples/compare_pka_nmr_panel.py)
+- [Test HCN4 shared calibration scenarios](../examples/compare_hcn4_calibration_sensitivity.py)
+- [Classify observed GRB2 sign epistasis](../examples/compare_grb2_sign_epistasis.py)
+- [Follow dependent observations and partition forecast error](../examples/compare_dependent_evidence.py)
+- [Mask two DHFR route intermediates](../examples/compare_dhfr_route_pairs.py)
+
 The [NMR and model-discrimination cases](nmr_model_discrimination.md) add CHESPA,
 the CHESCA residue-correlation stage, HCN4 state-specific diagnosis, paired
 mutant-cycle uncertainty, dependent experiment choice, probability forecast

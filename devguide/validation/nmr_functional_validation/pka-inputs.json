@@ -1,0 +1,75 @@
+{
+  "doi": "10.13020/7DB9-VD97",
+  "license": "CC BY 3.0 US",
+  "source_url": "https://conservancy.umn.edu/server/api/core/bitstreams/4227d43f-693f-4742-b2ac-b2ffa9915ccf/content",
+  "archive_sha256": "7ba95d9cabfd84b7f10705e79f34fb43904c83c5c2d052e04a8f30d32b231ace",
+  "received": "2026-12-31",
+  "panels": {
+    "C_1-350": [
+      {
+        "path": "C_1-350/1_850_wtPKA_apo.list",
+        "sha256": "b4c233937798a197fd9640c00e046091b4bd4180aadf634781daf7dfbcaf77bf",
+        "bytes": 13764
+      },
+      {
+        "path": "C_1-350/2_850_wtPKA_ADP.list",
+        "sha256": "bec77e1b9f28700ac7f130ae05e1905246007cefa75fb6c73ded689947c87ac4",
+        "bytes": 15393
+      },
+      {
+        "path": "C_1-350/3_850_wtPKA_ATPgN.list",
+        "sha256": "ba041c25b2230b913853723dd947e711085c88b448e5de312e08337b07f17544",
+        "bytes": 17466
+      },
+      {
+        "path": "C_1-350/4_850_wtPKA_ATPgN_PKI_5-24.list",
+        "sha256": "38487fb7cff8a0c5f07de8e43812a8ab4a4b3983430dfe5493eb49b38409d0ad",
+        "bytes": 23164
+      }
+    ],
+    "JC_18-404": [
+      {
+        "path": "JC_18-404/1_850_JC_apo_short.list",
+        "sha256": "b2a23d49962be70e51b6ebd38e7a0aa71a775a0d9ca039b2a85bb9f2bfdeb2ca",
+        "bytes": 12759
+      },
+      {
+        "path": "JC_18-404/2_850_JC_ADP_short.list",
+        "sha256": "d58d455158730dc5cdd9075a9ec346c5b846de1b725e7c483c2a3e70128772c5",
+        "bytes": 15104
+      },
+      {
+        "path": "JC_18-404/3_850_JC_ATPgN_short.list",
+        "sha256": "1b27849e18fda2a4c874b797de2c091fb1cab7df58b3721a7406c5a4d410b750",
+        "bytes": 15668
+      },
+      {
+        "path": "JC_18-404/4_850_JC_ATPgN_PKI5-24_short.list",
+        "sha256": "a098c33e4816d92babac63df5c82b7481221ab516d77c05746be71d83eeeb3eb",
+        "bytes": 20464
+      }
+    ],
+    "JC_1-404": [
+      {
+        "path": "JC_1-404/1_850_JC_apo_1-404.list",
+        "sha256": "399f4c4d705e34e77cbdaa61a86f23049d78e2158239caa229ef7cb9630981be",
+        "bytes": 12896
+      },
+      {
+        "path": "JC_1-404/2_850_JC_ADP_1-404.list",
+        "sha256": "8fa3c794903c454812e890c4f3a9b98a2901e4ee9c60ade0a5c1422c507deb76",
+        "bytes": 14141
+      },
+      {
+        "path": "JC_1-404/3_850_JC_ATPgN_1-404.list",
+        "sha256": "3e055adb8c6173f505ed0d2c3fba7b0b5400c64e8b0d8ac5345cc0dc1e7d34a7",
+        "bytes": 13416
+      },
+      {
+        "path": "JC_1-404/4_850_JC_ATPgN_PKI5-24_1-404.list",
+        "sha256": "4968152179472073bef7000a8a71343fab16ae4604b5ee8f9ddac330ba524413",
+        "bytes": 16269
+      }
+    ]
+  }
+}

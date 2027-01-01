@@ -7,6 +7,11 @@ allostery model. Public operations, executed controls and molecular validation
 are distinct claims. The [execution receipt](validation/sequential_validation/README.md)
 records the exact source inputs, environment, tests and retained artifacts.
 
+**R19 credit correction:** the observed GRB2 cycle example now uses a data-only
+source citation branch. Its earlier reuse of rank-evaluation credit incorrectly
+added Spearman/SciPy. Numerical cycle outcomes are unaffected. The correction and
+real-session exclusion guard are recorded in [R19](nmr_functional_validation.md).
+
 | Milestone | Delivered evidence | Remaining limit |
 | --- | --- | --- |
 | 1. Observed mechanism updates | `update_mechanism_hypotheses`; observed, failed-acquisition and unsupported outcomes | Likelihood calibration remains the caller's scientific responsibility. |

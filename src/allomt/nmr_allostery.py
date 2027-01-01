@@ -98,6 +98,34 @@ class CHESPAAnalysis(CitedResult):
     projections: tuple[CHESPAProjection, ...]
 
 
+def _project_profile(row, scale, cutoff):
+    if any(s is None for s in row.shifts):
+        return CHESPAProjection(
+            row.residue, "missing_assignment", None, None, None, None
+        )
+    r, b, a = row.shifts
+    ax, ay = (
+        _finite(a.proton - r.proton, "shift"),
+        _finite(scale * (a.nitrogen - r.nitrogen), "shift"),
+    )
+    bx, by = (
+        _finite(b.proton - r.proton, "shift"),
+        _finite(scale * (b.nitrogen - r.nitrogen), "shift"),
+    )
+    length = _finite(hypot(bx, by), "reference distance")
+    if length <= cutoff:
+        return CHESPAProjection(
+            row.residue, "unresolved_reference", length, None, None, None
+        )
+    ux, uy = bx / length, by / length
+    along = _finite(fsum((ax * ux, ay * uy)), "projection")
+    x = _finite(along / length, "fractional shift")
+    a_length = _finite(hypot(ax, ay), "perturbation distance")
+    cosine = None if a_length == 0 else max(-1.0, min(1.0, along / a_length))
+    perpendicular = _finite(abs(fsum((ax * uy, -ay * ux))), "orthogonal shift")
+    return CHESPAProjection(row.residue, "computed", length, x, cosine, perpendicular)
+
+
 def analyze_chespa(
     context,
     *,
@@ -123,41 +151,7 @@ def analyze_chespa(
     cutoff = _finite(minimum_reference_shift, "reference resolution")
     if cutoff < 0:
         raise ValueError("reference resolution must be nonnegative")
-    results = []
-    for row in profiles:
-        if any(s is None for s in row.shifts):
-            results.append(
-                CHESPAProjection(
-                    row.residue, "missing_assignment", None, None, None, None
-                )
-            )
-            continue
-        r, b, a = row.shifts
-        ax, ay = (
-            _finite(a.proton - r.proton, "shift"),
-            _finite(scale * (a.nitrogen - r.nitrogen), "shift"),
-        )
-        bx, by = (
-            _finite(b.proton - r.proton, "shift"),
-            _finite(scale * (b.nitrogen - r.nitrogen), "shift"),
-        )
-        length = _finite(hypot(bx, by), "reference distance")
-        if length <= cutoff:
-            results.append(
-                CHESPAProjection(
-                    row.residue, "unresolved_reference", length, None, None, None
-                )
-            )
-            continue
-        ux, uy = bx / length, by / length
-        along = _finite(fsum((ax * ux, ay * uy)), "projection")
-        x = _finite(along / length, "fractional shift")
-        a_length = _finite(hypot(ax, ay), "perturbation distance")
-        cosine = None if a_length == 0 else max(-1.0, min(1.0, along / a_length))
-        perpendicular = _finite(abs(fsum((ax * uy, -ay * ux))), "orthogonal shift")
-        results.append(
-            CHESPAProjection(row.residue, "computed", length, x, cosine, perpendicular)
-        )
+    results = tuple(_project_profile(row, scale, cutoff) for row in profiles)
     criteria = (
         ((CHESPA, "CHESPA signed projection and angle, Eq. 1"),)
         if any(r.status == "computed" for r in results)

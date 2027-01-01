@@ -258,6 +258,14 @@ unvisited/constant regimes explicitly. HCN4 provides an observed counterexample
 to a restricted population model. These controls do not settle cross-family
 predictivity, full phylogenetic correction, causal pathways or general model choice.
 
+R19 extends Q04/Q05/Q06/Q09/Q11 with [executed cases](nmr_functional_validation.md):
+how should conflicting published NMR assignments be resolved before cross-construct
+interpretation; which independent functional labels and replicate experiments
+support shift-based hypotheses; and which prospective observations distinguish
+mutation-response sign changes from cutoff-sensitive graph masks? Conditional
+updates and exact forecast partitions now execute, while their empirical
+likelihoods and population calibration remain open questions.
+
 ## Q12 — Accepted extensions and remaining coordination
 
 Related needs: N01–N13; accepted objectives P01–P10.

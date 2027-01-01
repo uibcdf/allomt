@@ -1,0 +1,310 @@
+{
+  "owner": "MolI/allomt#96",
+  "review_trigger": "PKA assignment/functional receiving, method contract changes or next release qualification",
+  "shared_root": "/fast_data_2/MolI/allomt/local_data",
+  "new_inputs": [
+    {
+      "path": "references/pka_nmr/Chemical_Shifts_list_file.rar",
+      "sha256": "7ba95d9cabfd84b7f10705e79f34fb43904c83c5c2d052e04a8f30d32b231ace",
+      "bytes": 50744,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "references/pka_nmr/Readme.txt",
+      "sha256": "0193eb55032edfab43cbe3307d7e28220777212261702fc1c0e6520bf7370a69",
+      "bytes": 6844,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "references/pka_nmr/LICENSE-AND-SOURCE.txt",
+      "sha256": "8cdef5f1b28d8d6ad0820f7f085e83f6f106c3015a108b0a065066521661c22f",
+      "bytes": 626,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "references/pka_nmr/datacite.json",
+      "sha256": "f4ed2a69408f98157e51c9ba1d06f863e940cc421f312984a8127602aa6095ea",
+      "bytes": 9731,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "references/pka_nmr/drum-api.json",
+      "sha256": "722be7522fd900b1977be1e821eb2de01b33146eec0dcdbb9cea3f67f7502fd0",
+      "bytes": 9509,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "references/pka_nmr/pka-item.json",
+      "sha256": "0c3990a14212d7d9474db22e08f0f275eda958fb94e9a0fb6690451fde999e72",
+      "bytes": 9328,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "references/pka_nmr/pka-bundles.json",
+      "sha256": "ad98412f165501551fda052a350c9bd0f3d517d6278bdaa87e8636a4d041f87a",
+      "bytes": 5777,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "references/pka_nmr/pka-bitstreams.json",
+      "sha256": "502b12fae584dcba1df20639ac624d526e668bd2f48ac05ecd6fa772dc577d83",
+      "bytes": 13386,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "references/pka_nmr/tables/C_1-350/1_850_wtPKA_apo.list",
+      "sha256": "b4c233937798a197fd9640c00e046091b4bd4180aadf634781daf7dfbcaf77bf",
+      "bytes": 13764,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "references/pka_nmr/tables/C_1-350/2_850_wtPKA_ADP.list",
+      "sha256": "bec77e1b9f28700ac7f130ae05e1905246007cefa75fb6c73ded689947c87ac4",
+      "bytes": 15393,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "references/pka_nmr/tables/C_1-350/3_850_wtPKA_ATPgN.list",
+      "sha256": "ba041c25b2230b913853723dd947e711085c88b448e5de312e08337b07f17544",
+      "bytes": 17466,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "references/pka_nmr/tables/C_1-350/4_850_wtPKA_ATPgN_PKI_5-24.list",
+      "sha256": "38487fb7cff8a0c5f07de8e43812a8ab4a4b3983430dfe5493eb49b38409d0ad",
+      "bytes": 23164,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "references/pka_nmr/tables/JC_1-404/1_850_JC_apo_1-404.list",
+      "sha256": "399f4c4d705e34e77cbdaa61a86f23049d78e2158239caa229ef7cb9630981be",
+      "bytes": 12896,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "references/pka_nmr/tables/JC_1-404/2_850_JC_ADP_1-404.list",
+      "sha256": "8fa3c794903c454812e890c4f3a9b98a2901e4ee9c60ade0a5c1422c507deb76",
+      "bytes": 14141,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "references/pka_nmr/tables/JC_1-404/3_850_JC_ATPgN_1-404.list",
+      "sha256": "3e055adb8c6173f505ed0d2c3fba7b0b5400c64e8b0d8ac5345cc0dc1e7d34a7",
+      "bytes": 13416,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "references/pka_nmr/tables/JC_1-404/4_850_JC_ATPgN_PKI5-24_1-404.list",
+      "sha256": "4968152179472073bef7000a8a71343fab16ae4604b5ee8f9ddac330ba524413",
+      "bytes": 16269,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "references/pka_nmr/tables/JC_18-404/1_850_JC_apo_short.list",
+      "sha256": "b2a23d49962be70e51b6ebd38e7a0aa71a775a0d9ca039b2a85bb9f2bfdeb2ca",
+      "bytes": 12759,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "references/pka_nmr/tables/JC_18-404/2_850_JC_ADP_short.list",
+      "sha256": "d58d455158730dc5cdd9075a9ec346c5b846de1b725e7c483c2a3e70128772c5",
+      "bytes": 15104,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "references/pka_nmr/tables/JC_18-404/3_850_JC_ATPgN_short.list",
+      "sha256": "1b27849e18fda2a4c874b797de2c091fb1cab7df58b3721a7406c5a4d410b750",
+      "bytes": 15668,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "references/pka_nmr/tables/JC_18-404/4_850_JC_ATPgN_PKI5-24_short.list",
+      "sha256": "a098c33e4816d92babac63df5c82b7481221ab516d77c05746be71d83eeeb3eb",
+      "bytes": 20464,
+      "gid": 2002,
+      "mode": "0o660"
+    }
+  ],
+  "replays": [
+    {
+      "path": "replays/nmr-functional-validation/issue-96/pka.json",
+      "sha256": "287bb602fbfd11f2c53d32cd257329eedd61c64a83cff187d6cb4d58ff6e3abb",
+      "bytes": 1111158,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "replays/nmr-functional-validation/issue-96/pka.bib",
+      "sha256": "99bfecb235db1036a9ca294a615e80e44481eb4b671bb3474151e2d6cb4675c7",
+      "bytes": 1546,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "replays/nmr-functional-validation/issue-96/hcn4-sensitivity.json",
+      "sha256": "2b06f6f56b39e3474641efed85c4eee70a4bb84f4bbfaf3d334b09df2165445e",
+      "bytes": 345098,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "replays/nmr-functional-validation/issue-96/hcn4-sensitivity.bib",
+      "sha256": "107d714d87db2c21a02f5b54304ae12d61043240bd756469b629cf7c172125d0",
+      "bytes": 426,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "replays/nmr-functional-validation/issue-96/grb2-signs.json",
+      "sha256": "18036c9e63e2536922576ecf13dca3515c11e2572c5d3be57cfb9120cf279cfa",
+      "bytes": 1154865,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "replays/nmr-functional-validation/issue-96/grb2-signs.bib",
+      "sha256": "7f385cd479715f2141ae29fd33c9ba748922cd9f669b96fc5df067c09c1390f9",
+      "bytes": 1016,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "replays/nmr-functional-validation/issue-96/dhfr-pairs.json",
+      "sha256": "9112709ed84bc1fed34f45f883878e64b0875a17393dea8d3079ea563657606f",
+      "bytes": 93507,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "replays/nmr-functional-validation/issue-96/dhfr-pairs.bib",
+      "sha256": "3e78ebcae0bd6e4104eb3cf6c864cecc2a1ebca9fafebae4832079873787d068",
+      "bytes": 1438,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "replays/nmr-functional-validation/issue-96/controls.json",
+      "sha256": "767116b5c8b01c4d7d3a796b6077deaef6417c1f9713fa1cf9294b68d371ee70",
+      "bytes": 12113,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "replays/nmr-functional-validation/issue-96/controls.bib",
+      "sha256": "1912ff79cf34337a0202bfecff5ea3b379b93f23e29a30fcef45be0bf0cc50d2",
+      "bytes": 1702,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "replays/nmr-functional-validation/issue-96/standalone.json",
+      "sha256": "3c885b81d93d83dd4a3904dd5f414537c9f16b3ffc5f5c6acda8907f0f4f7e1b",
+      "bytes": 7620,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "replays/nmr-functional-validation/issue-96/standalone-checks.json",
+      "sha256": "9d7c4458ed3d3f1b4a40fb0572a73b33f56b1f57fb31193d321860487fb47ac5",
+      "bytes": 125,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "replays/nmr-functional-validation/issue-96/credit-checks.json",
+      "sha256": "5ec02b1a2a69943b4cb24d7cc9c9c46c6c8a866dd974e5201f2535f6032338df",
+      "bytes": 620,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "replays/nmr-functional-validation/issue-96/check-summary.json",
+      "sha256": "4e48e2e76c756d240cf25d00b1ab4907ded9681cf4476694536ee3f0038a63cb",
+      "bytes": 734,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "replays/nmr-functional-validation/issue-96/scientific-tests-final.txt",
+      "sha256": "b391078dfcb9325f6162554c73b6f7406ca06e29cfdf67973dad6e2273e5cea7",
+      "bytes": 34,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "replays/nmr-functional-validation/issue-96/reporting-tests.txt",
+      "sha256": "ac117be7f292eeb0c15140052575d475b3b47ae129dddc92d9bc7787a98fd9fe",
+      "bytes": 32,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "replays/nmr-functional-validation/issue-96/ruff-check.txt",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "bytes": 19,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "replays/nmr-functional-validation/issue-96/ruff-format.txt",
+      "sha256": "a0336056f3da3d034d074eeb0ec2d3067d6f01f751b146845fbc0b2d3baa146f",
+      "bytes": 28,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "replays/nmr-functional-validation/issue-96/index-check.txt",
+      "sha256": "3a525cb88e38e62b2cd78f962eec311aeb1797c9a439b3c7d832b95b00a8d5b5",
+      "bytes": 38,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "replays/nmr-functional-validation/issue-96/initial-tests.txt",
+      "sha256": "6354d7178bfe44ee2199476afbd1bbc2ef25f6aee1635d5ae4c2f08864bf4606",
+      "bytes": 1262,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "replays/nmr-functional-validation/issue-96/dhfr-run.txt",
+      "sha256": "4d039e99c887907bee16198ceaa522413f7b3ae54e0ccdcdf18dce108372d8bb",
+      "bytes": 734,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "replays/nmr-functional-validation/issue-96/provider-closeout.json",
+      "sha256": "f985a766ed7e0044d81d9cac237cc1e615833cf9bc5810a8e410f156ea90db4e",
+      "bytes": 4530,
+      "gid": 2002,
+      "mode": "0o660"
+    },
+    {
+      "path": "replays/nmr-functional-validation/issue-96/integrity-checks.json",
+      "sha256": "fa02eacaa2830b48e8426bd3123dca4c16ea3853dc3e73a068d39a49aab970f9",
+      "bytes": 91,
+      "gid": 2002,
+      "mode": "0o660"
+    }
+  ]
+}

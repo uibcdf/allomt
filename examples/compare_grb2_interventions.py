@@ -415,6 +415,9 @@ def evaluate(forecast, directory):
 
 
 def cite(ackredit, mode):
+    """Credit observations alone, structural prediction or executed rank scoring."""
+    if mode not in {"predict", "evaluate", "observations"}:
+        raise ValueError("unknown GRB2 credit mode")
     ackredit.register_item(
         id=f"doi:{DOI}",
         doi=DOI,
@@ -479,7 +482,7 @@ def cite(ackredit, mode):
             credit_software(
                 ackredit, name, module.__version__, "GRB2 structure and residue mapping"
             )
-    else:
+    elif mode == "evaluate":
         import scipy
         from compare_gck_covariation import cite as cite_gck
 

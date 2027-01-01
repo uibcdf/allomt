@@ -192,7 +192,7 @@ def main():
     records, duplicates = read_observations(args.inputs)
     cycles, first = mutation_cycles(records)
     with ackredit.session("GRB2 observed cycles"), allo.attribution():
-        cite(ackredit, "evaluate")
+        cite(ackredit, "observations")
         credited = allo.assess_mutation_epistasis(
             *first, neutral_margin=0.1, response="probe_only"
         )

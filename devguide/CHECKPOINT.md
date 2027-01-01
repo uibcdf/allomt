@@ -1,5 +1,15 @@
 # AlloMT development checkpoint
 
+**2026-12-31 · [R19 NMR interpretation and dependent evidence](nmr_functional_validation.md).**
+Seven new operations complete CHESCA SVD/condition comparisons and add paired
+CHESPA uncertainty, sign epistasis, observed conditional updates, Brier partition
+and paired route masks. Three published PKA panels are received; assignment
+discrepancies withhold cross-construct comparisons. HCN4's 768 scenarios retain
+the transition-only shortfall. GRB2 point reversals largely remain unresolved
+under bounds, and DHFR double masks are cutoff-sensitive. Tests, standalone
+receiving, credits and resource limits are in the [R19 receipt](validation/nmr_functional_validation/README.md).
+PFK, LandscapeMT and empirical qualification gates remain open under their owners.
+
 **2026-12-31 · [Predictive evidence and mechanism planning](predictive_planning.md).**
 Two public operations now assemble source-checked curated claims and choose
 the next affordable measurement by declared hypothesis information. New

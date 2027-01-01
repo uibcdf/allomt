@@ -1,0 +1,19 @@
+{
+  "examples/compare_dependent_evidence.py": "b7dd6c40b8b209f726ecf606d98eb4e331c72678de456c2a30d3889e950008e8",
+  "examples/compare_dhfr_route_pairs.py": "036e2b5b6c1d52ba9328d23c1bb043b7538d160dd16da91bb78ca60f2cd3983b",
+  "examples/compare_grb2_epistasis.py": "db2733c58f42493b39f5d2f45f32b2e82d3692bdb1620488572061ea0633bd8f",
+  "examples/compare_grb2_interventions.py": "fd1c505dbab89c2525126c348e33ee1b6d4431205ff73289696325d3dc519218",
+  "examples/compare_grb2_sign_epistasis.py": "d94d2a3739e478b8dd8658693d94a646ccaf6c8513b40234dc96db9dfec247e4",
+  "examples/compare_hcn4_calibration_sensitivity.py": "154b20c5461ac67dd7562911475474e8b66482c3ff704aef74f4adc826eed8c2",
+  "examples/compare_pka_nmr_panel.py": "e36603b7252ad9da4d32e0241c150bca4d69b9325f23454bd7ea92146dd24920",
+  "src/allomt/__init__.py": "39d6470a32c525a4e81b6aced8e37428d80f6f6790b53f2ca8613195cfb97300",
+  "src/allomt/_references.py": "abc8ecfd64c43dda92fe43af48ede4794edb81991d999df909fd8ea955f72a69",
+  "src/allomt/adaptive_observations.py": "9f8cd5d4a652d32faf0b8d72de24539d9f36a8bd621883871071364231416aa1",
+  "src/allomt/forecast_reliability.py": "a4642918711fa5390fd9ee387bacfb05a2da1ee46aa15d31b4e9557b6491f2b6",
+  "src/allomt/nmr_allostery.py": "01bc4eea705665038dcdbf853d7133ea0d14aadcf141761782258bb227dd5528",
+  "src/allomt/nmr_interpretation.py": "86d2a02e58b9457d787a0d4b176be35aafc07df241fb7b57293a9d8b1b2640da",
+  "src/allomt/nmr_replicates.py": "4811127895d0d4c4991a3438ab1f29a8c95612c82603dfb79349429a211c5ab6",
+  "src/allomt/route_pair_masks.py": "350454c54ee01c7e30390c9f79e87db957c9e93a6f6ee9b0644dfd7a02aed1ff",
+  "src/allomt/sign_epistasis.py": "6362babe0f1f00ee965c1f8d77412508767fd8d5baeeabea9de7c784473052ae",
+  "tests/test_nmr_functional_validation.py": "7188fe46604d939b598a0228a7efc201cf512788b6d955c3916fa9100449b06b"
+}

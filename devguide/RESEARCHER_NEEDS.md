@@ -168,6 +168,13 @@ epistasis, rescue and resistance functions are accepted extensions in P04.
 
 ## Current coverage and next rounds
 
+R19's [NMR and dependent-evidence increment](nmr_functional_validation.md)
+advances N04/N05/N07/N08/N13 through interpretation, uncertainty, conditional
+experiments and mutation/route contrasts. The ten milestones are the assistant's
+selection under the researcher's request to continue implementation. PKA, GRB2,
+HCN4 and DHFR are bounded examples, not revisions of the thirteen stated needs.
+Missing functional labels, independent blocks and causal validation remain open.
+
 R15 emphasizes breadth of methods across mechanisms for N07 and N08.
 The [audit](METHOD_AUDIT.md) separates present evidence from a proposed
 development order. Initial systems cannot define the full evaluation set.

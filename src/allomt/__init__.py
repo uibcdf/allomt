@@ -8,6 +8,10 @@ from .adaptive_experiments import (
     JointMeasurementLikelihood,
     plan_two_step_mechanism_measurements,
 )
+from .adaptive_observations import (
+    AdaptiveMechanismUpdate,
+    update_two_step_mechanism_hypotheses,
+)
 from .allosteric_selection import (
     AllostericCandidateDecision,
     AllostericCandidateEvidence,
@@ -206,6 +210,11 @@ from .experiment_forecasts import (
     MechanismForecastBlock,
     assess_mechanism_forecasts,
 )
+from .forecast_reliability import (
+    ForecastReliabilityGroup,
+    MechanismForecastDecomposition,
+    decompose_mechanism_forecast_quality,
+)
 from .functional_design import (
     FunctionalCandidateDecision,
     FunctionalCandidateSelection,
@@ -323,6 +332,19 @@ from .nmr_allostery import (
     analyze_chesca_correlations,
     analyze_chespa,
 )
+from .nmr_interpretation import (
+    CHESCASVD,
+    CHESCAConditionComparison,
+    NMRConditionLabel,
+    compare_chesca_condition_groups,
+    decompose_chesca_shifts,
+)
+from .nmr_replicates import (
+    CHESPAReplicateResidue,
+    CHESPAReplicates,
+    NMRShiftBlock,
+    assess_chespa_replicates,
+)
 from .pair_variation import PairMapSample, PairVariation, compare_pair_variation
 from .population_linkage import (
     BindingPopulationState,
@@ -375,6 +397,16 @@ from .response_scales import (
     ResponseScaleComparison,
     ResponseScaleResult,
     compare_response_scales,
+)
+from .route_pair_masks import (
+    PairedRouteMasks,
+    RouteMaskOutcome,
+    assess_paired_route_masks,
+)
+from .sign_epistasis import (
+    MutationBackgroundEffect,
+    MutationSignEpistasis,
+    classify_mutation_sign_epistasis,
 )
 from .site_assessment import (
     ReceiverResponse,
@@ -539,6 +571,26 @@ from .violin_stiffness import (
 )
 
 __all__ = [
+    "CHESCASVD",
+    "decompose_chesca_shifts",
+    "NMRConditionLabel",
+    "CHESCAConditionComparison",
+    "compare_chesca_condition_groups",
+    "NMRShiftBlock",
+    "CHESPAReplicateResidue",
+    "CHESPAReplicates",
+    "assess_chespa_replicates",
+    "AdaptiveMechanismUpdate",
+    "update_two_step_mechanism_hypotheses",
+    "ForecastReliabilityGroup",
+    "MechanismForecastDecomposition",
+    "decompose_mechanism_forecast_quality",
+    "MutationBackgroundEffect",
+    "MutationSignEpistasis",
+    "classify_mutation_sign_epistasis",
+    "RouteMaskOutcome",
+    "PairedRouteMasks",
+    "assess_paired_route_masks",
     "NMRShiftContext",
     "AmideShift",
     "NMRShiftProfile",

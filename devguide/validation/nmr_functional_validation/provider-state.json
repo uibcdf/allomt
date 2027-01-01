@@ -1,0 +1,76 @@
+{
+  "timing": "pre-commit closeout; concurrent provider work preserved",
+  "repositories": [
+    {
+      "repository": "uibcdf/molsysmt",
+      "head": "a76597dd3dd6",
+      "branch": "main",
+      "ahead": 0,
+      "behind": 58,
+      "worktree": [],
+      "state": "attention"
+    },
+    {
+      "repository": "uibcdf/topomt",
+      "head": "e7bdbf564396",
+      "branch": "main",
+      "ahead": 0,
+      "behind": 0,
+      "worktree": [
+        "M devtools/benchlab/shell_proposal.py",
+        "?? devtools/benchlab/layer_positions.py",
+        "?? devtools/benchlab/layer_reference.py",
+        "?? devtools/benchlab/layer_replay.py",
+        "?? devtools/tests/test_layer_barriers.py",
+        "?? devtools/tests/test_layer_positions.py",
+        "?? devtools/tests/test_layer_reference.py",
+        "?? devtools/tests/test_layer_replay.py"
+      ],
+      "state": "attention"
+    },
+    {
+      "repository": "uibcdf/elastnetmt",
+      "head": "1a2917be4d89",
+      "branch": "main",
+      "ahead": 40,
+      "behind": 0,
+      "worktree": [
+        "M devguide/CHECKPOINT.md",
+        "M devguide/anm_sampling_plan.md",
+        "M devguide/binding_partner_effects_plan.md",
+        "M devguide/cryptic_pocket_tracking_plan.md",
+        "M devguide/examples.md",
+        "M devguide/integrated_research_plan.md",
+        "M devguide/roadmap.md",
+        "M devguide/validation/README.md",
+        "M docs/api/users/models.rst",
+        "M docs/contents/user/cookbook/index.md",
+        "M docs/contents/user/models/analysis_workflows.md",
+        "M elastnetmt/sampled_motion.py",
+        "?? devguide/validation/2026-12-31-transfer.md",
+        "?? docs/contents/user/cookbook/interface_sensitivity.ipynb",
+        "?? docs/contents/user/cookbook/sampled_motion.ipynb"
+      ],
+      "state": "attention"
+    },
+    {
+      "repository": "uibcdf/landscapemt",
+      "head": "3807806f00b5",
+      "branch": "main",
+      "ahead": 0,
+      "behind": 0,
+      "worktree": [],
+      "state": "current"
+    },
+    {
+      "repository": "uibcdf/ackredit",
+      "head": "cf7d8951c883",
+      "branch": "main",
+      "ahead": 0,
+      "behind": 0,
+      "worktree": [],
+      "state": "current"
+    }
+  ],
+  "action": "No merges, resets, stashes or provider edits. MolSysMT divergence and ElastNetMT/TopoMT concurrent changes preserved."
+}

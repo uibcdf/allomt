@@ -1,0 +1,680 @@
+{
+  "owner": "MolI/allomt#96",
+  "round": "R19",
+  "pka": {
+    "panels": {
+      "C_1-350": {
+        "assignment_counts": [
+          185,
+          207,
+          235,
+          312
+        ],
+        "eligible_profiles": 149,
+        "linked_pair_count": 360,
+        "linked_pairs_stable_to_every_condition_deletion": 145,
+        "conflicting_identity_positions": {},
+        "variance_fractions": [
+          0.7816615121379136,
+          0.18364277414154012,
+          0.0346957137205463
+        ],
+        "rank": 3,
+        "reconstruction_error": 4.3852332579225904e-16
+      },
+      "JC_18-404": {
+        "assignment_counts": [
+          167,
+          202,
+          207,
+          275
+        ],
+        "eligible_profiles": 130,
+        "linked_pair_count": 339,
+        "linked_pairs_stable_to_every_condition_deletion": 97,
+        "conflicting_identity_positions": {
+          "48": [
+            "I",
+            "T"
+          ]
+        },
+        "variance_fractions": [
+          0.7734508628525769,
+          0.21077337772255195,
+          0.015775759424871205
+        ],
+        "rank": 3,
+        "reconstruction_error": 6.295389021985047e-16
+      },
+      "JC_1-404": {
+        "assignment_counts": [
+          225,
+          258,
+          263,
+          333
+        ],
+        "eligible_profiles": 186,
+        "linked_pair_count": 568,
+        "linked_pairs_stable_to_every_condition_deletion": 181,
+        "conflicting_identity_positions": {},
+        "variance_fractions": [
+          0.9149313411921386,
+          0.07946479363437056,
+          0.0056038651734908315
+        ],
+        "rank": 3,
+        "reconstruction_error": 4.0070981294577755e-16
+      }
+    },
+    "mapping_audit": [
+      {
+        "condition": "apo",
+        "tested": 167,
+        "mismatches": [
+          {
+            "short_assignment": [
+              48,
+              "I"
+            ],
+            "full_expected_number": 103,
+            "short_shift": {
+              "proton": 8.065,
+              "nitrogen": 121.932
+            },
+            "full_shift": null
+          },
+          {
+            "short_assignment": [
+              253,
+              "G"
+            ],
+            "full_expected_number": 308,
+            "short_shift": {
+              "proton": 7.764,
+              "nitrogen": 109.36
+            },
+            "full_shift": null
+          }
+        ]
+      },
+      {
+        "condition": "ADP",
+        "tested": 202,
+        "mismatches": [
+          {
+            "short_assignment": [
+              253,
+              "G"
+            ],
+            "full_expected_number": 308,
+            "short_shift": {
+              "proton": 7.767,
+              "nitrogen": 109.494
+            },
+            "full_shift": null
+          },
+          {
+            "short_assignment": [
+              332,
+              "E"
+            ],
+            "full_expected_number": 387,
+            "short_shift": {
+              "proton": 8.64,
+              "nitrogen": 124.702
+            },
+            "full_shift": null
+          }
+        ]
+      },
+      {
+        "condition": "ATPgammaN",
+        "tested": 207,
+        "mismatches": [
+          {
+            "short_assignment": [
+              55,
+              "G"
+            ],
+            "full_expected_number": 110,
+            "short_shift": {
+              "proton": 7.141,
+              "nitrogen": 107.082
+            },
+            "full_shift": null
+          },
+          {
+            "short_assignment": [
+              213,
+              "K"
+            ],
+            "full_expected_number": 268,
+            "short_shift": {
+              "proton": 7.651,
+              "nitrogen": 116.98
+            },
+            "full_shift": {
+              "proton": 7.65,
+              "nitrogen": 116.98
+            }
+          },
+          {
+            "short_assignment": [
+              253,
+              "G"
+            ],
+            "full_expected_number": 308,
+            "short_shift": {
+              "proton": 7.78,
+              "nitrogen": 109.465
+            },
+            "full_shift": null
+          },
+          {
+            "short_assignment": [
+              283,
+              "N"
+            ],
+            "full_expected_number": 338,
+            "short_shift": {
+              "proton": 8.436,
+              "nitrogen": 118.735
+            },
+            "full_shift": null
+          },
+          {
+            "short_assignment": [
+              332,
+              "E"
+            ],
+            "full_expected_number": 387,
+            "short_shift": {
+              "proton": 8.602,
+              "nitrogen": 124.534
+            },
+            "full_shift": null
+          }
+        ]
+      },
+      {
+        "condition": "ATPgammaN_PKI5-24",
+        "tested": 275,
+        "mismatches": [
+          {
+            "short_assignment": [
+              178,
+              "G"
+            ],
+            "full_expected_number": 233,
+            "short_shift": {
+              "proton": 8.391,
+              "nitrogen": 106.694
+            },
+            "full_shift": {
+              "proton": 8.748,
+              "nitrogen": 122.127
+            }
+          },
+          {
+            "short_assignment": [
+              179,
+              "Y"
+            ],
+            "full_expected_number": 234,
+            "short_shift": {
+              "proton": 8.748,
+              "nitrogen": 122.127
+            },
+            "full_shift": null
+          },
+          {
+            "short_assignment": [
+              223,
+              "A"
+            ],
+            "full_expected_number": 278,
+            "short_shift": {
+              "proton": 8.141,
+              "nitrogen": 119.659
+            },
+            "full_shift": null
+          },
+          {
+            "short_assignment": [
+              253,
+              "G"
+            ],
+            "full_expected_number": 308,
+            "short_shift": {
+              "proton": 7.741,
+              "nitrogen": 108.774
+            },
+            "full_shift": null
+          },
+          {
+            "short_assignment": [
+              332,
+              "E"
+            ],
+            "full_expected_number": 387,
+            "short_shift": {
+              "proton": 8.622,
+              "nitrogen": 124.682
+            },
+            "full_shift": null
+          }
+        ]
+      }
+    ],
+    "cross_construct_comparison": "withheld: unresolved assignment and duplicate-representation discrepancies; different alignment anchors"
+  },
+  "hcn4": {
+    "scenarios": 768,
+    "sampled_extrema": {
+      "gamma_transition": [
+        7.602665883343462,
+        11.074865314778508
+      ],
+      "gamma_observed": [
+        16.513877207737593,
+        23.13390313390313
+      ],
+      "gamma_fraction_explained": [
+        0.34355467516887817,
+        0.6404118369751212
+      ],
+      "predicted_double_activation": [
+        -0.07783406760674572,
+        0.025614230302472417
+      ]
+    },
+    "sampled_state_extrema": [
+      [
+        1.054690269669823,
+        1.8761062239147681
+      ],
+      [
+        18.365688721045416,
+        30.34205319355163
+      ]
+    ],
+    "transition_exceeds_observed": 0
+  },
+  "grb2": {
+    "cycles": 602,
+    "summary": {
+      "strict_point": {
+        "single_sign": 225,
+        "reciprocal_sign": 48,
+        "no_sign_reversal": 329
+      },
+      "strict_bounded": {
+        "unresolved": 555,
+        "no_sign_reversal": 40,
+        "sign_present_reciprocity_unresolved": 4,
+        "single_sign": 3
+      },
+      "margin01_point": {
+        "unresolved": 582,
+        "sign_present_reciprocity_unresolved": 1,
+        "no_sign_reversal": 16,
+        "reciprocal_sign": 1,
+        "single_sign": 2
+      },
+      "margin01_bounded": {
+        "unresolved": 600,
+        "no_sign_reversal": 2
+      }
+    }
+  },
+  "dhfr": {
+    "nodes": 159,
+    "cases": [
+      {
+        "cutoff_angstrom": 8,
+        "source_residue": 121,
+        "target_residue": 27,
+        "masked_residues": [
+          7,
+          14
+        ],
+        "interaction": 0.4321286429696235,
+        "connectivity_pattern": "all_connected",
+        "strengths": [
+          1.0,
+          0.5678713570303765,
+          0.5678713570303765,
+          0.5678713570303765
+        ]
+      },
+      {
+        "cutoff_angstrom": 8,
+        "source_residue": 121,
+        "target_residue": 27,
+        "masked_residues": [
+          24,
+          25
+        ],
+        "interaction": 0.0,
+        "connectivity_pattern": "all_connected",
+        "strengths": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "cutoff_angstrom": 8,
+        "source_residue": 120,
+        "target_residue": 27,
+        "masked_residues": [
+          7,
+          14
+        ],
+        "interaction": 0.0,
+        "connectivity_pattern": "all_connected",
+        "strengths": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "cutoff_angstrom": 8,
+        "source_residue": 120,
+        "target_residue": 27,
+        "masked_residues": [
+          24,
+          25
+        ],
+        "interaction": -0.03132574326075244,
+        "connectivity_pattern": "all_connected",
+        "strengths": [
+          1.0,
+          0.9683913096734751,
+          1.0,
+          0.9370655664127227
+        ]
+      },
+      {
+        "cutoff_angstrom": 7,
+        "source_residue": 121,
+        "target_residue": 27,
+        "masked_residues": [
+          7,
+          14
+        ],
+        "interaction": 0.0,
+        "connectivity_pattern": "all_connected",
+        "strengths": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "cutoff_angstrom": 7,
+        "source_residue": 121,
+        "target_residue": 27,
+        "masked_residues": [
+          24,
+          25
+        ],
+        "interaction": -0.9719878211776717,
+        "connectivity_pattern": "all_connected",
+        "strengths": [
+          1.0,
+          0.9779963793854487,
+          1.0,
+          0.00600855820777696
+        ]
+      },
+      {
+        "cutoff_angstrom": 7,
+        "source_residue": 120,
+        "target_residue": 27,
+        "masked_residues": [
+          7,
+          14
+        ],
+        "interaction": 0.0,
+        "connectivity_pattern": "all_connected",
+        "strengths": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "cutoff_angstrom": 7,
+        "source_residue": 120,
+        "target_residue": 27,
+        "masked_residues": [
+          24,
+          25
+        ],
+        "interaction": -0.9161402848147122,
+        "connectivity_pattern": "all_connected",
+        "strengths": [
+          1.0,
+          1.0,
+          0.9246591545963391,
+          0.00851886978162688
+        ]
+      },
+      {
+        "cutoff_angstrom": 9,
+        "source_residue": 121,
+        "target_residue": 27,
+        "masked_residues": [
+          7,
+          14
+        ],
+        "interaction": 0.0,
+        "connectivity_pattern": "all_connected",
+        "strengths": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "cutoff_angstrom": 9,
+        "source_residue": 121,
+        "target_residue": 27,
+        "masked_residues": [
+          24,
+          25
+        ],
+        "interaction": 0.0,
+        "connectivity_pattern": "all_connected",
+        "strengths": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "cutoff_angstrom": 9,
+        "source_residue": 120,
+        "target_residue": 27,
+        "masked_residues": [
+          7,
+          14
+        ],
+        "interaction": 0.0,
+        "connectivity_pattern": "all_connected",
+        "strengths": [
+          1.0,
+          0.7157661244451012,
+          1.0,
+          0.7157661244451012
+        ]
+      },
+      {
+        "cutoff_angstrom": 9,
+        "source_residue": 120,
+        "target_residue": 27,
+        "masked_residues": [
+          24,
+          25
+        ],
+        "interaction": 0.0,
+        "connectivity_pattern": "all_connected",
+        "strengths": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "controls": {
+    "first_posterior": [
+      0.5,
+      0.5
+    ],
+    "next_measurement": "B",
+    "joint_posterior": [
+      0.0,
+      1.0
+    ],
+    "joint_outcome_probability": 0.25,
+    "forecast_partition": {
+      "attribution": {
+        "producer": "AlloMT",
+        "version": "0.1.0+142.g260e609",
+        "version_source": "distribution_metadata",
+        "operation": "allomt.decompose_mechanism_forecast_quality",
+        "references": [
+          {
+            "id": "doi:10.1175/1520-0450(1973)012<0595:ANVPOT>2.0.CO;2",
+            "type": "article",
+            "title": "A New Vector Partition of the Probability Score",
+            "authors": [
+              "Murphy, Allan H."
+            ],
+            "journal": "Journal of Applied Meteorology",
+            "year": 1973,
+            "volume": "12",
+            "number": "4",
+            "pages": "595--600",
+            "doi": "10.1175/1520-0450(1973)012<0595:ANVPOT>2.0.CO;2"
+          }
+        ],
+        "uses": [
+          {
+            "item_id": "doi:10.1175/1520-0450(1973)012<0595:ANVPOT>2.0.CO;2",
+            "roles": [
+              "scientific_criterion"
+            ],
+            "context": {
+              "criterion": "exact identical-forecast vector reliability/resolution/uncertainty partition"
+            }
+          }
+        ],
+        "status": "recorded",
+        "ackredit": {
+          "schema": "ackredit.attribution@1",
+          "name": "allomt.decompose_mechanism_forecast_quality",
+          "context": {
+            "producer": "AlloMT",
+            "version": "0.1.0+142.g260e609",
+            "version_source": "distribution_metadata",
+            "ackredit_version": "0.12.2+24.gab80cbb"
+          },
+          "items": [
+            {
+              "id": "doi:10.1175/1520-0450(1973)012<0595:ANVPOT>2.0.CO;2",
+              "type": "article",
+              "title": "A New Vector Partition of the Probability Score",
+              "authors": [
+                "Murphy, Allan H."
+              ],
+              "journal": "Journal of Applied Meteorology",
+              "year": 1973,
+              "volume": "12",
+              "number": "4",
+              "pages": "595--600",
+              "doi": "10.1175/1520-0450(1973)012<0595:ANVPOT>2.0.CO;2"
+            }
+          ],
+          "uses": [
+            {
+              "item_id": "doi:10.1175/1520-0450(1973)012<0595:ANVPOT>2.0.CO;2",
+              "used_by": "allomt.decompose_mechanism_forecast_quality",
+              "roles": [
+                "scientific_criterion"
+              ],
+              "context": {
+                "criterion": "exact identical-forecast vector reliability/resolution/uncertainty partition"
+              }
+            }
+          ],
+          "usage_tree": {
+            "allomt.decompose_mechanism_forecast_quality": {
+              "items": [
+                "doi:10.1175/1520-0450(1973)012<0595:ANVPOT>2.0.CO;2"
+              ],
+              "children": []
+            }
+          }
+        }
+      },
+      "forecast": "proposed",
+      "minimum_group_size": 2,
+      "groups": [
+        {
+          "probabilities": [
+            0.75,
+            0.25
+          ],
+          "block_ids": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "observed_frequencies": [
+            0.75,
+            0.25
+          ]
+        },
+        {
+          "probabilities": [
+            0.25,
+            0.75
+          ],
+          "block_ids": [
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "observed_frequencies": [
+            0.25,
+            0.75
+          ]
+        }
+      ],
+      "outcome_frequencies": [
+        0.5,
+        0.5
+      ],
+      "brier_score": 0.375,
+      "reliability": 0.0,
+      "resolution": 0.125,
+      "uncertainty": 0.5,
+      "closure_error": 0.0,
+      "sparse_groups": [],
+      "status": "descriptive_partition"
+    }
+  }
+}

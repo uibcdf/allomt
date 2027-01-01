@@ -1,0 +1,33 @@
+{
+  "python": "3.14.10",
+  "executable": "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python",
+  "shared_profile": "MolI_dev@3.14",
+  "versions": {
+    "ackredit": "0.12.2+24.gab80cbb",
+    "numpy": "2.5.5",
+    "networkx": "3.7",
+    "molsysmt": "0.25.0+238.ga76597dd3",
+    "elastnetmt": "0.3.1",
+    "pytest": "9.2.0",
+    "ruff": "0.16.5"
+  },
+  "provider_source_heads": {
+    "molsysmt": "a76597dd3dd6fb8adf6b5a955085ed9ee2563097",
+    "elastnetmt": "aff73bf4dbda6994ba94edda3e339c4b1f305b73",
+    "topomt": "e7bdbf564396eb6c6a48a2041a6e4435704c4738",
+    "landscapemt": "3807806f00b53fb2769acdbf1f404b8888c08d15",
+    "ackredit": "cf7d8951c883126ccd6e25007d8b18fa806eb1d8"
+  },
+  "source_start": "c0d09c803fe95050b9d657b924975c704d9bbd6f",
+  "source_state": "R19 working source; executed source digests retained separately",
+  "native_threads": 1,
+  "nice": 17,
+  "address_space_bytes": 4294967296,
+  "timeout_seconds": 60,
+  "scratch": "/tmp/allomt-r19.l9jBjA",
+  "operator_heavy_work_turn": null,
+  "public_functions": 98,
+  "catalogue_missing": [],
+  "qualification": "focused source checks and bounded replays, not installed-package or full-suite qualification",
+  "provider_head_timing": "Post-replay environment observation, not a launch attestation; final DHFR replay retains before/after source snapshots."
+}

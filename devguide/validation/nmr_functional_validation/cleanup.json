@@ -1,0 +1,18 @@
+{
+  "status": "completed",
+  "owner": "MolI/allomt#96",
+  "removed_scratch": "/tmp/allomt-r19.l9jBjA",
+  "removed_owned_caches": true,
+  "retained_inputs": 20,
+  "retained_replay_files": 23,
+  "retained_bytes": 3035185,
+  "shared_group_host": "moli-users",
+  "shared_gid_host": 2002,
+  "file_mode": "0660",
+  "directory_mode": "2770",
+  "integrity_verified_before_removal": true,
+  "preexisting_environments_and_caches": "preserved",
+  "provider_worktrees": "preserved",
+  "review_trigger": "PKA assignment/functional receiving, method contract changes or next release qualification",
+  "completed_utc": "2027-01-01T01:03:39.859490+00:00"
+}

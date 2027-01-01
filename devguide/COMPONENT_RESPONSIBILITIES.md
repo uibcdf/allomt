@@ -78,6 +78,13 @@ of one site changes binding at another. [R15 review and proposed check](METHOD_A
 
 ## Coordination procedure
 
+R19 reuses NumPy SVD, NetworkX graph operations, MolSysMT molecular selection and
+contacts, and ElastNetMT GNM correlations. AlloMT owns the allosteric comparisons
+and interpretation; the example-specific PKA table reader does not introduce a
+generic NMR representation engine. No provider sources are modified. PFK profiling
+remains with TopoMT #206, and general landscape/equilibrium receiving remains
+with LandscapeMT #7 and the AlloMT #88 consumer record.
+
 Inspect the provider's current public contract and received scope before relying
 on an operation. Report a concrete missing capability or proposed change in its
 owning repository, link the AlloMT use case and retain the response/contract there.

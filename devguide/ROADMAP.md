@@ -2,11 +2,24 @@
 
 ## Current scientific priorities
 
-The [R18 NMR/model-discrimination increment](nmr_model_discrimination.md) adds
+The [R19 NMR/dependent-evidence increment](nmr_functional_validation.md) delivers
+seven further operations: CHESCA SVD and condition interpretation, paired CHESPA
+uncertainty, sign epistasis, observed conditional updates, forecast partition and
+paired route masks. Published PKA panels are received with assignment problems
+preserved; HCN4/GRB2/DHFR cases expose calibration, uncertainty and graph sensitivity.
+Next empirical priorities are resolving PKA assignments and matched functional
+labels, complete independent NMR/mutant-cycle blocks, calibrated likelihoods,
+prospective outcomes and functional challenges of nominated routes. #96 retains
+these gaps. PFK/TopoMT #206, LandscapeMT #7/AlloMT #88, eligible CARDS traces and
+matched assembly activities keep their existing owners; no unmodified failed
+provider run was repeated.
+
+The preceding [R18 increment](nmr_model_discrimination.md) added
 seven public operations and documented cases. Priority follow-ups are molecular
 NMR shifts with functional labels, complete independent mutant-cycle blocks,
 calibrated experiment likelihoods and matched assembly activities. CHESCA's
-functional assignment/SVD stage remains explicit pending scope. HCN4 reproduces
+functional assignment/SVD gap is addressed by R19, within its explicit evidence
+limits. HCN4 reproduces
 state-specific nonadditivity retrospectively; LacI has no eligible same-date
 four-construct cycle under the frozen rule. PFK timing now isolates native
 fpocket4 as the dominant completed stage (TopoMT #206), while full mechanics and

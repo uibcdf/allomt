@@ -57,6 +57,28 @@ can read the saved JSON and use `ackredit.Attribution.from_dict` on the
 
 ## Which references appear
 
+The [R19 methods](nmr_functional_validation.md) extend Selvaratnam et al. (2011)
+to the executed CHESCA SVD and condition-correlation stages. Paired CHESPA means
+reuse Selvaratnam et al. (2012), with Efron (1979) only when blocks are resampled.
+Sign reversals credit Weinreich, Watson and Chao (2005), DOI
+`10.1111/j.0014-3820.2005.tb01768.x`. Exact forecast partition credits Murphy
+(1973), DOI `10.1175/1520-0450(1973)012<0595:ANVPOT>2.0.CO;2`.
+Reading a plan's conditional posterior earns no new information-gain citation;
+partitioning an already computed Brier assessment does not execute scoring again.
+Paired route masks reuse Sethi's contact/correlation costs and record NetworkX,
+without claiming WISP enumeration or mutation epistasis. NumPy is credited only
+when its SVD runs. Missing/zero-variance branches preserve nonexecution.
+
+PKA records the Minnesota deposit and Olivieri's paper as data, with corrected
+author identities; none of its MATLAB scripts is executed or credited as software.
+DHFR captures actual ElastNetMT GNM attribution, MolSysMT geometry and the PDB
+source separately. The GRB2 observation-only citation branch corrects an inherited
+example error: observed cycles previously reused evaluation credit that also
+claimed Spearman/SciPy without executing rank association. Both cycle examples now
+use data-only source credit; their executed cycle/sign methods retain their own
+citations. Real-session exclusion tests guard this correction in
+`tests/test_nmr_functional_validation.py`.
+
 The [R17 operations](sequential_validation.md) add Savage (1951) for minimax
 regret and Boulton et al. (2020) for transition-only substituent nonadditivity.
 Paired functional resampling reuses Efron; direct-response cycles reuse Poelwijk;

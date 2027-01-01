@@ -1,0 +1,16 @@
+{
+  "pka": "pka-inputs.json",
+  "hcn4": {
+    "path": "devguide/validation/sequential_validation/hcn4-inputs.json",
+    "sha256": "9c3e48fe736c74a095e9d595c45e802fa047c140bd5d3097ff4b9bad98986054",
+    "supplement": "8d23ba626f82ed67f2963a94a039d91d0f5672cc82f60bbcc92e1e1cbd210bf2"
+  },
+  "grb2": {
+    "shared_path": "references/predictive_allostery/model_data.txt",
+    "sha256": "c48ecb5880b3bd62d520939f76d3cac061a17a5fb00fd4bd9dba6d530caf747c"
+  },
+  "dhfr": {
+    "shared_path": "structures/1RX2.pdb",
+    "sha256": "9958d393f69be7a3eec019cb7caa33291e995feef8b3f670bfee42b0ec40ccd7"
+  }
+}

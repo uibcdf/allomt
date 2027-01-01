@@ -1,5 +1,31 @@
 """Offline bibliographic records for the methods in devguide/scientific_credit.md."""
 
+BRIER_PARTITION = {
+    "id": "doi:10.1175/1520-0450(1973)012<0595:ANVPOT>2.0.CO;2",
+    "type": "article",
+    "title": "A New Vector Partition of the Probability Score",
+    "authors": ["Murphy, Allan H."],
+    "journal": "Journal of Applied Meteorology",
+    "year": 1973,
+    "volume": "12",
+    "number": "4",
+    "pages": "595--600",
+    "doi": "10.1175/1520-0450(1973)012<0595:ANVPOT>2.0.CO;2",
+}
+
+SIGN_EPISTASIS = {
+    "id": "doi:10.1111/j.0014-3820.2005.tb01768.x",
+    "type": "article",
+    "title": "Perspective: Sign epistasis and genetic constraint on evolutionary trajectories",
+    "authors": ["Weinreich, Daniel M.", "Watson, Richard A.", "Chao, Lin"],
+    "journal": "Evolution",
+    "year": 2005,
+    "volume": "59",
+    "number": "6",
+    "pages": "1165--1174",
+    "doi": "10.1111/j.0014-3820.2005.tb01768.x",
+}
+
 CHESCA = {
     "id": "doi:10.1073/pnas.1017311108",
     "type": "article",
