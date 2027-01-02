@@ -4,9 +4,10 @@ Open proposals following [`reporting_protocol.md`](../reporting_protocol.md).
 
 <!-- generated: devguide_index -->
 
-### Active (6)
+### Active (7)
 
 - [`discussions_resource_catalog.md`](discussions_resource_catalog.md) — [#4](https://github.com/uibcdf/allomt/issues/4) — Establish and maintain a Discussions catalog of scientific resources and functions. *(active, inspected)*
+- [`evidence_calibration.md`](evidence_calibration.md) — [#97](https://git.uibcdf.org/MolI/allomt/issues/97) — Validate NMR clusters, empirical forecasts and alternative allostery models. *(active, reproduced)*
 - [`nmr_functional_validation.md`](nmr_functional_validation.md) — [#96](https://git.uibcdf.org/MolI/allomt/issues/96) — Complete NMR interpretation and ten dependent-evidence follow-ups. *(active, reproduced)*
 - [`nmr_model_discrimination.md`](nmr_model_discrimination.md) — [#95](https://git.uibcdf.org/MolI/allomt/issues/95) — Add NMR allostery methods and resolve ten model-discrimination follow-ups. *(active, reproduced)*
 - [`predictive_planning.md`](predictive_planning.md) — [#93](https://git.uibcdf.org/MolI/allomt/issues/93) — Build reusable evidence and discriminating predictions across ten follow-up milestones. *(active, reproduced)*

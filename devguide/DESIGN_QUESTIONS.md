@@ -268,6 +268,11 @@ likelihoods and population calibration remain open questions.
 
 ## Q12 — Accepted extensions and remaining coordination
 
+[R20](evidence_calibration.md) adds evidence for Q05/Q06/Q09/Q11. It raises
+which controls span the full response category set, how to qualify assignment
+and sampling concordance across conditions, and what independent observations
+can distinguish route-mask and redistribution models from their baselines.
+
 Related needs: N01–N13; accepted objectives P01–P10.
 
 **Resolved in R03:** all ten extensions are accepted. Continue expanding goals;

@@ -80,6 +80,11 @@ when concrete integrations are needed; they do not gate further objective explor
 
 ## Continuing exploration and later implementation
 
+[R20](evidence_calibration.md) adds empirical outcome forecasting and compares
+NMR, route and assembly predictions against specific alternatives within
+P03/P06/P07/P08. Missing categories, matched functional data and independent
+perturbations guide the next validation cases.
+
 [R19](nmr_functional_validation.md) adds operation-specific NMR interpretation,
 sign epistasis, dependent observation updates, forecast decomposition and paired
 route masks for P03/P04/P06/P07/P08. These executed increments do not equate

@@ -1,0 +1,396 @@
+{
+  "pka": {
+    "doi": "10.13020/7DB9-VD97",
+    "admitted": 117,
+    "exclusion_summary": {
+      "replaced_n_terminus": 13,
+      "missing_identity": 17,
+      "incomplete_panel": 170,
+      "conflicting_assignment": 1,
+      "inconsistent_jc_shifts": 1
+    },
+    "models": {
+      "PKA-C": {
+        "eligible": 116,
+        "largest_single": 65,
+        "largest_complete": 4,
+        "full_cluster_pairs": 84,
+        "full_support_pairs": 13,
+        "excluded_after_shift_screen": [
+          [
+            {
+              "chain_id": "A",
+              "residue_id": "311",
+              "residue_name": "E"
+            },
+            "unresolved_variation"
+          ]
+        ]
+      },
+      "PKA-JC": {
+        "eligible": 116,
+        "largest_single": 77,
+        "largest_complete": 6,
+        "full_cluster_pairs": 96,
+        "full_support_pairs": 9,
+        "excluded_after_shift_screen": [
+          [
+            {
+              "chain_id": "A",
+              "residue_id": "311",
+              "residue_name": "E"
+            },
+            "unresolved_variation"
+          ]
+        ]
+      }
+    }
+  },
+  "laci": {
+    "sha256": "69bb8960329ae7a40e36f61f7df931a68c417214a9519b18ba10682ae5d96aa9",
+    "counts": [
+      0,
+      0,
+      4
+    ],
+    "probabilities": [
+      0.14285714285714285,
+      0.14285714285714285,
+      0.7142857142857143
+    ],
+    "targets": {
+      "Q21A": {
+        "uniform": {
+          "mean_forecast_brier": 0.12244897959183673,
+          "mean_baseline_brier": 0.6666666666666667,
+          "mean_forecast_log_bits": 0.48542682717024166,
+          "mean_baseline_log_bits": 1.584962500721156,
+          "log_comparison": "forecast_lower",
+          "baseline_zero_support": [],
+          "blocks": 6
+        },
+        "no_change": {
+          "mean_forecast_brier": 0.12244897959183673,
+          "mean_baseline_brier": 2.0,
+          "mean_forecast_log_bits": 0.48542682717024166,
+          "mean_baseline_log_bits": null,
+          "log_comparison": "forecast_lower",
+          "baseline_zero_support": [
+            "20180311",
+            "20180321",
+            "20180322",
+            "20190313",
+            "20190314",
+            "20190318"
+          ],
+          "blocks": 6
+        },
+        "empirical_frequency_diagnostic": {
+          "mean_forecast_brier": 0.12244897959183673,
+          "mean_baseline_brier": 0.0,
+          "mean_forecast_log_bits": 0.48542682717024166,
+          "mean_baseline_log_bits": 0.0,
+          "log_comparison": "baseline_lower",
+          "baseline_zero_support": [],
+          "blocks": 6
+        }
+      },
+      "Q21M": {
+        "uniform": {
+          "mean_forecast_brier": 0.12244897959183673,
+          "mean_baseline_brier": 0.6666666666666667,
+          "mean_forecast_log_bits": 0.4854268271702417,
+          "mean_baseline_log_bits": 1.5849625007211563,
+          "log_comparison": "forecast_lower",
+          "baseline_zero_support": [],
+          "blocks": 8
+        },
+        "no_change": {
+          "mean_forecast_brier": 0.12244897959183673,
+          "mean_baseline_brier": 2.0,
+          "mean_forecast_log_bits": 0.4854268271702417,
+          "mean_baseline_log_bits": null,
+          "log_comparison": "forecast_lower",
+          "baseline_zero_support": [
+            "20180202",
+            "20180213",
+            "20180215",
+            "20180220",
+            "20180323",
+            "20190315",
+            "20190318",
+            "20190319"
+          ],
+          "blocks": 8
+        },
+        "empirical_frequency_diagnostic": {
+          "mean_forecast_brier": 0.12244897959183673,
+          "mean_baseline_brier": 0.0,
+          "mean_forecast_log_bits": 0.4854268271702417,
+          "mean_baseline_log_bits": 0.0,
+          "log_comparison": "baseline_lower",
+          "baseline_zero_support": [],
+          "blocks": 8
+        }
+      },
+      "Y20I": {
+        "uniform": {
+          "mean_forecast_brier": 0.12244897959183673,
+          "mean_baseline_brier": 0.6666666666666667,
+          "mean_forecast_log_bits": 0.4854268271702417,
+          "mean_baseline_log_bits": 1.5849625007211563,
+          "log_comparison": "forecast_lower",
+          "baseline_zero_support": [],
+          "blocks": 4
+        },
+        "no_change": {
+          "mean_forecast_brier": 0.12244897959183673,
+          "mean_baseline_brier": 2.0,
+          "mean_forecast_log_bits": 0.4854268271702417,
+          "mean_baseline_log_bits": null,
+          "log_comparison": "forecast_lower",
+          "baseline_zero_support": [
+            "20180223",
+            "20180226",
+            "20190308",
+            "20190312"
+          ],
+          "blocks": 4
+        },
+        "empirical_frequency_diagnostic": {
+          "mean_forecast_brier": 0.12244897959183673,
+          "mean_baseline_brier": 0.0,
+          "mean_forecast_log_bits": 0.4854268271702417,
+          "mean_baseline_log_bits": 0.0,
+          "log_comparison": "baseline_lower",
+          "baseline_zero_support": [],
+          "blocks": 4
+        }
+      }
+    }
+  },
+  "dhfr": {
+    "sha256": "9958d393f69be7a3eec019cb7caa33291e995feef8b3f670bfee42b0ec40ccd7",
+    "rows": [
+      {
+        "cutoff_angstrom": 8,
+        "source_residue": 121,
+        "masked_residues": [
+          7,
+          14
+        ],
+        "connectivity_pattern": "all_connected",
+        "interaction": 0.4321286429696235,
+        "uniform_interaction": 0.6321205588285577,
+        "weighted_joint_strength": 0.5678713570303765,
+        "uniform_joint_strength": 0.36787944117144233
+      },
+      {
+        "cutoff_angstrom": 8,
+        "source_residue": 121,
+        "masked_residues": [
+          24,
+          25
+        ],
+        "connectivity_pattern": "all_connected",
+        "interaction": 0.0,
+        "uniform_interaction": 0.0,
+        "weighted_joint_strength": 1.0,
+        "uniform_joint_strength": 1.0
+      },
+      {
+        "cutoff_angstrom": 8,
+        "source_residue": 120,
+        "masked_residues": [
+          7,
+          14
+        ],
+        "connectivity_pattern": "all_connected",
+        "interaction": 0.0,
+        "uniform_interaction": 0.0,
+        "weighted_joint_strength": 1.0,
+        "uniform_joint_strength": 1.0
+      },
+      {
+        "cutoff_angstrom": 8,
+        "source_residue": 120,
+        "masked_residues": [
+          24,
+          25
+        ],
+        "connectivity_pattern": "all_connected",
+        "interaction": -0.03132574326075244,
+        "uniform_interaction": 0.0,
+        "weighted_joint_strength": 0.9370655664127227,
+        "uniform_joint_strength": 1.0
+      },
+      {
+        "cutoff_angstrom": 7,
+        "source_residue": 121,
+        "masked_residues": [
+          7,
+          14
+        ],
+        "connectivity_pattern": "all_connected",
+        "interaction": 0.0,
+        "uniform_interaction": 0.0,
+        "weighted_joint_strength": 1.0,
+        "uniform_joint_strength": 1.0
+      },
+      {
+        "cutoff_angstrom": 7,
+        "source_residue": 121,
+        "masked_residues": [
+          24,
+          25
+        ],
+        "connectivity_pattern": "all_connected",
+        "interaction": -0.9719878211776717,
+        "uniform_interaction": -0.950212931632136,
+        "weighted_joint_strength": 0.00600855820777696,
+        "uniform_joint_strength": 0.049787068367863944
+      },
+      {
+        "cutoff_angstrom": 7,
+        "source_residue": 120,
+        "masked_residues": [
+          7,
+          14
+        ],
+        "connectivity_pattern": "all_connected",
+        "interaction": 0.0,
+        "uniform_interaction": 0.0,
+        "weighted_joint_strength": 1.0,
+        "uniform_joint_strength": 1.0
+      },
+      {
+        "cutoff_angstrom": 7,
+        "source_residue": 120,
+        "masked_residues": [
+          24,
+          25
+        ],
+        "connectivity_pattern": "all_connected",
+        "interaction": -0.9161402848147122,
+        "uniform_interaction": -0.950212931632136,
+        "weighted_joint_strength": 0.00851886978162688,
+        "uniform_joint_strength": 0.049787068367863944
+      },
+      {
+        "cutoff_angstrom": 9,
+        "source_residue": 121,
+        "masked_residues": [
+          7,
+          14
+        ],
+        "connectivity_pattern": "all_connected",
+        "interaction": 0.0,
+        "uniform_interaction": 0.0,
+        "weighted_joint_strength": 1.0,
+        "uniform_joint_strength": 1.0
+      },
+      {
+        "cutoff_angstrom": 9,
+        "source_residue": 121,
+        "masked_residues": [
+          24,
+          25
+        ],
+        "connectivity_pattern": "all_connected",
+        "interaction": 0.0,
+        "uniform_interaction": 0.0,
+        "weighted_joint_strength": 1.0,
+        "uniform_joint_strength": 1.0
+      },
+      {
+        "cutoff_angstrom": 9,
+        "source_residue": 120,
+        "masked_residues": [
+          7,
+          14
+        ],
+        "connectivity_pattern": "all_connected",
+        "interaction": 0.0,
+        "uniform_interaction": 0.0,
+        "weighted_joint_strength": 0.7157661244451012,
+        "uniform_joint_strength": 0.36787944117144233
+      },
+      {
+        "cutoff_angstrom": 9,
+        "source_residue": 120,
+        "masked_residues": [
+          24,
+          25
+        ],
+        "connectivity_pattern": "all_connected",
+        "interaction": 0.0,
+        "uniform_interaction": 0.0,
+        "weighted_joint_strength": 1.0,
+        "uniform_joint_strength": 1.0
+      }
+    ]
+  },
+  "assembly": {
+    "model_bounds": [
+      -1.75,
+      -0.5
+    ],
+    "controls": {
+      "overlap": {
+        "point_status": "compatible",
+        "bounded_status": "compatible",
+        "interval_gap": 0.0,
+        "match": {
+          "status": "compatible",
+          "mismatches": [],
+          "missing": []
+        }
+      },
+      "outside": {
+        "point_status": "incompatible",
+        "bounded_status": "incompatible",
+        "interval_gap": 0.40000000000000036,
+        "match": {
+          "status": "compatible",
+          "mismatches": [],
+          "missing": []
+        }
+      },
+      "point_outside_interval_overlaps": {
+        "point_status": "incompatible",
+        "bounded_status": "compatible",
+        "interval_gap": 0.0,
+        "match": {
+          "status": "compatible",
+          "mismatches": [],
+          "missing": []
+        }
+      },
+      "different_normalization": {
+        "point_status": "incompatible",
+        "bounded_status": "incompatible",
+        "interval_gap": null,
+        "match": {
+          "status": "incompatible",
+          "mismatches": [
+            "normalization"
+          ],
+          "missing": []
+        }
+      }
+    },
+    "existing_pkm2_receiving": {
+      "status": "incompatible",
+      "functional_match": {
+        "mismatches": [
+          "conditions",
+          "reference_exposures",
+          "treated_exposures"
+        ],
+        "missing": [],
+        "status": "incompatible"
+      },
+      "protocol_sha256": "09d59eff8a874ed4c191d5754ee23825436745099e75a9293b89bc8f60a5191e"
+    }
+  }
+}

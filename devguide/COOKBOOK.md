@@ -6,6 +6,17 @@ maps the workflows to the Python API. Start with the
 [offline restart check](CHECKPOINT.md#offline-restart-check) to verify the
 response panel before running examples that need shared structures.
 
+[R20 cases](evidence_calibration.md) compare concordant PKA assignments across
+clustering criteria, verify forecasts on reserved LacI dates and challenge DHFR
+route and assembly models using explicit controls. Their
+[execution receipt](validation/evidence_calibration/README.md) gives commands,
+sources, coverage and retained evidence.
+
+- [Audit PKA assignment concordance and cluster sensitivity](../examples/compare_pka_cluster_stability.py)
+- [Score categorical LacI forecasts against reserved dates](../examples/compare_laci_categorical_forecasts.py)
+- [Check unit contact cost in paired DHFR masks](../examples/compare_dhfr_route_pairs.py)
+- [Replay the assembly model compatibility controls](../examples/check_assembly_redistribution.py)
+
 The [R19 NMR and dependent-evidence cases](nmr_functional_validation.md) complete
 CHESCA decomposition/condition comparison and add paired NMR uncertainty,
 mutation-effect sign classification, observed conditional experiments, forecast

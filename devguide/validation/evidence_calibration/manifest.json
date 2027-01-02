@@ -1,0 +1,163 @@
+{
+  "owner": "MolI/allomt#97",
+  "starting_commit": "4e9711046f0866e8b16174a7dc45061495056995",
+  "released_scope": "focused source receiving",
+  "runtime": {
+    "python": "3.14.10",
+    "profile": "MolI_dev@3.14",
+    "versions": {
+      "ackredit": "0.12.2+24.gab80cbb",
+      "molsysmt": "0.25.0+238.ga76597dd3",
+      "elastnetmt": "0.3.1",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "ruff": "0.16.5"
+    },
+    "address_space_bytes": 4294967296,
+    "niceness": 17,
+    "native_threads": 1,
+    "timeout_seconds": 60
+  },
+  "source_sha256": {
+    "examples/check_assembly_redistribution.py": "f402662bb4aa3bed3049d1a0d9c7441005c0f346885280206d87a4e352cb3062",
+    "examples/compare_dhfr_route_pairs.py": "b848a9b6fe2299ef673b5a306b233d687f7016f6c76a067fe564827a4f88b166",
+    "examples/compare_laci_categorical_forecasts.py": "4d16fcc347cd12c43d7bafe5fb30bba31b0734025807c6aa2f053721dd6f0a78",
+    "examples/compare_pka_cluster_stability.py": "eb12850104e70fd91279a9a1e36d9d650609377e8f7b586c0d2fe5a772c9e175",
+    "src/allomt/__init__.py": "2d1b81ec3f830345d2f82ebb1ee50642ce17b5abe3e6e53dfc15190adf7469bf",
+    "src/allomt/_references.py": "8aa62bd779098147c9235ea87ea0b9522ca97fb1ab9599c3c74d89cbec6d2de1",
+    "src/allomt/assembly_model_check.py": "e3fb1b275c00839c82a34c69421d3e3486d22195e15a0075f454ce3ae039c12f",
+    "src/allomt/categorical_forecasts.py": "06db87642462f21bc122704b9b593bf9aac5c5793aaf90ecf8c23d21c3bfc4ae",
+    "src/allomt/nmr_cluster_stability.py": "d3487c6bbb657f8f5d65e5404401cca87ab4f5b21acd961c1509bf7234ffe825",
+    "tests/test_evidence_calibration.py": "9b9f9511c02e18347f33628050a0f0559de9cc6487ede9e17f19264b1b8856ac"
+  },
+  "input_references": {
+    "pka": "../nmr_functional_validation/pka-inputs.json",
+    "laci": {
+      "shared_path": "references/independent_allostery/laci-compiled.csv",
+      "sha256": "69bb8960329ae7a40e36f61f7df931a68c417214a9519b18ba10682ae5d96aa9"
+    },
+    "dhfr": {
+      "shared_path": "structures/1RX2.pdb",
+      "sha256": "9958d393f69be7a3eec019cb7caa33291e995feef8b3f670bfee42b0ec40ccd7"
+    }
+  },
+  "checks": {
+    "scientific_tests": 127,
+    "new_tests": 9,
+    "reporting_tests": 1,
+    "standalone": "passed",
+    "lint_and_format": "passed",
+    "full_suite": "pending",
+    "public_functions": 103,
+    "bibliographies_verified": {
+      "pka.bib": [
+        [
+          "10.13020/7db9-vd97",
+          "10.1073/pnas.1017311108",
+          "10.1038/srep07306"
+        ],
+        [
+          "10.1016/j.bpj.2011.12.030"
+        ]
+      ],
+      "laci.bib": [
+        [
+          "10.5281/zenodo.2721798",
+          "10.1093/mind/xli.164.409",
+          "10.1111/j.2517-6161.1952.tb00104.x",
+          "vofeit"
+        ],
+        [
+          "1177728069",
+          "srep07306"
+        ]
+      ],
+      "dhfr.bib": [
+        [
+          "10.2210/pdb1rx2/pdb",
+          "networkx",
+          "elastnetmt",
+          "molsysmt"
+        ],
+        [
+          "wisp",
+          "tb01768.x"
+        ]
+      ]
+    },
+    "local_markdown_links": 821
+  },
+  "shared_root": "/fast_data_2/MolI/allomt/local_data",
+  "artifacts": [
+    {
+      "path": "replays/evidence-calibration/issue-97/pka.json",
+      "bytes": 292872,
+      "sha256": "7604b0db8ed83bf0db86b36d553be9ff885f08441edfd7a61d8f73cbd0789733"
+    },
+    {
+      "path": "replays/evidence-calibration/issue-97/pka.bib",
+      "bytes": 1769,
+      "sha256": "55db9c78ecaa7cc5554bd4165b6745daf1bc8e2478957577d022a25529d97675"
+    },
+    {
+      "path": "replays/evidence-calibration/issue-97/laci.json",
+      "bytes": 115768,
+      "sha256": "3beebcf24cc8b833e30763aec24fb7e3ea5005242da1b01ae82c74930cab9e90"
+    },
+    {
+      "path": "replays/evidence-calibration/issue-97/laci.bib",
+      "bytes": 1205,
+      "sha256": "25bb32cce292406fc63ef51e3bbb9be689271b18335722f3a0eb9d7c049592d1"
+    },
+    {
+      "path": "replays/evidence-calibration/issue-97/dhfr.json",
+      "bytes": 160938,
+      "sha256": "10d21e16f7950030acd868438eaebd2491efd6c49d44f4e8f82bc4beecec6b37"
+    },
+    {
+      "path": "replays/evidence-calibration/issue-97/dhfr.bib",
+      "bytes": 1438,
+      "sha256": "3e78ebcae0bd6e4104eb3cf6c864cecc2a1ebca9fafebae4832079873787d068"
+    },
+    {
+      "path": "replays/evidence-calibration/issue-97/assembly.json",
+      "bytes": 22558,
+      "sha256": "da816d178cd5a4439f48a094a946b03cc74a3a08f0d464fddf1d6c039f134194"
+    },
+    {
+      "path": "replays/evidence-calibration/issue-97/assembly-standalone.json",
+      "bytes": 22558,
+      "sha256": "da816d178cd5a4439f48a094a946b03cc74a3a08f0d464fddf1d6c039f134194"
+    },
+    {
+      "path": "replays/evidence-calibration/issue-97/pkm2-existing.json",
+      "bytes": 29166,
+      "sha256": "29fb1af2201b800917a028321e92efc6c77a02ab08cbb2c7c552d119503f216d"
+    },
+    {
+      "path": "replays/evidence-calibration/issue-97/checks.json",
+      "bytes": 823,
+      "sha256": "a2ba50b62ac5c850ff0bea37400af78afa0b1cb0d50e4ce1fb8a6036bb0bafeb"
+    },
+    {
+      "path": "replays/evidence-calibration/issue-97/scientific-tests.txt",
+      "bytes": 34,
+      "sha256": "5ded4beb90f6111e5f22b9a7e18644c19c8db731a4b531f4cc841f5c53cab3ec"
+    },
+    {
+      "path": "replays/evidence-calibration/issue-97/reporting-tests.txt",
+      "bytes": 32,
+      "sha256": "57d91d5b6067f3933968aa795de40a3f9f1589493afa972f8764ae84aa918cdd"
+    },
+    {
+      "path": "replays/evidence-calibration/issue-97/standalone.txt",
+      "bytes": 71,
+      "sha256": "980488264c72a865f6e763b306df6aeca887713876373000eebccf5ef15df688"
+    },
+    {
+      "path": "replays/evidence-calibration/issue-97/suite-received.json",
+      "bytes": 3080,
+      "sha256": "a542445df698c2ac39d905159adafb8b5fbb4b467438768e675c4389eafb875c"
+    }
+  ]
+}

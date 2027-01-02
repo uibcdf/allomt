@@ -57,6 +57,16 @@ can read the saved JSON and use `ackredit.Attribution.from_dict` on the
 
 ## Which references appear
 
+[R20](evidence_calibration.md) records Boulton et al. (2014) for executed
+complete-linkage cuts, Johnson (1932) for positive symmetric pseudocount
+forecasts and Good (1952) with Brier (1950) for executed probability scores.
+Empirical frequencies with zero pseudocount earn no smoothing credit.
+Reclustering consumes existing correlations and retains correlation credit in
+the input record. The assembly compatibility check derives interval distances
+from the supplied bounds. PKA and LacI dataset credit belongs to the example
+scopes. DHFR preserves the underlying provider and graph credit when applying
+the uniform-cost control. [Branch tests](../tests/test_evidence_calibration.py)
+
 The [R19 methods](nmr_functional_validation.md) extend Selvaratnam et al. (2011)
 to the executed CHESCA SVD and condition-correlation stages. Paired CHESPA means
 reuse Selvaratnam et al. (2012), with Efron (1979) only when blocks are resampled.

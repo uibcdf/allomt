@@ -1,0 +1,95 @@
+{
+  "timing": "fetched before scientific case execution; provider changes preserved",
+  "repositories": [
+    {
+      "repository": "uibcdf/molsysmt",
+      "head": "a76597dd3dd6",
+      "ahead": 0,
+      "behind": 66,
+      "worktree": [],
+      "state": "attention"
+    },
+    {
+      "repository": "uibcdf/topomt",
+      "head": "62857e4d4a4d",
+      "ahead": 0,
+      "behind": 0,
+      "worktree": [
+        "?? devguide/DFND/static_molecular_panel_2027_01_01.md",
+        "?? devtools/benchlab/static_molecular_panel.py",
+        "?? devtools/tests/test_static_molecular_panel.py",
+        "?? docs/content/benchlab/molecular/1crn/static_panel_v1.json",
+        "?? docs/content/benchlab/molecular/2lyz/static_panel_v1.json",
+        "?? docs/content/benchlab/molecular/static_comparison.md"
+      ],
+      "state": "attention"
+    },
+    {
+      "repository": "uibcdf/elastnetmt",
+      "head": "e41ffbc58177",
+      "ahead": 42,
+      "behind": 0,
+      "worktree": [
+        "M devtools/pdz3_contact_comparison.py",
+        "?? devtools/fab_gap_sensitivity.py",
+        "?? devtools/pdz3_peptide_rotamers.py",
+        "?? devtools/streptavidin_assembly.py"
+      ],
+      "state": "attention"
+    },
+    {
+      "repository": "uibcdf/landscapemt",
+      "head": "3807806f00b5",
+      "ahead": 0,
+      "behind": 0,
+      "worktree": [],
+      "state": "current"
+    },
+    {
+      "repository": "uibcdf/ackredit",
+      "head": "cf7d8951c883",
+      "ahead": 0,
+      "behind": 0,
+      "worktree": [],
+      "state": "current"
+    }
+  ],
+  "dhfr_executed_provider": {
+    "before_head": "e41ffbc5817704e6cdc1d6988fc4c4612f12fa3d",
+    "after_head": "e41ffbc5817704e6cdc1d6988fc4c4612f12fa3d",
+    "before_worktree": [
+      " M ../devtools/pdz3_contact_comparison.py",
+      "?? ../devtools/fab_gap_sensitivity.py",
+      "?? ../devtools/pdz3_peptide_rotamers.py",
+      "?? ../devtools/streptavidin_assembly.py"
+    ],
+    "after_worktree": [
+      " M ../devtools/pdz3_contact_comparison.py",
+      "?? ../devtools/fab_gap_sensitivity.py",
+      "?? ../devtools/pdz3_peptide_rotamers.py",
+      "?? ../devtools/streptavidin_assembly.py"
+    ],
+    "identical_python_files": 83,
+    "source_map_sha256": "e26f741111cdf15596d8e059298451c12a35df1236fd1ba1738e00778fad86d5"
+  },
+  "landscapemt": {
+    "import_spec": "absent in shared environment",
+    "provider_issue": 7,
+    "comment_ids": [
+      22990,
+      23130,
+      23540,
+      23614
+    ],
+    "releases_in_response": [],
+    "retry_trigger": "compatible artifact or provider import change"
+  },
+  "topomt": {
+    "provider_issue": 206,
+    "comment_ids": [
+      23771
+    ],
+    "source_change": "DFND synthetic work; no relevant fpocket4 changes in the compared library files",
+    "retry_trigger": "PFK profiling evidence or allocated compute"
+  }
+}

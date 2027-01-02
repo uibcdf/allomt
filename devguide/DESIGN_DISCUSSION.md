@@ -444,6 +444,17 @@ The researcher has commissioned implementation, not adopted every chosen example
 or interpretation as a scientific agreement. Q04/Q05/Q06/Q09/Q11 and provider
 receiving remain open. No provider tree edits or new dynamics were needed.
 
+## R20 — Cluster sensitivity and empirical forecasts, 2027-01-01
+
+The researcher commissions the next ten milestones and asks for continuous
+implementation where possible. The [R20 cases](evidence_calibration.md) follow
+up on R19 and extend across structure, NMR, response forecasting and assembly.
+The assistant selected complete-linkage cuts, a provisional PKA correspondence
+rule, the LacI category margin and baselines, and the unit contact cost control.
+The measured LacI panel contains one category and the assembly control uses
+declared synthetic observations. These limits remain part of Q05/Q06/Q09/Q11.
+Provider receiving was refreshed under the existing issues.
+
 ## Continuing the discussion
 
 For each later round, record its date, the researcher's new or corrected

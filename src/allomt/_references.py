@@ -714,3 +714,48 @@ def data_sources(observations, studies):
     if "10.7554/elife.32766.006" in origins:
         origins.add("10.7554/elife.32766")
     return [work for work in studies if work["doi"].casefold() in origins]
+
+
+CHESCA_COMPLETE_LINKAGE = {
+    "id": "doi:10.1038/srep07306",
+    "type": "article",
+    "title": "A Tool Set to Map Allosteric Networks through the NMR Chemical Shift Covariance Analysis",
+    "authors": [
+        "Boulton, Stephen",
+        "Akimoto, Madoka",
+        "Selvaratnam, Rajeevan",
+        "Bashiri, Amir",
+        "Melacini, Giuseppe",
+    ],
+    "journal": "Scientific Reports",
+    "year": 2014,
+    "volume": "4",
+    "pages": "7306",
+    "doi": "10.1038/srep07306",
+}
+
+CATEGORICAL_PREDICTIVE = {
+    "id": "doi:10.1093/mind/xli.164.409",
+    "type": "article",
+    "title": "Probability: The Deductive and the Inductive Problems",
+    "authors": ["Johnson, W. E."],
+    "journal": "Mind",
+    "year": 1932,
+    "volume": "41",
+    "number": "164",
+    "pages": "409--423",
+    "doi": "10.1093/mind/XLI.164.409",
+}
+
+LOGARITHMIC_SCORE = {
+    "id": "doi:10.1111/j.2517-6161.1952.tb00104.x",
+    "type": "article",
+    "title": "Rational Decisions",
+    "authors": ["Good, I. J."],
+    "journal": "Journal of the Royal Statistical Society: Series B (Methodological)",
+    "year": 1952,
+    "volume": "14",
+    "number": "1",
+    "pages": "107--114",
+    "doi": "10.1111/j.2517-6161.1952.tb00104.x",
+}

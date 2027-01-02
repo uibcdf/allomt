@@ -65,3 +65,8 @@ These discrepancies remain uncorrected. Cross-construct residue comparison is
 withheld; separate panel outputs and diagnostic exclusions remain available.
 The raw material is unchanged. Derived analysis and exclusion records are
 AlloMT's adaptations, not author-approved corrections of the CC BY data.
+
+[R20](evidence_calibration.md#pka-correspondence-and-cluster-sensitivity) adds a
+provisional subset supported by identity and exact duplicate-panel agreement.
+This enables a shared-axis sensitivity analysis of 116 eligible residues.
+Conflicting rows remain excluded and the full construct mapping remains open.

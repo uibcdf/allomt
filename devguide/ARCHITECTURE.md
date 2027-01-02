@@ -178,3 +178,12 @@ results and explicitly supplied optional numerical/graph providers. Source
 identities, missing coverage, reference conditions and executed credit remain
 attached. This is a received implementation choice for #96, not agreement on
 one universal model or a new mandatory core dependency.
+
+## R20 received contracts
+
+The [R20 cases](evidence_calibration.md) keep a CHESCA analysis and its
+complete-linkage cut available to condition-deletion comparisons. Empirical
+forecast records retain calibration IDs, category order and declared transfer
+assumptions through scoring. Assembly compatibility composes the existing
+shared-activity bound and observed functional contrast records. These operations
+use the standard-library core and the optional application credit session.

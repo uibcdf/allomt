@@ -2,6 +2,16 @@
 
 ## Current scientific priorities
 
+[R20](evidence_calibration.md) verifies a provisional common PKA residue axis,
+adds complete-linkage and condition-deletion comparisons, verifies categorical
+forecasts on reserved LacI dates, and challenges route and assembly models with
+matched controls. PKA needs independent functional labels and replicate shifts.
+LacI's reserved responses occupy one category, so the next forecast comparison
+needs outcome coverage and independent calibration. DHFR's uniform-cost graph
+recovers the strongest paired-mask response qualitatively. Functional challenges
+of paired interventions and matched assembly activities remain open. PFK and
+LandscapeMT retain the provider receiving gates described in R20.
+
 The [R19 NMR/dependent-evidence increment](nmr_functional_validation.md) delivers
 seven further operations: CHESCA SVD and condition interpretation, paired CHESPA
 uncertainty, sign epistasis, observed conditional updates, forecast partition and

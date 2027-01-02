@@ -168,6 +168,11 @@ epistasis, rescue and resistance functions are accepted extensions in P04.
 
 ## Current coverage and next rounds
 
+[R20](evidence_calibration.md) advances N04/N05/N07/N08/N13 with fixed-axis
+cluster comparisons, measured response categories and explicit controls for
+routes and assembly hypotheses. The selected examples belong to the current
+work request and leave the broader researcher needs intact.
+
 R19's [NMR and dependent-evidence increment](nmr_functional_validation.md)
 advances N04/N05/N07/N08/N13 through interpretation, uncertainty, conditional
 experiments and mutation/route contrasts. The ten milestones are the assistant's

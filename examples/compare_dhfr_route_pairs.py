@@ -5,7 +5,8 @@ import hashlib
 import importlib.util
 import json
 import subprocess
-from dataclasses import asdict
+from dataclasses import asdict, replace
+from math import exp
 from pathlib import Path
 
 from screen_dhfr_communication import DIGEST, _prepare, credit_screen
@@ -31,7 +32,7 @@ def provider_snapshot():
     }
 
 
-def run(path, ackredit):
+def run(path, ackredit, *, uniform_contact_control=False):
     import elastnetmt as enm
     import molsysmt as msm
     import networkx as nx
@@ -74,8 +75,7 @@ def run(path, ackredit):
         )
         for source in (121, 120):
             for first, second in pairs:
-                result = allo.assess_paired_route_masks(
-                    model,
+                arguments = dict(
                     reference=reference,
                     source_atom=atoms[source],
                     target_atom=atoms[27],
@@ -83,6 +83,7 @@ def run(path, ackredit):
                     second_atom=atoms[second],
                     graph_backend=nx,
                 )
+                result = allo.assess_paired_route_masks(model, **arguments)
                 results.append(result)
                 numbers = {atom: n for n, atom in atoms.items()}
                 reports.append(
@@ -105,6 +106,34 @@ def run(path, ackredit):
                         "attribution": result.attribution,
                     }
                 )
+                if uniform_contact_control:
+                    # Constant -log(|r|)=1 assigns uniform cost to each eligible contact.
+                    edges = tuple(
+                        step.atoms
+                        for step in result.contacts
+                        if step.status == "eligible"
+                    )
+                    constant_row = (exp(-1),) * len(node_atoms)
+                    control = replace(
+                        model,
+                        contacts=edges,
+                        correlations=(constant_row,) * len(node_atoms),
+                        provenance="Uniform unit path cost on the exact eligible GNM contact graph",
+                    )
+                    unweighted = allo.assess_paired_route_masks(control, **arguments)
+                    results.append(unweighted)
+                    if tuple(o.connected for o in result.outcomes) != tuple(
+                        o.connected for o in unweighted.outcomes
+                    ):
+                        raise RuntimeError(
+                            "weighted and unit-cost graphs differ in connectivity"
+                        )
+                    reports[-1]["uniform_contact_control"] = {
+                        "contacts": len(edges),
+                        "interaction": unweighted.relative_strength_interaction,
+                        "outcomes": [asdict(o) for o in unweighted.outcomes],
+                        "attribution": unweighted.attribution,
+                    }
     credit_screen(ackredit, results, provider)
     return {
         "source_sha256": DIGEST,
@@ -120,6 +149,7 @@ def main():
     parser.add_argument("--structure", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--bibtex", type=Path, required=True)
+    parser.add_argument("--uniform-contact-control", action="store_true")
     args = parser.parse_args()
     before = provider_snapshot()
     import ackredit
@@ -130,7 +160,11 @@ def main():
         allo.attribution(),
         elastnetmt.attribution(),
     ):
-        result = run(args.structure, ackredit)
+        result = run(
+            args.structure,
+            ackredit,
+            uniform_contact_control=args.uniform_contact_control,
+        )
         args.bibtex.write_text(ackredit.get_attribution().report("bibtex"))
     after = provider_snapshot()
     if before["python_sources"] != after["python_sources"]:

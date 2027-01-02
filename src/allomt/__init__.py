@@ -52,6 +52,10 @@ from .assembly_function import (
     AssemblyFunctionAssessment,
     assess_assembly_function,
 )
+from .assembly_model_check import (
+    AssemblyModelCheck,
+    check_assembly_activity_contrast,
+)
 from .assembly_selection import (
     AssemblyCandidateDecision,
     AssemblyCandidateSelection,
@@ -77,6 +81,14 @@ from .cards_eligibility import (
     assess_cards_eligibility,
 )
 from .cards_sampling import CardsResampling, CardsSampling, assess_cards_sampling
+from .categorical_forecasts import (
+    CategoricalForecastAssessment,
+    CategoricalForecastLoss,
+    CategoricalObservation,
+    CategoricalOutcomeForecast,
+    assess_categorical_forecasts,
+    calibrate_categorical_outcomes,
+)
 from .communication import (
     CommunicationAnalysis,
     CommunicationConfiguration,
@@ -332,6 +344,14 @@ from .nmr_allostery import (
     analyze_chesca_correlations,
     analyze_chespa,
 )
+from .nmr_cluster_stability import (
+    CHESCAClusterPairSupport,
+    CHESCAClusterSensitivity,
+    CHESCACompleteLinkage,
+    CHESCAConditionDeletion,
+    assess_chesca_cluster_sensitivity,
+    cluster_chesca_complete_linkage,
+)
 from .nmr_interpretation import (
     CHESCASVD,
     CHESCAConditionComparison,
@@ -571,6 +591,20 @@ from .violin_stiffness import (
 )
 
 __all__ = [
+    "AssemblyModelCheck",
+    "check_assembly_activity_contrast",
+    "CategoricalForecastAssessment",
+    "CategoricalForecastLoss",
+    "CategoricalObservation",
+    "CategoricalOutcomeForecast",
+    "assess_categorical_forecasts",
+    "calibrate_categorical_outcomes",
+    "CHESCAClusterPairSupport",
+    "CHESCAClusterSensitivity",
+    "CHESCACompleteLinkage",
+    "CHESCAConditionDeletion",
+    "assess_chesca_cluster_sensitivity",
+    "cluster_chesca_complete_linkage",
     "CHESCASVD",
     "decompose_chesca_shifts",
     "NMRConditionLabel",

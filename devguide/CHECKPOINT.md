@@ -1,5 +1,14 @@
 # AlloMT development checkpoint
 
+**2027-01-01 · [R20 cluster sensitivity and empirical forecasts](evidence_calibration.md).**
+Five public operations add complete-linkage clustering, condition deletion,
+categorical forecast calibration and scoring, and an assembly contrast check.
+PKA has a provisional common axis of 116 eligible residues. LacI verifies one
+observed category across the reserved dates. DHFR compares paired masks on
+identical contacts with uniform and weighted path cost. The bounded source
+checks and provider receiving gates appear in the
+[R20 receipt](validation/evidence_calibration/README.md).
+
 **2026-12-31 · [R19 NMR interpretation and dependent evidence](nmr_functional_validation.md).**
 Seven new operations complete CHESCA SVD/condition comparisons and add paired
 CHESPA uncertainty, sign epistasis, observed conditional updates, Brier partition

@@ -1,0 +1,16 @@
+{
+  "owner": "MolI/allomt#97",
+  "completed_utc": "2027-01-02T01:17:20.154191+00:00",
+  "scratch_removed": "/tmp/allomt-r20.BHtwI53o",
+  "owned_caches_removed": true,
+  "retained_artifacts": 14,
+  "retained_bytes": 652312,
+  "retained_files_verified": true,
+  "host_group": "moli-users",
+  "host_gid": 2002,
+  "shared_modes": {
+    "directories": "2770",
+    "files": "0660"
+  },
+  "review_trigger": "new assignment, functional or provider receiving evidence, or release qualification"
+}

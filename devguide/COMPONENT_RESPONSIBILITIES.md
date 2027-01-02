@@ -78,6 +78,12 @@ of one site changes binding at another. [R15 review and proposed check](METHOD_A
 
 ## Coordination procedure
 
+R20 keeps clustering interpretation, response forecasting and model comparison
+in AlloMT. MolSysMT supplies DHFR contacts, ElastNetMT supplies GNM correlations,
+and Ackredit stores execution credit. The fixed topology control uses the
+received eligible contacts. LandscapeMT #7 and TopoMT #206 retain the outstanding
+basin-estimator and PFK profiling evidence respectively.
+
 R19 reuses NumPy SVD, NetworkX graph operations, MolSysMT molecular selection and
 contacts, and ElastNetMT GNM correlations. AlloMT owns the allosteric comparisons
 and interpretation; the example-specific PKA table reader does not introduce a
