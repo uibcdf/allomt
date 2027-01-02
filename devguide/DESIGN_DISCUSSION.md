@@ -466,6 +466,17 @@ and the two nuclear partitions rarely agree on the same residue pairs.
 These outcomes leave model selection and functional interpretation open.
 Provider status was refreshed under the existing issues.
 
+## R22 — Second-readout value and bounded activity, 2027-01-01
+
+The researcher commissions another ten milestones with continuous work.
+[R22](measurement_value.md) uses a declared conditional information gate,
+paired loss comparisons and a separate LacI construct/date panel. The
+assistant chose the fixed dependence and correlation grids and added the
+best-single diagnostic after inspecting changed first choices. The two
+LacI panels yield different conclusions about the value of a second readout.
+Assembly controls now receive absolute measurements and intervals on fractions.
+Provider gates and the need for independent molecular evidence remain open.
+
 ## Continuing the discussion
 
 For each later round, record its date, the researcher's new or corrected

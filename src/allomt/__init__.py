@@ -24,6 +24,12 @@ from .apop_size import (
     ApopSizePriorities,
     prioritize_apop_size_adjusted,
 )
+from .assembly_absolute_activity import (
+    AssemblyActivityObservation,
+    TwoStateAbsoluteActivityFit,
+    TwoStateActivityRegion,
+    fit_bounded_two_state_activities,
+)
 from .assembly_bounds import (
     AssemblyActivityBounds,
     BoundedAssemblyActivity,
@@ -295,6 +301,7 @@ from .joint_outcome_calibration import (
     CategoricalMeasurementDesign,
     JointCalibrationBlock,
     JointOutcomeCalibration,
+    blend_joint_measurement_likelihoods,
     calibrate_joint_measurements,
 )
 from .lineage_covariation import (
@@ -385,7 +392,17 @@ from .nmr_replicates import (
     NMRShiftBlock,
     assess_chespa_replicates,
 )
+from .nmr_threshold_sensitivity import (
+    CHESCANuclearThresholdCut,
+    CHESCANuclearThresholdSensitivity,
+    assess_chesca_nuclear_thresholds,
+)
 from .pair_variation import PairMapSample, PairVariation, compare_pair_variation
+from .paired_loss import (
+    PairedBlockLossGain,
+    PairedLossBlock,
+    assess_paired_block_loss_gain,
+)
 from .population_linkage import (
     BindingPopulationState,
     PopulationLinkage,
@@ -611,6 +628,17 @@ from .violin_stiffness import (
 )
 
 __all__ = [
+    "AssemblyActivityObservation",
+    "TwoStateAbsoluteActivityFit",
+    "TwoStateActivityRegion",
+    "fit_bounded_two_state_activities",
+    "blend_joint_measurement_likelihoods",
+    "CHESCANuclearThresholdCut",
+    "CHESCANuclearThresholdSensitivity",
+    "assess_chesca_nuclear_thresholds",
+    "PairedBlockLossGain",
+    "PairedLossBlock",
+    "assess_paired_block_loss_gain",
     "SharedAssemblyCalibrationCheck",
     "TwoStateActivityConstraint",
     "check_shared_two_state_calibration",

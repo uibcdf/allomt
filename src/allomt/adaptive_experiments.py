@@ -8,7 +8,7 @@ from math import fsum, isclose
 from ._ackredit import CitedResult, record
 from ._private.validation import _sequence
 from ._references import EXPERIMENT_INFORMATION
-from .functional_modulation import _text
+from .functional_modulation import _finite, _text
 from .mechanism_planning import (
     MeasurementInformation,
     MeasurementLikelihood,
@@ -70,6 +70,7 @@ class AdaptiveExperimentPlan(CitedResult):
     assumptions: str
     candidates: tuple[AdaptiveExperimentCandidate, ...]
     selected_first: str | None
+    minimum_second_information_bits: float = 0.0
 
 
 def plan_two_step_mechanism_measurements(
@@ -78,6 +79,7 @@ def plan_two_step_mechanism_measurements(
     joint_likelihoods,
     assumptions,
     max_joint_cells=100000,
+    minimum_second_information_bits=0.0,
 ):
     """Optimize expected information after at most two distinct measurements.
 
@@ -85,7 +87,9 @@ def plan_two_step_mechanism_measurements(
     Require every unordered pair explicitly, with marginals matching that plan;
     never multiply marginal likelihoods to invent independence. Select a second
     experiment separately after each supported first outcome. Every branch fits
-    the original budget. A zero-information first experiment can be useful in
+    the original budget. The selected second measurement must strictly exceed
+    the declared minimum conditional information in bits. The default retains
+    the positive-information rule. A zero-information first experiment can be useful in
     combination. Stop when no additional information is available. Pairwise
     tables suffice for this two-step horizon; global joint consistency is not
     certified, and no third measurement or order effect is modeled.
@@ -93,6 +97,9 @@ def plan_two_step_mechanism_measurements(
     if not isinstance(plan, MechanismMeasurementPlan):
         raise TypeError("supply a MechanismMeasurementPlan")
     _text(assumptions, "joint model assumptions")
+    minimum = _finite(minimum_second_information_bits, "minimum second information")
+    if minimum < 0:
+        raise ValueError("minimum second information must be nonnegative")
     if type(max_joint_cells) is not int or max_joint_cells < 1:
         raise ValueError("max_joint_cells must be a positive integer")
     supplied = _sequence(joint_likelihoods, "joint measurement models")
@@ -201,7 +208,7 @@ def plan_two_step_mechanism_measurements(
                         )
                     )
             eligible = [
-                c for c in conditional if c.affordable and c.information_bits > 0
+                c for c in conditional if c.affordable and c.information_bits > minimum
             ]
             second = (
                 min(
@@ -265,5 +272,6 @@ def plan_two_step_mechanism_measurements(
         assumptions,
         tuple(candidates),
         selected,
+        minimum,
         attribution=record("plan_two_step_mechanism_measurements", *criteria),
     )

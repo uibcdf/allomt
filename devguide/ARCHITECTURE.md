@@ -195,3 +195,11 @@ alongside the fitted pair tables. The results compose with the existing adaptive
 planner and categorical scorer. Nuclear clustering compares channel-specific
 eligibility on a common source panel. The two-state assembly receiver composes
 previously checked contrasts with a common exact reference.
+
+## R22 value and feasibility contracts
+
+[R21](paired_evidence.md) supplied calibration tables for the first dependent
+readout cases. [R22's follow-up operations](measurement_value.md) preserve
+single-readout marginals across dependence scenarios and report paired losses
+on declared independent blocks. The bounded absolute assembly receiver retains
+matched observations and separate activity-order regions.

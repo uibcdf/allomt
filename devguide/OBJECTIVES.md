@@ -80,6 +80,11 @@ when concrete integrations are needed; they do not gate further objective explor
 
 ## Continuing exploration and later implementation
 
+[R22](measurement_value.md) contributes to P03/P06/P07/P08 by testing
+readout selection in distinct held-out dates, preserving marginal evidence
+in dependence scenarios and fitting absolute two-state activity with
+bounded normalized fractions. Independent molecular validation remains open.
+
 [R21](paired_evidence.md) advances P03/P06/P07/P08 through matched-experiment
 calibration, observed plan verification and simultaneous assembly constraints.
 The selection of LacI constructs measures a declared assay signature. It

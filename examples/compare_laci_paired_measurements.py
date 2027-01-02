@@ -29,7 +29,7 @@ DESIGNS = tuple(
 )
 
 
-def receive_panel(path):
+def receive_panel(path, *, constructs=CONSTRUCTS):
     verify_digest(path, DIGEST)
     cells = defaultdict(list)
     dates = set()
@@ -37,7 +37,7 @@ def receive_panel(path):
         for row in csv.DictReader(stream):
             mutant = "WT" if row["mutant"] == "wt" else row["mutant"]
             if (
-                mutant not in CONSTRUCTS
+                mutant not in constructs
                 or row["operator"] != "O2"
                 or float(row["repressors"]) != 260
             ):
@@ -79,9 +79,9 @@ def receive_panel(path):
     return blocks, missing, inputs
 
 
-def split_dates(blocks):
-    calibration = tuple(b for b in blocks if b.block_id < CUTOFF)
-    verification = tuple(b for b in blocks if b.block_id >= CUTOFF)
+def split_dates(blocks, *, cutoff=CUTOFF):
+    calibration = tuple(b for b in blocks if b.block_id < cutoff)
+    verification = tuple(b for b in blocks if b.block_id >= cutoff)
     if {b.block_id for b in calibration} & {b.block_id for b in verification}:
         raise ValueError(
             "calibration and evaluation cannot share dates across constructs"

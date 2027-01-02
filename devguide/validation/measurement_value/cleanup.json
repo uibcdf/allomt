@@ -1,0 +1,14 @@
+{
+  "owner": "MolI/allomt#99",
+  "completed_utc": "2027-01-02T02:48:22.237040+00:00",
+  "scratch_removed": "/tmp/allomt-r22.PKZIAhac",
+  "owned_caches_removed": true,
+  "retained_artifacts": 12,
+  "retained_bytes": 2064034,
+  "retained_checksums_verified_before_cleanup": true,
+  "shared_group": "moli-users",
+  "host_gid": 2002,
+  "file_mode": "0660",
+  "directory_mode": "2770",
+  "review_trigger": "independent LacI dates, matched assembly measurements, provider receiving or release qualification"
+}

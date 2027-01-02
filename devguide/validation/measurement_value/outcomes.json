@@ -1,0 +1,708 @@
+{
+  "laci": {
+    "source_sha256": "69bb8960329ae7a40e36f61f7df931a68c417214a9519b18ba10682ae5d96aa9",
+    "margin": 0.02,
+    "dose_axis": [
+      0,
+      5,
+      25,
+      1000
+    ],
+    "panels": {
+      "r21_development_replay": {
+        "constructs": [
+          "WT",
+          "Q21A",
+          "Y20I"
+        ],
+        "calibration_dates": [
+          "20180125",
+          "20180126",
+          "20180130",
+          "20180131"
+        ],
+        "reserved_dates": [
+          "20180202",
+          "20180213",
+          "20180215",
+          "20180220",
+          "20180223",
+          "20180226",
+          "20180311",
+          "20180321",
+          "20180322",
+          "20180323",
+          "20180402",
+          "20180407",
+          "20180409",
+          "20180920",
+          "20180924",
+          "20180926",
+          "20180927",
+          "20190308",
+          "20190312",
+          "20190313",
+          "20190314",
+          "20190318"
+        ],
+        "calibration_counts": {
+          "Q21A": 2,
+          "WT": 4,
+          "Y20I": 2
+        },
+        "reserved_counts": {
+          "Q21A": 6,
+          "WT": 17,
+          "Y20I": 4
+        },
+        "best_single_measurement": "dose_0005",
+        "missing_dose_records": [],
+        "scenarios": [
+          {
+            "dependence_weight": 0.0,
+            "minimum_second_information_bits": 0.0,
+            "first_measurement": "dose_0025",
+            "second_count": 27,
+            "correct_unique_by_construct": {
+              "WT": 16,
+              "Q21A": 0,
+              "Y20I": 0
+            },
+            "unresolved_ties": 0,
+            "gain": {
+              "same_first": {
+                "mean_gain": -0.03443417855793925,
+                "interval": [
+                  -0.10983496398302561,
+                  0.04419447112997202
+                ],
+                "resampling": "monte_carlo",
+                "draws": 4096
+              },
+              "best_single": {
+                "mean_gain": 0.0694248712348862,
+                "interval": [
+                  0.024176433333277965,
+                  0.11114666577697822
+                ],
+                "resampling": "monte_carlo",
+                "draws": 4096
+              }
+            }
+          },
+          {
+            "dependence_weight": 0.0,
+            "minimum_second_information_bits": 0.05,
+            "first_measurement": "dose_0005",
+            "second_count": 0,
+            "correct_unique_by_construct": {
+              "WT": 8,
+              "Q21A": 0,
+              "Y20I": 0
+            },
+            "unresolved_ties": 8,
+            "gain": {
+              "same_first": {
+                "mean_gain": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ],
+                "resampling": "monte_carlo",
+                "draws": 4096
+              },
+              "best_single": {
+                "mean_gain": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ],
+                "resampling": "monte_carlo",
+                "draws": 4096
+              }
+            }
+          },
+          {
+            "dependence_weight": 0.5,
+            "minimum_second_information_bits": 0.0,
+            "first_measurement": "dose_0025",
+            "second_count": 27,
+            "correct_unique_by_construct": {
+              "WT": 8,
+              "Q21A": 0,
+              "Y20I": 0
+            },
+            "unresolved_ties": 8,
+            "gain": {
+              "same_first": {
+                "mean_gain": -0.0649302479368519,
+                "interval": [
+                  -0.16483829242079245,
+                  0.03712644113842324
+                ],
+                "resampling": "monte_carlo",
+                "draws": 4096
+              },
+              "best_single": {
+                "mean_gain": 0.03892880185597357,
+                "interval": [
+                  -0.015111892681888478,
+                  0.08836281629950826
+                ],
+                "resampling": "monte_carlo",
+                "draws": 4096
+              }
+            }
+          },
+          {
+            "dependence_weight": 0.5,
+            "minimum_second_information_bits": 0.05,
+            "first_measurement": "dose_0005",
+            "second_count": 0,
+            "correct_unique_by_construct": {
+              "WT": 8,
+              "Q21A": 0,
+              "Y20I": 0
+            },
+            "unresolved_ties": 8,
+            "gain": {
+              "same_first": {
+                "mean_gain": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ],
+                "resampling": "monte_carlo",
+                "draws": 4096
+              },
+              "best_single": {
+                "mean_gain": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ],
+                "resampling": "monte_carlo",
+                "draws": 4096
+              }
+            }
+          },
+          {
+            "dependence_weight": 1.0,
+            "minimum_second_information_bits": 0.0,
+            "first_measurement": "dose_0025",
+            "second_count": 27,
+            "correct_unique_by_construct": {
+              "WT": 8,
+              "Q21A": 0,
+              "Y20I": 0
+            },
+            "unresolved_ties": 8,
+            "gain": {
+              "same_first": {
+                "mean_gain": -0.11162322257374381,
+                "interval": [
+                  -0.23872656615053944,
+                  0.01852541048833256
+                ],
+                "resampling": "monte_carlo",
+                "draws": 4096
+              },
+              "best_single": {
+                "mean_gain": -0.007764172780918345,
+                "interval": [
+                  -0.07778832151669202,
+                  0.060146206831934515
+                ],
+                "resampling": "monte_carlo",
+                "draws": 4096
+              }
+            }
+          },
+          {
+            "dependence_weight": 1.0,
+            "minimum_second_information_bits": 0.05,
+            "first_measurement": "dose_0025",
+            "second_count": 27,
+            "correct_unique_by_construct": {
+              "WT": 8,
+              "Q21A": 0,
+              "Y20I": 0
+            },
+            "unresolved_ties": 8,
+            "gain": {
+              "same_first": {
+                "mean_gain": -0.11162322257374381,
+                "interval": [
+                  -0.23872656615053944,
+                  0.01852541048833256
+                ],
+                "resampling": "monte_carlo",
+                "draws": 4096
+              },
+              "best_single": {
+                "mean_gain": -0.007764172780918345,
+                "interval": [
+                  -0.07778832151669202,
+                  0.060146206831934515
+                ],
+                "resampling": "monte_carlo",
+                "draws": 4096
+              }
+            }
+          }
+        ]
+      },
+      "held_out_construct_panel": {
+        "constructs": [
+          "F164T",
+          "Q294V"
+        ],
+        "calibration_dates": [
+          "20180402",
+          "20180407",
+          "20180409"
+        ],
+        "reserved_dates": [
+          "20190312",
+          "20190313",
+          "20190314"
+        ],
+        "calibration_counts": {
+          "F164T": 3,
+          "Q294V": 3
+        },
+        "reserved_counts": {
+          "F164T": 3,
+          "Q294V": 3
+        },
+        "best_single_measurement": "dose_0005",
+        "missing_dose_records": [],
+        "scenarios": [
+          {
+            "dependence_weight": 0.0,
+            "minimum_second_information_bits": 0.0,
+            "first_measurement": "dose_0005",
+            "second_count": 6,
+            "correct_unique_by_construct": {
+              "F164T": 2,
+              "Q294V": 3
+            },
+            "unresolved_ties": 1,
+            "gain": {
+              "same_first": {
+                "mean_gain": 0.06997261129694421,
+                "interval": [
+                  -0.01693341008663373,
+                  0.13847435951305961
+                ],
+                "resampling": "exact",
+                "draws": 27
+              },
+              "best_single": {
+                "mean_gain": 0.06997261129694421,
+                "interval": [
+                  -0.01693341008663373,
+                  0.13847435951305961
+                ],
+                "resampling": "exact",
+                "draws": 27
+              }
+            }
+          },
+          {
+            "dependence_weight": 0.0,
+            "minimum_second_information_bits": 0.05,
+            "first_measurement": "dose_0005",
+            "second_count": 0,
+            "correct_unique_by_construct": {
+              "F164T": 2,
+              "Q294V": 2
+            },
+            "unresolved_ties": 2,
+            "gain": {
+              "same_first": {
+                "mean_gain": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ],
+                "resampling": "exact",
+                "draws": 27
+              },
+              "best_single": {
+                "mean_gain": 0.0,
+                "interval": [
+                  0.0,
+                  0.0
+                ],
+                "resampling": "exact",
+                "draws": 27
+              }
+            }
+          },
+          {
+            "dependence_weight": 0.5,
+            "minimum_second_information_bits": 0.0,
+            "first_measurement": "dose_0005",
+            "second_count": 6,
+            "correct_unique_by_construct": {
+              "F164T": 2,
+              "Q294V": 3
+            },
+            "unresolved_ties": 1,
+            "gain": {
+              "same_first": {
+                "mean_gain": 0.09336610398709481,
+                "interval": [
+                  0.00976243250604313,
+                  0.16127500375658496
+                ],
+                "resampling": "exact",
+                "draws": 27
+              },
+              "best_single": {
+                "mean_gain": 0.09336610398709481,
+                "interval": [
+                  0.00976243250604313,
+                  0.16127500375658496
+                ],
+                "resampling": "exact",
+                "draws": 27
+              }
+            }
+          },
+          {
+            "dependence_weight": 0.5,
+            "minimum_second_information_bits": 0.05,
+            "first_measurement": "dose_1000",
+            "second_count": 6,
+            "correct_unique_by_construct": {
+              "F164T": 2,
+              "Q294V": 2
+            },
+            "unresolved_ties": 2,
+            "gain": {
+              "same_first": {
+                "mean_gain": 0.26911830735253467,
+                "interval": [
+                  0.18604171919199397,
+                  0.3659857698249354
+                ],
+                "resampling": "exact",
+                "draws": 27
+              },
+              "best_single": {
+                "mean_gain": 0.07413080711214932,
+                "interval": [
+                  0.04814436662762713,
+                  0.10199991342968512
+                ],
+                "resampling": "exact",
+                "draws": 27
+              }
+            }
+          },
+          {
+            "dependence_weight": 1.0,
+            "minimum_second_information_bits": 0.0,
+            "first_measurement": "dose_0005",
+            "second_count": 4,
+            "correct_unique_by_construct": {
+              "F164T": 2,
+              "Q294V": 2
+            },
+            "unresolved_ties": 2,
+            "gain": {
+              "same_first": {
+                "mean_gain": 0.13834583309294793,
+                "interval": [
+                  0.08802993889797218,
+                  0.1910517478495415
+                ],
+                "resampling": "exact",
+                "draws": 27
+              },
+              "best_single": {
+                "mean_gain": 0.13834583309294793,
+                "interval": [
+                  0.08802993889797218,
+                  0.1910517478495415
+                ],
+                "resampling": "exact",
+                "draws": 27
+              }
+            }
+          },
+          {
+            "dependence_weight": 1.0,
+            "minimum_second_information_bits": 0.05,
+            "first_measurement": "dose_1000",
+            "second_count": 6,
+            "correct_unique_by_construct": {
+              "F164T": 2,
+              "Q294V": 2
+            },
+            "unresolved_ties": 2,
+            "gain": {
+              "same_first": {
+                "mean_gain": 0.33333333333333326,
+                "interval": [
+                  0.22592729146233906,
+                  0.4550376042447917
+                ],
+                "resampling": "exact",
+                "draws": 27
+              },
+              "best_single": {
+                "mean_gain": 0.13834583309294793,
+                "interval": [
+                  0.08802993889797218,
+                  0.1910517478495415
+                ],
+                "resampling": "exact",
+                "draws": 27
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "pka": {
+    "source": "10.13020/7DB9-VD97",
+    "assignment_count": 117,
+    "panels": {
+      "PKA-C": {
+        "persistent_nuclear_pairs": 3,
+        "coverage": {
+          "proton": 116,
+          "nitrogen": 116,
+          "combined": 116
+        },
+        "grid": [
+          {
+            "cutoff": 0.9,
+            "nuclear_pairs": 25,
+            "combined_only": 235,
+            "nuclear_only": 6
+          },
+          {
+            "cutoff": 0.95,
+            "nuclear_pairs": 14,
+            "combined_only": 189,
+            "nuclear_only": 6
+          },
+          {
+            "cutoff": 0.98,
+            "nuclear_pairs": 3,
+            "combined_only": 84,
+            "nuclear_only": 3
+          }
+        ]
+      },
+      "PKA-JC": {
+        "persistent_nuclear_pairs": 5,
+        "coverage": {
+          "proton": 116,
+          "nitrogen": 116,
+          "combined": 116
+        },
+        "grid": [
+          {
+            "cutoff": 0.9,
+            "nuclear_pairs": 15,
+            "combined_only": 348,
+            "nuclear_only": 6
+          },
+          {
+            "cutoff": 0.95,
+            "nuclear_pairs": 12,
+            "combined_only": 185,
+            "nuclear_only": 8
+          },
+          {
+            "cutoff": 0.98,
+            "nuclear_pairs": 5,
+            "combined_only": 96,
+            "nuclear_only": 5
+          }
+        ]
+      }
+    }
+  },
+  "assembly": {
+    "bounded_compatible": {
+      "status": "compatible",
+      "ranges": [
+        [
+          1.875,
+          3.75
+        ],
+        [
+          6.25,
+          8.125
+        ]
+      ],
+      "missing_activity_exposures": [],
+      "regions": [
+        {
+          "ordering": "state_1_le_state_2",
+          "vertices": [
+            [
+              1.875,
+              8.125
+            ],
+            [
+              2.55,
+              6.55
+            ],
+            [
+              3.45,
+              7.45
+            ],
+            [
+              3.75,
+              6.25
+            ]
+          ]
+        }
+      ]
+    },
+    "same_composition_contradiction": {
+      "status": "incompatible",
+      "ranges": null,
+      "missing_activity_exposures": [],
+      "regions": []
+    },
+    "normalization_restricts_fraction": {
+      "status": "incompatible",
+      "ranges": null,
+      "missing_activity_exposures": [],
+      "regions": []
+    },
+    "missing_absolute_observation": {
+      "status": "incomplete",
+      "ranges": [
+        [
+          0.0,
+          10.0
+        ],
+        [
+          0.0,
+          10.0
+        ]
+      ],
+      "missing_activity_exposures": [
+        [
+          "intervention"
+        ]
+      ],
+      "regions": [
+        {
+          "ordering": "state_1_le_state_2",
+          "vertices": [
+            [
+              0.0,
+              8.909090909090908
+            ],
+            [
+              0.0,
+              10.0
+            ],
+            [
+              1.0909090909090908,
+              10.0
+            ],
+            [
+              4.9,
+              4.9
+            ],
+            [
+              5.1,
+              5.1
+            ]
+          ]
+        },
+        {
+          "ordering": "state_1_ge_state_2",
+          "vertices": [
+            [
+              4.9,
+              4.9
+            ],
+            [
+              5.1,
+              5.1
+            ],
+            [
+              8.909090909090908,
+              0.0
+            ],
+            [
+              10.0,
+              0.0
+            ],
+            [
+              10.0,
+              1.0909090909090908
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "providers": {
+    "snapshot": [
+      {
+        "repository": "uibcdf/ackredit",
+        "head": "cf7d8951c883",
+        "ahead": 0,
+        "behind": 0,
+        "worktree": [],
+        "state": "current"
+      },
+      {
+        "repository": "uibcdf/topomt",
+        "head": "50e72606824e",
+        "ahead": 0,
+        "behind": 0,
+        "worktree": [
+          "?? devguide/DFND/lysozyme_escape_and_mole_2027_01_01.md",
+          "?? devtools/benchlab/lysozyme_escape.py",
+          "?? devtools/tests/test_lysozyme_escape.py",
+          "?? devtools/tests/test_lysozyme_mole.py"
+        ],
+        "state": "attention"
+      },
+      {
+        "repository": "uibcdf/landscapemt",
+        "head": "3807806f00b5",
+        "ahead": 0,
+        "behind": 4,
+        "worktree": [],
+        "state": "attention"
+      }
+    ],
+    "landscapemt": {
+      "remote_commit": "3a2d0341dc416fcc5e6b987a9048de07892f1a8e",
+      "issue": 7,
+      "comments_seen": [
+        22990,
+        23130,
+        23540,
+        23614,
+        24075
+      ],
+      "releases_seen": [],
+      "receiving": "unchanged R21 eager _rust import failure"
+    },
+    "topomt": {
+      "remote_head": "50e72606824e",
+      "issue": 206,
+      "comments_seen": [
+        23771
+      ],
+      "receiving": "no new PFK profiling evidence"
+    }
+  }
+}

@@ -62,6 +62,33 @@ def _quantile(values, probability):
     return fsum(((1 - fraction) * values[lower], fraction * values[upper]))
 
 
+def _paired_gain_bootstrap(gains, *, confidence, max_draws, seed):
+    count = len(gains)
+    if count == 1:
+        return None, 0, "single_block"
+    total = 1
+    for _ in range(count):
+        total *= count
+        if total > max_draws:
+            break
+    rng = Random(seed)
+    exact = total <= max_draws
+    indices = (
+        product(range(count), repeat=count)
+        if exact
+        else (
+            tuple(rng.randrange(count) for _ in range(count)) for _ in range(max_draws)
+        )
+    )
+    samples = sorted(fsum(gains[i] / count for i in draw) for draw in indices)
+    tail = (1 - confidence) / 2
+    return (
+        (_quantile(samples, tail), _quantile(samples, 1 - tail)),
+        len(samples),
+        "exact" if exact else "monte_carlo",
+    )
+
+
 def assess_functional_prediction_gain(
     blocks,
     *,
@@ -113,34 +140,18 @@ def assess_functional_prediction_gain(
     )
     count = len(blocks)
     mean = fsum(value / count for value in gains)
-    interval, useful, draws, credit = None, None, 0, {}
-    mode = "single_block"
-    if count > 1:
-        total = 1
-        for _ in range(count):
-            total *= count
-            if total > max_draws:
-                break
-        rng = Random(seed)
-        exact = total <= max_draws
-        indices = (
-            product(range(count), repeat=count)
-            if exact
-            else (
-                tuple(rng.randrange(count) for _ in range(count))
-                for _ in range(max_draws)
-            )
-        )
-        samples = sorted(fsum(gains[i] / count for i in draw) for draw in indices)
-        tail = (1 - confidence) / 2
-        interval = (_quantile(samples, tail), _quantile(samples, 1 - tail))
-        useful = interval[0] > minimum
-        draws = len(samples)
-        mode = "exact" if exact else "monte_carlo"
-        credit = record(
+    interval, draws, mode = _paired_gain_bootstrap(
+        gains, confidence=confidence, max_draws=max_draws, seed=seed
+    )
+    useful = interval[0] > minimum if interval is not None else None
+    credit = (
+        record(
             "assess_functional_prediction_gain",
             (BOOTSTRAP, "paired independent test-block bootstrap"),
         )
+        if draws
+        else {}
+    )
     return FunctionalPredictionGain(
         endpoint,
         independence,

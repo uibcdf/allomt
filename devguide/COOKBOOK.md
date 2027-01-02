@@ -6,6 +6,15 @@ maps the workflows to the Python API. Start with the
 [offline restart check](CHECKPOINT.md#offline-restart-check) to verify the
 response panel before running examples that need shared structures.
 
+[R22 cases](measurement_value.md) check the value of a second LacI measurement,
+the sensitivity of PKA nuclear co-clustering and a common assembly activity
+calibration. Commands, original data identities and preserved outputs appear
+in the [execution receipt](validation/measurement_value/README.md).
+
+- [Compare held-out second-readout value](../examples/compare_laci_measurement_value.py)
+- [Re-cut the PKA nuclear matrices](../examples/compare_pka_nuclear_thresholds.py)
+- [Fit bounded absolute assembly activities](../examples/check_absolute_assembly_activity.py)
+
 [R21 cases](paired_evidence.md) compare independent NMR channels, calibrate
 paired dose likelihoods and test simultaneous assembly constraints. The
 [execution receipt](validation/paired_evidence/README.md) lists the fixed

@@ -2,6 +2,14 @@
 
 ## Current scientific priorities
 
+[R22](measurement_value.md) tests when a second readout improves held-out loss.
+The R21 panel still loses against the same first readout. A separate LacI
+construct panel shows gains in some scenarios across three reserved dates.
+Compare against the best single readout and retain the original date as the
+verification unit. PKA nuclear concordance is sensitive to the correlation
+cutoff. The bounded assembly fit now consumes absolute activity and fraction
+intervals, with a matched molecular application still open.
+
 [R21](paired_evidence.md) compares separate PKA nuclei and tests dependent
 probability forecasts on the paired LacI dose panel. A second readout adds
 expected information in the fitted plan but worsens observed construct loss

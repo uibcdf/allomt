@@ -78,6 +78,11 @@ of one site changes binding at another. [R15 review and proposed check](METHOD_A
 
 ## Coordination procedure
 
+R22 uses AlloMT's paired forecasts and functional constraints with optional
+Ackredit credit. The assembly fit compares measured compositions and
+activities. General state estimation remains with LandscapeMT and PFK
+pocket detection remains with TopoMT.
+
 R21 calibrates outcome pairs and compares NMR and assembly evidence within AlloMT.
 Ackredit records literature methods and data roles. LandscapeMT owns the basin
 estimator, and TopoMT owns the PFK pocket profile. This round refreshes their

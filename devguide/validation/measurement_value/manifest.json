@@ -1,0 +1,112 @@
+{
+  "owner": "MolI/allomt#99",
+  "starting_commit": "ca72899014326df25d65af3ceef664180eb626ae",
+  "checks": {
+    "targeted_scientific_tests": 122,
+    "r22_cases": 7,
+    "reporting_tests": 1,
+    "ruff_lint": "passed",
+    "ruff_format": "passed",
+    "generated_index": "current",
+    "standalone": "passed",
+    "catalogued_operations": 111,
+    "r21_replay": "prior row-weighted label losses and nuclear 0.95 counts matched",
+    "bibliographies": "expected references present and unrelated branches absent",
+    "local_markdown_links": 854
+  },
+  "environment": {
+    "profile": "MolI_dev@3.14",
+    "python": "3.14.10",
+    "ackredit": "0.12.2+24.gab80cbb",
+    "ruff": "0.16.5",
+    "native_threads": 1,
+    "address_space_bytes": 4294967296,
+    "niceness": 17,
+    "deadline_seconds": 60,
+    "admission": "bounded source checks; no heavy-work turn"
+  },
+  "input_identities": {
+    "pka": "../nmr_functional_validation/pka-inputs.json",
+    "laci": {
+      "shared_path": "references/independent_allostery/laci-compiled.csv",
+      "sha256": "69bb8960329ae7a40e36f61f7df931a68c417214a9519b18ba10682ae5d96aa9"
+    }
+  },
+  "source_sha256": {
+    "examples/check_absolute_assembly_activity.py": "856acde75285cccabefbceaaa0c279a66dc8700124ced050479dcd9ca477a03c",
+    "examples/compare_laci_measurement_value.py": "c46d907d4da016fef240b538a7ff47637cf977c8c0ba973b9e47a37492d2cb66",
+    "examples/compare_laci_paired_measurements.py": "0f2f750aa43ef22e875e39149f4d9c1d60ecbb1d3f3b692d6ccd1a1779d2e3f2",
+    "examples/compare_pka_nuclear_thresholds.py": "113fe938d983e6719735621d07f662aa2f694e1787e5d8c5d372d6ea70c7c572",
+    "src/allomt/__init__.py": "097d5e2e43a7242e037c983b9d5323fc0cb8d0c28501e1a0bce090cbd5953a52",
+    "src/allomt/adaptive_experiments.py": "b8cf93d734e3d8282d6caab4114b775170855a358c1581be24c0f282db5b817a",
+    "src/allomt/assembly_absolute_activity.py": "2077df0c3898b19827e8187c73a07563d901e6ed98c84f4bf095d4bb4a300f9e",
+    "src/allomt/functional_prediction.py": "2756bdf116dfb02f4d14f926dd0457f45813dcb0207d0120d1c597702933b99e",
+    "src/allomt/joint_outcome_calibration.py": "7b135165cb79b323af543f012ce968dedb8ba2c95ab62956eeedf802a52bcdfa",
+    "src/allomt/nmr_threshold_sensitivity.py": "b5ec0674ff674859564c2a540bc24d642a8eeb82e53d047cc4139ec8ec9462e3",
+    "src/allomt/paired_loss.py": "384c0dfffec46278cfd7fd02dffa99a6c9a7da78f6519f04a032920be332ee90",
+    "tests/test_measurement_value.py": "371eacf4158445ef69f909ac3641fab31062cf32992fc08342965aedba4a609b"
+  },
+  "shared_root": "/fast_data_2/MolI/allomt/local_data",
+  "artifacts": [
+    {
+      "path": "replays/measurement-value/issue-99/laci.json",
+      "sha256": "78868d0b9438f95f98829119999d885f2a16fdf890833600d445c0b0a552f4b0",
+      "bytes": 1276163
+    },
+    {
+      "path": "replays/measurement-value/issue-99/laci.bib",
+      "sha256": "0dab0af506cd3e1573580edef8929674b34132d7125b2a606676817a1fcc37da",
+      "bytes": 1437
+    },
+    {
+      "path": "replays/measurement-value/issue-99/pka.json",
+      "sha256": "545c35e0c41638775778cdbc4bb082a4c0dea473ddaa309d45d1766d2a25ffaa",
+      "bytes": 762738
+    },
+    {
+      "path": "replays/measurement-value/issue-99/pka.bib",
+      "sha256": "c81a06370a0f965eaf1a67cf9b5a00ec4debff824c5063dd1da440482acaedb2",
+      "bytes": 1363
+    },
+    {
+      "path": "replays/measurement-value/issue-99/assembly.json",
+      "sha256": "42470c941402472a2c0e8e0e68f461050ed3e8891792a9567173c42a7ab3e5db",
+      "bytes": 19968
+    },
+    {
+      "path": "replays/measurement-value/issue-99/suite.json",
+      "sha256": "6320c972349829310857e9e3b087ccb0e73168a2b8e9c708a77b80e8fd60d39a",
+      "bytes": 2124
+    },
+    {
+      "path": "replays/measurement-value/issue-99/scientific-tests.txt",
+      "sha256": "b6e16f34ac9e97d59747256b8b1bf8a5d4b8e8d8632ff8b1d4c138cd907f73e5",
+      "bytes": 34
+    },
+    {
+      "path": "replays/measurement-value/issue-99/reporting-tests.txt",
+      "sha256": "ac117be7f292eeb0c15140052575d475b3b47ae129dddc92d9bc7787a98fd9fe",
+      "bytes": 32
+    },
+    {
+      "path": "replays/measurement-value/issue-99/ruff-check.txt",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "bytes": 19
+    },
+    {
+      "path": "replays/measurement-value/issue-99/ruff-format.txt",
+      "sha256": "3ff35318c00d4c2877aa55d0d8f2eb1083df486311bc5ded0e5df901953c13e6",
+      "bytes": 28
+    },
+    {
+      "path": "replays/measurement-value/issue-99/index.txt",
+      "sha256": "3a525cb88e38e62b2cd78f962eec311aeb1797c9a439b3c7d832b95b00a8d5b5",
+      "bytes": 38
+    },
+    {
+      "path": "replays/measurement-value/issue-99/standalone.txt",
+      "sha256": "5e0d56b259ac857c44893f1e8e8cb73f1418c5403e399948c2d206857f1cf9a5",
+      "bytes": 90
+    }
+  ]
+}

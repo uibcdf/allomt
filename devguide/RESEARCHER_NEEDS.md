@@ -168,6 +168,11 @@ epistasis, rescue and resistance functions are accepted extensions in P04.
 
 ## Current coverage and next rounds
 
+[R22](measurement_value.md) advances N04/N05/N07/N08 with observed
+second-readout gains, fixed-axis nuclear sensitivity and compatibility of
+bounded absolute assembly measurements. The researcher requested further
+implementation. Construct selection and thresholds are study choices.
+
 [R21](paired_evidence.md) advances N04/N05/N07/N08 with paired empirical
 likelihoods, independent nuclear-channel comparisons and model constraints
 across several assembly exposures. Class coverage and observed decision loss

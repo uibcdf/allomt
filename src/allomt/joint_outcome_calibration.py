@@ -211,3 +211,48 @@ def calibrate_joint_measurements(
     return JointOutcomeCalibration(
         designs, hypotheses, blocks, measurements, tuple(pairs), prior, assumptions
     )
+
+
+def blend_joint_measurement_likelihoods(calibration, *, dependence_weight):
+    """Mix fitted joint tables with products of the same fitted marginals.
+
+    Weight zero selects independence and weight one selects the fitted joint
+    model. Intermediate weights retain the same single-readout probabilities.
+    This is a declared sensitivity scenario. It estimates no mixture weight
+    and introduces no information about combinations of three readouts.
+    """
+    if not isinstance(calibration, JointOutcomeCalibration):
+        raise TypeError("supply a JointOutcomeCalibration")
+    weight = _finite(dependence_weight, "dependence weight")
+    if not 0 <= weight <= 1:
+        raise ValueError("dependence weight must lie between zero and one")
+    tables = []
+    for pair in calibration.pairs:
+        observed = pair.likelihood
+        if weight == 1:
+            tables.append(observed)
+            continue
+        rows = pair.independent_baselines
+        if weight:
+            blended = []
+            for original, independent in zip(observed.likelihoods, rows, strict=True):
+                cells = tuple(
+                    zip(original.probabilities, independent.probabilities, strict=True)
+                )
+                values = tuple(weight * p + (1 - weight) * q for p, q in cells)
+                if any(
+                    (p or q) and value == 0
+                    for (p, q), value in zip(cells, values, strict=True)
+                ):
+                    raise ValueError("positive blended cell probability underflows")
+                blended.append(MeasurementLikelihood(original.hypothesis_id, values))
+            rows = tuple(blended)
+        tables.append(
+            JointMeasurementLikelihood(
+                observed.first,
+                observed.second,
+                rows,
+                f"{observed.provenance}; joint weight {weight:g}, complement on product marginals",
+            )
+        )
+    return tuple(tables)

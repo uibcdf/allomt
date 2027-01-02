@@ -71,6 +71,9 @@ and unresolved empirical/provider gates.
 
 | Workflow | Public operations | Output and boundary |
 | --- | --- | --- |
+| [Choose a second measurement under dependence sensitivity](measurement_value.md#prioritize-a-second-observation) | `blend_joint_measurement_likelihoods`, `plan_two_step_mechanism_measurements`, `assess_paired_block_loss_gain` | Preserve calibrated marginals, require minimum conditional information, and compare finite paired losses by experimental block. |
+| [Re-cut nuclear cluster matrices](measurement_value.md#pka-sensitivity-across-the-cutoff-grid) | `assess_chesca_nuclear_thresholds` | Track H/N co-clustering and combined-channel discrepancies across explicit cutoffs on the same residue axes. |
+| [Fit bounded absolute assembly activity](measurement_value.md#fit-common-absolute-assembly-activities) | `fit_bounded_two_state_activities` | Common two-state activities from matched absolute observations and bounded normalized fractions, including incomplete and infeasible cases. |
 | [Compare separately measured nuclear shifts](paired_evidence.md#independent-nuclear-channels-on-the-concordant-pka-axis) | `compare_chesca_nuclear_clusters` | Proton, nitrogen and combined-shift complete-linkage cuts, common cluster memberships and unresolved channels. |
 | [Calibrate paired measurements and verify category coverage](paired_evidence.md#paired-calibration-and-laci-reserved-dates) | `calibrate_joint_measurements`, `summarize_categorical_outcome_coverage` | Complete labelled blocks, consistent marginals and pair tables, independent reference and conditional score coverage. |
 | [Check simultaneous assembly contrast feasibility](paired_evidence.md#assembly-calibration-across-exposures) | `check_shared_two_state_calibration` | Exact two-state fractions and an exact shared observed reference constrain one activity difference across distinct exposures. |

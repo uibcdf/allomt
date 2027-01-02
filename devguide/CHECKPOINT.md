@@ -1,5 +1,12 @@
 # AlloMT development checkpoint
 
+**2027-01-01 · [R22 second-readout value and bounded activity](measurement_value.md).**
+Four public operations and a planning threshold support date-block loss
+comparisons, dependence and nuclear cutoff sensitivity, and bounded absolute
+assembly compatibility. In the new LacI panel some scenarios improve on the
+best single readout across three reserved dates. R21's replay still shows that
+a second measurement can worsen its own first forecast. [Execution receipt](validation/measurement_value/README.md)
+
 **2027-01-01 · [R21 paired evidence and shared calibration](paired_evidence.md).**
 Four public operations extend CHESCA to separate nuclear cuts, calibrate
 joint experiment likelihoods, expose category coverage and check the

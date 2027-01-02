@@ -268,6 +268,11 @@ likelihoods and population calibration remain open questions.
 
 ## Q12 — Accepted extensions and remaining coordination
 
+[R22](measurement_value.md) informs Q05/Q06/Q09/Q11. Are date-level gains
+reproducible on a larger independent assay, and can matched absolute activity
+and assembly measurements locate a joint calibration region? The cutoff replay
+also constrains which nuclear cluster pairs are useful for follow-up.
+
 [R21](paired_evidence.md) informs Q05/Q06/Q09/Q11. Future decisions should
 identify which measurement pairs improve held-out observational predictions
 and which jointly constrain the same assembly model. Separate-nucleus

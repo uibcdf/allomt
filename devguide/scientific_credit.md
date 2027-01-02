@@ -57,6 +57,14 @@ can read the saved JSON and use `ackredit.Attribution.from_dict` on the
 
 ## Which references appear
 
+[R22](measurement_value.md) preserves Lindley's credit for evaluated
+experiment information and uses Efron's bootstrap on paired date-averaged
+losses only when more than one independent block is sampled. The LacI
+application credits the original data and Good's logarithmic score. Nuclear
+grid analysis credits the executed complete-linkage stage from Boulton et al.
+Blending calibrated probabilities and intersecting two-state activity regions
+do not execute new literature methods. [Execution branches](../tests/test_measurement_value.py)
+
 [R21](paired_evidence.md) records Boulton et al. (2014) for executed
 separate-nucleus complete-linkage cuts and their shared cluster memberships.
 The paired calibration captures Johnson's additive categorical prediction
