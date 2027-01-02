@@ -6,6 +6,12 @@ maps the workflows to the Python API. Start with the
 [offline restart check](CHECKPOINT.md#offline-restart-check) to verify the
 response panel before running examples that need shared structures.
 
+The [PDZ3–CRIPT tutorial](pdz3_cript_coupling.md) compares frozen
+structure-only rankings with published double-mutant cycles. It shows how
+to check the residue map and four binding measurements, exclude direct
+contacts, and compare weighted routes with distance and contact controls.
+[Runnable example](../examples/compare_pdz3_cript_coupling.py)
+
 [R22 cases](measurement_value.md) check the value of a second LacI measurement,
 the sensitivity of PKA nuclear co-clustering and a common assembly activity
 calibration. Commands, original data identities and preserved outputs appear

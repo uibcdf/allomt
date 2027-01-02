@@ -7,6 +7,12 @@ functional comparison, three reproducible user workflows and a qualified
 installed checkpoint. The additional LacI prior-only comparison informs
 the baselines for the next experiment.
 
+The [PDZ3–CRIPT tutorial](pdz3_cript_coupling.md) now supplies a separate
+published coupling panel for the route comparison. On the 22 eligible
+distal variants per peptide, the leading score is a contact or distance
+control at every declared cutoff. Preserve these controls when evaluating
+other methods or a matched multidomain context.
+
 [R22](measurement_value.md) tests when a second readout improves held-out loss.
 The R21 panel still loses against the same first readout. A separate LacI
 construct panel shows gains in some scenarios across three reserved dates.

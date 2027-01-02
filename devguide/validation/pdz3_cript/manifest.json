@@ -1,0 +1,82 @@
+{
+  "owner": "MolI/allomt#100",
+  "starting_commit": "e6a2b609a50c0f79e656ccf2dff52ca97508563a",
+  "frozen_forecast": "https://git.uibcdf.org/MolI/allomt/issues/100#issuecomment-24152",
+  "shared_root": "/fast_data_2/MolI/allomt/local_data",
+  "permission": {
+    "group": "moli-users",
+    "file_mode": "0660",
+    "directory_mode": "2770"
+  },
+  "review_trigger": "Provider change, verified template mapping revision, or qualification of another PDZ3 context",
+  "artifacts": [
+    {
+      "path": "references/pdz3-cript/1be9.cif",
+      "bytes": 151496,
+      "sha256": "70efbab006a296cc9dd71cbf5f502687f903e534361f2fd6a21b339580664ed1",
+      "source": "https://files.rcsb.org/download/1BE9.cif"
+    },
+    {
+      "path": "references/pdz3-cript/pnas.2007201117.sd01.xlsx",
+      "bytes": 72972,
+      "sha256": "2588a195a9a8064ede1b14920f5e71548527fd6953c1ea817484b488ed708132",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7533695.1/pnas.2007201117.sd01.xlsx"
+    },
+    {
+      "path": "replays/pdz3-cript/issue-100/forecast.json",
+      "bytes": 196038,
+      "sha256": "6c41f21ea41f5a75755d94df7c612dfdc779639489adced171473f2060d18635"
+    },
+    {
+      "path": "replays/pdz3-cript/issue-100/forecast.bib",
+      "bytes": 2459,
+      "sha256": "803790753ebf6827925751bf4721fe33f4a6430e85e223d20ff50af8af1c9f85"
+    },
+    {
+      "path": "replays/pdz3-cript/issue-100/evaluation.json",
+      "bytes": 44255,
+      "sha256": "1e886ee4a4eb48144d04cb507bf41eaa3926eb8d00254d32fcca5af4c28630d9"
+    },
+    {
+      "path": "replays/pdz3-cript/issue-100/evaluation.bib",
+      "bytes": 616,
+      "sha256": "121a245d500287b0f89f7d388309f2b6f18da80dea84bca3e54ab43cc6f93f16"
+    }
+  ],
+  "environment": {
+    "profile": "MolI_dev@3.14",
+    "python": "3.14.10",
+    "molsysmt": "0.25.0+238.ga76597dd3",
+    "elastnetmt": "0.3.1",
+    "pyunitwizard": "0.29.8+1.g0185077",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "ackredit": "0.12.2+24.gab80cbb",
+    "pytest-receptor": "1.2.2",
+    "native_threads": 1,
+    "niceness": 17,
+    "address_space_bytes": 4294967296,
+    "deadline_seconds": 60
+  },
+  "checks": {
+    "frozen_forecast_replay": "byte-identical",
+    "cycle_evaluation_replay": "byte-identical",
+    "complete_reconstructed_cycles": 63,
+    "eligible_per_peptide_at_all_cutoffs": 22,
+    "predict_bibliography": "1BE9, GNM, weighted paths, current flow, resistance distance and executing providers; workbook study absent",
+    "evaluation_bibliography": "Laursen cycles, Spearman and SciPy; structure and flow method absent",
+    "targeted_tests": "PASS exit=0 | 48 passed | 2.50s",
+    "test_modules": [
+      "tests/test_pdz3_cript_coupling.py",
+      "tests/test_pdz3_partner.py",
+      "tests/test_communication_flow.py",
+      "tests/test_communication.py",
+      "tests/test_reporting_protocol.py"
+    ],
+    "source_sha256": {
+      "examples/compare_pdz3_cript_coupling.py": "2992c012863be2a6a0c014e9d6823b2daa10150d44873173e269ecdb37aaba4b",
+      "tests/test_pdz3_cript_coupling.py": "70e3c12ca1ac88e232861f1603dc69be5f94dd0778975a3234714bfccb8b9ca2"
+    }
+  }
+}
