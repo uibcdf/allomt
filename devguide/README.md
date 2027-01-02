@@ -1,18 +1,19 @@
 # AlloMT developer guide
 
-Start with the [project audit after R22](PROJECT_AUDIT.md) for current evidence,
-delivery readiness and the proposed work order. The [December capability
-audit](CAPABILITY_AUDIT.md) maps the 23 objectives and reproducible defects.
-The [earlier method
-audit](METHOD_AUDIT.md), [simulation budget](simulation_budget.md) and
-[current roadmap](ROADMAP.md#current-scientific-priorities) explain the
-shift to independent tests of different mechanisms.
+**[Resume from the development checkpoint](CHECKPOINT.md#pause-on-2-january-2027)**
+for the tested source, completed cases, open evidence gates and shared
+data. The [offline restart check](CHECKPOINT.md#offline-restart-check)
+uses the checkout to replay current cooperativity and kinetic controls.
+Start with [three first-use workflows](getting_started_cases.md) or
+find an operation in the [capability catalogue](CAPABILITIES.md) and a
+worked case in the [Cookbook](COOKBOOK.md).
 
-**[Resume from the development checkpoint](CHECKPOINT.md)** for the
-tested source, study conclusions and open work. The [offline check](CHECKPOINT.md#offline-restart-check)
-reproduces the response panel using only Python and the checkout.
-Use [implemented capabilities](CAPABILITIES.md) to find a public operation
-and [sample cases](COOKBOOK.md) for runnable examples and evidence.
+The [roadmap](ROADMAP.md#current-scientific-priorities) covers the scientific
+programme. The [R22 project audit](PROJECT_AUDIT.md) and the
+[December capability audit](CAPABILITY_AUDIT.md) preserve the evidence
+and objective gaps as assessed at their respective revisions.
+The [method audit](METHOD_AUDIT.md) and [simulation budget](simulation_budget.md)
+describe the shift toward testing different mechanisms with independent data.
 
 The [interface recovery guide](interface_site_recovery.md) shows
 how to require a pocket to cover every subunit and compare the result

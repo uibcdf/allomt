@@ -2,6 +2,11 @@
 
 ## Current scientific priorities
 
+For the paused state and the first action for each open evidence gate,
+start with the [January 2 checkpoint](CHECKPOINT.md#resume-priorities).
+The staged priorities below preserve the scientific programme across
+methods, systems and design applications.
+
 The [project audit after R22](PROJECT_AUDIT.md) recommends a frozen independent
 functional comparison, three reproducible user workflows and a qualified
 installed checkpoint. The additional LacI prior-only comparison informs

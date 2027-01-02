@@ -1,5 +1,56 @@
 # AlloMT development checkpoint
 
+## Pause on 2 January 2027
+
+The scientific baseline is
+[`38038d8`](https://git.uibcdf.org/MolI/allomt/src/commit/38038d8a907016b7fee7ddee9062e9cfbdc164e6)
+on Forgejo `origin/main`. This pause checkpoint updates documentation and
+records retained evidence. The source has **119 catalogued public
+functions**. The latest kinetic block passed **86 focused tests** in the
+shared Python 3.14 development profile. The pause checks have their own
+[receipt](validation/pause_checkpoint_20270102.json).
+
+Start with the [offline restart check](#offline-restart-check),
+[three first-use cases](getting_started_cases.md), and the
+[Cookbook](COOKBOOK.md). Use the [roadmap](ROADMAP.md) for longer-term
+questions, the [R22 audit](PROJECT_AUDIT.md) for the earlier baseline, and
+the [issue queues](#resume-priorities) for open work.
+
+| Completed work | Result to carry forward | Evidence |
+| --- | --- | --- |
+| PDZ3–CRIPT route comparison, #100 | Proximity or unit-contact controls lead at all three cutoffs on the 22 matched distal positions per perturbation. Preserve the exact template and assay mismatch when reusing these results. | [Tutorial](pdz3_cript_coupling.md) · [Receipt](validation/pdz3_cript/manifest.json) |
+| CAP–cAMP dynamic allostery, #101 | The reported 100-fold stepwise Kd ratio corresponds to a 25-fold intrinsic weakening under the equivalent-site model. Unequal independent sites can reproduce the occupancy curve. NMR distinguishes changes in fast and slow motion. | [Tutorial](cap_camp_cooperativity.md) · [Receipt](validation/cap_camp/manifest.json) |
+| Finite ligand and matched binding energetics, #102 | Ligand depletion changes the modeled CAP populations. The two CRIPT assays have a positive entropy penalty and the KKETAV truncation has the opposite entropy sign at the published point estimates. Keep conditions distinct and use the published phosphorylation sign correction. | [Tutorial](cooperativity_energetics.md) · [Receipt](validation/cooperativity_energetics/manifest.json) |
+| Binding kinetics and measurement timing, #103 | All 63 complete PDZ3 kinetic cycles reproduce the worksheet coupling. Rate contributions oppose at the points of 22 cycles and none resolves both bounds beyond the declared margin. The M2 results challenge an off-rate-only affinity rule. Calorimetry for PSG was at a different temperature from the phase measurements. | [Tutorial](binding_kinetic_evidence.md) · [Receipt](validation/binding_kinetic_evidence/manifest.json) |
+
+### Resume priorities
+
+| Work | Evidence needed to advance |
+| --- | --- |
+| Kinetic prediction and time-resolved choice | Receive on/off rates, an independently measured equilibrium Kd and time-resolved replicates for the same construct, ligand, buffer and temperature. Freeze a delay and comparator before scoring withheld traces. Treat the 5 s delay from the tutorial as a constructed result. [Kinetic measurement case](binding_kinetic_evidence.md#choose-a-time-resolved-measurement) |
+| Functional prediction and measurement value | Reuse the date-pairing and prior-only or best-single baselines. Seek a fresh functional endpoint with matched controls and independent blocks. Previously evaluated LacI and route outcomes remain controls. [R22 evidence](measurement_value.md) · [Audit priorities](PROJECT_AUDIT.md#recommended-work-order) |
+| Distinguish mechanisms using other observables | Receive replicate NMR shifts and matched activity for PKA, composition and absolute activity for the same assembly preparation, or eligible independent disorder traces for CARDS. Choose the case with usable inputs and a comparison that can separate the hypotheses. [Empirical input gates](nmr_functional_validation.md#remaining-gates) · [Assembly and NMR follow-ups](measurement_value.md) |
+| Native molecular providers | LandscapeMT `3a2d0341dc41` remains at the unreceived native-import revision. The reviewed TopoMT revision `15d50d7d070c` expanded a separate benchmark. Resume on an executable landscape build or a change relevant to the PFK fpocket handoff. [AlloMT #88](pending_proposals/landscape_linkage_receiving.md) · [LandscapeMT #7](https://git.uibcdf.org/MolI/landscapemt/issues/7) · [TopoMT #206](https://git.uibcdf.org/MolI/topomt/issues/206) |
+| Installed package and shared resources | A clean installation, the complete suite and hosted execution still have separate gates. The shared profile imports the editable checkout. A heavy manual run requires the site's admitted turn. [Admission](ADMISSION.md#kinetic-source-and-pause-checkpoint-2027-01-02) · [Forgejo CI](https://git.uibcdf.org/MolI/MolI-git/issues/9) · [Slurm and GPU](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/20) |
+
+Forgejo listed 13 open AlloMT issues at this checkpoint. Use the
+[proposal index](pending_proposals/README.md), [bug index](pending_bugs/README.md)
+and [live tracker](https://git.uibcdf.org/MolI/allomt/issues) when resuming.
+The local bug queue is empty. Completed kinetic and cooperativity
+records are in the [archive](archive/README.md).
+
+### Shared files and local workspace
+
+The retained non-Git material is under
+`/fast_data_2/MolI/allomt/local_data/`. Verified **193** entries in the
+historical SHA-256 ledger and **75** entries from seven case manifests.
+The pause receipt records the shared paths and checksums for the
+workspace closeout. The checkout keeps source and compact fixtures.
+Use the [shared data guide](shared_development_data.md) when accessing this
+material from another clone.
+
+## Earlier scientific checkpoints
+
 **2027-01-01 · [R22 second-readout value and bounded activity](measurement_value.md).**
 Four public operations and a planning threshold support date-block loss
 comparisons, dependence and nuclear cutoff sensitivity, and bounded absolute
@@ -354,6 +405,9 @@ Compare the [pending proposals](pending_proposals/README.md) and
 
 ## Resume with a concrete study
 
+Use the [pause priorities](#resume-priorities) to select the next increment.
+The rows below preserve the specific entry points for earlier studies.
+
 | Work and status | First action | Decision to record |
 | --- | --- | --- |
 | [#55 · Analytical controls complete](ensemble_linkage.md) | Run the [optional check](ensemble_linkage.md#landscapemt-handoff) with a built LandscapeMT. | Verify mapped and unassigned samples before testing joint uncertainty on an analytical landscape. |
@@ -395,10 +449,11 @@ minimum gain and method for estimating uncertainty remain open.
 
 ## What changed since December 5
 
-The [capability guide](CAPABILITIES.md) maps 67 public functions to their
-inputs and outputs. The [cookbook](COOKBOOK.md) covers 70 runnable examples.
-Start with the [component boundaries](COMPONENT_RESPONSIBILITIES.md) when a
-case needs structural, binding or state data from another package.
+The [capability guide](CAPABILITIES.md) and [cookbook](COOKBOOK.md) contain
+the maintained inventory. The table below records selected follow-ups
+to the December 5 baseline. Use the
+[component boundaries](COMPONENT_RESPONSIBILITIES.md) when a case needs
+structural, binding or state data from another package.
 
 | Evidence | What to carry forward |
 | --- | --- |
@@ -415,7 +470,55 @@ general predictor, a molecular mechanism or a confidence level for the gain.
 
 ## Offline restart check
 
-Run from the repository root in Bash with Python 3.14. The check uses
+Run from the repository root in Bash with Python 3.14. The current
+check uses the checkout and the standard library. It verifies the
+CAP ratio, the PDZ3 entropy sign control, the reported M2 count and the
+kinetic planner's choice. Set `ALLOMT_MILESTONE_DATA` to the
+[shared root](shared_development_data.md#shared-data-root-on-ixtlilton)
+to replay the pinned PDZ3 workbook as well.
+
+```bash
+PYTHONPATH=src python -B -S - <<'PY'
+import json
+import math
+import os
+import subprocess
+import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+with TemporaryDirectory() as work:
+    def replay(script, *inputs):
+        path = Path(work) / f"{script}.json"
+        subprocess.run(
+            [sys.executable, "-B", "-S", f"examples/{script}.py", *inputs,
+             "--output", str(path)],
+            check=True,
+        )
+        return json.loads(path.read_bytes())
+
+    binding = replay("replay_cooperativity_and_energetics")
+    assert math.isclose(binding["cap"]["sequential_coupling"]["association_factor"], 0.04)
+    ptyr = binding["pdz3"]["tyr397_phosphorylation_cript_7mer"]
+    assert ptyr["contrast"]["point_closure_within_tolerance"] == [True, True]
+    assert ptyr["reversed_entropy_sign_control"]["point_closure_within_tolerance"] == [False, False]
+    kinetics = replay("replay_binding_kinetic_controls")
+    assert kinetics["m2"]["contradiction_count"] == 14
+    assert kinetics["measurement_choice"]["plan"]["selected_measurement_id"] == "washout_5s"
+    print("CAP, PDZ3 energetics and kinetic controls OK")
+
+    shared = os.environ.get("ALLOMT_MILESTONE_DATA")
+    if shared:
+        workbook = Path(shared) / "references/pdz3-cript/pnas.2007201117.sd01.xlsx"
+        cycles = replay("replay_pdz3_kinetic_cycles", str(workbook))
+        assert [cycles["summary"][probe]["complete"] for probe in ("P-3", "P-2")] == [32, 31]
+        print("PDZ3 kinetic cycles OK")
+PY
+```
+
+### Historical response-transfer replay
+
+This check uses
 the checkout's `src` and the versioned summaries. It disables site packages,
 writes reports to a temporary directory and checks the [recorded hashes](validation/response_transfer_panel_execution.json).
 Expect `forecast OK` and `scored OK`.
@@ -443,14 +546,17 @@ with TemporaryDirectory() as work:
 PY
 ```
 
-For development checks, use the [development environment](../README.md#development).
-On Ixtlilton the local runs used Linux x86-64, `MolI_dev@3.14` and Python 3.14.10.
+### Bounded development checks
+
+Use the [development environment](../README.md#development). The
+Ixtlilton checks use Linux x86-64, `MolI_dev@3.14` and Python 3.14.10.
+The site coordinates the complete suite separately.
 
 ```bash
-python devtools/devguide_index.py --check
-ruff check .
-ruff format --check .
-python -m pytest --receptor=llm
+python -B devtools/devguide_index.py --check
+ruff check --no-cache .
+ruff format --check --no-cache .
+python -B -m pytest --receptor=llm -p no:cacheprovider tests/test_reporting_protocol.py
 ```
 
 The earlier ordinary run at `a2af8ce` passed 407 tests and skipped the [3LKF integration test](../tests/test_elastnetmt_3lkf_handoff.py).

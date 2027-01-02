@@ -69,6 +69,13 @@ The [stiffness control](trace_control.md#reproduction) uses those same
 structures and adds only [compact norms and variances](validation/trace_control_norms.json)
 in Git.
 
+The [January 2 pause receipt](validation/pause_checkpoint_20270102.json)
+records the verification of the historical ledger and seven later
+case manifests. The clone closeout preserves the redundant packaging
+metadata and cached receptor summary in
+`replays/pause-checkpoints/2027-01-02/`. Review that snapshot when the
+shared development installation is refreshed.
+
 The owning protocols and receipts in [validation/](validation/) provide the
 input identities and expected hashes. Use the shared structures with existing
 example arguments. Set the shell variable to a local copy of the required inputs

@@ -8,7 +8,7 @@ R03 independently verified that commit and the current registry. The official po
 generator now succeeds with published `policy-v1.6.0`; its exact automatic caller
 and identity badges are integrated without replacing the existing source.
 [AlloMT #1](https://git.uibcdf.org/MolI/allomt/issues/1) tracks the
-remaining checks. See the [January 1 status](#project-audit-check-2027-01-01)
+remaining checks. See the [January 2 status](#kinetic-source-and-pause-checkpoint-2027-01-02)
 for the latest hosted observations on the scientific source.
 
 The earlier source-candidate observations below retain their original scope.
@@ -185,3 +185,19 @@ records three worked examples executed with the shared development
 profile outside the checkout. The interpreter still imports the editable
 source, as identified by the isolated smoke. Clean installation and
 complete-suite qualification remain open under [AlloMT #1](https://git.uibcdf.org/MolI/allomt/issues/1).
+
+### Kinetic source and pause checkpoint, 2027-01-02
+
+For the [kinetic scientific source](https://git.uibcdf.org/MolI/allomt/src/commit/38038d8a907016b7fee7ddee9062e9cfbdc164e6),
+Forgejo reported [CI #299](https://git.uibcdf.org/MolI/allomt/actions/runs/299)
+waiting and [policy #300](https://git.uibcdf.org/MolI/allomt/actions/runs/300)
+failed. Both had placeholder start and stop times. The
+[kinetic run receipt](validation/binding_kinetic_evidence/manifest.json)
+contains the 86 focused source tests and reproduced cases.
+
+The [pause receipt](validation/pause_checkpoint_20270102.json) records
+bounded restart checks and preserved files. The shared interpreter
+still uses editable source, with installation metadata in the shared
+environment. Clean installed qualification, the complete suite and a
+verified hosted execution remain open under
+[AlloMT #1](https://git.uibcdf.org/MolI/allomt/issues/1).
