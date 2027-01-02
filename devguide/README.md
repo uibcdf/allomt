@@ -1,7 +1,9 @@
 # AlloMT developer guide
 
-Start with the [capability audit](CAPABILITY_AUDIT.md) for the 23 objectives,
-reproducible defects and proposed next experiments. The [earlier method
+Start with the [project audit after R22](PROJECT_AUDIT.md) for current evidence,
+delivery readiness and the proposed work order. The [December capability
+audit](CAPABILITY_AUDIT.md) maps the 23 objectives and reproducible defects.
+The [earlier method
 audit](METHOD_AUDIT.md), [simulation budget](simulation_budget.md) and
 [current roadmap](ROADMAP.md#current-scientific-priorities) explain the
 shift to independent tests of different mechanisms.

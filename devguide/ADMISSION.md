@@ -8,7 +8,7 @@ R03 independently verified that commit and the current registry. The official po
 generator now succeeds with published `policy-v1.6.0`; its exact automatic caller
 and identity badges are integrated without replacing the existing source.
 [AlloMT #1](https://git.uibcdf.org/MolI/allomt/issues/1) tracks the
-remaining checks. See the [December 26 status](#post-pilot-check-2026-12-26)
+remaining checks. See the [January 1 status](#project-audit-check-2027-01-01)
 for the latest hosted observations on the scientific source.
 
 The earlier source-candidate observations below retain their original scope.
@@ -166,3 +166,14 @@ The December 14 observation of waiting CI was an earlier state.
 The [local verification](archive/post_pilot_checkpoint.md) covers the
 development environment. Hosted execution and the remaining member
 checks stay open under [AlloMT #1](https://git.uibcdf.org/MolI/allomt/issues/1).
+
+### Project audit check, 2027-01-01
+
+For the [R22 scientific source](https://git.uibcdf.org/MolI/allomt/src/commit/3e198ab3fe79eef2200be69ec2f7d9307242d555),
+Forgejo reported [CI #289](https://git.uibcdf.org/MolI/allomt/actions/runs/289)
+waiting and [policy #290](https://git.uibcdf.org/MolI/allomt/actions/runs/290)
+failed with no recorded start. The shared profile executed the audit's
+focused tests from source. The installed smoke rejected the checkout path
+in that profile, so exact-revision installed qualification remains open
+under [AlloMT #1](https://git.uibcdf.org/MolI/allomt/issues/1).
+[Audit execution scope](PROJECT_AUDIT.md#software-and-reproducibility)

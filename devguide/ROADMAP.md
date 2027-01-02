@@ -2,6 +2,11 @@
 
 ## Current scientific priorities
 
+The [project audit after R22](PROJECT_AUDIT.md) recommends a frozen independent
+functional comparison, three reproducible user workflows and a qualified
+installed checkpoint. The additional LacI prior-only comparison informs
+the baselines for the next experiment.
+
 [R22](measurement_value.md) tests when a second readout improves held-out loss.
 The R21 panel still loses against the same first readout. A separate LacI
 construct panel shows gains in some scenarios across three reserved dates.
