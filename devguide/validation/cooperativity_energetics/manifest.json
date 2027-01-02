@@ -1,0 +1,93 @@
+{
+  "owner": "MolI/allomt#102",
+  "starting_commit": "1a8f6bf7cdb016e749405225939a6a45bac824ce",
+  "shared_root": "/fast_data_2/MolI/allomt/local_data",
+  "review_trigger": "Received provider build, admitted clean installation, new matched occupancy measurements, or replicated PDZ3 energetic data.",
+  "artifacts": [
+    {
+      "path": "replays/cooperativity-energetics/issue-102/standalone.json",
+      "bytes": 51067,
+      "sha256": "650b9505914d706480a2e7043f01a239078ed4773b407848cdc22674ea63147e"
+    },
+    {
+      "path": "replays/cooperativity-energetics/issue-102/credited.json",
+      "bytes": 85488,
+      "sha256": "c557e99f6edc662b7f3d3acf8210f7fd0977133e24f3b8fce490af5f06a3ea74"
+    },
+    {
+      "path": "replays/cooperativity-energetics/issue-102/credited.bib",
+      "bytes": 2100,
+      "sha256": "8fde7383c51aa5fc17dad43d8947ed54fb1d8d9b0a457f17f19caf6d78d04e4b"
+    },
+    {
+      "path": "replays/cooperativity-energetics/issue-102/paired-functional.json",
+      "bytes": 39882,
+      "sha256": "4386bd27b614e108370d99f2795d3b189f8d6200bd3214071d47939590e500ea"
+    },
+    {
+      "path": "replays/cooperativity-energetics/issue-102/route-controls.txt",
+      "bytes": 279,
+      "sha256": "6d2e3be2397cf2d2d076a47fc401a12c40a9b98a891bbb5b63c8b435e0825534"
+    },
+    {
+      "path": "replays/cooperativity-energetics/issue-102/route-controls.bib",
+      "bytes": 895,
+      "sha256": "15e1c429ff3b26147e75c512766c17a73ff4a23e374ff15c3eb4cb4c2b6b7e06"
+    },
+    {
+      "path": "replays/cooperativity-energetics/issue-102/experiment-choice.json",
+      "bytes": 4852,
+      "sha256": "aba2559db8f314d72a50ed5750e865fb08dc2aeb37ba6f6dd4ef3d7953acbdad"
+    },
+    {
+      "path": "replays/cooperativity-energetics/issue-102/experiment-choice.bib",
+      "bytes": 300,
+      "sha256": "b9fb02b871ba74be21c53e302e3e5021b22d604cf0b7ea05bbd487d4259c9035"
+    },
+    {
+      "path": "replays/cooperativity-energetics/issue-102/providers.json",
+      "bytes": 5347,
+      "sha256": "47b3aa80cd337359fd1ba69e7768a81632b46d3e172cf508b5988bb0d8db0260"
+    },
+    {
+      "path": "replays/cooperativity-energetics/issue-102/tests.txt",
+      "bytes": 34,
+      "sha256": "6cfa4f65ee4a996696c48b701492e71a470e87fa12a2215db14cf72933f7fe1b"
+    },
+    {
+      "path": "references/pdz3-energetics/kketav-plos-source.xml",
+      "bytes": 107365,
+      "sha256": "352ef513d7daebfdd582dfd61fa4c617234ec86b20d119c517beb87ac5d5f22a",
+      "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0090030&type=manuscript"
+    }
+  ],
+  "environment": {
+    "profile": "MolI_dev@3.14",
+    "python": "3.14.10",
+    "ackredit": "0.12.2+24.gab80cbb",
+    "pytest-receptor": "1.2.2",
+    "numpy": "2.5.5",
+    "networkx": "3.7",
+    "scipy": "1.18.1",
+    "native_threads": 1,
+    "niceness": 17,
+    "address_space_bytes": 4294967296,
+    "deadline_seconds": 60
+  },
+  "checks": {
+    "targeted_tests": "PASS exit=0 | 100 passed | 3.40s",
+    "source_and_credit_replay": "Standalone -S and credited scientific payloads agree; repeated credited JSON and BibTeX match byte for byte.",
+    "public_functions_catalogued": 115,
+    "first_use_outside_checkout": "NTSR1 paired assay with SciPy, graph and same-frame controls with NetworkX, and the experiment-choice case in standard library mode. Route and choice bibliographies also executed.",
+    "installed_smoke": "python -I from scratch rejected editable source path. A clean wheel and the complete suite require the existing owner admission.",
+    "provider_receiving": "Scanned exact Forgejo main and owner issues. LandscapeMT unchanged. Two newest TopoMT revisions expand a separate benchmark. No relevant provider rerun was triggered.",
+    "source_sha256": {
+      "src/allomt/homotropic_cooperativity.py": "66ae7f1ee39b6d0321a7d5702e92198d1ebb292175cf720d8d3bdcbcea4df007",
+      "src/allomt/binding_energetics.py": "c90394b517bde3c97ee1c051f06d947984813d054ffd1e29be7b7aa5a153d469",
+      "src/allomt/__init__.py": "6b9d641a0316f0fb45a76410d20fc284b35899a9e39fa07f3b54d102a562d563",
+      "examples/replay_cooperativity_and_energetics.py": "efd78f6b8624486de826ea1d3c7c1b047de320a00f0b75aa0b95f44584ac3bb3",
+      "tests/test_cooperativity_and_energetics.py": "de5c13cc5122675d7673ac82a8cbd5132eee8b416977f7ab1dddc8e1978e23c7",
+      "devguide/validation/cooperativity_energetics/pdz3_itc.json": "73deb6ca5a62b0d57601dadcf8145196f4a55032a247588118968a02db0c5d63"
+    }
+  }
+}

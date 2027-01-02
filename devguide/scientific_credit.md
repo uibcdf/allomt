@@ -200,6 +200,15 @@ to export both references. The offline JSON groups original method
 records by reference set and recording status, retaining one example
 and the comparison count for each group.
 
+## Homotropic binding and energetic contrasts
+
+The [CAP and PDZ3 replay](cooperativity_energetics.md#reproduce-the-comparisons)
+credits Adair for the evaluated occupancy polynomial and the linkage
+reference for matched affinity ratios. Unresolved population odds carry
+no criterion credit. The replay separately earns the studies that supplied
+the CAP and PDZ3 observations and the source of the phosphorylation
+entropy sign correction.
+
 ## CARDS method credit
 
 [CARDS](cards.md) credits [Singh and Bowman (2017)](https://doi.org/10.1021/acs.jctc.6b01181)

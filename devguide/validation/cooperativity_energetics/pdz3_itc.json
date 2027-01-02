@@ -1,0 +1,42 @@
+{
+  "temperature_kelvin": 298.15,
+  "closure_tolerance_kcal_mol": 0.15,
+  "cases": {
+    "alpha3_truncation_cript_9mer": {
+      "source": "Petit et al. 2009 Table 1",
+      "data_doi": "10.1073/pnas.0904492106",
+      "ligand": "Ac-TKNYKQTSV-COOH",
+      "buffer": "20 mM sodium phosphate, 50 mM NaCl, 1 mM EDTA, pH 6.8",
+      "conditions": ["PDZ3 303–402", "PDZ3 303–395"],
+      "reference_kd_h_entropy": [1.2, -9.70, 1.66],
+      "perturbed_kd_h_entropy": [25.7, -10.27, 4.00],
+      "reference_printed_errors": [0.1, 0.12, 0.06],
+      "perturbed_printed_errors": [3.6, 0.68, 0.59]
+    },
+    "tyr397_phosphorylation_cript_7mer": {
+      "source": "Zhang et al. 2011 Table 1, with entropy signs as corrected by Lee 2015 Table 1",
+      "data_doi": "10.1074/jbc.M111.272583",
+      "correction_doi": "10.1007/s12551-015-0169-3",
+      "ligand": "Ac-NYKQTSV-COOH",
+      "buffer": "20 mM sodium phosphate, 50 mM NaCl, 1 mM EDTA, pH 6.8",
+      "conditions": ["PDZ3 303–402", "PDZ3 303–402 pTyr397"],
+      "reference_kd_h_entropy": [3.60, -8.57, 1.16],
+      "perturbed_kd_h_entropy": [14.0, -8.80, 2.18],
+      "reference_printed_errors": [0.28, 0.31, 0.26],
+      "perturbed_printed_errors": [0.5, 0.29, 0.31]
+    },
+    "alpha3_truncation_kketav": {
+      "source": "Murciano-Calles et al. 2014, Table 1, rows with footnote b",
+      "data_doi": "10.1371/journal.pone.0090030",
+      "ligand": "KKETAV",
+      "buffer": "50 mM potassium phosphate, pH 7.5",
+      "conditions": ["PDZ3 WT", "PDZ3 Δ10ct"],
+      "reference_kd_h_entropy": [1.5, -9.8, 1.8],
+      "perturbed_kd_h_entropy": [3.6, -8.8, 1.4],
+      "reference_printed_errors": null,
+      "perturbed_printed_errors": null
+    }
+  },
+  "row_units": ["micromolar", "kcal/mol", "kcal/mol"],
+  "errors_use": "Point plus/minus printed errors is an enclosing sensitivity box for the supplied calculation, not a confidence interval. Study-wide variability descriptions are not per-row bounds."
+}

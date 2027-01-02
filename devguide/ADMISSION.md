@@ -177,3 +177,11 @@ focused tests from source. The installed smoke rejected the checkout path
 in that profile, so exact-revision installed qualification remains open
 under [AlloMT #1](https://git.uibcdf.org/MolI/allomt/issues/1).
 [Audit execution scope](PROJECT_AUDIT.md#software-and-reproducibility)
+
+### Cookbook workflow checkpoint, 2027-01-01
+
+The [cooperativity and energetics receipt](validation/cooperativity_energetics/manifest.json)
+records three worked examples executed with the shared development
+profile outside the checkout. The interpreter still imports the editable
+source, as identified by the isolated smoke. Clean installation and
+complete-suite qualification remain open under [AlloMT #1](https://git.uibcdf.org/MolI/allomt/issues/1).

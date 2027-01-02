@@ -7,6 +7,13 @@ functional comparison, three reproducible user workflows and a qualified
 installed checkpoint. The additional LacI prior-only comparison informs
 the baselines for the next experiment.
 
+The [ten cooperativity and energetics milestones](cooperativity_energetics.md)
+now include finite-exposure populations, inversion of resolved occupancies,
+corrected PDZ3 entropy signs and a competing KKETAV context. The
+[first-use tutorials](getting_started_cases.md) run three portable
+workflows in the shared profile. Exact installed qualification and
+provider receiving remain tracked.
+
 The [CAP–cAMP tutorial](cap_camp_cooperativity.md) adds a measured
 homotropic cooperativity case. It distinguishes stepwise dissociation
 constants from intrinsic coupling and compares reported calorimetric

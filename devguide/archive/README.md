@@ -4,7 +4,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 
 <!-- generated: devguide_index -->
 
-### Resolved (85)
+### Resolved (86)
 
 - [`a2a_minigs.md`](a2a_minigs.md) — [#45](https://git.uibcdf.org/MolI/allomt/issues/45) — Test a remote agonist site after adding mobile mini-Gs to two A2A receptor copies. *(resolved, reproduced)*
 - [`allosteric_dose_selectivity.md`](allosteric_dose_selectivity.md) — [#10](https://github.com/uibcdf/allomt/issues/10) — Select tested modulator concentrations against target and comparator receptor objectives. *(resolved, reproduced)*
@@ -27,6 +27,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`conformational_populations.md`](conformational_populations.md) — [#6](https://github.com/uibcdf/allomt/issues/6) — Compare supplied conformational populations and connect compatible design evidence. *(resolved, reproduced)*
 - [`conformer_stiffness.md`](conformer_stiffness.md) — [#69](https://git.uibcdf.org/MolI/allomt/issues/69) — Test local spring perturbations across saved villin, Trp-cage and PDZ2 conformations. *(resolved, reproduced)*
 - [`contact_correlation_type.md`](contact_correlation_type.md) — [#81](https://git.uibcdf.org/MolI/allomt/issues/81) — Contact masks and numeric strings can become perfect path correlations. *(resolved, reproduced)*
+- [`cooperativity_energetics_milestones.md`](cooperativity_energetics_milestones.md) — [#102](https://git.uibcdf.org/MolI/allomt/issues/102) — Qualify dimer cooperativity, matched energetic contrasts and three portable entry workflows. *(resolved, reproduced)*
 - [`cycle_closure_scale.md`](cycle_closure_scale.md) — [#78](https://git.uibcdf.org/MolI/allomt/issues/78) — Exactly equivalent Kd ratios can fail reciprocal closure. *(resolved, reproduced)*
 - [`dhfr_route_evaluation.md`](dhfr_route_evaluation.md) — [#85](https://git.uibcdf.org/MolI/allomt/issues/85) — Determine whether fixed DHFR communication nominees outperform the baselines on independent growth measurements. *(resolved, reproduced)*
 - [`dhfr_route_screen.md`](dhfr_route_screen.md) — [#84](https://git.uibcdf.org/MolI/allomt/issues/84) — Compare unlabeled contact-network scores for the light-regulated DHFR mutation panel. *(resolved, reproduced)*

@@ -76,6 +76,11 @@ from .assembly_shared_calibration import (
     TwoStateActivityConstraint,
     check_shared_two_state_calibration,
 )
+from .binding_energetics import (
+    BindingEnergeticsContrast,
+    BindingEnergeticsObservation,
+    compare_binding_energetics,
+)
 from .cards import (
     CardsAnalysis,
     CardsAssignment,
@@ -295,6 +300,15 @@ from .functional_selectivity import (
     FunctionalSelectivityDecision,
     FunctionalSelectivitySelection,
     select_functional_candidates_across_contexts,
+)
+from .homotropic_cooperativity import (
+    DimerCooperativity,
+    DimerOccupancy,
+    DimerPopulationCoupling,
+    StepwiseDimerBinding,
+    assess_dimer_cooperativity,
+    assess_dimer_population_coupling,
+    predict_dimer_occupancy,
 )
 from .joint_outcome_calibration import (
     CalibratedMeasurementPair,
@@ -628,6 +642,16 @@ from .violin_stiffness import (
 )
 
 __all__ = [
+    "BindingEnergeticsContrast",
+    "BindingEnergeticsObservation",
+    "DimerCooperativity",
+    "DimerOccupancy",
+    "DimerPopulationCoupling",
+    "StepwiseDimerBinding",
+    "assess_dimer_cooperativity",
+    "assess_dimer_population_coupling",
+    "predict_dimer_occupancy",
+    "compare_binding_energetics",
     "AssemblyActivityObservation",
     "TwoStateAbsoluteActivityFit",
     "TwoStateActivityRegion",

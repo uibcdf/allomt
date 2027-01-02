@@ -6,6 +6,12 @@ maps the workflows to the Python API. Start with the
 [offline restart check](CHECKPOINT.md#offline-restart-check) to verify the
 response panel before running examples that need shared structures.
 
+Start with [three first-use workflows](getting_started_cases.md) for
+paired function, route controls and experiment choice. The
+[cooperativity and energetics tutorial](cooperativity_energetics.md)
+then covers a mass-balanced CAP model, three PDZ3 calorimetric
+comparisons and the limits of transferring their thermodynamic signatures.
+
 The [CAP–cAMP tutorial](cap_camp_cooperativity.md) reproduces sequential
 binding thermodynamics, compares with equivalent independent sites, and
 shows what reported fast and slow NMR dynamics add to the interpretation.
