@@ -194,3 +194,57 @@ def assess_categorical_forecasts(
             (LOGARITHMIC_SCORE, "logarithmic loss in bits with exact zero support"),
         ),
     )
+
+
+@dataclass(frozen=True)
+class CategoricalOutcomeCoverage:
+    outcome: str
+    calibration_blocks: int
+    evaluated_blocks: int
+    mean_forecast_brier: float | None
+    mean_baseline_brier: float | None
+    mean_forecast_log_bits: float | None
+    mean_baseline_log_bits: float | None
+    forecast_zero_support: tuple[str, ...]
+    baseline_zero_support: tuple[str, ...]
+
+
+def summarize_categorical_outcome_coverage(assessment):
+    """Resolve score and calibration coverage for each declared observed category.
+
+    The input already carries scoring credit. Conditional category means
+    diagnose where scores came from. An empty category carries no mean,
+    while explicit zero-support blocks mark infinite category log loss.
+    """
+    if not isinstance(assessment, CategoricalForecastAssessment):
+        raise TypeError("supply a CategoricalForecastAssessment")
+    rows = []
+    for outcome, count in zip(
+        assessment.forecast.outcomes, assessment.forecast.counts, strict=True
+    ):
+        selected = tuple(row for row in assessment.rows if row.block.outcome == outcome)
+        forecast_zeros = tuple(
+            row.block.block_id for row in selected if row.forecast_log_bits is None
+        )
+        baseline_zeros = tuple(
+            row.block.block_id for row in selected if row.baseline_log_bits is None
+        )
+        n = len(selected)
+        rows.append(
+            CategoricalOutcomeCoverage(
+                outcome,
+                count,
+                n,
+                fsum(row.forecast_brier / n for row in selected) if n else None,
+                fsum(row.baseline_brier / n for row in selected) if n else None,
+                fsum(row.forecast_log_bits / n for row in selected)
+                if n and not forecast_zeros
+                else None,
+                fsum(row.baseline_log_bits / n for row in selected)
+                if n and not baseline_zeros
+                else None,
+                forecast_zeros,
+                baseline_zeros,
+            )
+        )
+    return tuple(rows)

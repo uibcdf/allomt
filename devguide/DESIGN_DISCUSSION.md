@@ -455,6 +455,17 @@ The measured LacI panel contains one category and the assembly control uses
 declared synthetic observations. These limits remain part of Q05/Q06/Q09/Q11.
 Provider receiving was refreshed under the existing issues.
 
+## R21 — Paired experimental evidence and shared calibration, 2027-01-01
+
+The researcher commissions ten more milestones with implementation where
+possible. [R21](paired_evidence.md) extends the R20 comparisons using
+two nuclear channels, three paired dose readouts and simultaneous assembly
+constraints. The assistant selected the narrower PKA and LacI test protocols
+and the two-state control. The second LacI dose worsens loss on the dated panel
+and the two nuclear partitions rarely agree on the same residue pairs.
+These outcomes leave model selection and functional interpretation open.
+Provider status was refreshed under the existing issues.
+
 ## Continuing the discussion
 
 For each later round, record its date, the researcher's new or corrected

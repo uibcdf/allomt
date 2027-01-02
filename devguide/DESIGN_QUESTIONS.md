@@ -268,6 +268,11 @@ likelihoods and population calibration remain open questions.
 
 ## Q12 — Accepted extensions and remaining coordination
 
+[R21](paired_evidence.md) informs Q05/Q06/Q09/Q11. Future decisions should
+identify which measurement pairs improve held-out observational predictions
+and which jointly constrain the same assembly model. Separate-nucleus
+concordance motivates matched independent functional evidence.
+
 [R20](evidence_calibration.md) adds evidence for Q05/Q06/Q09/Q11. It raises
 which controls span the full response category set, how to qualify assignment
 and sampling concordance across conditions, and what independent observations

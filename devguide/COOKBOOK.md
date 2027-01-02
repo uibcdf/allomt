@@ -6,6 +6,15 @@ maps the workflows to the Python API. Start with the
 [offline restart check](CHECKPOINT.md#offline-restart-check) to verify the
 response panel before running examples that need shared structures.
 
+[R21 cases](paired_evidence.md) compare independent NMR channels, calibrate
+paired dose likelihoods and test simultaneous assembly constraints. The
+[execution receipt](validation/paired_evidence/README.md) lists the fixed
+protocols, coverage, commands and retained evidence.
+
+- [Compare PKA proton and nitrogen cluster memberships](../examples/compare_pka_nuclear_clusters.py)
+- [Replay paired LacI measurements and held-out choice](../examples/compare_laci_paired_measurements.py)
+- [Compare joint and individual assembly compatibility](../examples/check_shared_assembly_calibration.py)
+
 [R20 cases](evidence_calibration.md) compare concordant PKA assignments across
 clustering criteria, verify forecasts on reserved LacI dates and challenge DHFR
 route and assembly models using explicit controls. Their

@@ -2,6 +2,15 @@
 
 ## Current scientific priorities
 
+[R21](paired_evidence.md) compares separate PKA nuclei and tests dependent
+probability forecasts on the paired LacI dose panel. A second readout adds
+expected information in the fitted plan but worsens observed construct loss
+in the reserved panel. The next experiment-choice test needs additional
+independent dates and useful coverage of each class. The shared assembly
+calibration check exposes incompatible matched contrasts and awaits a molecular
+case with common exposure and a sufficiently constrained reference. Reviewer
+receiving for PFK and LandscapeMT remains with their owners.
+
 [R20](evidence_calibration.md) verifies a provisional common PKA residue axis,
 adds complete-linkage and condition-deletion comparisons, verifies categorical
 forecasts on reserved LacI dates, and challenges route and assembly models with

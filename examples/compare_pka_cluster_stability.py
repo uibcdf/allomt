@@ -60,7 +60,8 @@ def concordant_core(wt, short, full):
     return shared, reasons
 
 
-def compare(directory):
+def receive_core(directory):
+    """Load the hash-verified R20 assignment axis without executing clustering."""
     manifest = json.loads(MANIFEST.read_text())
     panels = {}
     rejected = {}
@@ -76,6 +77,11 @@ def compare(directory):
     core, exclusions = concordant_core(
         *(panels[name] for name in ("C_1-350", "JC_18-404", "JC_1-404"))
     )
+    return manifest, core, exclusions, rejected
+
+
+def compare(directory):
+    manifest, core, exclusions, rejected = receive_core(directory)
     results = {}
     cluster_axes = []
     for position, name in ((1, "PKA-C"), (2, "PKA-JC")):

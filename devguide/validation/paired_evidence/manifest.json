@@ -1,0 +1,125 @@
+{
+  "owner": "MolI/allomt#98",
+  "starting_commit": "c77ded1e243b071b3899c20e59cabbf4ba37dbc1",
+  "checks": {
+    "targeted_scientific_tests": 99,
+    "r21_cases": 8,
+    "reporting_tests": 1,
+    "ruff": "passed",
+    "format": "passed",
+    "index": "passed",
+    "public_functions_in_catalogue": 107,
+    "standalone": "passed",
+    "pka_r20_regression": "matches retained numerical summaries",
+    "bibtex": "expected branches present and unrelated branches absent",
+    "local_markdown_links": 835,
+    "artifact_recovery": "scientific outputs byte-identical; timings and provider snapshot refreshed after detecting empty shared files",
+    "landscapemt_handoff": "failed before estimator on isolated 3a2d0341dc41 source"
+  },
+  "environment": {
+    "python": "3.14.10",
+    "profile": "MolI_dev@3.14",
+    "ackredit": "0.12.2+24.gab80cbb",
+    "ruff": "0.16.5",
+    "native_threads": 1,
+    "address_space_bytes": 4294967296,
+    "niceness": 17,
+    "deadline_seconds": 60,
+    "admission": "bounded source checks; no heavy-work turn"
+  },
+  "source_sha256": {
+    "examples/check_shared_assembly_calibration.py": "c2ecb80fdfee2ddd159f2f98fdf76625cde59629e189ff990ab5d894721d77ce",
+    "examples/compare_laci_paired_measurements.py": "b7f24ec5c52fa9d9dde768c6a38511d4330067f2fa424a6dc86823f16f9b4461",
+    "examples/compare_pka_cluster_stability.py": "024cfa915a414b0365d6726c70cdd73c37c3e7c71719c0a299520ead6afb3c64",
+    "examples/compare_pka_nuclear_clusters.py": "862a9f4a85b305369ccd8f0c807107332b595e24db29d31e4f64e11c5c196822",
+    "src/allomt/__init__.py": "b78ad7180b1f8253b6b778b886bc5960551e8c926769e6f165c047c242877b44",
+    "src/allomt/assembly_shared_calibration.py": "5ef5b2d5f2829b9784b3b5d11ee47739f22ce984d1155f6a2adc112389787186",
+    "src/allomt/categorical_forecasts.py": "c0062984eada990a6d5c6a7a721846b0b71d699973b1e7ad211758f447c9fd2f",
+    "src/allomt/joint_outcome_calibration.py": "02a77257bb133bfe8804c563ef440d76c58f4c7cc307c4ba7dd51c1d2b6cc55a",
+    "src/allomt/nmr_nuclear_concordance.py": "c95791550330a7fa3a4a50ddecdd888d0928bf77ab9cfb806f74559e04a4df72",
+    "tests/test_paired_evidence.py": "9a0d0bc5c48f976628d7318887eed3f80a9ba1225f73aec84cbdb5e7ddc3b857"
+  },
+  "input_identities": {
+    "pka": "../nmr_functional_validation/pka-inputs.json",
+    "laci": {
+      "shared_path": "references/independent_allostery/laci-compiled.csv",
+      "sha256": "69bb8960329ae7a40e36f61f7df931a68c417214a9519b18ba10682ae5d96aa9"
+    }
+  },
+  "shared_root": "/fast_data_2/MolI/allomt/local_data",
+  "artifacts": [
+    {
+      "path": "replays/paired-evidence/issue-98/pka.json",
+      "bytes": 8406239,
+      "sha256": "98f58c94742159db9b55b0c2b09a22cfe02135f2a3b2cc858f7a9ae523058ce1"
+    },
+    {
+      "path": "replays/paired-evidence/issue-98/pka.bib",
+      "bytes": 1363,
+      "sha256": "c81a06370a0f965eaf1a67cf9b5a00ec4debff824c5063dd1da440482acaedb2"
+    },
+    {
+      "path": "replays/paired-evidence/issue-98/laci.json",
+      "bytes": 283851,
+      "sha256": "5c0877cc1d2702f98575e7b0ae7a10d40e516e640e8b5a6970f1e495ff88b2f5"
+    },
+    {
+      "path": "replays/paired-evidence/issue-98/laci.bib",
+      "bytes": 1506,
+      "sha256": "59cd717b2a890524912e76cdc35c77dda8bd9667ca3752f457eb2ef69202dc30"
+    },
+    {
+      "path": "replays/paired-evidence/issue-98/assembly.json",
+      "bytes": 37958,
+      "sha256": "e12ca07fac25c52625a64769cd147a8167b8956011554f63ebf7d2dc378cbbde"
+    },
+    {
+      "path": "replays/paired-evidence/issue-98/pka-r20.json",
+      "bytes": 292872,
+      "sha256": "7604b0db8ed83bf0db86b36d553be9ff885f08441edfd7a61d8f73cbd0789733"
+    },
+    {
+      "path": "replays/paired-evidence/issue-98/suite-state.json",
+      "bytes": 2630,
+      "sha256": "dd6bb66188f621fef0a8f68c5aa3ce2019dabf8173abf9c4fcc40eb0ad3176dc",
+      "original_receipt_sha256": "8d2aee5c163778b52db69054c40b47d6fa2e72d1c3a4eff581fc7e0364122832"
+    },
+    {
+      "path": "replays/paired-evidence/issue-98/scientific-tests.txt",
+      "bytes": 33,
+      "sha256": "9e1fe5da6dcb2d3d5d3cda2330d52a65b75076168cec8e354551e93f7fe0e222",
+      "original_receipt_sha256": "b55a4f718818c97c26747381744ce8bf921117877490193dac4bd78be4f3bf85"
+    },
+    {
+      "path": "replays/paired-evidence/issue-98/reporting-tests.txt",
+      "bytes": 32,
+      "sha256": "ac117be7f292eeb0c15140052575d475b3b47ae129dddc92d9bc7787a98fd9fe",
+      "original_receipt_sha256": "b829846b24000d93f7456a92b65b5d423856f7564584cd65d56b5cdbcae529e3"
+    },
+    {
+      "path": "replays/paired-evidence/issue-98/ruff-check.txt",
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "path": "replays/paired-evidence/issue-98/ruff-format.txt",
+      "bytes": 28,
+      "sha256": "efa3241a42eb73a67d4ac57e2afa577cca182f64d538f3a78e0958198a117197"
+    },
+    {
+      "path": "replays/paired-evidence/issue-98/index.txt",
+      "bytes": 38,
+      "sha256": "3a525cb88e38e62b2cd78f962eec311aeb1797c9a439b3c7d832b95b00a8d5b5"
+    },
+    {
+      "path": "replays/paired-evidence/issue-98/standalone.txt",
+      "bytes": 55,
+      "sha256": "0c9e3caa5034d2971dbee6c3555f231b734c2a8ed9fe339b7bc286261a7ef92f"
+    },
+    {
+      "path": "replays/paired-evidence/issue-98/landscape-upstream-handoff.txt",
+      "bytes": 1041,
+      "sha256": "989e48b49b58553bc55cbd717c118209de0238806db86b0ddcb56a9c3acfe3fd"
+    }
+  ]
+}

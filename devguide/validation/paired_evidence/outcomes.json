@@ -1,0 +1,1176 @@
+{
+  "pka": {
+    "doi": "10.13020/7DB9-VD97",
+    "concordant_assignments": 117,
+    "analyses": {
+      "PKA-C": {
+        "eligible_by_channel": {
+          "proton": 116,
+          "nitrogen": 116,
+          "combined": 116
+        },
+        "largest_clusters": {
+          "proton": 9,
+          "nitrogen": 11,
+          "combined": 7
+        },
+        "fully_evaluable_pairs": 6670,
+        "common_nuclear_pairs": 14,
+        "combined_only_pairs": 189,
+        "nuclear_only_pairs": 6,
+        "combined_pairs_with_unresolved_channel": 0
+      },
+      "PKA-JC": {
+        "eligible_by_channel": {
+          "proton": 116,
+          "nitrogen": 116,
+          "combined": 116
+        },
+        "largest_clusters": {
+          "proton": 13,
+          "nitrogen": 12,
+          "combined": 8
+        },
+        "fully_evaluable_pairs": 6670,
+        "common_nuclear_pairs": 12,
+        "combined_only_pairs": 185,
+        "nuclear_only_pairs": 8,
+        "combined_pairs_with_unresolved_channel": 0
+      }
+    },
+    "r20_receive_regression": "matches retained numerical summaries"
+  },
+  "laci": {
+    "sha256": "69bb8960329ae7a40e36f61f7df931a68c417214a9519b18ba10682ae5d96aa9",
+    "dose_axis": [
+      0,
+      5,
+      25,
+      1000
+    ],
+    "margin": 0.02,
+    "date_split": "20180201",
+    "training_summary": {
+      "Q21A": 2,
+      "WT": 4,
+      "Y20I": 2
+    },
+    "reserved_summary": {
+      "Q21A": 6,
+      "WT": 17,
+      "Y20I": 4
+    },
+    "training_dates": 4,
+    "reserved_dates": 22,
+    "low_dose_observed_category_counts": {
+      "increased": 17,
+      "decreased": 2,
+      "within_margin": 8
+    },
+    "missing_dates": [],
+    "pair_scores": [
+      {
+        "construct": "WT",
+        "pair": [
+          5,
+          25
+        ],
+        "outcome_order": [
+          [
+            "decreased",
+            "decreased"
+          ],
+          [
+            "decreased",
+            "within_margin"
+          ],
+          [
+            "decreased",
+            "increased"
+          ],
+          [
+            "within_margin",
+            "decreased"
+          ],
+          [
+            "within_margin",
+            "within_margin"
+          ],
+          [
+            "within_margin",
+            "increased"
+          ],
+          [
+            "increased",
+            "decreased"
+          ],
+          [
+            "increased",
+            "within_margin"
+          ],
+          [
+            "increased",
+            "increased"
+          ]
+        ],
+        "observed_date_count": 17,
+        "joint_brier": 0.7518273581621999,
+        "product_brier": 0.7527170946807349,
+        "joint_log_bits": 2.607767673488216,
+        "product_log_bits": 2.4333185211098014,
+        "coverage": [
+          {
+            "outcome": "0",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "1",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "2",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 1
+          },
+          {
+            "outcome": "3",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "4",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "5",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 8
+          },
+          {
+            "outcome": "6",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "7",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "8",
+            "calibration_blocks": 4,
+            "evaluated_blocks": 8
+          }
+        ]
+      },
+      {
+        "construct": "Q21A",
+        "pair": [
+          5,
+          25
+        ],
+        "outcome_order": [
+          [
+            "decreased",
+            "decreased"
+          ],
+          [
+            "decreased",
+            "within_margin"
+          ],
+          [
+            "decreased",
+            "increased"
+          ],
+          [
+            "within_margin",
+            "decreased"
+          ],
+          [
+            "within_margin",
+            "within_margin"
+          ],
+          [
+            "within_margin",
+            "increased"
+          ],
+          [
+            "increased",
+            "decreased"
+          ],
+          [
+            "increased",
+            "within_margin"
+          ],
+          [
+            "increased",
+            "increased"
+          ]
+        ],
+        "observed_date_count": 6,
+        "joint_brier": 0.6556473829201102,
+        "product_brier": 0.7406142567675251,
+        "joint_log_bits": 2.1386295347030004,
+        "product_log_bits": 2.397834646527571,
+        "coverage": [
+          {
+            "outcome": "0",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "1",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "2",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 1
+          },
+          {
+            "outcome": "3",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "4",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "5",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "6",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "7",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "8",
+            "calibration_blocks": 2,
+            "evaluated_blocks": 5
+          }
+        ]
+      },
+      {
+        "construct": "Y20I",
+        "pair": [
+          5,
+          25
+        ],
+        "outcome_order": [
+          [
+            "decreased",
+            "decreased"
+          ],
+          [
+            "decreased",
+            "within_margin"
+          ],
+          [
+            "decreased",
+            "increased"
+          ],
+          [
+            "within_margin",
+            "decreased"
+          ],
+          [
+            "within_margin",
+            "within_margin"
+          ],
+          [
+            "within_margin",
+            "increased"
+          ],
+          [
+            "increased",
+            "decreased"
+          ],
+          [
+            "increased",
+            "within_margin"
+          ],
+          [
+            "increased",
+            "increased"
+          ]
+        ],
+        "observed_date_count": 4,
+        "joint_brier": 0.7603305785123966,
+        "product_brier": 0.7898367597841677,
+        "joint_log_bits": 2.4594316186372973,
+        "product_log_bits": 2.596935142387232,
+        "coverage": [
+          {
+            "outcome": "0",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "1",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "2",
+            "calibration_blocks": 1,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "3",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "4",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "5",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "6",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "7",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "8",
+            "calibration_blocks": 1,
+            "evaluated_blocks": 4
+          }
+        ]
+      },
+      {
+        "construct": "WT",
+        "pair": [
+          5,
+          1000
+        ],
+        "outcome_order": [
+          [
+            "decreased",
+            "decreased"
+          ],
+          [
+            "decreased",
+            "within_margin"
+          ],
+          [
+            "decreased",
+            "increased"
+          ],
+          [
+            "within_margin",
+            "decreased"
+          ],
+          [
+            "within_margin",
+            "within_margin"
+          ],
+          [
+            "within_margin",
+            "increased"
+          ],
+          [
+            "increased",
+            "decreased"
+          ],
+          [
+            "increased",
+            "within_margin"
+          ],
+          [
+            "increased",
+            "increased"
+          ]
+        ],
+        "observed_date_count": 17,
+        "joint_brier": 0.7518273581621999,
+        "product_brier": 0.7527170946807349,
+        "joint_log_bits": 2.607767673488216,
+        "product_log_bits": 2.4333185211098014,
+        "coverage": [
+          {
+            "outcome": "0",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "1",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "2",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 1
+          },
+          {
+            "outcome": "3",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "4",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "5",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 8
+          },
+          {
+            "outcome": "6",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "7",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "8",
+            "calibration_blocks": 4,
+            "evaluated_blocks": 8
+          }
+        ]
+      },
+      {
+        "construct": "Q21A",
+        "pair": [
+          5,
+          1000
+        ],
+        "outcome_order": [
+          [
+            "decreased",
+            "decreased"
+          ],
+          [
+            "decreased",
+            "within_margin"
+          ],
+          [
+            "decreased",
+            "increased"
+          ],
+          [
+            "within_margin",
+            "decreased"
+          ],
+          [
+            "within_margin",
+            "within_margin"
+          ],
+          [
+            "within_margin",
+            "increased"
+          ],
+          [
+            "increased",
+            "decreased"
+          ],
+          [
+            "increased",
+            "within_margin"
+          ],
+          [
+            "increased",
+            "increased"
+          ]
+        ],
+        "observed_date_count": 6,
+        "joint_brier": 0.6556473829201102,
+        "product_brier": 0.7406142567675251,
+        "joint_log_bits": 2.1386295347030004,
+        "product_log_bits": 2.397834646527571,
+        "coverage": [
+          {
+            "outcome": "0",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "1",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "2",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 1
+          },
+          {
+            "outcome": "3",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "4",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "5",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "6",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "7",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "8",
+            "calibration_blocks": 2,
+            "evaluated_blocks": 5
+          }
+        ]
+      },
+      {
+        "construct": "Y20I",
+        "pair": [
+          5,
+          1000
+        ],
+        "outcome_order": [
+          [
+            "decreased",
+            "decreased"
+          ],
+          [
+            "decreased",
+            "within_margin"
+          ],
+          [
+            "decreased",
+            "increased"
+          ],
+          [
+            "within_margin",
+            "decreased"
+          ],
+          [
+            "within_margin",
+            "within_margin"
+          ],
+          [
+            "within_margin",
+            "increased"
+          ],
+          [
+            "increased",
+            "decreased"
+          ],
+          [
+            "increased",
+            "within_margin"
+          ],
+          [
+            "increased",
+            "increased"
+          ]
+        ],
+        "observed_date_count": 4,
+        "joint_brier": 0.7603305785123966,
+        "product_brier": 0.7898367597841677,
+        "joint_log_bits": 2.4594316186372973,
+        "product_log_bits": 2.596935142387232,
+        "coverage": [
+          {
+            "outcome": "0",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "1",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "2",
+            "calibration_blocks": 1,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "3",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "4",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "5",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "6",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "7",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "8",
+            "calibration_blocks": 1,
+            "evaluated_blocks": 4
+          }
+        ]
+      },
+      {
+        "construct": "WT",
+        "pair": [
+          25,
+          1000
+        ],
+        "outcome_order": [
+          [
+            "decreased",
+            "decreased"
+          ],
+          [
+            "decreased",
+            "within_margin"
+          ],
+          [
+            "decreased",
+            "increased"
+          ],
+          [
+            "within_margin",
+            "decreased"
+          ],
+          [
+            "within_margin",
+            "within_margin"
+          ],
+          [
+            "within_margin",
+            "increased"
+          ],
+          [
+            "increased",
+            "decreased"
+          ],
+          [
+            "increased",
+            "within_margin"
+          ],
+          [
+            "increased",
+            "increased"
+          ]
+        ],
+        "observed_date_count": 17,
+        "joint_brier": 0.42603550295857995,
+        "product_brier": 0.5772907111095549,
+        "joint_log_bits": 1.3785116232537298,
+        "product_log_bits": 1.786169592166976,
+        "coverage": [
+          {
+            "outcome": "0",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "1",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "2",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "3",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "4",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "5",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "6",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "7",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "8",
+            "calibration_blocks": 4,
+            "evaluated_blocks": 17
+          }
+        ]
+      },
+      {
+        "construct": "Q21A",
+        "pair": [
+          25,
+          1000
+        ],
+        "outcome_order": [
+          [
+            "decreased",
+            "decreased"
+          ],
+          [
+            "decreased",
+            "within_margin"
+          ],
+          [
+            "decreased",
+            "increased"
+          ],
+          [
+            "within_margin",
+            "decreased"
+          ],
+          [
+            "within_margin",
+            "within_margin"
+          ],
+          [
+            "within_margin",
+            "increased"
+          ],
+          [
+            "increased",
+            "decreased"
+          ],
+          [
+            "increased",
+            "within_margin"
+          ],
+          [
+            "increased",
+            "increased"
+          ]
+        ],
+        "observed_date_count": 6,
+        "joint_brier": 0.5950413223140496,
+        "product_brier": 0.7130660474011339,
+        "joint_log_bits": 1.8744691179161412,
+        "product_log_bits": 2.27500704749987,
+        "coverage": [
+          {
+            "outcome": "0",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "1",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "2",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "3",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "4",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "5",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "6",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "7",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "8",
+            "calibration_blocks": 2,
+            "evaluated_blocks": 6
+          }
+        ]
+      },
+      {
+        "construct": "Y20I",
+        "pair": [
+          25,
+          1000
+        ],
+        "outcome_order": [
+          [
+            "decreased",
+            "decreased"
+          ],
+          [
+            "decreased",
+            "within_margin"
+          ],
+          [
+            "decreased",
+            "increased"
+          ],
+          [
+            "within_margin",
+            "decreased"
+          ],
+          [
+            "within_margin",
+            "within_margin"
+          ],
+          [
+            "within_margin",
+            "increased"
+          ],
+          [
+            "increased",
+            "decreased"
+          ],
+          [
+            "increased",
+            "within_margin"
+          ],
+          [
+            "increased",
+            "increased"
+          ]
+        ],
+        "observed_date_count": 4,
+        "joint_brier": 0.5950413223140496,
+        "product_brier": 0.7130660474011339,
+        "joint_log_bits": 1.8744691179161412,
+        "product_log_bits": 2.27500704749987,
+        "coverage": [
+          {
+            "outcome": "0",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "1",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "2",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "3",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "4",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "5",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "6",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "7",
+            "calibration_blocks": 0,
+            "evaluated_blocks": 0
+          },
+          {
+            "outcome": "8",
+            "calibration_blocks": 2,
+            "evaluated_blocks": 4
+          }
+        ]
+      }
+    ],
+    "adaptive": {
+      "joint": {
+        "count": 27,
+        "first_label_log_bits": 1.5172258714957005,
+        "final_label_log_bits": 1.632055832184304,
+        "correct_unique": 8,
+        "ties": 8,
+        "selected_first": "dose_0025",
+        "measured_sequences": [
+          [
+            "dose_0025",
+            "dose_0005"
+          ]
+        ],
+        "by_construct": {
+          "Q21A": {
+            "count": 6,
+            "first_label_log_bits": 1.6711191444708708,
+            "final_label_log_bits": 1.6751430592274976,
+            "correct_unique": 0,
+            "ties": 0
+          },
+          "WT": {
+            "count": 17,
+            "first_label_log_bits": 1.4267004168044237,
+            "final_label_log_bits": 1.4816968002200892,
+            "correct_unique": 8,
+            "ties": 8
+          },
+          "Y20I": {
+            "count": 4,
+            "first_label_log_bits": 1.6711191444708706,
+            "final_label_log_bits": 2.2064508774674265,
+            "correct_unique": 0,
+            "ties": 0
+          }
+        }
+      },
+      "independent": {
+        "count": 27,
+        "first_label_log_bits": 1.5172258714957005,
+        "final_label_log_bits": 1.5579149750798786,
+        "correct_unique": 16,
+        "ties": 0,
+        "selected_first": "dose_0025",
+        "measured_sequences": [
+          [
+            "dose_0025",
+            "dose_0005"
+          ]
+        ],
+        "by_construct": {
+          "Q21A": {
+            "count": 6,
+            "first_label_log_bits": 1.6711191444708708,
+            "final_label_log_bits": 1.6893024775425456,
+            "correct_unique": 0,
+            "ties": 0
+          },
+          "WT": {
+            "count": 17,
+            "first_label_log_bits": 1.4267004168044237,
+            "final_label_log_bits": 1.407171581984786,
+            "correct_unique": 16,
+            "ties": 0
+          },
+          "Y20I": {
+            "count": 4,
+            "first_label_log_bits": 1.6711191444708706,
+            "final_label_log_bits": 2.0014931420400206,
+            "correct_unique": 0,
+            "ties": 0
+          }
+        }
+      }
+    }
+  },
+  "assembly": {
+    "shared_difference": {
+      "status": "compatible",
+      "difference": [
+        4.0,
+        4.0
+      ],
+      "constraints": [
+        {
+          "exposures": [
+            "A"
+          ],
+          "fraction_change": 0.25,
+          "difference_bounds": [
+            4.0,
+            4.0
+          ],
+          "status": "constrained"
+        },
+        {
+          "exposures": [
+            "B"
+          ],
+          "fraction_change": -0.25,
+          "difference_bounds": [
+            3.5,
+            4.5
+          ],
+          "status": "constrained"
+        }
+      ],
+      "single_checks": [
+        "compatible",
+        "compatible"
+      ]
+    },
+    "inconsistent_differences": {
+      "status": "incompatible",
+      "difference": null,
+      "constraints": [
+        {
+          "exposures": [
+            "A"
+          ],
+          "fraction_change": 0.25,
+          "difference_bounds": [
+            4.0,
+            4.0
+          ],
+          "status": "constrained"
+        },
+        {
+          "exposures": [
+            "B"
+          ],
+          "fraction_change": -0.25,
+          "difference_bounds": [
+            1.5,
+            2.5
+          ],
+          "status": "constrained"
+        }
+      ],
+      "single_checks": [
+        "compatible",
+        "compatible"
+      ]
+    },
+    "no_redistribution_contradiction": {
+      "status": "incompatible",
+      "difference": null,
+      "constraints": [
+        {
+          "exposures": [
+            "A"
+          ],
+          "fraction_change": 0.25,
+          "difference_bounds": [
+            4.0,
+            4.0
+          ],
+          "status": "constrained"
+        },
+        {
+          "exposures": [
+            "B"
+          ],
+          "fraction_change": 0.0,
+          "difference_bounds": null,
+          "status": "unchanged_fraction_contradiction"
+        }
+      ],
+      "single_checks": [
+        "compatible",
+        "incompatible"
+      ]
+    }
+  },
+  "providers": {
+    "snapshot": [
+      {
+        "repository": "uibcdf/ackredit",
+        "head": "cf7d8951c883",
+        "ahead": 0,
+        "behind": 0,
+        "worktree": [],
+        "state": "current"
+      },
+      {
+        "repository": "uibcdf/topomt",
+        "head": "50e72606824e",
+        "ahead": 0,
+        "behind": 0,
+        "worktree": [
+          "?? devguide/DFND/lysozyme_escape_and_mole_2027_01_01.md"
+        ],
+        "state": "attention"
+      },
+      {
+        "repository": "uibcdf/landscapemt",
+        "head": "3807806f00b5",
+        "ahead": 0,
+        "behind": 0,
+        "worktree": [],
+        "state": "current"
+      }
+    ],
+    "landscapemt": {
+      "issue": 7,
+      "state": "open",
+      "comment_ids": [
+        22990,
+        23130,
+        23540,
+        23614
+      ],
+      "release_tags_in_response": [],
+      "shared_import_spec": null,
+      "remote_commit": "3a2d0341dc416fcc5e6b987a9048de07892f1a8e",
+      "local_behind": 4,
+      "isolated_consumer_exit": 1,
+      "failure": "ImportError on eager BenchLab _rust import before basin estimator execution",
+      "trace": "landscape-upstream-handoff.txt"
+    },
+    "topomt": {
+      "issue": 206,
+      "state": "open",
+      "comment_ids": [
+        23771
+      ],
+      "recent_committed_scope": "static molecular DFND benchmarks, examples and documentation"
+    }
+  }
+}

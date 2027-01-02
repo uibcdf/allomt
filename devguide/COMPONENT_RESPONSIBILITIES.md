@@ -78,6 +78,11 @@ of one site changes binding at another. [R15 review and proposed check](METHOD_A
 
 ## Coordination procedure
 
+R21 calibrates outcome pairs and compares NMR and assembly evidence within AlloMT.
+Ackredit records literature methods and data roles. LandscapeMT owns the basin
+estimator, and TopoMT owns the PFK pocket profile. This round refreshes their
+receiving state and supplies no provider-side implementation changes.
+
 R20 keeps clustering interpretation, response forecasting and model comparison
 in AlloMT. MolSysMT supplies DHFR contacts, ElastNetMT supplies GNM correlations,
 and Ackredit stores execution credit. The fixed topology control uses the

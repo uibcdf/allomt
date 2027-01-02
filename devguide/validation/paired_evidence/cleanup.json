@@ -1,0 +1,32 @@
+{
+  "owner": "MolI/allomt#98",
+  "first_cleanup": {
+    "owner": "MolI/allomt#98",
+    "completed_utc": "2027-01-02T01:32:15.962657+00:00",
+    "scratch_removed": "/tmp/allomt-r21.Xbb3gaBP",
+    "owned_caches_removed": true,
+    "retained_artifacts": 13,
+    "retained_bytes": 9025920,
+    "retained_checksums_verified_before_cleanup": true,
+    "host_group": "moli-users",
+    "host_gid": 2002,
+    "shared_modes": {
+      "directory": "2770",
+      "files": "0660"
+    },
+    "review_trigger": "new independent PKA or LacI evidence, provider receiving or release qualification"
+  },
+  "recovery_completed_utc": "2027-01-02T02:35:47.103658+00:00",
+  "regenerated_scratch_removed": "/tmp/allomt-r21.9uG9DNGz",
+  "owned_caches_removed": true,
+  "retained_artifacts": 14,
+  "retained_bytes": 9027665,
+  "retained_checksums_verified_before_cleanup": true,
+  "host_group": "moli-users",
+  "host_gid": 2002,
+  "shared_modes": {
+    "directory": "2770",
+    "files": "0660"
+  },
+  "review_trigger": "new independent PKA or LacI evidence, provider receiving or release qualification"
+}

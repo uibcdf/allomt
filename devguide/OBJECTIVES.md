@@ -80,6 +80,11 @@ when concrete integrations are needed; they do not gate further objective explor
 
 ## Continuing exploration and later implementation
 
+[R21](paired_evidence.md) advances P03/P06/P07/P08 through matched-experiment
+calibration, observed plan verification and simultaneous assembly constraints.
+The selection of LacI constructs measures a declared assay signature. It
+leaves general mechanism inference open.
+
 [R20](evidence_calibration.md) adds empirical outcome forecasting and compares
 NMR, route and assembly predictions against specific alternatives within
 P03/P06/P07/P08. Missing categories, matched functional data and independent

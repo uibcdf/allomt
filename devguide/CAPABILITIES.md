@@ -71,6 +71,9 @@ and unresolved empirical/provider gates.
 
 | Workflow | Public operations | Output and boundary |
 | --- | --- | --- |
+| [Compare separately measured nuclear shifts](paired_evidence.md#independent-nuclear-channels-on-the-concordant-pka-axis) | `compare_chesca_nuclear_clusters` | Proton, nitrogen and combined-shift complete-linkage cuts, common cluster memberships and unresolved channels. |
+| [Calibrate paired measurements and verify category coverage](paired_evidence.md#paired-calibration-and-laci-reserved-dates) | `calibrate_joint_measurements`, `summarize_categorical_outcome_coverage` | Complete labelled blocks, consistent marginals and pair tables, independent reference and conditional score coverage. |
+| [Check simultaneous assembly contrast feasibility](paired_evidence.md#assembly-calibration-across-exposures) | `check_shared_two_state_calibration` | Exact two-state fractions and an exact shared observed reference constrain one activity difference across distinct exposures. |
 | [Check residue-cluster sensitivity](evidence_calibration.md#pka-correspondence-and-cluster-sensitivity) | `cluster_chesca_complete_linkage`, `assess_chesca_cluster_sensitivity` | Complete-linkage cut of a received correlation matrix. Condition-deletion co-clustering and pair coverage on a fixed eligible axis. |
 | [Calibrate and verify outcome forecasts](evidence_calibration.md#categorical-calibration-and-reserved-observations) | `calibrate_categorical_outcomes`, `assess_categorical_forecasts` | Declared blocks, symmetric pseudocounts, disjoint verification and a fixed baseline. Brier and logarithmic loss retain zero support. |
 | [Challenge a redistribution-only assembly model](evidence_calibration.md#communication-and-assembly-controls) | `check_assembly_activity_contrast` | Match exposure history and physical normalization. Compare an observed point and enclosing interval to the shared-calibration range. |

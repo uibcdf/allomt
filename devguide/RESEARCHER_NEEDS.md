@@ -168,6 +168,11 @@ epistasis, rescue and resistance functions are accepted extensions in P04.
 
 ## Current coverage and next rounds
 
+[R21](paired_evidence.md) advances N04/N05/N07/N08 with paired empirical
+likelihoods, independent nuclear-channel comparisons and model constraints
+across several assembly exposures. Class coverage and observed decision loss
+now guide follow-up experiment selection.
+
 [R20](evidence_calibration.md) advances N04/N05/N07/N08/N13 with fixed-axis
 cluster comparisons, measured response categories and explicit controls for
 routes and assembly hypotheses. The selected examples belong to the current

@@ -187,3 +187,11 @@ forecast records retain calibration IDs, category order and declared transfer
 assumptions through scoring. Assembly compatibility composes the existing
 shared-activity bound and observed functional contrast records. These operations
 use the standard-library core and the optional application credit session.
+
+## R21 paired evidence contracts
+
+[R21](paired_evidence.md) retains the measurement axes and original block IDs
+alongside the fitted pair tables. The results compose with the existing adaptive
+planner and categorical scorer. Nuclear clustering compares channel-specific
+eligibility on a common source panel. The two-state assembly receiver composes
+previously checked contrasts with a common exact reference.

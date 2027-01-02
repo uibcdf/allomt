@@ -1,5 +1,13 @@
 # AlloMT development checkpoint
 
+**2027-01-01 · [R21 paired evidence and shared calibration](paired_evidence.md).**
+Four public operations extend CHESCA to separate nuclear cuts, calibrate
+joint experiment likelihoods, expose category coverage and check the
+simultaneous feasibility of assembly contrasts. Reserved LacI dates now
+span all three categories at the low dose. The second planned readout
+increases observed loss on that panel. The
+[execution receipt](validation/paired_evidence/README.md) records the checks.
+
 **2027-01-01 · [R20 cluster sensitivity and empirical forecasts](evidence_calibration.md).**
 Five public operations add complete-linkage clustering, condition deletion,
 categorical forecast calibration and scoring, and an assembly contrast check.

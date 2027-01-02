@@ -57,6 +57,16 @@ can read the saved JSON and use `ackredit.Attribution.from_dict` on the
 
 ## Which references appear
 
+[R21](paired_evidence.md) records Boulton et al. (2014) for executed
+separate-nucleus complete-linkage cuts and their shared cluster memberships.
+The paired calibration captures Johnson's additive categorical prediction
+in each fitted pair/class table when the prior mass is positive. The enclosing
+operation preserves those child records. Conditional coverage reads the scores
+without rescoring. The LacI example separately records the original data,
+Lindley's planning criterion and the two proper scores. The assembly interval
+intersection uses supplied contrasts and an algebraic constraint.
+[Execution branches](../tests/test_paired_evidence.py)
+
 [R20](evidence_calibration.md) records Boulton et al. (2014) for executed
 complete-linkage cuts, Johnson (1932) for positive symmetric pseudocount
 forecasts and Good (1952) with Brier (1950) for executed probability scores.

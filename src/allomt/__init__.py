@@ -65,6 +65,11 @@ from .assembly_selection import (
     AssemblyDesignObjective,
     select_assembly_candidates,
 )
+from .assembly_shared_calibration import (
+    SharedAssemblyCalibrationCheck,
+    TwoStateActivityConstraint,
+    check_shared_two_state_calibration,
+)
 from .cards import (
     CardsAnalysis,
     CardsAssignment,
@@ -85,9 +90,11 @@ from .categorical_forecasts import (
     CategoricalForecastAssessment,
     CategoricalForecastLoss,
     CategoricalObservation,
+    CategoricalOutcomeCoverage,
     CategoricalOutcomeForecast,
     assess_categorical_forecasts,
     calibrate_categorical_outcomes,
+    summarize_categorical_outcome_coverage,
 )
 from .communication import (
     CommunicationAnalysis,
@@ -283,6 +290,13 @@ from .functional_selectivity import (
     FunctionalSelectivitySelection,
     select_functional_candidates_across_contexts,
 )
+from .joint_outcome_calibration import (
+    CalibratedMeasurementPair,
+    CategoricalMeasurementDesign,
+    JointCalibrationBlock,
+    JointOutcomeCalibration,
+    calibrate_joint_measurements,
+)
 from .lineage_covariation import (
     LineageCovariation,
     LineageCovariationPair,
@@ -358,6 +372,12 @@ from .nmr_interpretation import (
     NMRConditionLabel,
     compare_chesca_condition_groups,
     decompose_chesca_shifts,
+)
+from .nmr_nuclear_concordance import (
+    CHESCANuclearConcordance,
+    CHESCANuclearCut,
+    CHESCANuclearPair,
+    compare_chesca_nuclear_clusters,
 )
 from .nmr_replicates import (
     CHESPAReplicateResidue,
@@ -591,6 +611,20 @@ from .violin_stiffness import (
 )
 
 __all__ = [
+    "SharedAssemblyCalibrationCheck",
+    "TwoStateActivityConstraint",
+    "check_shared_two_state_calibration",
+    "CategoricalOutcomeCoverage",
+    "summarize_categorical_outcome_coverage",
+    "CalibratedMeasurementPair",
+    "CategoricalMeasurementDesign",
+    "JointCalibrationBlock",
+    "JointOutcomeCalibration",
+    "calibrate_joint_measurements",
+    "CHESCANuclearConcordance",
+    "CHESCANuclearCut",
+    "CHESCANuclearPair",
+    "compare_chesca_nuclear_clusters",
     "AssemblyModelCheck",
     "check_assembly_activity_contrast",
     "CategoricalForecastAssessment",
