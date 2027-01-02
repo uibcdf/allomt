@@ -7,6 +7,12 @@ functional comparison, three reproducible user workflows and a qualified
 installed checkpoint. The additional LacI prior-only comparison informs
 the baselines for the next experiment.
 
+The [CAP–cAMP tutorial](cap_camp_cooperativity.md) adds a measured
+homotropic cooperativity case. It distinguishes stepwise dissociation
+constants from intrinsic coupling and compares reported calorimetric
+and NMR evidence across the three ligation states. Per-residue reanalysis
+requires matched numerical NMR input.
+
 The [PDZ3–CRIPT tutorial](pdz3_cript_coupling.md) now supplies a separate
 published coupling panel for the route comparison. On the 22 eligible
 distal variants per peptide, the leading score is a contact or distance

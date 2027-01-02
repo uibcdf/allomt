@@ -6,6 +6,11 @@ maps the workflows to the Python API. Start with the
 [offline restart check](CHECKPOINT.md#offline-restart-check) to verify the
 response panel before running examples that need shared structures.
 
+The [CAP–cAMP tutorial](cap_camp_cooperativity.md) reproduces sequential
+binding thermodynamics, compares with equivalent independent sites, and
+shows what reported fast and slow NMR dynamics add to the interpretation.
+[Offline replay](../examples/replay_cap_camp_cooperativity.py)
+
 The [PDZ3–CRIPT tutorial](pdz3_cript_coupling.md) compares frozen
 structure-only rankings with published double-mutant cycles. It shows how
 to check the residue map and four binding measurements, exclude direct

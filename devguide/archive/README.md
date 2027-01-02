@@ -4,7 +4,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 
 <!-- generated: devguide_index -->
 
-### Resolved (84)
+### Resolved (85)
 
 - [`a2a_minigs.md`](a2a_minigs.md) — [#45](https://git.uibcdf.org/MolI/allomt/issues/45) — Test a remote agonist site after adding mobile mini-Gs to two A2A receptor copies. *(resolved, reproduced)*
 - [`allosteric_dose_selectivity.md`](allosteric_dose_selectivity.md) — [#10](https://github.com/uibcdf/allomt/issues/10) — Select tested modulator concentrations against target and comparator receptor objectives. *(resolved, reproduced)*
@@ -17,6 +17,7 @@ Permanent resolved, withdrawn and superseded records. Archive, never delete.
 - [`aurora_a_response_scales.md`](aurora_a_response_scales.md) — [#32](https://git.uibcdf.org/MolI/allomt/issues/32) — Compare TPX2 effect scales for Aurora A fractions and two catalytic readouts. *(resolved, reproduced)*
 - [`aurora_a_tpx2_pilot.md`](aurora_a_tpx2_pilot.md) — [#30](https://git.uibcdf.org/MolI/allomt/issues/30) — Test transfer of the TPX2 population shift across Aurora A phosphorylation states. *(resolved, reproduced)*
 - [`aurora_a_transfer_validation.md`](aurora_a_transfer_validation.md) — [#31](https://git.uibcdf.org/MolI/allomt/issues/31) — Evaluate two reserved Aurora A observations against fixed TPX2 forecasts. *(resolved, reproduced)*
+- [`cap_camp_cooperativity.md`](cap_camp_cooperativity.md) — [#101](https://git.uibcdf.org/MolI/allomt/issues/101) — Reproduce sequential cAMP binding and distinguish the dynamic evidence in CAP. *(resolved, reproduced)*
 - [`capability_audit.md`](capability_audit.md) — [#76](https://git.uibcdf.org/MolI/allomt/issues/76) — Map the research objectives to executable capabilities, defects and evidence gaps after #75. *(resolved, measured)*
 - [`cards.md`](cards.md) — [#63](https://git.uibcdf.org/MolI/allomt/issues/63) — Resolve structural and disorder-mediated correlations between dihedrals with CARDS. *(resolved, reproduced)*
 - [`cards_sampling.md`](cards_sampling.md) — [#64](https://git.uibcdf.org/MolI/allomt/issues/64) — Test CARDS synchrony and estimate sampling spread across independent trajectories. *(resolved, reproduced)*

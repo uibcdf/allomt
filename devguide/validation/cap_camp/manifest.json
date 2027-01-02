@@ -1,0 +1,102 @@
+{
+  "owner": "MolI/allomt#101",
+  "starting_commit": "caca34559a6c352fedb391d0a0cdf85782044ea5",
+  "shared_root": "/fast_data_2/MolI/allomt/local_data",
+  "permission": {
+    "group": "moli-users",
+    "file_mode": "0660",
+    "directory_mode": "2770"
+  },
+  "review_trigger": "Receipt of matched numerical CAP NMR data, revised source or new construct qualification",
+  "artifacts": [
+    {
+      "path": "references/cap-camp/popovych-2006.pdf",
+      "bytes": 1997245,
+      "sha256": "154d199ced6566bb8ef0a5672963bd6dfdef90bbb43d7bb09bf046dda7686207",
+      "source": "https://modbase.compbio.ucsf.edu/allosmod/html/file/PopovychKalodimos_NatStructMolBiol_2006.pdf"
+    },
+    {
+      "path": "references/cap-camp/origin-itc-manual.pdf",
+      "bytes": 1359258,
+      "sha256": "8f6c77be4960303dbbfb7fc6a46f68a3871c5a2d8b1879d92a51a83ce51220a8",
+      "source": "https://ibmc.cnrs.fr/wp-content/uploads/2020/07/MAU130010-Rev-D-ITC-Data-Analysis-in-Origin-Tutorial-Guide-1.pdf"
+    },
+    {
+      "path": "references/cap-camp/supplement-2.pdf",
+      "bytes": 219821,
+      "sha256": "049a7fb130057fc7c88868f3f58a511cb12b305727a6bf1872ddd93bcf4a6997",
+      "source": "https://static-content.springer.com/esm/art%3A10.1038%2Fnsmb1132/MediaObjects/41594_2006_BFnsmb1132_MOESM2_ESM.pdf"
+    },
+    {
+      "path": "references/cap-camp/supplement-3.pdf",
+      "bytes": 359338,
+      "sha256": "b99fae9f35404de60981992cf2d3c68790003acbbbef8ec8ab1671c7e14e0b35",
+      "source": "https://static-content.springer.com/esm/art%3A10.1038%2Fnsmb1132/MediaObjects/41594_2006_BFnsmb1132_MOESM3_ESM.pdf"
+    },
+    {
+      "path": "references/cap-camp/supplement-6.pdf",
+      "bytes": 312865,
+      "sha256": "519830684bd40c489a8871051a8729d28221e6ba2eae794a88173d13889b943a",
+      "source": "https://static-content.springer.com/esm/art%3A10.1038%2Fnsmb1132/MediaObjects/41594_2006_BFnsmb1132_MOESM6_ESM.pdf"
+    },
+    {
+      "path": "replays/cap-camp/issue-101/standalone.json",
+      "bytes": 8530,
+      "sha256": "84e70108b1cbbdc21b0ab593e025230d71f93a41029efaf8ee98590fd369634a"
+    },
+    {
+      "path": "replays/cap-camp/issue-101/itc.json",
+      "bytes": 6647,
+      "sha256": "214b27749677bfe7896cefc6bf76bce847d2ff22b8be738ef12d9e12bf7cb4e8"
+    },
+    {
+      "path": "replays/cap-camp/issue-101/itc.bib",
+      "bytes": 639,
+      "sha256": "3238eb507cb65b58c3e5c49d323641525480a1e06a60a8134704fa857fe3bb8f"
+    },
+    {
+      "path": "replays/cap-camp/issue-101/joint.json",
+      "bytes": 12465,
+      "sha256": "9e033ab7c02392e7f59a9dffdc88c58af63f6910a2d348967f9d13391c545d6d"
+    },
+    {
+      "path": "replays/cap-camp/issue-101/joint.bib",
+      "bytes": 639,
+      "sha256": "3238eb507cb65b58c3e5c49d323641525480a1e06a60a8134704fa857fe3bb8f"
+    }
+  ],
+  "fixture_sources": {
+    "article_doi": "10.1038/nsmb1132",
+    "itc": "Figure 7, Figure 9 and Methods. Sequential Origin model and printed kcal/mol values.",
+    "nmr": "Figures 2\u20135 and 8 and Supplementary Figures 2, 3 and 6. Published observations and summary estimates.",
+    "scope": "Publisher lists PDFs. No matched numerical residue table located in inspected sources."
+  },
+  "environment": {
+    "profile": "MolI_dev@3.14",
+    "python": "3.14.10",
+    "ackredit": "0.12.2+24.gab80cbb",
+    "pytest_receptor": "1.2.2",
+    "native_threads": 1,
+    "niceness": 17,
+    "address_space_bytes": 4294967296,
+    "deadline_seconds": 60
+  },
+  "checks": {
+    "standalone": "Full example with -S; numerical results equal the Ackredit run.",
+    "credited_replay": "JSON and BibTeX repeated byte-identically.",
+    "credit": "ITC branch records Adair method and Popovych data; NMR adds a distinct use of Popovych. No network or molecular-dynamics method recorded.",
+    "tests": "PASS exit=0 | 60 passed | 3.28s",
+    "test_modules": [
+      "tests/test_cap_camp_cooperativity.py",
+      "tests/test_thermodynamic_coupling.py",
+      "tests/test_two_state_exchange.py",
+      "tests/test_method_credit.py",
+      "tests/test_reporting_protocol.py"
+    ],
+    "source_sha256": {
+      "examples/replay_cap_camp_cooperativity.py": "755d3eb6428ed4353c708c87737a8ed69f1b9ce68b5a71b70426340ed37d1d1d",
+      "tests/test_cap_camp_cooperativity.py": "bf7de113b1ddbafd06f060a01e897c2483ca302cf5f6f0d9f131b03f39ca14c9",
+      "devguide/validation/cap_camp/observations.json": "6e409676761cf0b70762e03e5c869571496115c5d2961ff1d62b821326c48cf5"
+    }
+  }
+}
