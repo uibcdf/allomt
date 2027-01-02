@@ -7,6 +7,12 @@ functional comparison, three reproducible user workflows and a qualified
 installed checkpoint. The additional LacI prior-only comparison informs
 the baselines for the next experiment.
 
+The [binding kinetics milestones](binding_kinetic_evidence.md) now
+distinguish elementary rates and apparent phases, fit-derived and
+independent affinities, and equilibrium and finite-time decisions.
+The next kinetic validation needs comparable independent equilibrium
+measurements and time-resolved replicates for the same construct.
+
 The [ten cooperativity and energetics milestones](cooperativity_energetics.md)
 now include finite-exposure populations, inversion of resolved occupancies,
 corrected PDZ3 entropy signs and a competing KKETAV context. The

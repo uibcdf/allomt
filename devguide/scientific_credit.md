@@ -209,6 +209,16 @@ no criterion credit. The replay separately earns the studies that supplied
 the CAP and PDZ3 observations and the source of the phosphorylation
 entropy sign correction.
 
+## Ligand binding kinetics
+
+The [kinetic evidence tutorial](binding_kinetic_evidence.md) credits
+elementary rate interpretation, the executed log-rate cycle and
+two-state relaxation separately. The PDZ3 workbook analysis records
+the experimental rates as data. The PSG and M2 checks record their
+own sources. The constructed delay case earns experiment-choice
+credit through the planner. Missing rate terms and unused branches
+retain their separate attribution scope.
+
 ## CARDS method credit
 
 [CARDS](cards.md) credits [Singh and Bowman (2017)](https://doi.org/10.1021/acs.jctc.6b01181)

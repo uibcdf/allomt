@@ -81,6 +81,17 @@ from .binding_energetics import (
     BindingEnergeticsObservation,
     compare_binding_energetics,
 )
+from .binding_rate_coupling import (
+    BindingFractionPrediction,
+    BindingRateAssessment,
+    BindingRateContrast,
+    BindingRateObservation,
+    EquilibriumBindingObservation,
+    assess_binding_rates,
+    assess_kinetic_mutant_cycle,
+    compare_binding_rates,
+    predict_binding_fraction,
+)
 from .cards import (
     CardsAnalysis,
     CardsAssignment,
@@ -642,6 +653,15 @@ from .violin_stiffness import (
 )
 
 __all__ = [
+    "BindingFractionPrediction",
+    "BindingRateAssessment",
+    "BindingRateContrast",
+    "BindingRateObservation",
+    "EquilibriumBindingObservation",
+    "assess_binding_rates",
+    "assess_kinetic_mutant_cycle",
+    "compare_binding_rates",
+    "predict_binding_fraction",
     "BindingEnergeticsContrast",
     "BindingEnergeticsObservation",
     "DimerCooperativity",

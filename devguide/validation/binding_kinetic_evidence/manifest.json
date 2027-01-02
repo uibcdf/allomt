@@ -1,0 +1,109 @@
+{
+  "owner": "MolI/allomt#103",
+  "started_from": "1d6ca1e180bc7b9afab1fac1fdc307e5b919c083",
+  "local_completion_date": "2027-01-02 America/Mexico_City",
+  "shared_root": "/fast_data_2/MolI/allomt/local_data",
+  "artifact_group": "moli-users",
+  "review_trigger": "Matched independent kinetic and equilibrium measurements, full time traces, or a received provider or installed candidate.",
+  "artifacts": [
+    {
+      "path": "replays/binding-kinetic-evidence/issue-103/controls.json",
+      "bytes": 19616,
+      "sha256": "a3162ed117b63d3c51af5031a8fdf707156b38d65097c94f60824d80218d437a"
+    },
+    {
+      "path": "replays/binding-kinetic-evidence/issue-103/controls-credited.json",
+      "bytes": 24363,
+      "sha256": "ee32dfb6753f46616720ef23ea365c63e0b459d889d2cc05b498080de127ea19"
+    },
+    {
+      "path": "replays/binding-kinetic-evidence/issue-103/controls.bib",
+      "bytes": 1748,
+      "sha256": "224f3570b08870da87d3b6a54e0818b5b0e8b0af9b1597ceb4e0c038bd4a5886"
+    },
+    {
+      "path": "replays/binding-kinetic-evidence/issue-103/pdz3.json",
+      "bytes": 452050,
+      "sha256": "139b2a5da528446b17d44bd6b69c5a425092b1019e3324ab1cf18d148bc60ae5"
+    },
+    {
+      "path": "replays/binding-kinetic-evidence/issue-103/pdz3-credited.json",
+      "bytes": 615735,
+      "sha256": "19c6385a0b8bf18f7577ee1f903303a027c63c122e513fd142548b5e160a9dce"
+    },
+    {
+      "path": "replays/binding-kinetic-evidence/issue-103/pdz3.bib",
+      "bytes": 852,
+      "sha256": "e4e68c569b7e38de9112f0da67ea82e2936ae5e485c4645985758ba70efd11b2"
+    },
+    {
+      "path": "replays/binding-kinetic-evidence/issue-103/owners.json",
+      "bytes": 776,
+      "sha256": "0d39447024b9a5635f789fbeb6d25a73da051967905eae935b8e935ca2de3860"
+    },
+    {
+      "path": "replays/binding-kinetic-evidence/issue-103/tests.txt",
+      "bytes": 33,
+      "sha256": "22030a04c5a73b619b20577cc7e025dd0c4ab6ab13b901df3e8a135c4857fbe6"
+    }
+  ],
+  "inputs": {
+    "isolated_pdz3": "../pdz3_cript/manifest.json, original Dataset S1B",
+    "psg": "10.1074/jbc.RA119.011050, Figures 2\u20134 and kinetic methods",
+    "m2": "10.1073/pnas.1612353113, Figure 2 and reported equilibrium counts for the slower-off subset",
+    "measurement_choice": "constructed Bernoulli observables"
+  },
+  "checks": {
+    "tests": "PASS exit=0 | 86 passed | 4.85s",
+    "standalone_payload": "The scientific fields match both credited runs.",
+    "credited_replays": "Both JSON and BibTeX runs repeated byte for byte.",
+    "public_functions_catalogued": 119,
+    "verified_rate_derived_kd_rows": 98,
+    "complete_cycles": 63,
+    "bibliographies": "The PSG and M2 sources appear only in the portable controls. PDZ3 data and the cycle criterion appear in the workbook replay.",
+    "owners": {
+      "allomt": {
+        "url": "https://git.uibcdf.org/MolI/allomt/issues/1",
+        "state": "open",
+        "updated": "2027-01-01T23:14:07-06:00",
+        "main": "1d6ca1e180bc7b9afab1fac1fdc307e5b919c083"
+      },
+      "landscapemt": {
+        "url": "https://git.uibcdf.org/MolI/landscapemt/issues/7",
+        "state": "open",
+        "updated": "2027-01-01T20:36:49-06:00",
+        "main": "3a2d0341dc416fcc5e6b987a9048de07892f1a8e"
+      },
+      "topomt": {
+        "url": "https://git.uibcdf.org/MolI/topomt/issues/206",
+        "state": "open",
+        "updated": "2026-12-31T15:29:39-06:00",
+        "main": "15d50d7d070c7f9bd07633af36d1ed2bc3c9f3cc"
+      },
+      "MolI-Infraestructura": {
+        "url": "https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/20",
+        "state": "open",
+        "updated": "2026-12-28T01:52:34-06:00"
+      }
+    },
+    "qualification": "Source tests and replays. Prior installed and provider receiving remain open."
+  },
+  "source_sha256": {
+    "src/allomt/binding_rate_coupling.py": "2f39d60d603092da6330833297d645fbe4c58ad6cdb52b85060e5d9430914edf",
+    "src/allomt/__init__.py": "43befa69267587b76733753101b4d1f1970b9fa1571a4720a1eb5daf6b811a63",
+    "examples/replay_binding_kinetic_controls.py": "87a4323a4a0669b5c1dc8f0cffd2ed13b430d04e341b7cbbb0ca2903f80f5194",
+    "examples/replay_pdz3_kinetic_cycles.py": "f0d3c7d363f736210d0bbe24f5f999f864c98c90de30dcc6c26a766af0a3f52b",
+    "tests/test_binding_rate_coupling.py": "d42d77235d6e5ebb66780d3011d94018939acbe5f4fee27e3c21d0a26a30d686",
+    "devguide/validation/binding_kinetic_evidence/published_controls.json": "25afe993d8411e659193559175c1e5d2bf6c8ecc5438378e8e02cfab12e8bf2e"
+  },
+  "environment": {
+    "profile": "MolI_dev@3.14",
+    "python": "3.14.10",
+    "ackredit": "0.12.2+24.gab80cbb",
+    "pytest-receptor": "1.2.2",
+    "native_threads": 1,
+    "niceness": 17,
+    "address_space_bytes": 4294967296,
+    "deadline_seconds": 60
+  }
+}

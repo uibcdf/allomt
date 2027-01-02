@@ -1,0 +1,34 @@
+{
+  "psg": {
+    "doi": "10.1074/jbc.RA119.011050",
+    "source": "Laursen et al. 2020, Figures 2–4 and kinetic methods",
+    "construct": "human PSD-95 PDZ3–SH3–GK supramodule",
+    "kinetic_ligand": "N-dansyl CRIPT 6-mer",
+    "temperature_kelvin": 283.15,
+    "association_molar_inverse_per_second": [5800000, 560000],
+    "apparent_dissociation_per_second": [1.35, 0.17],
+    "printed_dissociation_sd_per_second": [0.42, 0.08],
+    "apparent_displacement_signal_amplitudes": [0.33, 0.67],
+    "equilibrium_context": {
+      "source": "Figure 4 and results, approximate from reported summary",
+      "kd_micromolar": 0.2,
+      "temperature_kelvin_range": [293.15, 303.15],
+      "same_temperature_as_rates": false
+    }
+  },
+  "m2": {
+    "doi": "10.1073/pnas.1612353113",
+    "source": "Miao et al. 2016, Figure 2, results and referenced Supplementary Table S10",
+    "receptor": "human M2 muscarinic acetylcholine receptor",
+    "probe": "[3H]NMS",
+    "tested_compounds": 38,
+    "kinetic_screen_modulator_micromolar": 100,
+    "screen_apparent_koff_threshold_per_minute": 0.06,
+    "selected_slower_dissociation": 19,
+    "reported_equilibrium_cooperativity_counts": {
+      "negative": 14,
+      "neutral": 4,
+      "positive": 1
+    }
+  }
+}

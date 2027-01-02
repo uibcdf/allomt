@@ -6,6 +6,12 @@ maps the workflows to the Python API. Start with the
 [offline restart check](CHECKPOINT.md#offline-restart-check) to verify the
 response panel before running examples that need shared structures.
 
+The [binding kinetics tutorial](binding_kinetic_evidence.md) separates
+on-rate and off-rate coupling in PDZ3, checks the alternative apparent
+phase assignments for PSG, and reproduces a dissociation-only proxy
+failure in M2. The portable control selects a time-resolved readout
+for two equal-affinity hypotheses.
+
 Start with [three first-use workflows](getting_started_cases.md) for
 paired function, route controls and experiment choice. The
 [cooperativity and energetics tutorial](cooperativity_energetics.md)
